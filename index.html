@@ -3909,31 +3909,36 @@ function cardPagerQ08(info,total,handler){
  return '<div class="card-pager-q08"><span>'+ (info.index*info.size+1).toLocaleString('ko-KR')+'–'+Math.min(total,(info.index+1)*info.size).toLocaleString('ko-KR')+' / '+total.toLocaleString('ko-KR')+'장</span><div><button class="btn sub mini" '+(info.index===0?'disabled':'')+' onclick="'+handler+'('+(info.index-1)+')">이전</button><label><input type="number" min="1" max="'+info.count+'" value="'+(info.index+1)+'" aria-label="카드 페이지" onchange="'+handler+'(Number(this.value)-1)"> / '+info.count+'</label><button class="btn sub mini" '+(info.index>=info.count-1?'disabled':'')+' onclick="'+handler+'('+(info.index+1)+')">다음</button></div></div>';
 }
 function sortCardsQ08(list,mode='display'){
- const cache=new Map();const get=p=>{let v=cache.get(p);if(!v){v={ovr:overall(p),level:enhancementLevel(p)};cache.set(p,v)}return v};
+ // Cache only within this sort, so upgrades and changes are always visible on the next call.
+ const cache=new Map(),collator=mode==='name'?new Intl.Collator('ko'):mode==='pos'?new Intl.Collator():null;
+ const get=p=>{let v=cache.get(p);if(!v){v={};cache.set(p,v)}return v};
+ const ovr=p=>{const v=get(p);return v.ovr??(v.ovr=overall(p))};
+ const level=p=>{const v=get(p);return v.level??(v.level=enhancementLevel(p))};
+ const rank=p=>{const v=get(p);return v.rank??(v.rank=mode==='grade'?inventorySeasonM44(p):specialTier(p))};
+ const desc=(a,b)=>ovr(b)-ovr(a);
  return list.sort((a,b)=>{
-  const av=get(a),bv=get(b),desc=bv.ovr-av.ovr;
   switch(mode){
-   case 'grade':return inventorySeasonM44(b)-inventorySeasonM44(a)||bv.level-av.level||desc||a.id-b.id;
-   case 'display':return specialTier(b)-specialTier(a)||bv.level-av.level||desc||a.id-b.id;
-   case 'burn':return av.level-bv.level||-desc||a.id-b.id;
-   case 'lv':return b.level-a.level||desc;
-   case 'name':return a.name.localeCompare(b.name,'ko')||desc;
-   case 'pos':return a.pos.localeCompare(b.pos)||desc;
-   case 'ovrAsc':return -desc;
-   case 'enhanceDesc':return bv.level-av.level||desc;
-   case 'enhanceAsc':return av.level-bv.level||desc;
-   default:return desc;
+   case 'grade':case 'display':return rank(b)-rank(a)||level(b)-level(a)||desc(a,b)||a.id-b.id;
+   case 'burn':return level(a)-level(b)||-desc(a,b)||a.id-b.id;
+   case 'lv':return b.level-a.level||desc(a,b);
+   case 'name':return collator.compare(a.name,b.name)||desc(a,b);
+   case 'pos':return collator.compare(a.pos,b.pos)||desc(a,b);
+   case 'ovrAsc':return -desc(a,b);
+   case 'enhanceDesc':return level(b)-level(a)||desc(a,b);
+   case 'enhanceAsc':return level(a)-level(b)||desc(a,b);
+   default:return desc(a,b);
   }
  });
 }
+function cardNameMatchesP12(p,q){return !q||p.name.toLowerCase().includes(q)||(p.nameEn||'').toLowerCase().includes(q)}
 function duplicateCountsQ08(list){const counts=new Map(),keys=new Map();for(const p of list){const key=playerIdentity(p);keys.set(p,key);counts.set(key,(counts.get(key)||0)+1)}return {counts,keys}}
 function duplicateRowQ08(p,index){const n=(index.counts.get(index.keys.get(p))||0)-1;return n>0?'<span class="duplicate-label">중복 선수 '+n+'장</span>':''}
 function setInventoryPageQ08(index){setInventoryPageQ08.index=index;cardSelected=null;render();const t=document.querySelector('.inventory-workspace .inventory-table');if(t)t.scrollTop=0}
 function setEnhancePageQ08(index){setEnhancePageQ08.index=index;enhanceSelected=null;render();const t=document.querySelector('.enhance-center .inventory-table');if(t)t.scrollTop=0}
 function setMaterialPageQ08(index){if(!materialEnhancement)return;materialEnhancement.pageQ08=index;drawMaterialEnhancement()}
-function setCardSort(t){cardSort=t;setInventoryPageQ08.index=0;cardSelected=null;render()}
+function setCardSort(t){if(t===cardSort)return;cardSort=t;setInventoryPageQ08.index=0;cardSelected=null;render()}
 function selectStoredCard(id){const root=document.querySelector('.inventory-workspace'),p=coachCards.find(x=>x.id===id);if(!p)return;if(cardSelected===id&&root?.querySelector('.inventory-table tr.selected [data-card-id="'+id+'"]'))return;cardSelected=id;const prev=root?.querySelector('.inventory-preview');if(page!=='cards'||!prev){render();return}prev.innerHTML='<h3>선수 정보</h3>'+inventoryDetailsQ08(p);prev.scrollTop=0;root.querySelectorAll('.inventory-table tbody tr').forEach(row=>row.classList.toggle('selected',Number(row.querySelector('[data-card-id]')?.dataset.cardId)===id));markPrimaryActions(prev)}
-function filteredStoredCards(){return sortCardsQ08(coachCards.filter(p=>(cardPosition==='ALL'||p.pos===cardPosition)&&(!cardSearch||p.name.toLowerCase().includes(cardSearch)||(p.nameEn||'').toLowerCase().includes(cardSearch))),cardSort)}
+function filteredStoredCards(){return sortCardsQ08(coachCards.filter(p=>(cardPosition==='ALL'||p.pos===cardPosition)&&cardNameMatchesP12(p,cardSearch)),cardSort)}
 function autoBurnCandidates140(limit=100){return sortCardsQ08(coachCards.filter(p=>!p.lnSpecial&&!p.locked&&!p.redSpecial&&!p.legendSpecial&&!p.ballonSpecial&&!p.momentSpecial&&!p.pioneersSpecial&&!p.growthSpecial&&!p.theList202&&enhancementLevel(p)<=8),'burn').slice(0,limit)}
 function selectHundredCards(limit=100){if(simState)return;limit=limit===300?300:100;const selected=autoBurnCandidates140(limit);if(!selected.length){showGameDialog('자동 소각 대상 없음',[['안내','잠금 카드, 특별 시즌, 더 리스트 및 +9 이상 카드는 보호됩니다.']]);return}const money=selected.reduce((n,p)=>n+storedCardPrice(p),0),ovrs=selected.map(overall),levels=selected.map(enhancementLevel);economyConfirm(limit+'장 자동소각',[['소각 대상',selected.length+'장'],['OVR 범위',Math.min(...ovrs)+'–'+Math.max(...ovrs)],['강화 범위','+'+Math.min(...levels)+' ~ +'+Math.max(...levels)],['획득 금액',formatGBP(money)]],()=>{const currentCandidates=new Set(autoBurnCandidates140(limit));if(simState||selected.some(p=>!coachCards.includes(p)||p.locked||p.redSpecial||p.legendSpecial||p.ballonSpecial||p.momentSpecial||p.pioneersSpecial||p.growthSpecial||p.lnSpecial||p.theList202||enhancementLevel(p)>8||!currentCandidates.has(p))||selected.reduce((n,p)=>n+storedCardPrice(p),0)!==money){showGameDialog('소각 대상 변경',[['안내','다시 자동소각을 실행하세요.']]);return}const before=coachCards.slice(),balance=walletGBP,logs=economyLog.slice(),selection=batchSellIds.slice();const removedQ08=new Set(selected.map(p=>p.id));coachCards=coachCards.filter(p=>!removedQ08.has(p.id));walletGBP+=money;batchSellIds=batchSellIds.filter(id=>!removedQ08.has(id));logEconomy('자동소각',money,selected.length+'장');if(!save(true)){coachCards=before;walletGBP=balance;economyLog=logs;batchSellIds=selection;save();showGameDialog('자동소각 실패',[['안내','기존 카드를 유지했습니다.']]);return}render();showGameDialog('자동소각 완료',[['판매 수량',selected.length+'장'],['획득 금액',formatGBP(money)],['보유 금액',formatGBP(walletGBP)]])},'자동소각','낮은 강화 → 낮은 OVR 순으로 선택한 수량까지 판매합니다. 잠금·특별 시즌·더 리스트·+9 이상 카드는 제외되며 판매 후 복구할 수 없습니다.')}
 function clearSaleSelection(){batchSellIds=[];syncInventorySelection()}
@@ -3961,8 +3966,8 @@ function commitStoredRegistration(id){
  p.club=manager;p.jerseyNumber=null;p.growthBase=p.growthBase||{...detailed(p)};players.push(p);recordRecruit40(p.id);rookieMark39('register');if(rookieGuide39&&!rookieGuide39.dismissed)rookieGuide39.newPlayerId=p.id;if(firstLossGuide38?.stage==='cards'||firstLossGuide38?.stage==='packs')firstLossGuide38.stage='tactics';ensureJerseyNumbers();save();render();showGameDialog('선수단 등록 완료',[['선수',p.name]]);
 }
 function logEconomy(type,amount,detail){economyLog.unshift({type,amount,detail,time:Date.now()});economyLog=economyLog.slice(0,200)}
-function setCardSearch(v){cardSearch=v.trim().toLowerCase();setInventoryPageQ08.index=0;cardSelected=null;render()}
-function setCardPosition(v){cardPosition=v;setInventoryPageQ08.index=0;cardSelected=null;render()}
+function setCardSearch(v){const q=v.trim().toLowerCase();if(q===cardSearch)return;cardSearch=q;setInventoryPageQ08.index=0;cardSelected=null;render()}
+function setCardPosition(v){if(v===cardPosition)return;cardPosition=v;setInventoryPageQ08.index=0;cardSelected=null;render()}
 function playerGrowthBase(p){
  if(p.growthBase)return {...p.growthBase};
  // Reconstruct original detailed attributes from base stats when old saves lack a baseline.
@@ -6342,11 +6347,11 @@ Object.assign(window,{toggleMaterial,materialProtection,confirmMaterialEnhanceme
 let enhanceSource='squad',enhanceSelected=null,enhanceSearch='';
 function openEnhanceCenter(source,id){enhanceSource=source;enhanceSelected=id;enhanceSearch='';setEnhancePageQ08.reveal=id;go('enhance')}
 function setEnhanceSource(source){enhanceSource=source;enhanceSelected=null;enhanceSearch='';setEnhancePageQ08.index=0;render()}
-function setEnhanceSearch(value){enhanceSearch=value.trim().toLowerCase();enhanceSelected=null;setEnhancePageQ08.index=0;render()}
+function setEnhanceSearch(value){const q=value.trim().toLowerCase();if(q===enhanceSearch)return;enhanceSearch=q;enhanceSelected=null;setEnhancePageQ08.index=0;render()}
 function chooseEnhancePlayer(id){enhanceSelected=id;render()}
 function viewEnhancementCenter(){
- const all=enhanceSource==='card'?coachCards:myPlayers(),list=sortCardsQ08(all.filter(p=>!enhanceSearch||p.name.toLowerCase().includes(enhanceSearch)||(p.nameEn||'').toLowerCase().includes(enhanceSearch)));
- if(setEnhancePageQ08.reveal!=null){const index=list.findIndex(x=>x.id===setEnhancePageQ08.reveal);setEnhancePageQ08.index=index<0?0:Math.floor(index/100);setEnhancePageQ08.reveal=null}const info=sliceCardsQ08(list,setEnhancePageQ08.index,40);setEnhancePageQ08.index=info.index;const p=info.rows.find(x=>x.id===enhanceSelected)||info.rows[0];enhanceSelected=p?.id??null;
+ const all=enhanceSource==='card'?coachCards:myPlayers(),list=sortCardsQ08(all.filter(p=>cardNameMatchesP12(p,enhanceSearch)));
+ if(setEnhancePageQ08.reveal!=null){const index=list.findIndex(x=>x.id===setEnhancePageQ08.reveal);setEnhancePageQ08.index=index<0?0:Math.floor(index/40);setEnhancePageQ08.reveal=null}const info=sliceCardsQ08(list,setEnhancePageQ08.index,40);setEnhancePageQ08.index=info.index;const p=info.rows.find(x=>x.id===enhanceSelected)||info.rows[0];enhanceSelected=p?.id??null;
  const tabs='<div class="game-module-tabs"><button class="'+(enhanceSource==='squad'?'on':'')+'" onclick="setEnhanceSource(\'squad\')">선수단 ('+myPlayers().length+')</button><button class="'+(enhanceSource==='card'?'on':'')+'" onclick="setEnhanceSource(\'card\')">보유 카드 ('+coachCards.length+')</button></div>';
  const table='<div class="inventory-toolbar"><span>강화 대상 선택</span><input aria-label="선수 검색" placeholder="선수 검색" value="'+txt(enhanceSearch).replace(/"/g,'&quot;')+'" onchange="setEnhanceSearch(this.value)" onkeydown="if(event.key===\'Enter\')setEnhanceSearch(this.value)"></div><div class="tablewrap inventory-table"><table><thead><tr><th>선수</th><th>POS</th><th>OVR</th><th>강화</th></tr></thead><tbody>'+info.rows.map(q=>'<tr class="'+(q.id===p?.id?'selected':'')+rareRow147(q)+'"'+rareStyle147(q)+' tabindex="0" onkeydown="if(event.key===\'Enter\')chooseEnhancePlayer('+q.id+')" onclick="chooseEnhancePlayer('+q.id+')"><td><div class="inventory-player">'+tacticsSeasonPortrait(q,36)+'<div><b>'+txt(q.name)+'</b><small class="season-list-label-v4" style="color:'+specialColor(q)+'">'+txt(specialLabel(q))+'</small></div></div></td><td>'+positionBadge(q)+'</td><td>'+overall(q)+'</td><td>'+enhancementLabel(q)+(q.locked?' · 잠금':'')+'</td></tr>').join('')+'</tbody></table>'+(!list.length?'<div class="module-empty">강화 대상이 없습니다.</div>':'')+'</div>'+cardPagerQ08(info,list.length,'setEnhancePageQ08');
  let detail='<div class="module-empty">선수를 선택하세요.</div>';
