@@ -384,6 +384,11 @@ async function reconcileCommitQ09(uid,base){
  if(state==='confirmed')acknowledgeCommitQ09(uid,pending);
  commitFlightsQ09.delete(uid);
 }
+async function syncSaveSummariesP17(uid,save,background){
+ const task=Promise.allSettled([syncCareerSummary(uid,save),syncPlaySummary(uid,save)]);
+ // Career revision is already confirmed; optional admin summaries must not hold the autosave queue.
+ if(!background)await task;
+}
 async function upload(options={}){
  const automatic=options.automatic===true;const uid=automatic?user?.uid:requireAccount();if(!uid||local.uid!==uid||auth.currentUser?.uid!==uid)throw Error('계정 연결을 확인해 주세요.');if(!automatic&&!confirm('현재 계정의 로컬 기록을 클라우드에 저장할까요?'))return;
  checkOnlineQ09();const token=dirtyToken(uid),snapshot=local.snapshot();if(snapshot.save?.manager==null){if(automatic&&!token)return;throw Error('저장할 커리어가 없습니다. 현재 저장 대기 기록은 유지됩니다.')}captureBackupQ04(uid,token,snapshot);const groups=split(snapshot),before=await readServerQ01(ptr(uid),'저장 기록 확인',uid),base=before.exists()?before.data().revision:null;
@@ -394,7 +399,7 @@ async function upload(options={}){
  const delta=planDeltaQ03(prepared,manifest,remoteRevision===base?confirmedPayloadQ02:null,uid,base,rev);
  if(delta.jobs.length===0){
   if(auth.currentUser?.uid!==uid||local.uid!==uid)throw Error('계정이 변경되었습니다.');
-  clearDirty(uid,token);message('최신 게임 기록이 이미 저장되어 있습니다.');await Promise.allSettled([syncCareerSummary(uid,snapshot.save),syncPlaySummary(uid,snapshot.save)]);return;
+  clearDirty(uid,token);message('최신 게임 기록이 이미 저장되어 있습니다.');await syncSaveSummariesP17(uid,snapshot.save,options.background===true);return;
  }
  const {jobs,refs,schema}=delta;
  // Only changed groups get new documents; older group references are direct, not chains.
@@ -410,7 +415,7 @@ async function upload(options={}){
  if(auth.currentUser?.uid!==uid||local.uid!==uid||activationRun!==epoch)throw Error('계정이 변경되었습니다.');
  acknowledgeCommitQ09(uid,pending);commitFlightsQ09.delete(uid);message('클라우드 저장 완료');
   // The career pointer is committed before optional dashboard summaries.
-  await Promise.allSettled([syncCareerSummary(uid,snapshot.save),syncPlaySummary(uid,snapshot.save)]);
+  await syncSaveSummariesP17(uid,snapshot.save,options.background===true);
 }
 async function logoutSavedGame(){
  if(autoClosing)throw Error('로그아웃이 진행 중입니다.');
@@ -443,7 +448,7 @@ async function download(){
 async function readCloudCareer(uid,snap){
  const {counts,refs}=manifestQ03(snap.data()),groups={};
  const jobs=[];for(const key of parts){const n=counts?.[key];if(!Number.isInteger(n)||n<1||n>200)throw Error('저장 데이터 오류');groups[key]=Array(n);for(let i=0;i<n;i++)jobs.push([key,i])}
- let done=0;for(let j=0;j<jobs.length;j+=12){await bounded(Promise.all(jobs.slice(j,j+12).map(async ([key,i])=>{const d=await readServerQ01(partRef(uid,refs[key],key,i),'저장 데이터 복원',uid,8000);if(!d.exists()||typeof d.data().data!=='string')throw Error('저장 데이터 일부 누락: '+key);groups[key][i]=d.data().data;done++;if(window.ElevosEntry?.isOpen())authProgress('게임 기록 불러오는 중 · '+done+' / '+jobs.length)})),'게임 기록 불러오기',20000)}
+ let done=0,lastProgressP17=0;for(let j=0;j<jobs.length;j+=12){await bounded(Promise.all(jobs.slice(j,j+12).map(async ([key,i])=>{const d=await readServerQ01(partRef(uid,refs[key],key,i),'저장 데이터 복원',uid,8000);if(!d.exists()||typeof d.data().data!=='string')throw Error('저장 데이터 일부 누락: '+key);groups[key][i]=d.data().data;done++;if(window.ElevosEntry?.isOpen()&&(done===jobs.length||performance.now()-lastProgressP17>=120)){lastProgressP17=performance.now();authProgress('게임 기록 불러오는 중 · '+done+' / '+jobs.length)}})),'게임 기록 불러오기',20000)}
  for(const key of parts)groups[key]=JSON.parse(groups[key].join(''));
  const data=join(groups);if(!data.save||data.save.version!==2||!Array.isArray(data.save.players)||!Array.isArray(data.save.clubs)||!data.save.clubs.some(c=>c.id===data.save.manager))throw Error('저장 데이터 형식 오류');if(auth.currentUser?.uid!==uid)throw Error('계정 상태가 변경되었습니다.');return data;
 }
