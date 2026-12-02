@@ -1,0 +1,5 @@
+/* C08: theme overrides scoped to the v2 shell. */
+.e2[data-e2-theme="light"]{--e2-bg:#eef1f5;--e2-panel:#ffffff;--e2-raised:#e1e7ee;--e2-text:#182431;--e2-muted:#435469;--e2-border:#64768a;--e2-action:#c4ee43;--e2-action-text:#17220e;--e2-hover:#b5db39;--e2-selection:#416117;--e2-focus:#416117;--e2-success:#19643b;--e2-warning:#795009;--e2-error:#a32432;--e2-disabled:#64768a;--e2-fw:#9c302d;--e2-mf:#205b94;--e2-df:#365f24;--e2-gk:#77520e;--e2-bronze:#85472d;--e2-silver:#42556a;--e2-gold:#77520e;--e2-immortal:#6a4b22;color-scheme:light}
+.e2[data-e2-theme="dark"]{color-scheme:dark}
+.e2[data-e2-theme="light"] .e2-wordmark{filter:brightness(0) saturate(100%)}
+/* Preserve art-specific palette; only neutral UI and badges change. */
