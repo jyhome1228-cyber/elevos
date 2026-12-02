@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {recordModuleFailure} from '../../core/module-diagnostics.mjs';
+const calls=[],sink={record:(...a)=>calls.push(a)};
+for(const event of ['match-start','match-step','match-cleanup','match-control','ui-read','ui-navigation'])assert.equal(recordModuleFailure(event,sink),true);
+assert.equal(calls.length,6);
+assert(calls.every(a=>a.length===2&&a[1]==='unknown'));
+assert.equal(recordModuleFailure('private@email.test',sink),false);
+assert.equal(calls.length,6);
+assert.equal(recordModuleFailure('ui-read',null),false);
+assert.equal(recordModuleFailure('ui-read',{record(){throw Error('storage')}}),false);
+console.log('12 diagnostic assertions passed');
