@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {STAT_KEYS,createMatchInput,createRuntimeRoster} from '../../core/match-input.mjs';
+const makeTeam=(clubId,base)=>({clubId,name:'Synthetic '+clubId,formation:'433',starters:Array.from({length:11},(_,i)=>({id:base+i,clubId,name:'Player '+i,position:i===0?'GK':'CM',role:i===0?'GK':'CM',available:true,fitness:100,enhancement:1,ovr:80,positionFit:1,effectiveStats:Object.fromEntries(STAT_KEYS.map(k=>[k,80]))})),bench:[]});
+const fixture=()=>({mode:'direct',scope:'practice',attemptId:'synthetic-1',rulesVersion:'practice-v1',managerId:0,home:makeTeam(0,0),away:makeTeam(1,100)});
+let passed=0;
+function test(name,fn){fn();passed++;console.log('PASS '+name)}
+test('zero IDs and 22 players',()=>{const s=createMatchInput(fixture());assert.equal(s.home.starters[0].id,0);assert.equal(createRuntimeRoster(s).length,22)});
+test('immutable detached snapshot',()=>{const f=fixture(),s=createMatchInput(f);f.home.starters[0].effectiveStats.sprint=1;assert.equal(s.home.starters[0].effectiveStats.sprint,80);assert(Object.isFrozen(s.home.starters[0].effectiveStats));assert(!Object.isFrozen(f.home))});
+test('runtime state isolated',()=>{const s=createMatchInput(fixture()),r=createRuntimeRoster(s);r[0].fitness=20;r[0].x=55;assert.equal(s.home.starters[0].fitness,100);assert.equal(s.home.starters[0].x,undefined)});
+test('both modes share roster',()=>{const f=fixture(),a=createMatchInput(f),b=createMatchInput({...f,mode:'automatic'});assert.deepEqual(a.home,b.home);assert.deepEqual(a.away,b.away)});
+test('no double enhancement',()=>{const f=fixture();f.home.starters[0].enhancement=10;f.home.starters[0].effectiveStats.sprint=150;assert.equal(createMatchInput(f).home.starters[0].effectiveStats.sprint,150)});
+test('reject official scope',()=>assert.throws(()=>createMatchInput({...fixture(),scope:'official'})));
+test('reject missing stat',()=>{const f=fixture();delete f.home.starters[0].effectiveStats.sprint;assert.throws(()=>createMatchInput(f))});
+test('reject invalid numeric stats',()=>{const f=fixture();f.home.starters[0].effectiveStats.sprint=Infinity;assert.throws(()=>createMatchInput(f))});
+test('reject short lineup',()=>{const f=fixture();f.home.starters.pop();assert.throws(()=>createMatchInput(f))});
+test('reject unavailable starter',()=>{const f=fixture();f.home.starters[0].available=false;assert.throws(()=>createMatchInput(f))});
+test('reject duplicate player',()=>{const f=fixture();f.away.starters[0].id=0;assert.throws(()=>createMatchInput(f))});
+test('reject wrong club',()=>{const f=fixture();f.home.starters[0].clubId=1;assert.throws(()=>createMatchInput(f))});
+test('reject duplicate starter and bench',()=>{const f=fixture();f.home.bench.push({...f.home.starters[0]});assert.throws(()=>createMatchInput(f))});
+test('reject missing starter position fit',()=>{const f=fixture();delete f.home.starters[0].positionFit;assert.throws(()=>createMatchInput(f))});
+console.log(passed+' tests passed');
