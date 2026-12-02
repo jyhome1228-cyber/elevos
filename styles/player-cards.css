@@ -1,0 +1,24 @@
+/* C06: presentation wrappers only. Existing season art remains owned by legacy renderer. */
+.e2 .e2-player-card{width:min(100%,160px);min-width:0;display:flex;flex-direction:column;gap:6px;color:var(--e2-text);font-variant-numeric:tabular-nums}
+.e2 .e2-player-card--compact{width:min(100%,112px)}
+.e2 .e2-player-card__art{aspect-ratio:5/7;position:relative;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:8px;border:1px solid var(--e2-season,#aeb6c1);background:var(--e2-panel);overflow:hidden}
+.e2 .e2-player-card__top{display:flex;align-items:flex-start;justify-content:space-between;gap:4px;z-index:1}
+.e2 .e2-player-card__ovr{font-size:24px;font-weight:750;line-height:1;color:var(--e2-text)}
+.e2 .e2-player-card__portrait{flex:1;min-height:0;display:grid;place-items:center}
+.e2 .e2-player-card__portrait>img{width:100%;height:100%;object-fit:contain}
+.e2 .e2-player-card__name{font-weight:700;font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.e2 .e2-player-card__season{font-size:10px;line-height:1.3;overflow-wrap:anywhere;color:var(--e2-muted)}
+.e2 .e2-player-card--compact .e2-player-card__ovr{font-size:20px}
+.e2 .e2-player-card--compact .e2-player-card__art{padding:6px}
+.e2 .e2-player-card__meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.e2 .e2-enhancement{display:inline-flex;justify-content:center;align-items:center;min-width:28px;padding:2px 6px;border:1px solid currentColor;font-weight:750;color:#d9b45f;white-space:nowrap}
+.e2 .e2-enhancement[data-tier="bronze"]{color:#d5a98e}.e2 .e2-enhancement[data-tier="silver"]{color:#c5d2df}.e2 .e2-enhancement[data-tier="immortal"]{color:#eadbc0}
+.e2 .e2-card-select{display:block;padding:4px;border:1px solid transparent;background:none;text-align:left;color:inherit;cursor:pointer}
+.e2 .e2-card-select[aria-pressed="true"]{border-color:var(--e2-action)}
+.e2 .e2-card-select:focus-visible{outline:2px solid var(--e2-focus);outline-offset:2px}
+.e2 .e2-player-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:8px;align-items:center;min-height:48px;padding:6px 8px;border-bottom:1px solid var(--e2-border)}
+.e2 .e2-player-row__name{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.e2 .e2-pitch-player{display:grid;justify-items:center;gap:4px;width:84px;text-align:center;font-size:12px;color:var(--e2-text)}
+.e2 .e2-pitch-player__marker{width:52px;height:52px;display:grid;place-items:center;border:2px solid var(--e2-season,#aeb6c1);background:#202c39;color:#f1f4f7;border-radius:50%;font-weight:700}
+.e2 .e2-profile{display:grid;grid-template-columns:minmax(100px,160px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:480px){.e2 .e2-profile{grid-template-columns:1fr}.e2 .e2-player-row{grid-template-columns:32px minmax(0,1fr) auto auto;gap:4px}}
