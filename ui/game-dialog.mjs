@@ -8,6 +8,6 @@ export function bindGameDialog(dialog,{onClose=()=>{}}={}){
  return Object.freeze({
   open(source){if(disposed||dialog.open)return false;trigger=source??dialog.ownerDocument?.activeElement??null;dialog.returnValue='';try{dialog.showModal()}catch(e){trigger=null;throw e}return true},
   close(value='cancel'){if(disposed||!dialog.open)return false;dialog.close(String(value));return true},
-  dispose(){if(disposed)return;disposed=true;if(dialog.open){dialog.close('cancel');restore()}dialog.removeEventListener('close',closeListener);trigger=null}
+  dispose(){if(disposed)return;disposed=true;dialog.removeEventListener('close',closeListener);if(dialog.open){dialog.close('cancel');restore()}else if(trigger){restore()}trigger=null}
  });
 }
