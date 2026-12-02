@@ -1,0 +1,1 @@
+(function(){function closeAnimated(el){if(!el||el.classList.contains('elevos-dialog-closing'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}el.removeAttribute('id');el.setAttribute('aria-hidden','true');el.inert=true;el.classList.add('elevos-dialog-closing');setTimeout(()=>el.remove(),170)}window.elevosCloseAnimated=closeAnimated;})();
