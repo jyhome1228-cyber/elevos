@@ -442,14 +442,34 @@ async function logoutSavedGame(){
 }
 async function download(){
  const uid=requireAccount();if(!confirm('현재 계정의 로컬 기록을 클라우드 기록으로 교체할까요?'))return;
+ const context={uid,epoch:activationRun,dirty:dirtyToken(uid)};
  const snap=await readServerQ01(ptr(uid),'저장 기록 확인',uid);if(!snap.exists()){message('클라우드 저장 기록이 없습니다.');return}
- const data=await readCloudCareer(uid,snap);if(auth.currentUser?.uid!==uid||local.busy)throw Error('계정 또는 경기 상태가 변경되었습니다.');restoreMarker(uid,snap.data().revision);local.switchAccount(uid,data);
+ const data=await readCloudCareer(uid,snap);assertRestoreContextB07(context,{uid:auth.currentUser?.uid,epoch:activationRun,dirty:dirtyToken(uid),busy:local.busy});local.cacheSnapshot(uid,data);restoreMarker(uid,snap.data().revision);local.switchAccount(uid);
+}
+// B07: validate group shapes before merging. Never let cards override core identity.
+function validateRestoreGroupsB07(groups){
+ const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+ const fail=key=>{throw Error('저장 데이터 형식 오류: '+key+' · 기존 기록을 유지합니다.')};
+ if(!record(groups.core)||groups.core.version!==2||groups.core.manager==null||!Array.isArray(groups.core.clubs)||!groups.core.clubs.some(c=>record(c)&&c.id===groups.core.manager))fail('core');
+ if(!Array.isArray(groups.players)||!groups.players.every(record))fail('players');
+ for(const key of ['matches','seasons','cups','scores','calendar'])if(!record(groups[key]))fail(key);
+ if(!Array.isArray(groups.economy))fail('economy');
+ if(!record(groups.cards))fail('cards');
+ const allowed=new Set(['coachCards','coachPacks','coachItems']);
+ if(Object.keys(groups.cards).some(k=>!allowed.has(k)))fail('cards');
+ for(const key of ['coachCards','coachPacks'])if(!Array.isArray(groups.cards[key])||!groups.cards[key].every(record))fail(key);
+ if(!record(groups.cards.coachItems))fail('coachItems');
+ return groups;
+}
+function assertRestoreContextB07(expected,current){
+ if(expected.uid!==current.uid||expected.epoch!==current.epoch||expected.dirty!==current.dirty||current.busy)throw Error('복원 중 계정 또는 저장 기록이 변경되었습니다. 기존 기록을 유지합니다.');
 }
 async function readCloudCareer(uid,snap){
  const {counts,refs}=manifestQ03(snap.data()),groups={};
  const jobs=[];for(const key of parts){const n=counts?.[key];if(!Number.isInteger(n)||n<1||n>200)throw Error('저장 데이터 오류');groups[key]=Array(n);for(let i=0;i<n;i++)jobs.push([key,i])}
  let done=0,lastProgressP17=0;for(let j=0;j<jobs.length;j+=12){await bounded(Promise.all(jobs.slice(j,j+12).map(async ([key,i])=>{const d=await readServerQ01(partRef(uid,refs[key],key,i),'저장 데이터 복원',uid,8000);if(!d.exists()||typeof d.data().data!=='string')throw Error('저장 데이터 일부 누락: '+key);groups[key][i]=d.data().data;done++;if(window.ElevosEntry?.isOpen()&&(done===jobs.length||performance.now()-lastProgressP17>=120)){lastProgressP17=performance.now();authProgress('게임 기록 불러오는 중 · '+done+' / '+jobs.length)}})),'게임 기록 불러오기',20000)}
  for(const key of parts)groups[key]=JSON.parse(groups[key].join(''));
+ validateRestoreGroupsB07(groups);
  const data=join(groups);if(!data.save||data.save.version!==2||!Array.isArray(data.save.players)||!Array.isArray(data.save.clubs)||!data.save.clubs.some(c=>c.id===data.save.manager))throw Error('저장 데이터 형식 오류');if(auth.currentUser?.uid!==uid)throw Error('계정 상태가 변경되었습니다.');return data;
 }
 async function migrate(){
@@ -516,7 +536,7 @@ async function activateAccount(u){
   const sameBase=marker===remoteRevision||restored===remoteRevision;const needsRestore=!valid||(!sameBase&&await chooseCareerRecord165(!!pendingLocal));
   if(run!==activationRun||auth.currentUser?.uid!==uid)return;
   if(needsRestore)authProgress('클라우드 게임 기록을 불러오고 있습니다.');
-  if(needsRestore){if(restored===remoteRevision&&!valid)throw Error('이 기기에 저장 기록을 복원하지 못했습니다. 기록은 서버에 보존되어 있습니다.');const data=await readCloudCareer(uid,snap);if(run!==activationRun||auth.currentUser?.uid!==uid)return;local.cacheSnapshot(uid,data);restoreMarker(uid,remoteRevision);clearDirty(uid,pendingLocal);local.switchAccount(uid);return}
+  if(needsRestore){if(restored===remoteRevision&&!valid)throw Error('이 기기에 저장 기록을 복원하지 못했습니다. 기록은 서버에 보존되어 있습니다.');const data=await readCloudCareer(uid,snap);if(run!==activationRun||auth.currentUser?.uid!==uid)return;assertRestoreContextB07({uid,epoch:run,dirty:pendingLocal},{uid:auth.currentUser?.uid,epoch:activationRun,dirty:dirtyToken(uid),busy:local.busy});local.cacheSnapshot(uid,data);restoreMarker(uid,remoteRevision);clearDirty(uid,pendingLocal);local.switchAccount(uid);return}
   if(marker!==remoteRevision&&restored!==remoteRevision)remoteRevision=null;
  }
  if(local.uid!==uid){sessionStorage.setItem('elevos-auth-progress','1');local.switchAccount(uid);return}
