@@ -1,0 +1,36 @@
+name: ELEVOS v2 checks
+on:
+  push:
+    branches: [v2-development]
+  pull_request:
+    branches: [main, v2-development]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check classic and module JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check game-legacy.js
+          node --check dialog-animation.js
+          node --check game-audio.js
+          node --check theme-controller.js
+          node --input-type=module --check < cloud-save.js
+          node --input-type=module --check < home-career.js
+          node --input-type=module --check < public-auth.js
+          node --check functions/index.js
+          node --check tools/dev/server.mjs
+          for f in core/*.mjs engine/*.mjs ui/*.mjs; do node --check "$f"; done
+      - name: Run isolated regression tests
+        run: node tools/tests/run-all.mjs

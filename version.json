@@ -1,0 +1,8 @@
+{
+  "product": "ELEVOS",
+  "version": "2.0.0-dev",
+  "channel": "development",
+  "productionDeployment": false,
+  "officialDirectMatchEnabled": false,
+  "baseline": "618769574c69ecc30294c435848280d588e01188"
+}
