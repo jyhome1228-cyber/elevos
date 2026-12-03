@@ -414,7 +414,7 @@ function stepKeepers(pawns,ball,selected,dt,random=Math.random){
 }
 /* D08-09: practice match rules. Team identity survives a half-time end swap. */
 const BALL_RADIUS=.36,HALF_SECONDS=150;
-function createMatch(){return {score:[0,0],elapsed:0,half:1,phase:'play',pause:0,message:'',events:[],discipline:[],substitutions:[]}}
+function createMatch(){return {score:[0,0],elapsed:0,half:1,phase:'play',pause:0,message:'',events:[],discipline:[],substitutions:[],fitnessExited:{}}}
 /* D10-04: match-local management. No changes to the frozen club snapshot. */
 function substitutePlayer(context,match,pawns,ball,outId,inId){
  if(match.phase==='finished'||match.substitutions.length>=5)return null;
@@ -427,7 +427,7 @@ function substitutePlayer(context,match,pawns,ball,outId,inId){
  if(ball.ownerId===outId){ball.ownerId=null;ball.vx=ball.vy=0;ball.touchCooldown=.15}
  if(ball.targetId===outId){ball.targetId=null;ball.landingX=ball.landingY=null}
  ball.offsideIds=(ball.offsideIds||[]).filter(id=>id!==outId);
- match.substitutions.push({out:outId,in:inId,second:matchClock(match)});
+ match.fitnessExited[outId]=out.fitness;match.substitutions.push({out:outId,in:inId,second:matchClock(match)});
  return next;
 }
 function applyMatchTactics(pawns,raw){
@@ -490,7 +490,7 @@ function advanceRules(m,pawns,ball,dt){
  return null;
 }
 /* D08-10: result validation, no persistent career mutation. */
-function practiceResult(context,match,session){
+function practiceResult(context,match,session,pawns=[]){
  if(session.state!=='finished'||session.context!==context||match.phase!=='finished'||matchClock(match)!==5400)throw Error('종료된 경기만 확정할 수 있습니다.');
  if(!Array.isArray(match.score)||match.score.length!==2||!match.score.every(n=>Number.isSafeInteger(n)&&n>=0)||!Array.isArray(match.events))throw Error('경기 결과가 올바르지 않습니다.');
  const counts=[0,0],events=[];let previous=0;
@@ -503,7 +503,7 @@ function practiceResult(context,match,session){
  }
  if(counts.some((n,i)=>n!==match.score[i]))throw Error('스코어와 득점 기록이 일치하지 않습니다.');
  const own=context.teams.findIndex(t=>t.id===context.manager),diff=match.score[own]-match.score[1-own];
- return Object.freeze({practice:true,manager:context.manager,season:context.season,round:context.round,competition:context.competition,teams:Object.freeze(context.teams.map(t=>t.name)),score:Object.freeze(match.score.slice()),events:Object.freeze(events),substitutions:Object.freeze((match.substitutions||[]).map(e=>Object.freeze({...e}))),outcome:diff>0?'승리':diff<0?'패배':'무승부',careerApplied:false});
+ return Object.freeze({practice:true,manager:context.manager,season:context.season,round:context.round,competition:context.competition,teams:Object.freeze(context.teams.map(t=>t.name)),score:Object.freeze(match.score.slice()),events:Object.freeze(events),discipline:Object.freeze((match.discipline||[]).map(e=>Object.freeze({...e}))),fitness:Object.freeze({...match.fitnessExited,...Object.fromEntries(pawns.filter(p=>p.own).map(p=>[p.id,p.fitness]))}),substitutions:Object.freeze((match.substitutions||[]).map(e=>Object.freeze({...e}))),outcome:diff>0?'승리':diff<0?'패배':'무승부',careerApplied:false});
 }
 function renderPracticeResult(stage,result,onSettlement){
  const panel=document.createElement('section');panel.className='d0810-result';
@@ -605,7 +605,7 @@ function open(context,options={}){
   if(now-lastRadar>=66){lastRadar=now;const radarCtx=radar.getContext('2d');if(radarCtx)drawRadar(radarCtx,pawns,ball,radar.width,radar.height);}
   followCamera(view,ball,frame,tracking);
   const ctx=canvas.getContext('2d');if(ctx)draw(ctx,canvas.width,canvas.height,view.zoom,pawns,ball,view,clock);
-  if(match.phase!=='finished')raf=root.requestAnimationFrame(tick);else{try{renderPracticeResult(stage,practiceResult(context,match,session),options.onSettlement);exit.textContent='경기 준비로 돌아가기';toggle.disabled=true;manage.disabled=true;observer?.disconnect()}catch(e){banner.textContent='결과 검증 실패 · 연습 경기 기록 미반영';banner.hidden=false}}
+  if(match.phase!=='finished')raf=root.requestAnimationFrame(tick);else{try{renderPracticeResult(stage,practiceResult(context,match,session,pawns),options.onSettlement);exit.textContent='경기 준비로 돌아가기';toggle.disabled=true;manage.disabled=true;observer?.disconnect()}catch(e){banner.textContent='결과 검증 실패 · 연습 경기 기록 미반영';banner.hidden=false}}
  };
  const resize=()=>{if(closed||!canvas.isConnected)return;const rect=stage.getBoundingClientRect(),dpr=Math.min(2,root.devicePixelRatio||1);if(rect.width<1||rect.height<1)return;const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;const ctx=canvas.getContext('2d');if(ctx)draw(ctx,canvas.width,canvas.height,view.zoom,pawns,ball,view,clock)};
  const cleanup=()=>{if(closed)return;closed=true;observer?.disconnect();root.cancelAnimationFrame(raf);root.removeEventListener('resize',resize);root.removeEventListener('keydown',keydown,true);root.removeEventListener('keyup',keyup,true);root.removeEventListener('blur',clearKeys);document.removeEventListener('visibilitychange',clearKeys);keys.clear();chargeStart.clear();pitchCache.delete(canvas);session.cancel();dialog.remove();active=null;options.onClose?.()};
