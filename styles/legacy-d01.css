@@ -133,3 +133,7 @@ dialog.d0801-preview>footer>span{font-size:12px;line-height:1.6;color:#c6d4e0}
 .d10-result-table th:first-child,.d10-result-table td:first-child{text-align:left}
 .d10-result-table th{background:#263847;color:#e1eaf2;font-weight:600}
 .d0810-result>button{align-self:center;min-width:180px}
+
+/* D11-05: replay controls */
+.d0801-preview .d11-replay-skip{position:absolute;right:12px;bottom:12px;z-index:3;background:#25394b;color:#fff;border:1px solid #8da1b5;font-size:12px}
+.d0801-preview .d11-replay-skip[hidden]{display:none!important}
