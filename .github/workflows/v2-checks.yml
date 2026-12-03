@@ -1,0 +1,62 @@
+name: ELEVOS v2 checks
+on:
+  push:
+    branches: [v2-development]
+  pull_request:
+    branches: [main, v2-development]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check classic and module JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check game-legacy.js
+          node --check dialog-animation.js
+          node --check game-audio.js
+          node --check theme-controller.js
+          node --input-type=module --check < cloud-save.js
+          node --input-type=module --check < home-career.js
+          node --input-type=module --check < public-auth.js
+          node --check functions/index.js
+          node --check tools/dev/server.mjs
+          for f in core/*.mjs engine/*.mjs ui/*.mjs; do node --check "$f"; done
+      - name: Run isolated regression tests
+        run: node tools/tests/run-all.mjs
+
+      - name: Check direct-play engine syntax
+        run: |
+          node --check engine/direct-match-d07.js
+          node --check engine/direct-pitch-d0801.js
+      - name: Run direct-play regression suite
+        run: node tests/direct-engine-d09.cjs
+
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Run isolated Chromium gameplay smoke
+        shell: bash
+        run: |
+          node tools/dev/server.mjs > /tmp/elevos-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/previews/direct-play-test.html > /dev/null && break; sleep 1; done
+          node tests/direct-browser-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: direct-play-smoke
+          path: direct-play-smoke.png
+          if-no-files-found: ignore

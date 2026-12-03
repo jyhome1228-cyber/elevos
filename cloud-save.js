@@ -254,7 +254,17 @@ async function flushCareerSaveV10(){
 window.addEventListener('online',()=>{if(local.uid&&user?.uid===local.uid&&!autoBlocked&&(autoPending||dirtyToken(local.uid))){autoPending=true;resetRetryQ09();scheduleRetryQ09(300)}});
 async function manualSave136(){if(autoFlight)await autoFlight.catch(()=>{});if(busy)throw Error('다른 계정 작업이 진행 중입니다.');if(!configured||!ready||!user||local.uid!==user.uid)throw Error('로그인 상태를 확인해 주세요.');const uid=user.uid;clearTimeout(autoTimer);autoTimer=null;autoQueuedAtP09=null;autoPending=false;busy=true;try{await upload({automatic:true});if(local.uid!==uid||auth.currentUser?.uid!==uid)throw Error('계정이 변경되었습니다.');autoBlocked=false;resetRetryQ09();if(autoPending||dirtyToken(uid))throw Error('저장 중 변경된 기록이 있습니다. 다시 저장해 주세요.');autoStatusV10('saved')}catch(e){autoPending=true;autoBlocked=e.message==='다른 기기의 저장이 감지되었습니다.';if(!autoBlocked)noteRetryQ09();autoStatusV10(autoBlocked?'conflict':navigator.onLine===false?'pending':'failed');throw e}finally{busy=false;scheduleRetryQ09()}}
 async function redeemCouponV1(code){if(!auth?.currentUser||!ready)throw Error('로그인 후 이용해 주세요.');const {getFunctions,httpsCallable}=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js');try{const result=await httpsCallable(getFunctions(auth.app,'asia-northeast3'),'redeemCoupon',{timeout:20000})({code});return result.data.receipt}catch(err){const key=String(err?.code||'').replace(/^functions\//,'');const messages={'unauthenticated':'로그인 세션이 만료되었습니다. 다시 로그인해 주세요.','invalid-argument':'쿠폰 코드 형식을 확인해 주세요.','failed-precondition':'사용할 수 없거나 만료된 쿠폰입니다.','resource-exhausted':'요청이 많습니다. 잠시 후 다시 시도해 주세요.','permission-denied':'쿠폰 등록 권한을 확인해 주세요.','deadline-exceeded':'서버 응답이 지연되고 있습니다. 같은 쿠폰으로 다시 시도해 주세요.','not-found':'쿠폰 서비스가 준비되지 않았습니다. 운영팀에 문의해 주세요.'};console.warn('Coupon service error:',key||'unknown');throw Error(messages[key]||'쿠폰 서비스에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요. (재시도 시 중복 지급되지 않습니다.)')}} 
-window.ElevosCloud={betaSupplyCohort150(uid){if(!uid||!user||user.uid!==uid||auth?.currentUser?.uid!==uid||!ready)return null;const t=Date.parse(user.metadata?.creationTime||'');return Number.isFinite(t)?(t>=Date.parse('2026-11-25T14:40:00+09:00')?'new':'legacy'):null},redeemCouponV1,checkCoachName,open,entryLogin,entryReset,logoutSavedGame,manualSave136,queueCareerSaveV10,isAuthenticatedCareer(uid){const u=auth?.currentUser;return !!(ready&&u&&user?.uid===uid&&u.uid===uid&&local.uid===uid)},isTestAccount(uid){const u=auth?.currentUser;return !!(ready&&u&&user?.uid===uid&&u.uid===uid&&local.uid===uid&&['info@9works.kr','hhs0579@naver.com','kimdanbi1226@naver.com'].includes(String(u.email||'').trim().toLowerCase()))},isPackQaAccount187(uid){return !!(uid&&verifiedPackQaUid187===uid&&ready&&auth?.currentUser?.uid===uid&&user?.uid===uid&&local.uid===uid)},isOriginalTestAccount(uid){const u=auth?.currentUser;return !!(ready&&u&&user?.uid===uid&&u.uid===uid&&local.uid===uid&&String(u.email||'').trim().toLowerCase()==='info@9works.kr')}};
+/* D10-09: fail closed on a stale career revision before direct settlement. */
+async function directRevisionGuard(uid){
+ if(!uid||!ready||auth?.currentUser?.uid!==uid||local.uid!==uid||autoBlocked)throw Error('계정 또는 저장 상태를 확인하세요.');
+ if(autoFlight)await autoFlight;
+ if(busy||autoBlocked)throw Error('다른 저장 작업이 진행 중입니다.');
+ const snap=await readServerQ01(ptr(uid),'경기 저장 상태 확인',uid);
+ const revision=snap.exists()?snap.data().revision:null;
+ if(auth.currentUser?.uid!==uid||local.uid!==uid||revision!==remoteRevision)throw Error('다른 기기의 저장이 감지되었습니다. 경기 결과를 반영하지 않습니다.');
+ return revision;
+}
+window.ElevosCloud={directRevisionGuard,betaSupplyCohort150(uid){if(!uid||!user||user.uid!==uid||auth?.currentUser?.uid!==uid||!ready)return null;const t=Date.parse(user.metadata?.creationTime||'');return Number.isFinite(t)?(t>=Date.parse('2026-11-25T14:40:00+09:00')?'new':'legacy'):null},redeemCouponV1,checkCoachName,open,entryLogin,entryReset,logoutSavedGame,manualSave136,queueCareerSaveV10,isAuthenticatedCareer(uid){const u=auth?.currentUser;return !!(ready&&u&&user?.uid===uid&&u.uid===uid&&local.uid===uid)},isTestAccount(uid){const u=auth?.currentUser;return !!(ready&&u&&user?.uid===uid&&u.uid===uid&&local.uid===uid&&['info@9works.kr','hhs0579@naver.com','kimdanbi1226@naver.com'].includes(String(u.email||'').trim().toLowerCase()))},isPackQaAccount187(uid){return !!(uid&&verifiedPackQaUid187===uid&&ready&&auth?.currentUser?.uid===uid&&user?.uid===uid&&local.uid===uid)},isOriginalTestAccount(uid){const u=auth?.currentUser;return !!(ready&&u&&user?.uid===uid&&u.uid===uid&&local.uid===uid&&String(u.email||'').trim().toLowerCase()==='info@9works.kr')}};
 async function act(fn){
  if(busy)return;busy=true;document.querySelectorAll('#cloud-panel button').forEach(b=>b.disabled=true);
  try{await fn()}catch(e){window.ElevosDiagnosticsQ10?.record('auth',e);clearAuthProgress();sessionStorage.removeItem('elevos-auth-progress');message(({'auth/invalid-credential':'이메일 또는 비밀번호를 확인해 주세요.','auth/email-already-in-use':'이미 가입된 이메일입니다. 로그인해 주세요.','auth/weak-password':'비밀번호는 6자 이상이어야 합니다.','auth/invalid-email':'이메일 형식을 확인해 주세요.','auth/popup-closed-by-user':'로그인 창이 닫혔습니다. 다시 시도해 주세요.','auth/network-request-failed':'네트워크 연결을 확인해 주세요.','auth/too-many-requests':'요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.'})[e.code]||('처리 실패: '+(e.message||'다시 시도하세요.')))}finally{busy=false;document.querySelectorAll('#cloud-panel button').forEach(b=>b.disabled=false)}
@@ -442,14 +452,34 @@ async function logoutSavedGame(){
 }
 async function download(){
  const uid=requireAccount();if(!confirm('현재 계정의 로컬 기록을 클라우드 기록으로 교체할까요?'))return;
+ const context={uid,epoch:activationRun,dirty:dirtyToken(uid)};
  const snap=await readServerQ01(ptr(uid),'저장 기록 확인',uid);if(!snap.exists()){message('클라우드 저장 기록이 없습니다.');return}
- const data=await readCloudCareer(uid,snap);if(auth.currentUser?.uid!==uid||local.busy)throw Error('계정 또는 경기 상태가 변경되었습니다.');restoreMarker(uid,snap.data().revision);local.switchAccount(uid,data);
+ const data=await readCloudCareer(uid,snap);assertRestoreContextB07(context,{uid:auth.currentUser?.uid,epoch:activationRun,dirty:dirtyToken(uid),busy:local.busy});local.cacheSnapshot(uid,data);restoreMarker(uid,snap.data().revision);local.switchAccount(uid);
+}
+// B07: validate group shapes before merging. Never let cards override core identity.
+function validateRestoreGroupsB07(groups){
+ const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+ const fail=key=>{throw Error('저장 데이터 형식 오류: '+key+' · 기존 기록을 유지합니다.')};
+ if(!record(groups.core)||groups.core.version!==2||groups.core.manager==null||!Array.isArray(groups.core.clubs)||!groups.core.clubs.some(c=>record(c)&&c.id===groups.core.manager))fail('core');
+ if(!Array.isArray(groups.players)||!groups.players.every(record))fail('players');
+ for(const key of ['matches','seasons','cups','scores','calendar'])if(!record(groups[key]))fail(key);
+ if(!Array.isArray(groups.economy))fail('economy');
+ if(!record(groups.cards))fail('cards');
+ const allowed=new Set(['coachCards','coachPacks','coachItems']);
+ if(Object.keys(groups.cards).some(k=>!allowed.has(k)))fail('cards');
+ for(const key of ['coachCards','coachPacks'])if(!Array.isArray(groups.cards[key])||!groups.cards[key].every(record))fail(key);
+ if(!record(groups.cards.coachItems))fail('coachItems');
+ return groups;
+}
+function assertRestoreContextB07(expected,current){
+ if(expected.uid!==current.uid||expected.epoch!==current.epoch||expected.dirty!==current.dirty||current.busy)throw Error('복원 중 계정 또는 저장 기록이 변경되었습니다. 기존 기록을 유지합니다.');
 }
 async function readCloudCareer(uid,snap){
  const {counts,refs}=manifestQ03(snap.data()),groups={};
  const jobs=[];for(const key of parts){const n=counts?.[key];if(!Number.isInteger(n)||n<1||n>200)throw Error('저장 데이터 오류');groups[key]=Array(n);for(let i=0;i<n;i++)jobs.push([key,i])}
  let done=0,lastProgressP17=0;for(let j=0;j<jobs.length;j+=12){await bounded(Promise.all(jobs.slice(j,j+12).map(async ([key,i])=>{const d=await readServerQ01(partRef(uid,refs[key],key,i),'저장 데이터 복원',uid,8000);if(!d.exists()||typeof d.data().data!=='string')throw Error('저장 데이터 일부 누락: '+key);groups[key][i]=d.data().data;done++;if(window.ElevosEntry?.isOpen()&&(done===jobs.length||performance.now()-lastProgressP17>=120)){lastProgressP17=performance.now();authProgress('게임 기록 불러오는 중 · '+done+' / '+jobs.length)}})),'게임 기록 불러오기',20000)}
  for(const key of parts)groups[key]=JSON.parse(groups[key].join(''));
+ validateRestoreGroupsB07(groups);
  const data=join(groups);if(!data.save||data.save.version!==2||!Array.isArray(data.save.players)||!Array.isArray(data.save.clubs)||!data.save.clubs.some(c=>c.id===data.save.manager))throw Error('저장 데이터 형식 오류');if(auth.currentUser?.uid!==uid)throw Error('계정 상태가 변경되었습니다.');return data;
 }
 async function migrate(){
@@ -516,7 +546,7 @@ async function activateAccount(u){
   const sameBase=marker===remoteRevision||restored===remoteRevision;const needsRestore=!valid||(!sameBase&&await chooseCareerRecord165(!!pendingLocal));
   if(run!==activationRun||auth.currentUser?.uid!==uid)return;
   if(needsRestore)authProgress('클라우드 게임 기록을 불러오고 있습니다.');
-  if(needsRestore){if(restored===remoteRevision&&!valid)throw Error('이 기기에 저장 기록을 복원하지 못했습니다. 기록은 서버에 보존되어 있습니다.');const data=await readCloudCareer(uid,snap);if(run!==activationRun||auth.currentUser?.uid!==uid)return;local.cacheSnapshot(uid,data);restoreMarker(uid,remoteRevision);clearDirty(uid,pendingLocal);local.switchAccount(uid);return}
+  if(needsRestore){if(restored===remoteRevision&&!valid)throw Error('이 기기에 저장 기록을 복원하지 못했습니다. 기록은 서버에 보존되어 있습니다.');const data=await readCloudCareer(uid,snap);if(run!==activationRun||auth.currentUser?.uid!==uid)return;assertRestoreContextB07({uid,epoch:run,dirty:pendingLocal},{uid:auth.currentUser?.uid,epoch:activationRun,dirty:dirtyToken(uid),busy:local.busy});local.cacheSnapshot(uid,data);restoreMarker(uid,remoteRevision);clearDirty(uid,pendingLocal);local.switchAccount(uid);return}
   if(marker!==remoteRevision&&restored!==remoteRevision)remoteRevision=null;
  }
  if(local.uid!==uid){sessionStorage.setItem('elevos-auth-progress','1');local.switchAccount(uid);return}

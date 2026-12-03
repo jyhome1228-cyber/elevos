@@ -1,0 +1,7 @@
+/* C07: scoped SVG assets */
+.e2 .e2-icon{width:20px;height:20px;display:inline-block;flex:0 0 auto;vertical-align:middle;color:inherit}
+.e2 .e2-icon--small{width:16px;height:16px}.e2 .e2-icon--large{width:24px;height:24px}
+.e2 .e2-icon-label{display:inline-flex;gap:8px;align-items:center}
+.e2 .e2-tactical-pitch{aspect-ratio:105/68;background:#315b43 url('../assets/v2/tactical-pitch.svg') center/100% 100% no-repeat;position:relative;min-width:0}
+.e2 .e2-position-marker{min-width:36px;min-height:36px;display:inline-grid;place-items:center;border:2px solid currentColor;border-radius:50%;background:var(--e2-bg);font-size:12px;font-weight:700}
+.e2 .e2-position-marker[data-role="fw"]{color:var(--e2-fw)}.e2 .e2-position-marker[data-role="mf"]{color:var(--e2-mf)}.e2 .e2-position-marker[data-role="df"]{color:var(--e2-df)}.e2 .e2-position-marker[data-role="gk"]{color:var(--e2-gk)}

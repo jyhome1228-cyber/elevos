@@ -1,0 +1,25 @@
+/* C09: independent responsive game shell. Widths refer to CSS viewport pixels. */
+.e2.e2-shell{margin:0;min-width:0;min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh;overflow:hidden}
+.e2 .e2-shell__header,.e2 .e2-shell__footer{background:var(--e2-panel);display:flex;align-items:center;gap:12px;padding:10px 16px;min-width:0}
+.e2 .e2-shell__header{border-bottom:1px solid var(--e2-border);flex-wrap:wrap}
+.e2 .e2-shell__header img{width:148px;max-width:100%;height:auto}
+.e2 .e2-shell__resources{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-left:auto;font-variant-numeric:tabular-nums}
+.e2 .e2-shell__main{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 16px}
+.e2 .e2-shell__footer{border-top:1px solid var(--e2-border);padding-bottom:max(10px,env(safe-area-inset-bottom));flex-wrap:wrap}
+.e2 .e2-shell__nav{min-width:0;flex:1;display:flex;gap:4px;overflow-x:auto;padding:4px;scrollbar-width:thin}
+.e2 .e2-shell__nav .e2-btn{flex:1 0 auto}
+.e2 .e2-shell__nav [aria-current="page"]{color:var(--e2-selection);border-color:var(--e2-selection)}
+.e2 .e2-shell__actions{display:flex;gap:8px;flex:0 0 auto;align-items:center}
+.e2 .e2-workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) minmax(0,.8fr);gap:12px;min-width:0;align-items:stretch}
+.e2 .e2-workspace>.e2-panel{min-width:0;min-height:0}
+.e2 .e2-workspace .e2-panel__body{min-height:0}
+.e2 .e2-workspace .e2-table-wrap{max-height:360px;min-height:0;overflow:auto}
+.e2 .e2-workspace .e2-panel__head,.e2 .e2-workspace .e2-panel__foot{flex-shrink:0;flex-wrap:wrap}
+.e2 .e2-workspace .e2-panel__foot{margin-top:auto}
+.e2 .e2-shell__footer .e2-btn{max-width:100%}
+.e2 .e2-shell__header :is(button,span,strong){max-width:100%;overflow-wrap:anywhere}
+@media(min-width:1600px){.e2 .e2-shell__main{padding:16px 24px}.e2 .e2-workspace{gap:16px}}
+@media(max-height:800px){.e2 .e2-shell__main{padding:8px 12px}.e2 .e2-shell__header,.e2 .e2-shell__footer{padding-top:6px;padding-bottom:6px}.e2 .e2-workspace .e2-table-wrap{max-height:280px}}
+@media(max-width:1359px){.e2 .e2-workspace{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.e2 .e2-workspace__detail{grid-column:1/-1}}
+@media(max-width:959px){.e2 .e2-workspace{grid-template-columns:minmax(0,1fr)}.e2 .e2-workspace__detail{grid-column:auto}.e2 .e2-shell__actions{width:100%;justify-content:flex-end}.e2 .e2-shell__nav{flex-basis:100%}}
+@media(max-width:599px),(max-height:480px){.e2.e2-shell{height:auto;min-height:100dvh;overflow:visible}.e2 .e2-shell__main{overflow:visible}.e2 .e2-shell__resources{margin-left:0;gap:8px}.e2 .e2-shell__footer{padding-inline:8px}.e2 .e2-shell__actions{flex-wrap:wrap;width:100%}.e2 .e2-shell__actions .e2-btn{flex:1}.e2 .e2-workspace .e2-table-wrap{max-height:none}}

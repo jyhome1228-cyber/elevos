@@ -1,7 +1,7 @@
 /* ELEVOS Q10: local, allowlisted diagnostics. No raw error messages, URLs, account identifiers or game data. */
 (function(){
 'use strict';
-const EVENTS=['runtime','promise','asset','auth','signup','coach-check','coach-claim','local-save','cloud-save','cloud-conflict','logout','restore','backup','summary','offline','online'];
+const EVENTS=['runtime','promise','asset','auth','signup','coach-check','coach-claim','local-save','cloud-save','cloud-conflict','logout','restore','backup','summary','offline','online','match-start','match-step','match-cleanup','match-control','ui-read','ui-navigation'];
 const CODES=['unknown','timeout','network','quota','permission-denied','unauthenticated','unavailable','deadline-exceeded','aborted','resource-exhausted','invalid-argument','failed-precondition','not-found','auth/invalid-credential','auth/email-already-in-use','auth/network-request-failed','auth/too-many-requests','auth/weak-password','auth/invalid-email','auth/wrong-password','auth/user-not-found','conflict','temporary','connected','disconnected'];
 const PAGES=['game','login','signup','home','other'];
 function safeCodeQ10(error){const raw=typeof error==='string'?error:error?.code;const code=String(raw||'').replace(/^firestore\//,'');if(CODES.includes(code))return code;if(error?.name==='QuotaExceededError')return 'quota';const msg=typeof error?.message==='string'?error.message:'';if(/시간 초과|응답이 지연|deadline|timed? out/i.test(msg))return 'timeout';if(/다른 기기의 저장/.test(msg))return 'conflict';if(/네트워크|network|offline/i.test(msg))return 'network';return 'unknown'}

@@ -1,0 +1,8 @@
+.e2{font-family:var(--e2-font);font-size:var(--e2-type-base);line-height:var(--e2-leading);color:var(--e2-text);background:var(--e2-bg);letter-spacing:-.015em}
+.e2 :is(button,input,select,textarea){font:inherit}
+.e2-title{font-size:var(--e2-type-title);font-weight:700;line-height:1.25;margin:0}
+.e2-section-title{font-size:var(--e2-type-section);font-weight:650;margin:0}
+.e2-panel-title{font-size:var(--e2-type-panel);font-weight:600;margin:0}
+.e2-small{font-size:var(--e2-type-sm)}
+.e2-caption{font-size:var(--e2-type-xs);color:var(--e2-muted)}
+.e2-number{font-variant-numeric:tabular-nums;white-space:nowrap}

@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const source=readFileSync(new URL('../../cloud-save.js',import.meta.url),'utf8');
+const start=source.indexOf('function validateRestoreGroupsB07('),end=source.indexOf('async function readCloudCareer(',start);
+assert(start>=0&&end>start);
+const {validateRestoreGroupsB07:validate,assertRestoreContextB07:guard}=new Function(source.slice(start,end)+';return {validateRestoreGroupsB07,assertRestoreContextB07}')();
+const fixture=()=>({core:{version:2,manager:0,clubs:[{id:0}],walletGBP:123,unknownField:{keep:true}},players:[{id:0}],matches:{},seasons:{},cups:{},scores:{},calendar:{},economy:[],cards:{coachCards:[],coachPacks:[],coachItems:{}}});
+let n=0;function check(label,fn){fn();n++;console.log('PASS '+label)}
+check('valid zero ID and unchanged unknown fields',()=>{const f=fixture();assert.equal(validate(f),f);assert.equal(f.core.unknownField.keep,true)});
+check('missing club',()=>{const f=fixture();f.core.clubs=[];assert.throws(()=>validate(f))});
+check('missing card inventory',()=>{const f=fixture();delete f.cards.coachCards;assert.throws(()=>validate(f))});
+check('card overrides core blocked',()=>{const f=fixture();f.cards.manager=99;assert.throws(()=>validate(f))});
+check('bad items',()=>{const f=fixture();f.cards.coachItems=[];assert.throws(()=>validate(f))});
+check('bad archive',()=>{const f=fixture();f.matches=null;assert.throws(()=>validate(f))});
+check('bad economy',()=>{const f=fixture();f.economy={};assert.throws(()=>validate(f))});
+check('bad player record',()=>{const f=fixture();f.players=[null];assert.throws(()=>validate(f))});
+const ctx={uid:'test',epoch:1,dirty:'old',busy:false};
+check('unchanged context accepted',()=>guard(ctx,{...ctx}));
+check('account change blocked',()=>assert.throws(()=>guard(ctx,{...ctx,uid:'other'})));
+check('same account activation change blocked',()=>assert.throws(()=>guard(ctx,{...ctx,epoch:2})));
+check('new local save blocked',()=>assert.throws(()=>guard(ctx,{...ctx,dirty:'new'})));
+check('active match blocked',()=>assert.throws(()=>guard(ctx,{...ctx,busy:true})));
+console.log(n+' tests passed');

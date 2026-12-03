@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {ICON_NAMES,iconReference,createGameIcon} from '../../ui/game-icons.mjs';
+const sprite=readFileSync(new URL('../../assets/v2/game-icons.svg',import.meta.url),'utf8');
+assert.equal(ICON_NAMES.length,24);assert.equal(new Set(ICON_NAMES).size,24);
+for(const name of ICON_NAMES)assert(sprite.includes('id="'+iconReference(name)+'"'));
+assert.throws(()=>iconReference('unknown'));assert.throws(()=>createGameIcon('match',{sprite:'https://example.test/game-icons.svg'}));
+const doc={createElementNS(ns,name){return {name,attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v},append(n){this.children.push(n)}}}};
+const a=createGameIcon('match',{document:doc});assert.equal(a.attrs['aria-hidden'],'true');assert.equal(a.children[0].attrs.href,'./assets/v2/game-icons.svg#e2-match');
+const b=createGameIcon('var',{document:doc,label:'VAR 판독'});assert.equal(b.attrs.role,'img');assert.equal(b.attrs['aria-label'],'VAR 판독');
+assert(!/<script|<image|https?:\/\/(?!www\.w3\.org\/2000\/svg)/i.test(sprite));
+console.log('33 icon checks passed');

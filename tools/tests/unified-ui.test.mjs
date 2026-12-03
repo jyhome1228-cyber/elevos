@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import * as ui from '../../ui/index.mjs';
+const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
+for(const k of ['bindGameDialog','createGameIcon','playerCardView','createThemeController','classifyViewport','createUiGateway','createGameTabs'])assert.equal(typeof ui[k],'function');
+const css=read('styles/elevos-v2.css');for(const n of ['tokens','themes','typography','components','panels','player-cards','icons','shell']){assert(css.includes('./'+n+'.css'));assert(read('styles/'+n+'.css').length>0)}
+function fixture(){const panels=[{},{},{}],nodes=panels.map((_,i)=>({attrs:{'aria-controls':String(i),'aria-selected':String(i===0)},events:new Map(),getAttribute(k){return this.attrs[k]},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this.events.set(k,f)},removeEventListener(k){this.events.delete(k)},focus(){this.focused=true}}));return {panels,nodes,root:{querySelectorAll:()=>nodes,ownerDocument:{getElementById:id=>panels[Number(id)]}}}}
+const f=fixture(),changes=[],t=ui.createGameTabs(f.root,{onChange:i=>changes.push(i)});assert.equal(t.active,0);assert.equal(f.panels[1].hidden,true);assert.equal(t.select(1),true);assert.equal(f.panels[0].hidden,true);assert.equal(f.nodes[1].tabIndex,0);assert.equal(changes.length,1);f.nodes[1].events.get('keydown')({key:'End',preventDefault(){}});assert.equal(t.active,2);assert.equal(f.nodes[2].focused,true);assert.equal(t.select(-1),false);t.dispose();assert.equal(f.nodes[0].events.size,0);assert.equal(t.select(0),false);
+let count=0;const listeners=new Map(),d={open:false,showModal(){this.open=true},close(v){this.open=false;this.returnValue=v;listeners.get('close')?.()},addEventListener(k,fn){listeners.set(k,fn)},removeEventListener(k){listeners.delete(k)}};const dialog=ui.bindGameDialog(d,{onClose(){count++}});dialog.open();dialog.dispose();assert.equal(count,1);assert.equal(d.open,false);
+console.log('36 unified UI checks passed');

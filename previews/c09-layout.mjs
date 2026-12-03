@@ -1,0 +1,6 @@
+import {classifyViewport} from '../ui/viewport-layout.mjs';import {createThemeController} from '../ui/theme-controller.mjs';
+let storage;try{storage=window.localStorage}catch{}const theme=createThemeController(document.body,{storage});const toggle=document.getElementById('theme');function updateTheme(){toggle.textContent=theme.theme==='light'?'다크 모드':'라이트 모드';toggle.setAttribute('aria-pressed',String(theme.theme==='light'))}toggle.addEventListener('click',()=>{theme.toggle();updateTheme()});updateTheme();
+function size(){const w=window.innerWidth,h=window.innerHeight,v=classifyViewport(w,h);document.getElementById('viewport').textContent='C09 · '+w+' × '+h+' · '+v.columns+'단 · '+(v.density==='compact'?'컴팩트':'기본')+' · 가상 데이터'}
+window.addEventListener('resize',size);size();
+const tbody=document.getElementById('roster');for(let i=0;i<23;i++){const tr=document.createElement('tr');for(const value of [['ST','CM','CB','GK'][i%4],'선수 '+String(i+1).padStart(2,'0'),142-i,'+'+(8-i%5)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}tbody.append(tr)}
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('status').textContent=b.dataset.demo+' 선택 · 디자인 데모'}));
