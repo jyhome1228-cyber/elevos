@@ -197,15 +197,45 @@ function stepTeams(pawns,ball,selected,dt,clock){
   const kind=goalDistance<24?'shot':pressure?'pass':null;
   if(kind){owner.facing=Math.atan2(H/2-owner.y,goalX-owner.x);if(kickBall(ball,owner,pawns,kind,.65,new Set()))changed=true;owner.aiCooldown=1.5}
  }
- // Close-pressure turnover with a cooldown; no foul/tackle rules yet.
- const carrier=pawns.find(p=>p.id===ball.ownerId);
- if(carrier){ball.challengeCooldown=Math.max(0,(ball.challengeCooldown||0)-dt);if(!ball.challengeCooldown&&carrier.position!=='GK'){
-  const rival=pawns.filter(p=>p.side!==carrier.side&&p.position!=='GK').sort((a,b)=>dist(a,ball)-dist(b,ball))[0];
-  if(rival&&dist(rival,ball)<1.15&&dist(rival,carrier)<2.8){
-   ball.lastTouchTeam=rival.teamIndex;ball.lastTouchPlayer=rival.id;ball.ownerId=rival.id;ball.vx=ball.vy=0;ball.z=ball.vz=0;ball.targetId=null;ball.kickKind=null;ball.challengeCooldown=.85;changed=true;
-  }
- }}
  return changed;
+}
+/* D09-04: bounded body separation and deliberate defensive challenge. */
+function resolveContacts(pawns,dt){
+ if(!(dt>0))return false;
+ let changed=false;
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ for(let i=0;i<pawns.length;i++)for(let j=i+1;j<pawns.length;j++){
+  const a=pawns[i],b=pawns[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+  if(d>=2.15)continue;
+  if(d<.0001){dx=a.id<b.id?1:-1;dy=0;d=1; }
+  const actual=Math.hypot(b.x-a.x,b.y-a.y),push=Math.min(.38,(2.15-actual)/2),nx=dx/d,ny=dy/d;
+  a.x=clamp(a.x-nx*push,1.5,W-1.5);a.y=clamp(a.y-ny*push,1.5,H-1.5);
+  b.x=clamp(b.x+nx*push,1.5,W-1.5);b.y=clamp(b.y+ny*push,1.5,H-1.5);
+  const closing=((a.motionX||0)-(b.motionX||0))*nx+((a.motionY||0)-(b.motionY||0))*ny;
+  if(closing>0){a.motionX=(a.motionX||0)-nx*closing*.5;a.motionY=(a.motionY||0)-ny*closing*.5;b.motionX=(b.motionX||0)+nx*closing*.5;b.motionY=(b.motionY||0)+ny*closing*.5}
+  changed=true;
+ }
+ return changed;
+}
+function stepDefense(pawns,ball,selected,dt,manual=false){
+ dt=Math.max(0,Math.min(.05,Number(dt)||0));if(!dt)return false;
+ ball.challengeCooldown=Math.max(0,(ball.challengeCooldown||0)-dt);
+ for(const p of pawns)p.tackleCooldown=Math.max(0,(p.tackleCooldown||0)-dt);
+ const carrier=pawns.find(p=>p.id===ball.ownerId);
+ if(!carrier||carrier.position==='GK'||ball.challengeCooldown||ball.z>.4)return false;
+ const dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+ const eligible=p=>p&&p.teamIndex!==carrier.teamIndex&&p.position!=='GK'&&!p.tackleCooldown;
+ let rival=manual&&eligible(selected)?selected:null;
+ if(manual&&rival){
+  rival.tackleCooldown=.75;
+  if(dist(rival,ball)>2.25||dist(rival,carrier)>3.6)return false;
+ }else{
+  rival=pawns.filter(p=>eligible(p)&&!p.own&&dist(p,ball)<1.05&&dist(p,carrier)<2.9).sort((a,b)=>dist(a,ball)-dist(b,ball)||a.id-b.id)[0];
+  if(!rival)return false;
+  rival.tackleCooldown=1.1;
+ }
+ Object.assign(ball,{lastTouchTeam:rival.teamIndex,lastTouchPlayer:rival.id,ownerId:rival.id,vx:0,vy:0,z:0,vz:0,targetId:null,kickKind:null,landingX:null,landingY:null,challengeCooldown:1.1});
+ return true;
 }
 /* D08-08: goalkeeper positioning, interception and distribution. */
 function stepKeepers(pawns,ball,selected,dt,random=Math.random){
@@ -348,16 +378,16 @@ function open(context){
  const header=document.createElement('header');const title=document.createElement('strong');title.textContent=context.teams.map(t=>t.name).join('  VS  ');header.append(title);const score=document.createElement('strong');score.setAttribute('aria-live','off');header.append(score);
  const exit=document.createElement('button');exit.type='button';exit.textContent='경기 준비로 돌아가기';header.append(exit);
  const stage=document.createElement('div');stage.className='d0801-stage';const canvas=document.createElement('canvas');canvas.setAttribute('aria-label','축구 경기장 탑뷰');stage.append(canvas);const banner=document.createElement('div');banner.className='d0809-banner';banner.hidden=true;banner.setAttribute('role','status');stage.append(banner);
- const footer=document.createElement('footer');const status=document.createElement('span');status.textContent='방향키 이동 · E 달리기 · S 패스/선수 전환 · W 스루패스 · A 로빙 · D 슈팅';footer.append(status);
+ const footer=document.createElement('footer');const status=document.createElement('span');status.textContent='방향키 이동 · E 달리기 · S 패스/선수 전환 · W 스루패스 · A 로빙 · D 슈팅/태클';footer.append(status);
  let zoom=1;const toggle=document.createElement('button');toggle.type='button';toggle.textContent='카메라 확대';footer.append(toggle);dialog.append(header,stage,footer);
- let observer=null,closed=false,raf=0,last=0,clock=0,accumulator=0;const FIXED_STEP=1/60;const keys=new Set();const controls=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyE','KeyS','KeyW','KeyA','KeyD']);const kickKeys={KeyS:'pass',KeyW:'through',KeyA:'lob',KeyD:'shot'},chargeStart=new Map();
+ let observer=null,closed=false,raf=0,last=0,clock=0,accumulator=0;const FIXED_STEP=1/60;let tackleRequested=false;const keys=new Set();const controls=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyE','KeyS','KeyW','KeyA','KeyD']);const kickKeys={KeyS:'pass',KeyW:'through',KeyA:'lob',KeyD:'shot'},chargeStart=new Map();
  const hud=document.createElement('span');footer.append(hud);
- const refreshHUD=()=>{if(selected){const label=selected.name+' · '+selected.position+' · OVR '+selected.ovr+' · 체력 '+Math.round(selected.fitness)+'% · '+(ball.ownerId===selected.id?'공격 · 볼 소유':'수비 / 볼 추적');if(hud.textContent!==label)hud.textContent=label}};
+ const refreshHUD=()=>{if(selected){const label=selected.name+' · '+selected.position+' · OVR '+selected.ovr+' · 체력 '+Math.round(selected.fitness)+'% · '+(ball.ownerId===selected.id?'공격 · 볼 소유':'수비 · D 태클 / S 선수 전환');if(hud.textContent!==label)hud.textContent=label}};
  let dirty=true;
  const selectPlayer=p=>{if(!p||!p.own||p===selected)return false;if(selected){selected.selected=false;selected.moving=false}selected=p;p.selected=true;chargeStart.clear();dirty=true;refreshHUD();return true};
- const keydown=e=>{if(!controls.has(e.code)||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();if(match.phase!=='play')return;if(!e.repeat&&e.code==='KeyS'&&ball.ownerId!==selected?.id){selectPlayer(chooseControl(pawns,ball,selected,true));keys.add(e.code);return}if(kickKeys[e.code]&&!e.repeat&&ball.ownerId===selected?.id)chargeStart.set(e.code,performance.now());keys.add(e.code)};
+ const keydown=e=>{if(!controls.has(e.code)||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();if(match.phase!=='play')return;if(!e.repeat&&e.code==='KeyS'&&ball.ownerId!==selected?.id){selectPlayer(chooseControl(pawns,ball,selected,true));keys.add(e.code);return}if(!e.repeat&&e.code==='KeyD'&&ball.ownerId!==selected?.id){tackleRequested=true;return}if(kickKeys[e.code]&&!e.repeat&&ball.ownerId===selected?.id)chargeStart.set(e.code,performance.now());keys.add(e.code)};
  const keyup=e=>{if(controls.has(e.code)){e.preventDefault();if(match.phase==='play'&&chargeStart.has(e.code)){const power=Math.min(1,(performance.now()-chargeStart.get(e.code))/850);chargeStart.delete(e.code);kickBall(ball,selected,pawns,kickKeys[e.code],power,keys)}keys.delete(e.code)}};
- const clearKeys=()=>{keys.clear();chargeStart.clear();last=0;accumulator=0};
+ const clearKeys=()=>{tackleRequested=false;keys.clear();chargeStart.clear();last=0;accumulator=0};
  const updateScore=()=>{const t=matchClock(match),label=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')+'  |  '+match.score.join(' : ');if(score.textContent!==label)score.textContent=label;if(banner.textContent!==match.message)banner.textContent=match.message;banner.hidden=!match.message};
  const tick=now=>{
   if(closed)return;
@@ -368,11 +398,11 @@ function open(context){
    const dt=FIXED_STEP;accumulator-=dt;steps++;clock+=dt;
    if(match.phase==='play'){
     if(selected){const receiving=ball.ownerId===null&&ball.targetId===selected.id&&!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>keys.has(k));if(receiving){const tx=ball.landingX??(ball.x+ball.vx*.2),ty=ball.landingY??(ball.y+ball.vy*.2),dx=tx-selected.x,dy=ty-selected.y,d=Math.hypot(dx,dy),speed=Math.min(6,d*4);steerPlayer(selected,d?dx/d*speed:0,d?dy/d*speed:0,dt)}else movePlayer(selected,keys,dt)}
-    stepTeams(pawns,ball,selected,dt,clock);stepKeepers(pawns,ball,selected,dt);stepBall(ball,pawns,dt,keys,true);selectPlayer(chooseControl(pawns,ball,selected));
+    stepTeams(pawns,ball,selected,dt,clock);stepKeepers(pawns,ball,selected,dt);resolveContacts(pawns,dt);stepDefense(pawns,ball,selected,dt,tackleRequested);tackleRequested=false;stepBall(ball,pawns,dt,keys,true);selectPlayer(chooseControl(pawns,ball,selected));
    }
    const prior=match.phase,restarted=advanceRules(match,pawns,ball,dt);
    if(restarted?.own)selectPlayer(restarted);
-   if(prior!==match.phase){keys.clear();chargeStart.clear();if(match.phase==='finished')session.finish()}
+   if(prior!==match.phase){tackleRequested=false;keys.clear();chargeStart.clear();if(match.phase==='finished')session.finish()}
   }
   if(steps===6)accumulator=Math.min(accumulator,FIXED_STEP);
   updateScore();
@@ -385,5 +415,5 @@ function open(context){
  const confirmExit=()=>match.phase==='finished'||root.confirm('연습 경기를 종료하시겠습니까? 진행 기록은 저장되지 않습니다.');exit.addEventListener('click',()=>{if(confirmExit())dialog.close()});dialog.addEventListener('cancel',e=>{if(!confirmExit())e.preventDefault()});dialog.addEventListener('close',cleanup);toggle.addEventListener('click',()=>{zoom=zoom===1?1.25:1;toggle.textContent=zoom===1?'카메라 확대':'전체 경기장';resize()});
  document.body.append(dialog);try{dialog.showModal();active=dialog;if(typeof ResizeObserver==='function'){observer=new ResizeObserver(resize);observer.observe(stage)}root.addEventListener('resize',resize);root.addEventListener('keydown',keydown,true);root.addEventListener('keyup',keyup,true);root.addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',clearKeys);session.start();resize();updateScore();refreshHUD();raf=root.requestAnimationFrame(tick);return true}catch(e){cleanup();throw e}
 }
-root.ElevosPitchD0801=Object.freeze({open,camera,draw,createPlayers,drawPlayers,steerPlayer,movePlayer,createBall,stepBall,drawBall,kickBall,chooseControl,stepTeams,stepKeepers,createMatch,kickoff,boundaryEvent,advanceRules,matchClock,practiceResult});
+root.ElevosPitchD0801=Object.freeze({open,camera,draw,createPlayers,drawPlayers,steerPlayer,movePlayer,createBall,stepBall,drawBall,kickBall,chooseControl,stepTeams,resolveContacts,stepDefense,stepKeepers,createMatch,kickoff,boundaryEvent,advanceRules,matchClock,practiceResult});
 })(globalThis);
