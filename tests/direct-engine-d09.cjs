@@ -226,3 +226,12 @@ assert.throws(()=>globalThis.ElevosDirectD07.settlementPayload(subContext,result
 assert.throws(()=>globalThis.ElevosDirectD07.settlementPayload(subContext,{...resultD10,score:[2,0]},fixtureD10));
 assert.throws(()=>globalThis.ElevosDirectD07.settlementPayload(subContext,{...resultD10,careerApplied:true},fixtureD10));
 console.log('D10 fixture settlement payload checks passed');
+
+const fitnessResultD10={...resultD10,fitness:{[subContext.teams[0].players[1].id]:42,9000:85},discipline:[{team:1,second:360,playerId:subContext.teams[0].players[2].id,card:'red'}]};
+const fitnessPayloadD10=globalThis.ElevosDirectD07.settlementPayload(subContext,fitnessResultD10,fixtureD10);
+assert.equal(fitnessPayloadD10.mode,'direct');
+assert.equal(fitnessPayloadD10.directFitness[9000],85);
+assert.ok(fitnessPayloadD10.events.some(e=>e.type==='red'&&e.team===0));
+assert.throws(()=>globalThis.ElevosDirectD07.settlementPayload(subContext,{...fitnessResultD10,fitness:{999999:90}},fixtureD10));
+assert.throws(()=>globalThis.ElevosDirectD07.settlementPayload(subContext,{...fitnessResultD10,fitness:{9000:101}},fixtureD10));
+console.log('D10 fitness and discipline settlement checks passed');
