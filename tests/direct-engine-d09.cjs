@@ -1,0 +1,28 @@
+/* Run: node tests/direct-engine-d09.cjs */
+const assert=require('node:assert/strict');
+require('../engine/direct-match-d07.js');
+require('../engine/direct-pitch-d0801.js');
+const api=globalThis.ElevosPitchD0801;
+const context=globalThis.ElevosDirectD07.prepare({manager:0,season:2026,round:0,competition:'league',teams:[0,1].map(id=>({id,name:'Club '+id,formation:'433',players:Array.from({length:11},(_,i)=>({id:id*100+i,name:'Player '+i,position:i===0?'GK':'ST',ovr:100,fitness:100,x:10+i*8,y:50,number:i+1}))}))});
+const pawns=api.createPlayers(context),ball=api.createBall(pawns[1]),m=api.createMatch();
+assert.equal(pawns.length,22);
+assert.equal(new Set(pawns.map(p=>p.id)).size,22);
+const before=pawns.map(p=>p.side);
+api.kickoff(pawns,ball,0);
+Object.assign(ball,{x:106,y:34,z:0,lastTouchTeam:0,lastTouchPlayer:1,ownerId:null});
+api.advanceRules(m,pawns,ball,.05);
+assert.deepEqual(m.score,[1,0]);
+api.advanceRules(m,pawns,ball,2);
+assert.deepEqual(pawns.map(p=>p.side),before);
+m.elapsed=149.99;api.advanceRules(m,pawns,ball,.05);assert.equal(m.phase,'halftime');
+api.advanceRules(m,pawns,ball,3);assert.deepEqual(pawns.map(p=>p.side),before.map(s=>1-s));
+Object.assign(ball,{x:-1,y:34,z:0,lastTouchTeam:0,lastTouchPlayer:1,ownerId:null});
+api.advanceRules(m,pawns,ball,.05);assert.deepEqual(m.score,[2,0]);
+api.advanceRules(m,pawns,ball,2);
+m.elapsed=299.99;api.advanceRules(m,pawns,ball,.05);assert.equal(m.phase,'finished');
+const session=globalThis.ElevosDirectD07.createSession(context);session.start();session.finish();
+assert.equal(api.practiceResult(context,m,session).outcome,'승리');
+m.score[0]++;assert.throws(()=>api.practiceResult(context,m,session));m.score[0]--;
+const p=pawns[1];p.x=50;p.y=30;const x=p.x;api.movePlayer(p,new Set(['ArrowRight']),.05);assert.ok(p.x>x);
+Object.assign(ball,{x:50,y:-1,z:0,lastTouchTeam:0,ownerId:null});assert.equal(api.boundaryEvent(ball,pawns).team,1);
+console.log('D09 direct-engine checks passed');
