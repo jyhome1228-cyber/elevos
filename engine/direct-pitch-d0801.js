@@ -269,7 +269,7 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
  const dx=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),dy=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
  const aim=Math.hypot(dx,dy)?Math.atan2(dy,dx):p.facing,ax=Math.cos(aim),ay=Math.sin(aim);
  const profile=actionProfile(p);let tx=p.x+ax*24,ty=p.y+ay*24,target=null;
- if(kind==='shot'){tx=p.side===0?W+1:-1;ty=clamp(H/2+(shotOptions?clamp(shotOptions.aim,-1,1)*2.9:ay*(2.7+clamp(charge||0,0,1)*1.4)),0,H)}
+ if(kind==='shot'){tx=p.side===0?W+1:-1;ty=clamp(H/2+(shotOptions?clamp(shotOptions.aim,-1,1)*2.9:ay*(2.5+clamp(charge||0,0,1)*.9)),0,H)}
  else{
   const passStyle=tacticalProfile(p).passing;
   const candidates=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q.id!==p.id).map(q=>{const x=q.x-p.x,y=q.y-p.y,d=Math.hypot(x,y),align=(x*ax+y*ay)/Math.max(d,.1);return {q,d,align,score:align*4.5-Math.abs(d-(kind==='lob'?20+16*passStyle:kind==='through'?12+12*passStyle:6+8*passStyle))/25}}).filter(q=>q.align>0&&q.d>2&&q.d<65).sort((a,b)=>b.score-a.score);
@@ -279,7 +279,7 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
  // Preserve a deterministic legacy fallback for old snapshots without detailed stats.
  if(p.effectiveStats){
   const precision=kind==='shot'?profile.finish:kind==='pass'?profile.pass:profile.longPass;
-  const distance=Math.hypot(tx-p.x,ty-p.y),spread=(1-precision)*(kind==='shot'?1.5+distance*.055:.25+distance*.018);
+  const distance=Math.hypot(tx-p.x,ty-p.y),spread=(1-precision)*(kind==='shot'?1.25+distance*.047:.25+distance*.018);
   const angle=Math.atan2(ty-p.y,tx-p.x),error=(random()*2-1)*spread;
   ty+=Math.cos(angle)*error;if(kind!=='shot')tx-=Math.sin(angle)*error;
  }
@@ -288,7 +288,7 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
  const power=clamp(charge||0,0,1),flight=kind==='lob'?clamp(d/18,.8,2.2):0;
  const arrival=kind==='lob'?flight:clamp(d/(21+power*11),.22,1.65);
  const friction=kind==='lob'?.22:.62;
- const speed=kind==='shot'?(24+power*18)*(p.effectiveStats?.shotPower!=null ? .78+.44*profile.shot : 1):Math.min(48,Math.max(10,d*friction/(1-Math.exp(-friction*arrival))));
+ const speed=kind==='shot'?(30+power*22)*(p.effectiveStats?.shotPower!=null ? .78+.44*profile.shot : 1):Math.min(48,Math.max(10,d*friction/(1-Math.exp(-friction*arrival))));
  triggerMotion(p,kind,Math.atan2(y,x));recordAction(ball,kind==='shot'?'shot':'pass',p);
  if(kind!=='shot'){ball.pendingPass={team:p.teamIndex,playerId:p.id};ball.assistCandidate=null}else ball.pendingPass=null;
  ball.offsideIds=ball.restartKind==='throw'||ball.restartKind==='corner'||ball.restartKind==='goalKick'?[]:offsideCandidates(p,pawns,ball);ball.restartKind=null;ball.lastTouchTeam=p.teamIndex;ball.lastTouchPlayer=p.id;ball.ownerId=null;ball.vx=x/d*speed;ball.vy=y/d*speed;ball.touchCooldown=kind==='shot'?.22:.12;ball.kickKind=kind;ball.targetId=target?.id??null;ball.z=0;ball.vz=flight?9*flight:0;ball.landingX=target||flight?tx:null;ball.landingY=target||flight?ty:null;
@@ -325,7 +325,7 @@ function tacticalShape(p,ball,attack){
 }
 function planAIAction(owner,pawns){
  const dir=owner.side===0?1:-1,goalX=dir>0?W:0,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
- const tactics=tacticalProfile(owner),opponents=pawns.filter(p=>p.teamIndex!==owner.teamIndex);
+ const tactics=tacticalProfile(owner),opponents=pawns.filter(p=>!p.sentOff&&p.teamIndex!==owner.teamIndex);
  const nearest=point=>opponents.reduce((d,p)=>Math.min(d,dist(p,point)),40);
  const pressure=nearest(owner),goalDistance=Math.hypot(goalX-owner.x,H/2-owner.y);
  const laneClear=target=>{
@@ -336,13 +336,13 @@ function planAIAction(owner,pawns){
    return t>.12&&t<.88?Math.min(min,Math.hypot(p.x-owner.x-t*dx,p.y-owner.y-t*dy)):min;
   },8);
  };
- const candidates=pawns.filter(p=>p.teamIndex===owner.teamIndex&&p.id!==owner.id&&p.position!=='GK').map(p=>{
+ const candidates=pawns.filter(p=>!p.sentOff&&p.teamIndex===owner.teamIndex&&p.id!==owner.id&&p.position!=='GK').map(p=>{
   const d=dist(owner,p),progress=(p.x-owner.x)*dir,space=nearest(p),lane=laneClear(p);
   return {p,d,progress,space,lane,score:progress*(.10+.14*tactics.passing)+Math.min(space,10)*.55+Math.min(lane,6)*.65-Math.abs(d-(8+16*tactics.passing))*.13};
  }).filter(c=>c.d>=5&&c.d<=38&&c.lane>1.25&&c.space>1.8).sort((a,b)=>b.score-a.score||a.p.id-b.p.id);
  const best=candidates[0],shotLane=laneClear({x:goalX,y:H/2});
- if(goalDistance<22&&Math.abs(owner.y-H/2)<17&&shotLane>1.4)return {kind:'shot',target:null};
- if(best&&(pressure<4.5||(best.progress>8&&best.space>4&&best.score>5.5)))return {kind:best.progress>12&&best.space>5?'through':'pass',target:best.p};
+ if(goalDistance<25&&Math.abs(owner.y-H/2)<17&&shotLane>1.4)return {kind:'shot',target:null};
+ if(best&&(pressure<5.5||(best.progress>6&&best.space>3.5&&best.score>5)))return {kind:best.progress>12&&best.space>5?'through':'pass',target:best.p};
  return {kind:null,target:null};
 }
 function stepTeams(pawns,ball,selected,dt,clock){
@@ -381,7 +381,8 @@ function stepTeams(pawns,ball,selected,dt,clock){
   for(const q of pawns){if(q===p)continue;const dx=p.x-q.x,dy=p.y-q.y,len=Math.hypot(dx,dy);if(len>.001&&len<2.8){const repel=(2.8-len)/2.8*1.5;vx+=dx/len*repel;vy+=dy/len*repel}}
   const norm=Math.max(1,Math.hypot(vx,vy)),speed=(4.4+attributeSkill(p,['sprint','acceleration'])*4.1)*(.65+.35*clamp(p.fitness,0,100)/100);
   const pressing=!attack&&pressed[p.teamIndex].includes(p),intensity=attack?tactics.tempo:pressing?tactics.pressure:.5;
-  const targetSpeed=Math.min(speed*(.85+.3*intensity),Math.max(0,d*5));
+  const pursuit=pressing&&pressed[p.teamIndex][0]===p?1.15:loose&&nearestLoose[p.teamIndex]===p?1.12:1;
+  const targetSpeed=Math.min(speed*(.85+.3*intensity)*pursuit,Math.max(0,d*6));
   if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,17)){changed=true;p.fitness=clamp(p.fitness-dt*(.035+.11*intensity)*(1.25-.5*attributeSkill(p,['stamina'])),0,100)}
  }
  if(owner&&!owner.own&&owner.position!=='GK'&&!owner.aiCooldown){
@@ -765,7 +766,7 @@ function open(context,options={}){
   management.append(subTitle,outSelect,inSelect,swap,feedback);close.focus();
  };
  manage.onclick=()=>managementOpen?closeManagement():openManagement();
- const updateScore=()=>{const v=hudSnapshot(match,pawns,ball,selected);setText(score,v.score);setText(time,v.half+' · '+v.time);setText(homeRed,v.reds[0]?'퇴장 '+v.reds[0]:'');setText(awayRed,v.reds[1]?'퇴장 '+v.reds[1]:'');let message=v.message;if(match.restart?.kind==='goal'){const e=match.events[match.events.length-1],scorer=pawns.find(p=>p.id===e?.playerId);message='GOAL!'+(scorer?' · '+scorer.name:'')}setText(banner,message);banner.hidden=!message;banner.dataset.kind=match.restart?.kind||match.phase};
+ const updateScore=()=>{const v=hudSnapshot(match,pawns,ball,selected);setText(score,v.score);setText(time,v.half+' · '+v.time);setText(homeRed,v.reds[0]?'퇴장 '+v.reds[0]:'');setText(awayRed,v.reds[1]?'퇴장 '+v.reds[1]:'');let message=v.message;if(match.restart?.kind==='goal'){const e=match.events[match.events.length-1],scorer=pawns.find(p=>p.id===e?.playerId);message='GOAL! '+match.score.join(' : ')+(scorer?' · '+scorer.name:'')}setText(banner,message);banner.hidden=!message;banner.dataset.kind=match.restart?.kind||match.phase};
  const tick=now=>{
   if(closed)return;
   if(document.hidden||managementOpen){last=0;accumulator=0;raf=root.requestAnimationFrame(tick);return}
