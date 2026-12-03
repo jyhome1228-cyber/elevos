@@ -167,3 +167,15 @@ assert.equal(inheritedPawn.enhancement,10);
 assert.ok(Object.isFrozen(inheritedPawn.effectiveStats));
 assert.ok(Math.abs(api.attributeSkill(inheritedPawn,['sprint','acceleration'])-.72)<1e-9);
 console.log('D10 card attribute inheritance checks passed');
+
+const skillLow={...passer,effectiveStats:{...inherited,shotPower:30,finishing:30,strength:30},positionFit:1};
+const skillHigh={...skillLow,effectiveStats:{...skillLow.effectiveStats,shotPower:190,finishing:190,strength:190}};
+const lowShot=api.createBall(skillLow),highShot=api.createBall(skillHigh);
+assert.ok(api.kickBall(lowShot,skillLow,[skillLow],'shot',.5,new Set(),null,()=>.9));
+assert.ok(api.kickBall(highShot,skillHigh,[skillHigh],'shot',.5,new Set(),null,()=>.9));
+assert.ok(Math.hypot(highShot.vx,highShot.vy)>Math.hypot(lowShot.vx,lowShot.vy));
+assert.ok(Math.abs(highShot.vy/highShot.vx)<Math.abs(lowShot.vy/lowShot.vx));
+const strongBody={...skillHigh,x:50,y:30},weakBody={...skillLow,id:9999,x:51,y:30};
+api.resolveContacts([strongBody,weakBody],1/60);
+assert.ok(50-strongBody.x<weakBody.x-51);
+console.log('D10 individual action skill checks passed');
