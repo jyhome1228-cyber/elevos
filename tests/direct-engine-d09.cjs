@@ -156,3 +156,14 @@ assert.ok(view.zoom>1&&view.zoom<1.65);
 for(let i=0;i<180;i++)api.followCamera(view,{x:90,y:20},1/60,false);
 assert.ok(Math.abs(view.x-52.5)<.001&&Math.abs(view.zoom-1)<.001);
 console.log('D09 camera tracking checks passed');
+
+const inherited={acceleration:180,sprint:180,finishing:110,shotPower:110,positioning:110,shortPass:110,longPass:110,vision:110,dribble:110,firstTouch:110,tackle:110,interception:110,marking:110,stamina:150,strength:110,reflex:110,handling:110,gkPosition:110};
+const raw={...context,teams:context.teams.map(t=>({...t,players:t.players.map(p=>({...p,effectiveStats:{...inherited},enhancement:10,positionFit:.8}))}))};
+const snapshot=globalThis.ElevosDirectD07.prepare(raw);
+raw.teams[0].players[0].effectiveStats.sprint=1;
+const inheritedPawn=api.createPlayers(snapshot)[0];
+assert.equal(inheritedPawn.effectiveStats.sprint,180);
+assert.equal(inheritedPawn.enhancement,10);
+assert.ok(Object.isFrozen(inheritedPawn.effectiveStats));
+assert.ok(Math.abs(api.attributeSkill(inheritedPawn,['sprint','acceleration'])-.72)<1e-9);
+console.log('D10 card attribute inheritance checks passed');
