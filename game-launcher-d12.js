@@ -10,10 +10,13 @@ function launch(anchor,event){
  const width=Math.min(1440,Math.max(320,(root.screen.availWidth||1440)-24)),height=Math.min(950,Math.max(240,(root.screen.availHeight||950)-56));
  const left=(root.screen.availLeft||0)+Math.max(0,Math.round(((root.screen.availWidth||width)-width)/2)),top=(root.screen.availTop||0)+Math.max(0,Math.round(((root.screen.availHeight||height)-height)/2));
  try{
-  if(gameWindow&&!gameWindow.closed){gameWindow.focus();event.preventDefault();return}
+  if(gameWindow&&!gameWindow.closed){
+   event.preventDefault();try{gameWindow.focus()}catch(e){/* Focus may be denied by the browser. */}return
+  }
   gameWindow=root.open('','ELEVOS_GAME','popup=yes,resizable=yes,scrollbars=yes,width='+width+',height='+height+',left='+left+',top='+top);
-  if(gameWindow){try{if(gameWindow.location.href==='about:blank')gameWindow.location.replace(url.href);else if(gameWindow.location.origin!==url.origin||!/(?:^|\/)game\/(?:index\.html)?$/.test(gameWindow.location.pathname))gameWindow.location.replace(url.href)}catch(e){gameWindow=null;return}event.preventDefault();gameWindow.focus()}
+  if(gameWindow){try{if(gameWindow.location.href==='about:blank')gameWindow.location.replace(url.href);else if(gameWindow.location.origin!==url.origin||!/(?:^|\/)game\/(?:index\.html)?$/.test(gameWindow.location.pathname))gameWindow.location.replace(url.href)}catch(e){gameWindow=null;return}event.preventDefault();try{gameWindow.focus()}catch(e){/* Focus is best effort. */}}
  }catch(e){/* Preserve ordinary link navigation when popups are unavailable. */}
 }
 document.addEventListener('click',event=>{const anchor=event.target?.closest?.('a[data-elevos-launch]');if(anchor)launch(anchor,event)});
+root.addEventListener('pageshow',()=>{try{if(gameWindow?.closed)gameWindow=null}catch(e){gameWindow=null}});
 })(window);
