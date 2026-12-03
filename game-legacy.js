@@ -721,6 +721,15 @@ function fixtureListHTML(li,r){
 function chooseMatchTab(t){if(t==='preview'&&pendingReward?.club===manager&&!autoClaimPendingRewardS06())return;matchTab=t;render()}
 function matchPair(){if(activeCompetition==='friendly')return friendlyPair();return activeCompetition==='league'?(fixtures[own().league]?.[round]||[]).find(g=>g.includes(manager)):cupPair(activeCompetition)}
 function matchRating(p,bonus=0){return Math.max(4,Math.min(10,Math.round((5.3+(overall(p)-65)*.038+bonus)*10)/10))}
+function directMatchContextD07(){
+ if(manager===null||simState||pendingReward||!window.ElevosNavigationD01?.enabled()||!window.ElevosDirectD07)throw Error('경기 준비 상태를 확인하세요.');
+ const pair=matchPair();if(!pair||pair.length!==2||!pair.includes(manager)||pair.some(id=>!clubs[id]))throw Error('경기 일정이 없습니다.');
+ if(activeCompetition==='derbyShield'||challengeRuleV1(activeCompetition))throw Error('특별 대회 직접 플레이는 아직 지원하지 않습니다.');
+ const teams=pair.map(id=>{const ownTeam=id===manager,form=ownTeam?formation:'433',slots=ownTeam?formationSlots103():FORMATIONS[form],ids=ownTeam?currentLineup():computerLineup(id);return {id,name:clubs[id].name,formation:form,players:ids.map((pid,i)=>{const p=players.find(q=>q.id===pid&&q.club===id),slot=slots[i];if(!p||!slot||playerUnavailable(p))throw Error('출전 가능한 선발 11명을 확인하세요.');return {id:p.id,name:p.name,position:slot.r,ovr:overall(p),fitness:playerFitness(p),x:slot.x,y:slot.y,number:p.jerseyNumber}})}});
+ return window.ElevosDirectD07.prepare({manager,season,round,competition:activeCompetition,teams});
+}
+function inspectDirectMatchD07(){try{const context=directMatchContextD07();showGameDialog('직접 플레이 준비',[['경기',context.teams.map(t=>t.name).join(' VS ')],['선발','양 팀 11명 확인 완료'],['모드','연습 전용 · 리그 및 보상에 반영되지 않습니다.'],['안내','2D 경기 엔진은 다음 개발 단계에서 연결됩니다.']])}catch(e){showGameDialog('직접 플레이 준비 불가',[['안내',e.message]])}}
+window.inspectDirectMatchD07=inspectDirectMatchD07;
 function viewMatchCore(){
  if(manager===null)return viewStart();
  if(!simState){const next=dashboardNextCompetition();if(activeCompetition!=='friendly'&&(activeCompetition==='league'||!cupReady(activeCompetition)))activeCompetition=next;}const m=matchPair(),squad=currentLineup().map(id=>players.find(p=>p.id===id&&p.club===manager)),slots=FORMATIONS[formation],ready=squad.length===11&&squad.every(p=>p&&!playerUnavailable(p));
@@ -735,7 +744,7 @@ function viewMatchCore(){
  const special=activeCompetition==='derbyShield'||!!challengeRuleV1(activeCompetition);
  const fixture=valid?'<div class="d06-fixture">'+m.map((id,i)=>'<div class="d06-team"><small>'+(i===0?'홈':'원정')+(id===manager?' · 내 구단':'')+'</small>'+shield(clubs[id])+'<strong>'+txt(clubs[id].name)+'</strong><span>'+(special&&id!==manager?'특별 대회 상대':'팀 전력 '+Math.round(teamPower(id)))+'</span></div>').join('<div class="d06-versus">VS</div>')+'</div>':'<div class="notice">예정된 경기 일정이 없습니다.</div>';
  const details='<div class="d06-readiness"><div><span>출전 가능 선발</span><strong>'+available+' / 11명</strong></div><div><span>포메이션</span><strong>'+txt(String(formation).split('').join('-'))+'</strong></div><div><span>팀 조직력</span><strong>'+playerTeamComposition().chemistry+' / 100</strong></div></div>';
- const mode='<div class="d06-modes"><section><h3>시뮬레이션</h3><p>선수 능력치와 전술에 따라 자동 진행합니다.</p><button class="btn cta-primary" '+(!valid?'disabled':'')+' onclick="startSimulation()">시뮬레이션 시작</button></section><section><h3>직접 플레이</h3><p>키보드로 선수를 조작하는 2D 경기 모드입니다.</p><button class="btn sub" disabled>개발 중</button></section></div>';
+ const mode='<div class="d06-modes"><section><h3>시뮬레이션</h3><p>선수 능력치와 전술에 따라 자동 진행합니다.</p><button class="btn cta-primary" '+(!valid?'disabled':'')+' onclick="startSimulation()">시뮬레이션 시작</button></section><section><h3>직접 플레이</h3><p>키보드로 선수를 조작하는 2D 경기 모드입니다.</p><button class="btn sub" '+(!valid||special||!ready?'disabled':'')+' onclick="inspectDirectMatchD07()">직접 플레이 준비 확인</button></section></div>';
  return '<section class="card d06-preparation"><div class="row"><h2>경기 준비 · '+txt(competitionStageText(activeCompetition))+'</h2><span class="tag">'+txt(LEAGUES[own().league][1])+'</span></div>'+tabs+fixture+details+'<div class="match-ready-actions"><button class="btn sub" onclick="go(\'tactics\')">선발 · 전술 변경</button></div>'+(!ready?'<p class="cta-disabled-note" role="status">출전 가능한 선발 11명을 확인하세요.</p>':'')+mode+(valid?(special?'<div class="notice">특별 대회 상대 명단은 경기 시작 시 확정됩니다.</div>':'')+pregameHTML():'')+'</section>';
  }
  return '<section class="card"><div class="row"><div><div class="eyebrow">MATCHDAY</div><h2 style="margin:7px 0">경기 센터 · '+competitionStageText(activeCompetition)+'</h2></div><span class="tag">'+LEAGUES[own().league][1]+'</span></div>'+tabs+
