@@ -14,27 +14,52 @@ function followCamera(view,ball,dt,tracking=true){
  view.x+=(tx-view.x)*blend;view.y+=(ty-view.y)*blend;view.zoom+=((tracking?1.65:1)-view.zoom)*blend;
  return view;
 }
+/* D11-03: deterministic stadium art; cached independently of gameplay. */
+function stadiumTexture(seed=2026,count=1800){
+ let state=seed>>>0;const next=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
+ return Array.from({length:count},()=>[next(),next(),next()]);
+}
 function drawPitch(ctx,width,height,zoom,focus=null){
  const c=camera(width,height,zoom,focus);
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#142c24';ctx.fillRect(0,0,width,height);
  ctx.translate(c.x,c.y);ctx.scale(c.scale,c.scale);
- ctx.fillStyle='#347c49';ctx.fillRect(0,0,W,H);
- for(let i=0;i<10;i++){ctx.fillStyle=i%2?'#ffffff08':'#00000008';ctx.fillRect(i*W/10,0,W/10,H)}
- ctx.strokeStyle='#e0eee0';ctx.lineWidth=.22;ctx.strokeRect(0,0,W,H);
+ // Narrow top-view stadium perimeter, within the existing six-metre camera margin.
+ ctx.fillStyle='#202c35';ctx.fillRect(-M,-M,W+2*M,H+2*M);
+ ctx.fillStyle='#39454d';ctx.fillRect(-M,-5.9,W+2*M,2.1);ctx.fillRect(-M,H+3.8,W+2*M,2.1);
+ const crowd=['#83939c','#617079','#d8d9d4','#536d85','#b2766e','#a5b5b9'];
+ for(const [x,y,t] of stadiumTexture(811,950)){const xx=-5+x*(W+10),yy=3.9+(t*.9);ctx.fillStyle=crowd[Math.floor(y*crowd.length)];ctx.fillRect(xx,-yy,.28,.23);ctx.fillRect(W-xx,H+yy,.28,.23)}
+ ctx.fillStyle='#315d40';ctx.fillRect(-3.6,-3.6,W+7.2,H+7.2);
+ ctx.fillStyle='#183128';ctx.fillRect(-3.6,-3.6,W+7.2,.48);ctx.fillRect(-3.6,H+3.12,W+7.2,.48);
+ ctx.fillStyle='#2e7544';ctx.fillRect(0,0,W,H);
+ for(let i=0;i<14;i++){ctx.fillStyle=i%2?'#367d49':'#2e7140';ctx.fillRect(i*W/14,0,W/14,H)}
+ for(const [x,y,t] of stadiumTexture()){ctx.fillStyle=t>.5?'#c3e3a40c':'#102c1512';ctx.fillRect(x*W,y*H,.12+t*.12,.09)}
+ const light=ctx.createRadialGradient(W*.47,H*.42,8,W/2,H/2,75);light.addColorStop(0,'#e1efb714');light.addColorStop(1,'#0c241d35');ctx.fillStyle=light;ctx.fillRect(0,0,W,H);
+ // Neutral, original fictional ad boards.
+ const ads=['ELEVOS','TRIPLE FROG','MATCHDAY','ELEVOS FOOTBALL'];
+ for(let i=0;i<12;i++){const x=i*W/12+.12,w=W/12-.24;for(const y of [-3.1,H+2.05]){ctx.fillStyle=i%2?'#243f58':'#dce4e4';ctx.fillRect(x,y,w,1.05);ctx.fillStyle=i%2?'#edf4fa':'#284457';ctx.font='bold .60px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ads[i%4],x+w/2,y+.54)}}
+ ctx.strokeStyle='#e6f0df';ctx.lineWidth=.18;ctx.strokeRect(0,0,W,H);
  ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();
  const circle=(x,y,r)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()};
- const dot=(x,y)=>{ctx.beginPath();ctx.fillStyle='#e0eee0';ctx.arc(x,y,.24,0,Math.PI*2);ctx.fill()};
+ const dot=(x,y)=>{ctx.beginPath();ctx.fillStyle='#e6f0df';ctx.arc(x,y,.20,0,Math.PI*2);ctx.fill()};
  circle(W/2,H/2,9.15);dot(W/2,H/2);
  for(const right of [false,true]){
- const x=right?W:0,sign=right?-1:1;
- ctx.strokeRect(right?W-16.5:0,(H-40.32)/2,16.5,40.32);
- ctx.strokeRect(right?W-5.5:0,(H-18.32)/2,5.5,18.32);
- dot(x+sign*11,H/2);
- const angle=Math.acos(5.5/9.15);ctx.beginPath();ctx.arc(x+sign*11,H/2,9.15,right?Math.PI-angle:-angle,right?Math.PI+angle:angle);ctx.stroke();
- ctx.strokeRect(right?W:-2.2,(H-7.32)/2,2.2,7.32);
- for(let k=1;k<5;k++){const yy=(H-7.32)/2+k*7.32/5;ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x-sign*2.2,yy);ctx.stroke()}
+  const x=right?W:0,sign=right?-1:1;
+  ctx.strokeStyle='#e6f0df';ctx.lineWidth=.18;
+  ctx.strokeRect(right?W-16.5:0,(H-40.32)/2,16.5,40.32);
+  ctx.strokeRect(right?W-5.5:0,(H-18.32)/2,5.5,18.32);
+  dot(x+sign*11,H/2);
+  const angle=Math.acos(5.5/9.15);ctx.beginPath();ctx.arc(x+sign*11,H/2,9.15,right?Math.PI-angle:-angle,right?Math.PI+angle:angle);ctx.stroke();
+  const back=x-sign*2.2,left=Math.min(x,back),top=(H-7.32)/2;
+  ctx.fillStyle='#071a1240';ctx.fillRect(left,top+.25,2.2,7.32);
+  ctx.strokeStyle='#dae8e377';ctx.lineWidth=.075;
+  for(let k=1;k<5;k++){const xx=x-sign*2.2*k/5;ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,top+7.32);ctx.stroke()}
+  for(let k=1;k<12;k++){const yy=top+7.32*k/12;ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(back,yy);ctx.stroke()}
+  ctx.strokeStyle='#f0f4f6';ctx.lineWidth=.17;ctx.strokeRect(left,top,2.2,7.32);
+  ctx.fillStyle='#fff';ctx.fillRect(x-.12,top-.12,.24,.24);ctx.fillRect(x-.12,top+7.20,.24,.24);
  }
+ ctx.strokeStyle='#e6f0df';ctx.lineWidth=.18;
  for(const [x,y,start] of [[0,0,0],[W,0,Math.PI/2],[W,H,Math.PI],[0,H,Math.PI*1.5]]){ctx.beginPath();ctx.arc(x,y,1,start,start+Math.PI/2);ctx.stroke()}
+ for(const [x,y] of [[0,0],[W,0],[W,H],[0,H]]){ctx.fillStyle='#f2c95b';ctx.fillRect(x-.12,y-.12,.24,.24)}
 }
 const pitchCache=new WeakMap();
 function draw(ctx,width,height,zoom,pawns=[],ball=null,focus=null,clock=0){
@@ -693,5 +718,5 @@ function open(context,options={}){
  const confirmExit=()=>settlementState!=='saving'&&((match.phase==='finished'&&(!options.onSettlement||settlementState==='saved'||settlementState==='failed'))||root.confirm(options.onSettlement?'경기를 종료하시겠습니까? 확정하지 않은 결과와 보상은 반영되지 않습니다.':'연습 경기를 종료하시겠습니까? 진행 기록은 저장되지 않습니다.'));exit.addEventListener('click',()=>{if(confirmExit())dialog.close()});dialog.addEventListener('cancel',e=>{if(!confirmExit())e.preventDefault()});dialog.addEventListener('close',cleanup);toggle.addEventListener('click',()=>{tracking=!tracking;toggle.textContent=tracking?'전체 경기장':'공 추적 카메라';toggle.setAttribute('aria-pressed',String(tracking))});
  document.body.append(dialog);try{dialog.showModal();active=dialog;if(typeof ResizeObserver==='function'){observer=new ResizeObserver(resize);observer.observe(stage)}root.addEventListener('resize',resize);root.addEventListener('keydown',keydown,true);root.addEventListener('keyup',keyup,true);root.addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',clearKeys);session.start();resize();updateScore();refreshHUD();raf=root.requestAnimationFrame(tick);return true}catch(e){cleanup();throw e}
 }
-root.ElevosPitchD0801=Object.freeze({open,isActive,camera,followCamera,draw,createPlayers,drawPlayers,playerVisual,triggerMotion,advanceMotion,motionPose,steerPlayer,movePlayer,attributeSkill,actionProfile,createBall,stepBall,drawBall,kickBall,offsideCandidates,chooseControl,tacticalRole,tacticalProfile,tacticalShape,planAIAction,stepTeams,resolveContacts,stepDefense,keeperIntercept,keeperSaveProfile,stepKeepers,createMatch,substitutePlayer,applyMatchTactics,kickoff,boundaryEvent,advanceRules,matchClock,practiceResult,buildPlayerSummary,hudSnapshot,drawRadar});
+root.ElevosPitchD0801=Object.freeze({open,isActive,camera,followCamera,stadiumTexture,draw,createPlayers,drawPlayers,playerVisual,triggerMotion,advanceMotion,motionPose,steerPlayer,movePlayer,attributeSkill,actionProfile,createBall,stepBall,drawBall,kickBall,offsideCandidates,chooseControl,tacticalRole,tacticalProfile,tacticalShape,planAIAction,stepTeams,resolveContacts,stepDefense,keeperIntercept,keeperSaveProfile,stepKeepers,createMatch,substitutePlayer,applyMatchTactics,kickoff,boundaryEvent,advanceRules,matchClock,practiceResult,buildPlayerSummary,hudSnapshot,drawRadar});
 })(globalThis);
