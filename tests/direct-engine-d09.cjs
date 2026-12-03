@@ -272,3 +272,15 @@ assert.match(entryD10,/get busy\(\)\{return !!simState\|\|!!window\.ElevosPitchD
 assert.match(entryD10,/direct-pitch-d0801\.js\?v=d1010/);
 assert.match(entryD10,/direct-match-d07\.js\?v=d1010/);
 console.log('D10 lifecycle and game entry integration checks passed');
+
+const visualHomeD11=api.playerVisual({teamIndex:0,position:'ST',number:10,selected:true});
+const visualAwayD11=api.playerVisual({teamIndex:1,position:'ST',number:9});
+const visualKeeperD11=api.playerVisual({teamIndex:0,position:'GK',number:1});
+assert.notEqual(visualHomeD11.kit.shirt,visualAwayD11.kit.shirt);
+assert.notEqual(visualHomeD11.kit.shirt,visualKeeperD11.kit.shirt);
+assert.equal(visualHomeD11.number,'10');
+assert.equal(visualHomeD11.selected,true);
+assert.equal(visualKeeperD11.keeper,true);
+assert.equal(api.playerVisual({teamIndex:0,position:'CB'}).number,'–');
+assert.ok(Object.isFrozen(visualHomeD11.kit));
+console.log('D11 player visual identity checks passed');
