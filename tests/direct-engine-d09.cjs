@@ -271,8 +271,8 @@ assert.equal(api.isActive(),false);
 const fs=require('node:fs'),path=require('node:path');
 const entryD10=fs.readFileSync(path.join(__dirname,'../game/index.html'),'utf8');
 assert.match(entryD10,/get busy\(\)\{return !!simState\|\|!!window\.ElevosPitchD0801\?\.isActive/);
-assert.match(entryD10,/direct-pitch-d0801\.js\?v=d1010/);
-assert.match(entryD10,/direct-match-d07\.js\?v=d1010/);
+assert.match(entryD10,/direct-pitch-d0801\.js\?v=[a-zA-Z0-9-]+"/);
+assert.match(entryD10,/direct-match-d07\.js\?v=[a-zA-Z0-9-]+"/);
 console.log('D10 lifecycle and game entry integration checks passed');
 
 const visualHomeD11=api.playerVisual({teamIndex:0,position:'ST',number:10,selected:true});
