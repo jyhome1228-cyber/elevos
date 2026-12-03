@@ -338,3 +338,11 @@ for(let i=0;i<80;i++)api.pushReplayFrame(replayFramesD11,api.replayFrame(replayP
 assert.equal(replayFramesD11.length,61);
 assert.equal(api.sampleReplay([],0),null);
 console.log('D11 bounded replay and snapshot isolation checks passed');
+
+const piecePawnsD11=[{id:1,teamId:0,teamIndex:0,side:0,own:true,position:'ST',x:80,y:34,facing:0},{id:2,teamId:1,teamIndex:1,side:1,position:'GK',x:100,y:34,facing:Math.PI},...Array.from({length:3},(_,i)=>({id:3+i,teamId:1,teamIndex:1,side:1,position:'CB',x:90,y:32+i*2,facing:Math.PI}))];
+const pieceBallD11=api.createBall(piecePawnsD11[0]);pieceBallD11.x=80;pieceBallD11.y=34;
+const pieceD11=api.setPieceSetup(piecePawnsD11,pieceBallD11,'freeKick');
+assert.equal(pieceD11.wall.length,3);assert.equal(pieceD11.remaining,8);assert.equal(pieceD11.attacking,true);
+assert.ok(api.setPieceShot(pieceBallD11,piecePawnsD11[0],piecePawnsD11,-1,.6,()=>.5));assert.ok(pieceBallD11.vy<0);assert.equal(pieceBallD11.ownerId,null);
+const pausedPieceD11=api.createMatch();pausedPieceD11.phase='setPiece';api.advanceRules(pausedPieceD11,piecePawnsD11,pieceBallD11,.05);assert.equal(pausedPieceD11.elapsed,0);
+console.log('D11 set-piece wall, aim and clock checks passed');
