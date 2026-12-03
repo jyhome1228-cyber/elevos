@@ -53,7 +53,7 @@ function draw(ctx,width,height,zoom,pawns=[],ball=null,focus=null,clock=0){
 function createPlayers(context){
  return context.teams.flatMap((team,side)=>team.players.map(p=>{
   const depth=4+(100-p.y)/100*(W/2-8),width=4+p.x/100*(H-8);
-  return {id:p.id,teamId:team.id,teamIndex:side,side,own:team.id===context.manager,name:p.name,number:p.number,position:p.position,ovr:p.ovr,fitness:p.fitness,x:side===0?depth:W-depth,y:side===0?width:H-width,baseX:side===0?depth:W-depth,baseY:side===0?width:H-width,facing:side===0?0:Math.PI};
+  return {id:p.id,teamId:team.id,teamIndex:side,side,own:team.id===context.manager,name:p.name,number:p.number,position:p.position,ovr:p.ovr,fitness:p.fitness,enhancement:p.enhancement,positionFit:p.positionFit,effectiveStats:p.effectiveStats,x:side===0?depth:W-depth,y:side===0?width:H-width,baseX:side===0?depth:W-depth,baseY:side===0?width:H-width,facing:side===0?0:Math.PI};
  }));
 }
 function drawPlayers(ctx,pawns,clock=0){
@@ -87,13 +87,19 @@ function steerPlayer(p,vx,vy,dt,rate=14){
  if(p.moving){const angle=Math.atan2(p.motionY,p.motionX),delta=Math.atan2(Math.sin(angle-p.facing),Math.cos(angle-p.facing));p.facing+=delta*(1-Math.exp(-18*dt))}
  return p.moving;
 }
+function attributeSkill(p,keys){
+ const values=keys.map(k=>p.effectiveStats?.[k]);
+ if(!values.every(Number.isFinite))return Math.max(0,Math.min(1,(p.ovr||0)/300));
+ const fit=Number.isFinite(p.positionFit)?p.positionFit:1;
+ return Math.max(0,Math.min(1,values.reduce((sum,v)=>sum+v,0)/values.length/200*fit));
+}
 function movePlayer(p,keys,dt){
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));dt=clamp(Number(dt)||0,0,.05);
  let dx=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),dy=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
  const length=Math.hypot(dx,dy),sprint=length>0&&keys.has('KeyE')&&p.fitness>5;
- const speed=(3.5+clamp(p.ovr,0,300)/300*3.5)*(.6+.4*clamp(p.fitness,0,100)/100)*(sprint?1.45:1);
+ const speed=(3.5+attributeSkill(p,['sprint','acceleration'])*3.5)*(.6+.4*clamp(p.fitness,0,100)/100)*(sprint?1.45:1);
  const moved=steerPlayer(p,length?dx/length*speed:0,length?dy/length*speed:0,dt,length?14:20);
- if(length&&moved)p.fitness=clamp(p.fitness-dt*(sprint?.8:.12),0,100);
+ if(length&&moved)p.fitness=clamp(p.fitness-dt*(sprint?.8:.12)*(1.25-.5*attributeSkill(p,['stamina'])),0,100);
  return moved;
 }
 /* D08-04: independent ball physics, practice only. */
@@ -243,7 +249,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
   let vx=tx-p.x,vy=ty-p.y,d=Math.hypot(vx,vy);
   if(d>.15){vx/=d;vy/=d}else{vx=0;vy=0}
   for(const q of pawns){if(q===p)continue;const dx=p.x-q.x,dy=p.y-q.y,len=Math.hypot(dx,dy);if(len>.001&&len<2.8){const repel=(2.8-len)/2.8*1.5;vx+=dx/len*repel;vy+=dy/len*repel}}
-  const norm=Math.max(1,Math.hypot(vx,vy)),speed=(3+clamp(p.ovr,0,300)/300*3)*(.65+.35*clamp(p.fitness,0,100)/100);
+  const norm=Math.max(1,Math.hypot(vx,vy)),speed=(3+attributeSkill(p,['sprint','acceleration'])*3)*(.65+.35*clamp(p.fitness,0,100)/100);
   const targetSpeed=Math.min(speed,Math.max(0,d*5));
   if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,10))changed=true;
  }
@@ -318,7 +324,7 @@ function keeperIntercept(ball,goalX){
 }
 function keeperSaveProfile(p,velocity,distance,height){
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
- const skill=clamp(p.ovr/300,0,1),fitness=clamp(p.fitness/100,0,1);
+ const skill=attributeSkill(p,['reflex','handling','gkPosition']),fitness=clamp(p.fitness/100,0,1);
  return {reach:1.35+skill*.95+fitness*.25,chance:clamp(.79+skill*.24+fitness*.08-velocity*.009-distance*.06-height*.08,.18,.97),catchChance:clamp(.85+skill*.18-velocity*.015-height*.09,.12,.95)};
 }
 function stepKeepers(pawns,ball,selected,dt,random=Math.random){
@@ -330,7 +336,7 @@ function stepKeepers(pawns,ball,selected,dt,random=Math.random){
   p.saveCooldown=Math.max(0,(p.saveCooldown||0)-dt);
   p.saveFlash=Math.max(0,(p.saveFlash||0)-dt);
   p.diveTimer=Math.max(0,(p.diveTimer||0)-dt);
-  const dir=p.side===0?1:-1,goal=p.side===0?0:W,depth=(ball.x-goal)*dir,skill=clamp(p.ovr/300,0,1);
+  const dir=p.side===0?1:-1,goal=p.side===0?0:W,depth=(ball.x-goal)*dir,skill=attributeSkill(p,['reflex','handling','gkPosition']);
   const owner=pawns.find(q=>q.id===ball.ownerId);
   if(owner===p){
    p.heldFor=(p.heldFor||0)+dt;p.reactionFor=0;
@@ -527,5 +533,5 @@ function open(context){
  const confirmExit=()=>match.phase==='finished'||root.confirm('연습 경기를 종료하시겠습니까? 진행 기록은 저장되지 않습니다.');exit.addEventListener('click',()=>{if(confirmExit())dialog.close()});dialog.addEventListener('cancel',e=>{if(!confirmExit())e.preventDefault()});dialog.addEventListener('close',cleanup);toggle.addEventListener('click',()=>{tracking=!tracking;toggle.textContent=tracking?'전체 경기장':'공 추적 카메라';toggle.setAttribute('aria-pressed',String(tracking))});
  document.body.append(dialog);try{dialog.showModal();active=dialog;if(typeof ResizeObserver==='function'){observer=new ResizeObserver(resize);observer.observe(stage)}root.addEventListener('resize',resize);root.addEventListener('keydown',keydown,true);root.addEventListener('keyup',keyup,true);root.addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',clearKeys);session.start();resize();updateScore();refreshHUD();raf=root.requestAnimationFrame(tick);return true}catch(e){cleanup();throw e}
 }
-root.ElevosPitchD0801=Object.freeze({open,camera,followCamera,draw,createPlayers,drawPlayers,steerPlayer,movePlayer,createBall,stepBall,drawBall,kickBall,offsideCandidates,chooseControl,tacticalRole,planAIAction,stepTeams,resolveContacts,stepDefense,keeperIntercept,keeperSaveProfile,stepKeepers,createMatch,kickoff,boundaryEvent,advanceRules,matchClock,practiceResult,hudSnapshot,drawRadar});
+root.ElevosPitchD0801=Object.freeze({open,camera,followCamera,draw,createPlayers,drawPlayers,steerPlayer,movePlayer,attributeSkill,createBall,stepBall,drawBall,kickBall,offsideCandidates,chooseControl,tacticalRole,planAIAction,stepTeams,resolveContacts,stepDefense,keeperIntercept,keeperSaveProfile,stepKeepers,createMatch,kickoff,boundaryEvent,advanceRules,matchClock,practiceResult,hudSnapshot,drawRadar});
 })(globalThis);
