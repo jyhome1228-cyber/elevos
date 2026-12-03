@@ -729,6 +729,7 @@ function directMatchContextD07(){
  return window.ElevosDirectD07.prepare({manager,season,round,competition:activeCompetition,difficulty:leagueDifficulty,teams});
 }
 let directOfficialD10=null;
+window.addEventListener('beforeunload',e=>{if(directOfficialD10&&!directOfficialD10.used){e.preventDefault();e.returnValue=''}});
 function directFixtureD10(){
  const comp=activeCompetition,pair=matchPair(),cup=comp==='league'?null:cupState?.[comp];
  if(!pair||!pair.includes(manager)||comp==='friendly'||comp==='derbyShield'||challengeRuleV1(comp)||(comp!=='league'&&!CUP_RULES[comp]))throw Error('지원되는 정식 경기 일정이 없습니다.');
@@ -741,16 +742,18 @@ function inspectDirectMatchD07(official=false){try{
  if(directOfficialD10)throw Error('직접 플레이 경기가 진행 중입니다.');
  const context=directMatchContextD07();if(!window.ElevosPitchD0801)throw Error('경기장 모듈을 불러오지 못했습니다.');
  if(!official){window.ElevosPitchD0801.open(context);return}
- const fixture=directFixtureD10(),ticket={fixture,used:false};directOfficialD10=ticket;
- const onSettlement=result=>{
+ const fixture=directFixtureD10(),ticket={fixture,used:false,settling:false};directOfficialD10=ticket;
+ const onSettlement=async result=>{
+  if(directOfficialD10!==ticket||ticket.used||simState||pendingReward||simFinalOverride)throw Error('경기 상태가 변경되었습니다.');
+  if(cloudLocalUid){if(!window.ElevosCloud?.directRevisionGuard)throw Error('저장 연결을 확인하세요.');await window.ElevosCloud.directRevisionGuard(cloudLocalUid)}
   if(directOfficialD10!==ticket||ticket.used||simState||pendingReward||simFinalOverride)throw Error('경기 상태가 변경되었습니다.');
   const current=directFixtureD10();
   if(current.key!==fixture.key||current.stage!==fixture.stage||current.attempt!==fixture.attempt)throw Error('경기 일정이 변경되었습니다.');
   const payload=window.ElevosDirectD07.settlementPayload(context,result,current);
   if(payload.competition!=='league'&&payload.homeGoals===payload.awayGoals)payload.shootout=cupAIPenaltiesV8(teamPower(payload.pair[0]),teamPower(payload.pair[1]));
-  ticket.used=true;simFinalOverride=payload;
-  try{if(payload.competition==='league')playRound();else playCupMatch();if(simFinalOverride)throw Error('정산 완료를 확인하지 못했습니다.');}
-  finally{simFinalOverride=null}
+  ticket.used=true;ticket.settling=true;simFinalOverride=payload;
+  try{if(payload.competition==='league')playRound();else playCupMatch();if(simFinalOverride)throw Error('정산 완료를 확인하지 못했습니다.');if(!save(true)||!persistCareerArchive())throw Error('기기 저장 실패 · 경기 결과를 다시 확정하지 말고 상단 저장 기능을 이용하세요.');}
+  finally{simFinalOverride=null;ticket.settling=false}
  };
  try{if(!window.ElevosPitchD0801.open(context,{onSettlement,onClose:()=>{if(directOfficialD10===ticket)directOfficialD10=null}}))directOfficialD10=null}catch(e){directOfficialD10=null;throw e}
  }catch(e){showGameDialog('직접 플레이 준비 불가',[['안내',e.message]])}}
