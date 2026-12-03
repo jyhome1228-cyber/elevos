@@ -53,7 +53,7 @@ function draw(ctx,width,height,zoom,pawns=[],ball=null,focus=null,clock=0){
 function createPlayers(context){
  return context.teams.flatMap((team,side)=>team.players.map(p=>{
   const depth=4+(100-p.y)/100*(W/2-8),width=4+p.x/100*(H-8);
-  return {id:p.id,teamId:team.id,teamIndex:side,side,own:team.id===context.manager,name:p.name,number:p.number,position:p.position,ovr:p.ovr,fitness:p.fitness,enhancement:p.enhancement,positionFit:p.positionFit,effectiveStats:p.effectiveStats,tactics:team.tactics,x:side===0?depth:W-depth,y:side===0?width:H-width,baseX:side===0?depth:W-depth,baseY:side===0?width:H-width,facing:side===0?0:Math.PI};
+  return {id:p.id,teamId:team.id,teamIndex:side,side,own:team.id===context.manager,name:p.name,number:p.number,position:p.position,ovr:p.ovr,fitness:p.fitness,enhancement:p.enhancement,positionFit:p.positionFit,effectiveStats:p.effectiveStats,tactics:team.tactics,difficulty:team.id===context.manager?null:root.ElevosDirectD07.difficultyProfile(context.competition==='league'?context.difficulty:4),x:side===0?depth:W-depth,y:side===0?width:H-width,baseX:side===0?depth:W-depth,baseY:side===0?width:H-width,facing:side===0?0:Math.PI};
  }));
 }
 function drawPlayers(ctx,pawns,clock=0){
@@ -215,7 +215,7 @@ function tacticalRole(p){
 }
 const DEFAULT_TACTICS=Object.freeze({mentality:'balanced',width:50,line:50,tempo:50,passing:50,pressure:50});
 function tacticalProfile(p){
- const t=p?.tactics||DEFAULT_TACTICS,scale=k=>(Number.isFinite(t[k])?Math.max(0,Math.min(100,t[k])):50)/100;
+ const t=p?.difficulty?{...p.tactics,tempo:p.difficulty.tempo,pressure:p.difficulty.pressure}:p?.tactics||DEFAULT_TACTICS,scale=k=>(Number.isFinite(t[k])?Math.max(0,Math.min(100,t[k])):50)/100;
  return {mentality:t.mentality==='attack'?1:t.mentality==='defend'?-1:0,width:scale('width'),line:scale('line'),tempo:scale('tempo'),passing:scale('passing'),pressure:scale('pressure')};
 }
 function tacticalShape(p,ball,attack){
@@ -223,7 +223,7 @@ function tacticalShape(p,ball,attack){
  const shift=Math.max(-19,Math.min(19,(ball.x-W/2)*.38));
  const advance=(attack?(role==='attack'?9:role==='midfield'?5:1):-(role==='defense'?3:0));
  const depth=(t.line-.5)*(role==='defense'?16:role==='midfield'?8:3)+t.mentality*(attack?5:3);
- return {x:p.baseX+shift+dir*(advance+depth),y:H/2+(p.baseY-H/2)*(.75+t.width*.5)+Math.max(-8,Math.min(8,(ball.y-H/2)*(attack?.15:.24))),pressCount:t.pressure<.3?1:t.pressure>.7?3:2};
+ return {x:p.baseX+shift+dir*(advance+depth),y:H/2+(p.baseY-H/2)*(.75+t.width*.5)+Math.max(-8,Math.min(8,(ball.y-H/2)*(attack?.15:.24))),pressCount:p.difficulty?.pressCount??(t.pressure<.3?1:t.pressure>.7?3:2)};
 }
 function planAIAction(owner,pawns){
  const dir=owner.side===0?1:-1,goalX=dir>0?W:0,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -266,7 +266,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
    tx=p.x+dir*10;ty=ahead?p.y+(ahead.y>=p.y?-6:6):H/2+(p.y-H/2)*.7;
   }else if(p===target&&!owner){
    tx=ball.landingX??(ball.x+ball.vx*.24);ty=ball.landingY??(ball.y+ball.vy*.24);
-  }else if(!attack&&pressed[p.teamIndex].includes(p)){
+  }else if(!attack&&pressed[p.teamIndex].includes(p)&&(!p.difficulty||dist(p,ball)<=p.difficulty.pressRadius+8)){
    if(pressed[p.teamIndex][0]===p){tx=ball.x+(ball.vx||0)*.12;ty=ball.y+(ball.vy||0)*.12}
    else{tx=ball.x-dir*7;ty=ball.y+(p.baseY<H/2?-6:6)}
   }else if(attack&&role!=='defense'){
@@ -290,8 +290,8 @@ function stepTeams(pawns,ball,selected,dt,clock){
    if(action.target)owner.facing=Math.atan2(action.target.y-owner.y,action.target.x-owner.x);
    else owner.facing=Math.atan2(H/2-owner.y,(owner.side===0?W:0)-owner.x);
    if(kickBall(ball,owner,pawns,action.kind,.65,new Set(),action.target))changed=true;
-   owner.aiCooldown=1.5-.7*tacticalProfile(owner).tempo;
-  }else owner.aiCooldown=.24;
+   owner.aiCooldown=owner.difficulty?.decisionDelay??(1.5-.7*tacticalProfile(owner).tempo);
+  }else owner.aiCooldown=owner.difficulty?owner.difficulty.decisionDelay*.25:.24;
  }
  return changed;
 }
@@ -342,7 +342,7 @@ function stepDefense(pawns,ball,selected,dt,manual=false,random=Math.random){
  }
  if(rival.effectiveStats&&carrier.effectiveStats){
   const defender=actionProfile(rival),attack=actionProfile(carrier),distance=dist(rival,ball);
-  const chance=Math.max(.2,Math.min(.95,.78+(defender.tackle-attack.control)*.38+(defender.strength-attack.strength)*.13-distance*.08));
+  const chance=Math.max(.2,Math.min(.95,.78+(defender.tackle-attack.control)*.38+(defender.strength-attack.strength)*.13-distance*.08+(rival.difficulty?.challengeBias??0)));
   if(random()>=chance){ball.challengeCooldown=.25;return false}
  }
  recordAction(ball,'tackle',rival);ball.pendingPass=null;ball.assistCandidate=null;ball.offsideIds=[];ball.restartKind=null;Object.assign(ball,{lastTouchTeam:rival.teamIndex,lastTouchPlayer:rival.id,ownerId:rival.id,vx:0,vy:0,z:0,vz:0,targetId:null,kickKind:null,landingX:null,landingY:null,challengeCooldown:1.1});
@@ -569,7 +569,7 @@ function open(context,options={}){
  const dialog=document.createElement('dialog');dialog.className='d0801-preview';dialog.setAttribute('aria-label','직접 플레이 경기장 미리보기');
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
  const header=el('header','d09-match-header'),scoreboard=el('div','d09-scoreboard'),home=el('div','d09-team d09-home'),away=el('div','d09-team d09-away'),homeName=el('strong','',context.teams[0].name),awayName=el('strong','',context.teams[1].name),homeRed=el('span','d09-red'),awayRed=el('span','d09-red'),center=el('div','d09-score-center'),score=el('strong','d09-score','0 : 0'),time=el('span','d09-time');
- home.append(homeName,homeRed);away.append(awayName,awayRed);center.append(time,score);scoreboard.append(home,center,away);header.append(scoreboard);
+ home.append(homeName,homeRed);away.append(awayName,awayRed);center.append(time,score);if(context.competition==='league')center.append(el('span','d09-time','난이도 '+context.difficulty+'/8'));scoreboard.append(home,center,away);header.append(scoreboard);
  const exit=document.createElement('button');exit.type='button';exit.textContent='경기 준비로 돌아가기';header.append(exit);
  const stage=document.createElement('div');stage.className='d0801-stage';const canvas=document.createElement('canvas');canvas.setAttribute('aria-label','축구 경기장 탑뷰');stage.append(canvas);const banner=document.createElement('div');banner.className='d0809-banner';banner.hidden=true;banner.setAttribute('role','status');stage.append(banner);const radar=el('canvas','d09-radar');radar.width=180;radar.height=112;radar.setAttribute('aria-label','선수 위치 미니맵');stage.append(radar);
  const footer=document.createElement('footer');const status=document.createElement('span');status.textContent='방향키 이동 · E 달리기 · S 패스/선수 전환 · W 스루패스 · A 로빙 · D 슈팅/태클';footer.append(status);
