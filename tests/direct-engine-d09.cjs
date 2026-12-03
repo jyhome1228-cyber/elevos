@@ -39,3 +39,16 @@ assert.equal(runner.motionX,0);
 runner.x=103.5;api.movePlayer(runner,new Set(['ArrowRight']),.05);
 assert.equal(runner.x,103.5);assert.equal(runner.motionX,0);
 console.log('D09 movement checks passed');
+
+const passer={id:501,teamId:0,teamIndex:0,side:0,own:true,position:'CM',x:30,y:34,facing:0,ovr:120,fitness:100};
+const receiver={...passer,id:502,x:48,position:'ST'};
+const passBall=api.createBall(passer);
+assert.ok(api.kickBall(passBall,passer,[passer,receiver],'pass',.5,new Set(['ArrowRight'])));
+assert.equal(passBall.targetId,receiver.id);
+assert.equal(api.chooseControl([passer,receiver],passBall,passer),passer);
+for(let i=0;i<240&&passBall.ownerId!==receiver.id;i++)api.stepBall(passBall,[passer,receiver],1/60,new Set(),true);
+assert.equal(passBall.ownerId,receiver.id);
+assert.equal(api.chooseControl([passer,receiver],passBall,passer),receiver);
+const lob=api.createBall(passer);assert.ok(api.kickBall(lob,passer,[passer,receiver],'lob',.5,new Set(['ArrowRight'])));
+assert.ok(lob.vz>0&&Number.isFinite(lob.landingX));
+console.log('D09 ball physics checks passed');
