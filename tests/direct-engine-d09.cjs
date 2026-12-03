@@ -312,3 +312,14 @@ assert.notDeepEqual(turfD11.slice(0,5),api.stadiumTexture(2027,5));
 assert.ok(turfD11.every(row=>row.length===3&&row.every(v=>Number.isFinite(v)&&v>=0&&v<1)));
 assert.deepEqual(api.stadiumTexture(1,0),[]);
 console.log('D11 deterministic stadium texture checks passed');
+
+const cameraBallD11={x:92,y:34,vx:8,vy:0,ownerId:1},cameraPawnD11={id:1,x:89,y:35,side:0};
+assert.equal(api.cameraTarget('full',cameraBallD11,cameraPawnD11,{},[]).zoom,1);
+assert.ok(api.cameraTarget('broadcast',cameraBallD11,cameraPawnD11,{},[cameraPawnD11]).zoom>1.5);
+assert.equal(api.cameraTarget('broadcast',cameraBallD11,cameraPawnD11,{restart:{kind:'goal'}},[cameraPawnD11]).zoom,1.95);
+assert.ok(api.cameraTarget('player',cameraBallD11,cameraPawnD11,{},[]).x<cameraBallD11.x);
+const cameraViewD11={x:52.5,y:34,zoom:1};
+api.updateCameraMode(cameraViewD11,'broadcast',cameraBallD11,cameraPawnD11,{},[cameraPawnD11],1/60);
+assert.ok(cameraViewD11.x>52.5&&cameraViewD11.x<92);
+assert.ok(cameraViewD11.zoom>1&&cameraViewD11.zoom<1.78);
+console.log('D11 adaptive camera checks passed');
