@@ -120,3 +120,16 @@ dialog.d0801-preview>footer>span{font-size:12px;line-height:1.6;color:#c6d4e0}
 .d10-management input[type=range]{width:100%;accent-color:#78adff}
 .d10-management p{font-size:12px;margin:0}
 @media(max-width:550px){.d0801-preview .d10-management{grid-template-columns:1fr;padding:12px}}
+
+/* D10-07: full-time report */
+.d0801-preview .d0810-result{justify-content:flex-start;align-items:stretch;padding:16px;gap:10px}
+.d0810-result h2,.d0810-result>p,.d0810-result h3{text-align:center}
+.d0810-result h3{font-size:14px;margin:6px 0 0}
+.d0810-result .d0810-events{flex-shrink:0;max-height:120px;align-self:center}
+.d10-result-mvp{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#25394b;border-left:3px solid #efc567;padding:12px 16px;font-size:14px}
+.d10-result-table{width:100%;overflow:auto;flex-shrink:0}
+.d10-result-table table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap;color:#f0f4f8;background:#15212d}
+.d10-result-table th,.d10-result-table td{padding:8px 10px;text-align:right;border-bottom:1px solid #ffffff18}
+.d10-result-table th:first-child,.d10-result-table td:first-child{text-align:left}
+.d10-result-table th{background:#263847;color:#e1eaf2;font-weight:600}
+.d0810-result>button{align-self:center;min-width:180px}
