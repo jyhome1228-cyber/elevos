@@ -226,3 +226,13 @@ body.elevos-d01 .d12-key-guide{display:flex;flex-wrap:wrap;gap:7px 14px;padding:
 body.elevos-d01 .d12-key-guide span{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
 body.elevos-d01 .d12-key-guide kbd{font:600 11px Pretendard,Arial,sans-serif;border:1px solid color-mix(in srgb,currentColor 32%,transparent);padding:3px 5px;min-width:18px;text-align:center;border-radius:2px}
 @media(max-width:650px){body.elevos-d01 .d12-practice-row{align-items:stretch;flex-direction:column}body.elevos-d01 .d12-mode-header{flex-wrap:wrap}}
+
+/* D12-10: fullscreen and short-window match layout */
+dialog.d0801-preview:fullscreen{box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:#111b26;overflow:auto}
+dialog.d0801-preview:fullscreen[open]{display:flex;flex-direction:column}
+dialog.d0801-preview:fullscreen>header,dialog.d0801-preview:fullscreen>footer{flex:0 0 auto;min-width:0}
+dialog.d0801-preview:fullscreen .d0801-stage{flex:1 0 180px;height:auto;min-height:180px;max-height:none}
+dialog.d0801-preview .d12-fullscreen[hidden]{display:none!important}
+dialog.d0801-preview .d12-fullscreen{flex:0 0 auto;white-space:nowrap}
+dialog.d0801-preview .d11-match-settings{min-width:0}
+@media(max-height:560px){dialog.d0801-preview:not(:fullscreen){max-height:96dvh;overflow:auto}dialog.d0801-preview>header.d09-match-header{min-height:0;padding:5px 8px!important;gap:6px}dialog.d0801-preview>footer{padding:5px 8px!important;gap:5px}dialog.d0801-preview .d0801-stage{height:clamp(180px,calc(96dvh - 175px),440px)}dialog.d0801-preview:fullscreen .d0801-stage{height:auto}dialog.d0801-preview .d09-player-hud{gap:6px;padding-bottom:4px}dialog.d0801-preview .d11-controls{gap:4px 8px}}
