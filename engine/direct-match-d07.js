@@ -12,6 +12,11 @@ function normalizeTactics(raw={}){
  for(const k of ['width','line','tempo','passing','pressure'])out[k]=typeof v[k]==='number'&&Number.isFinite(v[k])?Math.max(0,Math.min(100,v[k])):50;
  return Object.freeze(out);
 }
+function difficultyProfile(level=1){
+ const n=Number.isInteger(level)?Math.max(1,Math.min(8,level)):1;
+ const t=(n-1)/7;
+ return Object.freeze({level:n,decisionDelay:1.45-.65*t,pressRadius:8+6*t,pressCount:n>=7?3:n>=3?2:1,challengeBias:-.08+.16*t,tempo:35+40*t,pressure:30+55*t});
+}
 function prepare(input){
  if(!input||!Number.isInteger(input.manager)||!Array.isArray(input.teams)||input.teams.length!==2)throw Error('Invalid match context');
  const ids=new Set(),clubs=new Set();
@@ -28,12 +33,13 @@ function prepare(input){
   return Object.freeze({id:t.id,name:String(t.name),formation:String(t.formation),tactics:normalizeTactics(t.tactics),players:Object.freeze(players),bench:Object.freeze(bench)});
  });
  if(!clubs.has(input.manager))throw Error('Manager team missing');
- return Object.freeze({version:1,mode:'direct',practice:true,manager:input.manager,season:input.season,round:input.round,competition:String(input.competition),teams:Object.freeze(teams)});
+ return Object.freeze({version:1,mode:'direct',practice:true,manager:input.manager,season:input.season,round:input.round,competition:String(input.competition),difficulty:difficultyProfile(input.difficulty).level,teams:Object.freeze(teams)});
 }
 /* D10-05: validated result adapter. Caller owns persistence and fixture locking. */
 function settlementPayload(context,result,fixture){
  if(!context||!result||result.careerApplied!==false||result.manager!==context.manager||result.season!==context.season||result.round!==context.round||result.competition!==context.competition)throw Error('Result context mismatch');
  const pair=context.teams.map(t=>t.id);
+ if((fixture?.difficulty??1)!==context.difficulty)throw Error('Difficulty changed');
  if(!fixture||fixture.manager!==context.manager||fixture.season!==context.season||fixture.round!==context.round||fixture.competition!==context.competition||!Array.isArray(fixture.pair)||fixture.pair.length!==2||pair.some((id,i)=>id!==fixture.pair[i]))throw Error('Fixture changed');
  if(!Array.isArray(result.score)||result.score.length!==2||!result.score.every(n=>Number.isSafeInteger(n)&&n>=0)||!Array.isArray(result.events))throw Error('Invalid result');
  const counts=[0,0],events=[];let prev=0;
@@ -67,8 +73,8 @@ function settlementPayload(context,result,fixture){
   events.push({type:e.type,team:team.id,playerId:e.playerId,minute:Math.floor(e.second/60),...(e.type==='passComplete'?{receiverId:e.receiverId}:{})});
  }
  events.sort((a,b)=>a.minute-b.minute);
- return {directFitness:fitness,mode:'direct',competition:context.competition,cupStageV7:fixture.stage,cupAttemptV12:fixture.attempt||1,pair,homeGoals:counts[0],awayGoals:counts[1],events,participants:[...participants],substitutions,instruction:own.tactics.mentality,shootout:null};
+ return {directFitness:fitness,difficulty:context.difficulty,mode:'direct',competition:context.competition,cupStageV7:fixture.stage,cupAttemptV12:fixture.attempt||1,pair,homeGoals:counts[0],awayGoals:counts[1],events,participants:[...participants],substitutions,instruction:own.tactics.mentality,shootout:null};
 }
 function createSession(context){if(!context||context.practice!==true||context.mode!=='direct')throw Error('Practice context required');let state='ready';return Object.freeze({context,get state(){return state},start(){if(state!=='ready')return false;state='running';return true},cancel(){if(state==='finished'||state==='cancelled')return false;state='cancelled';return true},finish(){if(state!=='running')return false;state='finished';return true}})}
-root.ElevosDirectD07=Object.freeze({prepare,normalizeTactics,settlementPayload,createSession,careerWrites:false});
+root.ElevosDirectD07=Object.freeze({prepare,normalizeTactics,difficultyProfile,settlementPayload,createSession,careerWrites:false});
 })(globalThis);
