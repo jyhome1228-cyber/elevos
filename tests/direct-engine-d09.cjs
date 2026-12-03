@@ -214,3 +214,15 @@ assert.equal(subPawns[1].tactics.pressure,95);
 assert.equal(subContext.teams[0].tactics.pressure,50);
 assert.equal(subPawns[12].tactics.pressure,50);
 console.log('D10 substitution and live tactics isolation checks passed');
+
+const fixtureD10={manager:subContext.manager,season:subContext.season,round:subContext.round,competition:subContext.competition,pair:subContext.teams.map(t=>t.id),stage:subContext.round,attempt:1};
+const resultD10={manager:subContext.manager,season:subContext.season,round:subContext.round,competition:subContext.competition,careerApplied:false,score:[1,0],events:[{team:0,second:120,playerId:subContext.teams[0].players[1].id,ownGoal:false}],substitutions:[{out:subContext.teams[0].players[1].id,in:9000,second:300}]};
+const payloadD10=globalThis.ElevosDirectD07.settlementPayload(subContext,resultD10,fixtureD10);
+assert.equal(payloadD10.homeGoals,1);
+assert.equal(payloadD10.events[0].type,'goal');
+assert.equal(payloadD10.events[0].minute,2);
+assert.ok(payloadD10.participants.includes(9000));
+assert.throws(()=>globalThis.ElevosDirectD07.settlementPayload(subContext,resultD10,{...fixtureD10,round:fixtureD10.round+1}));
+assert.throws(()=>globalThis.ElevosDirectD07.settlementPayload(subContext,{...resultD10,score:[2,0]},fixtureD10));
+assert.throws(()=>globalThis.ElevosDirectD07.settlementPayload(subContext,{...resultD10,careerApplied:true},fixtureD10));
+console.log('D10 fixture settlement payload checks passed');
