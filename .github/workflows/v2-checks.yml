@@ -34,3 +34,10 @@ jobs:
           for f in core/*.mjs engine/*.mjs ui/*.mjs; do node --check "$f"; done
       - name: Run isolated regression tests
         run: node tools/tests/run-all.mjs
+
+      - name: Check direct-play engine syntax
+        run: |
+          node --check engine/direct-match-d07.js
+          node --check engine/direct-pitch-d0801.js
+      - name: Run direct-play regression suite
+        run: node tests/direct-engine-d09.cjs
