@@ -120,6 +120,8 @@ for(let i=0;i<2;i++){
  api.advanceRules(rulesMatch,rulesPawns,rulesBall,.05);
  assert.equal(rulesMatch.phase,'restart');
  api.advanceRules(rulesMatch,rulesPawns,rulesBall,2);
+ assert.equal(rulesMatch.phase,'setPiece');
+ rulesMatch.phase='play';rulesMatch.setPiece=null;
 }
 assert.equal(offender.sentOff,true);
 assert.equal(rulesMatch.discipline[1].card,'red');
