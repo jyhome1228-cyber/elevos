@@ -50,7 +50,17 @@ function settlementPayload(context,result,fixture){
   if(substitutions.length>=5||!active.has(e.out)||used.has(e.in)||!own.bench.some(p=>p.id===e.in)||!Number.isInteger(e.second)||e.second<0||e.second>5400)throw Error('Invalid substitution');
   active.delete(e.out);active.add(e.in);used.add(e.in);participants.add(e.in);substitutions.push({out:e.out,in:e.in,minute:Math.floor(e.second/60)});
  }
- return {competition:context.competition,cupStageV7:fixture.stage,cupAttemptV12:fixture.attempt||1,pair,homeGoals:counts[0],awayGoals:counts[1],events,participants:[...participants],substitutions,instruction:own.tactics.mentality,shootout:null};
+ const fitness={};
+ for(const [key,value] of Object.entries(result.fitness||{})){const id=Number(key);if(!participants.has(id)||!finite(value,0,100))throw Error('Invalid participant fitness');fitness[id]=value}
+ for(const e of result.discipline||[]){
+  if(![0,1].includes(e.team)||!Number.isInteger(e.second)||e.second<0||e.second>5400||![null,'yellow','red'].includes(e.card))throw Error('Invalid discipline');
+  const offender=context.teams[1-e.team];
+  if(![...offender.players,...offender.bench].some(p=>p.id===e.playerId))throw Error('Unknown offender');
+  const record={team:offender.id,minute:Math.floor(e.second/60),playerId:e.playerId};
+  events.push({...record,type:'foul'});if(e.card)events.push({...record,type:e.card});
+ }
+ events.sort((a,b)=>a.minute-b.minute);
+ return {directFitness:fitness,mode:'direct',competition:context.competition,cupStageV7:fixture.stage,cupAttemptV12:fixture.attempt||1,pair,homeGoals:counts[0],awayGoals:counts[1],events,participants:[...participants],substitutions,instruction:own.tactics.mentality,shootout:null};
 }
 function createSession(context){if(!context||context.practice!==true||context.mode!=='direct')throw Error('Practice context required');let state='ready';return Object.freeze({context,get state(){return state},start(){if(state!=='ready')return false;state='running';return true},cancel(){if(state==='finished'||state==='cancelled')return false;state='cancelled';return true},finish(){if(state!=='running')return false;state='finished';return true}})}
 root.ElevosDirectD07=Object.freeze({prepare,normalizeTactics,settlementPayload,createSession,careerWrites:false});
