@@ -40,6 +40,7 @@ function drawPlayers(ctx,pawns){
  for(const p of pawns){
   const keeper=p.position==='GK',color=keeper?(p.side===0?'#f4c54c':'#93d9a5'):(p.side===0?'#2867c7':'#c83d48');
   ctx.save();ctx.translate(p.x,p.y);
+  if(p.selected){ctx.strokeStyle='#ffe36b';ctx.lineWidth=.28;ctx.beginPath();ctx.arc(0,0,1.85,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffe36b';ctx.beginPath();ctx.moveTo(0,-2.1);ctx.lineTo(-.65,-3);ctx.lineTo(.65,-3);ctx.closePath();ctx.fill()}
   ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(.3,.8,1.45,.85,0,0,Math.PI*2);ctx.fill();
   ctx.rotate(p.facing);ctx.fillStyle='#e5e9ed';ctx.fillRect(-.95,-.87,1.85,.42);ctx.fillRect(-.95,.45,1.85,.42);
   ctx.fillStyle=color;ctx.strokeStyle='#f4f6fa';ctx.lineWidth=.16;ctx.beginPath();ctx.ellipse(0,0,1.15,1.22,0,0,Math.PI*2);ctx.fill();ctx.stroke();
@@ -47,21 +48,42 @@ function drawPlayers(ctx,pawns){
   ctx.save();ctx.font='bold 1.45px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.strokeStyle='#17212c';ctx.lineWidth=.26;const number=String(p.number??'–');ctx.strokeText(number,p.x,p.y);ctx.fillText(number,p.x,p.y);ctx.restore();
  }
 }
+/* D08-03: frame-rate independent practice movement. */
+function movePlayer(p,keys,dt){
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ dt=clamp(Number(dt)||0,0,.05);
+ let dx=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),dy=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
+ const length=Math.hypot(dx,dy);
+ if(!length){p.moving=false;return false}
+ dx/=length;dy/=length;
+ const sprint=keys.has('KeyE')&&p.fitness>5;
+ const speed=(3.5+clamp(p.ovr,0,300)/300*3.5)*(.6+.4*clamp(p.fitness,0,100)/100)*(sprint?1.45:1);
+ p.x=clamp(p.x+dx*speed*dt,1.5,W-1.5);p.y=clamp(p.y+dy*speed*dt,1.5,H-1.5);
+ p.facing=Math.atan2(dy,dx);p.moving=true;
+ p.fitness=clamp(p.fitness-dt*(sprint?.8:.12),0,100);
+ return true;
+}
 let active=null;
 function open(context){
  if(active)return false;
  const session=root.ElevosDirectD07.createSession(context),pawns=createPlayers(context);
+ const selected=pawns.find(p=>p.own&&p.position==='ST')||pawns.find(p=>p.own&&p.position!=='GK')||pawns.find(p=>p.own);if(selected)selected.selected=true;
  const dialog=document.createElement('dialog');dialog.className='d0801-preview';dialog.setAttribute('aria-label','직접 플레이 경기장 미리보기');
  const header=document.createElement('header');const title=document.createElement('strong');title.textContent=context.teams.map(t=>t.name).join('  VS  ');header.append(title);
  const exit=document.createElement('button');exit.type='button';exit.textContent='경기 준비로 돌아가기';header.append(exit);
  const stage=document.createElement('div');stage.className='d0801-stage';const canvas=document.createElement('canvas');canvas.setAttribute('aria-label','축구 경기장 탑뷰');stage.append(canvas);
- const footer=document.createElement('footer');const status=document.createElement('span');status.textContent='홈 파랑 · 원정 빨강 · GK 별도 색상 · 선수 조작 준비 중';footer.append(status);
+ const footer=document.createElement('footer');const status=document.createElement('span');status.textContent='방향키 이동 · E 달리기 · ESC 종료 · 연습 전용';footer.append(status);
  let zoom=1;const toggle=document.createElement('button');toggle.type='button';toggle.textContent='카메라 확대';footer.append(toggle);dialog.append(header,stage,footer);
- let observer=null,closed=false;
+ let observer=null,closed=false,raf=0,last=0;const keys=new Set();const controls=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyE']);
+ const hud=document.createElement('span');footer.append(hud);const refreshHUD=()=>{if(selected)hud.textContent=selected.name+' · 체력 '+Math.round(selected.fitness)+'%'};
+ const keydown=e=>{if(!controls.has(e.code)||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();keys.add(e.code)};
+ const keyup=e=>{if(controls.has(e.code)){e.preventDefault();keys.delete(e.code)}};
+ const clearKeys=()=>{keys.clear();last=0};
+ const tick=now=>{if(closed)return;const dt=last?(now-last)/1000:0;last=now;if(selected&&movePlayer(selected,keys,dt)){const ctx=canvas.getContext('2d');if(ctx)draw(ctx,canvas.width,canvas.height,zoom,pawns);refreshHUD()}raf=root.requestAnimationFrame(tick)};
  const resize=()=>{const rect=stage.getBoundingClientRect(),dpr=Math.min(2,root.devicePixelRatio||1);if(rect.width<1||rect.height<1)return;canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);const ctx=canvas.getContext('2d');if(ctx)draw(ctx,canvas.width,canvas.height,zoom,pawns)};
- const cleanup=()=>{if(closed)return;closed=true;observer?.disconnect();root.removeEventListener('resize',resize);session.cancel();dialog.remove();active=null};
+ const cleanup=()=>{if(closed)return;closed=true;observer?.disconnect();root.cancelAnimationFrame(raf);root.removeEventListener('resize',resize);root.removeEventListener('keydown',keydown,true);root.removeEventListener('keyup',keyup,true);root.removeEventListener('blur',clearKeys);document.removeEventListener('visibilitychange',clearKeys);keys.clear();session.cancel();dialog.remove();active=null};
  exit.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',cleanup);toggle.addEventListener('click',()=>{zoom=zoom===1?1.25:1;toggle.textContent=zoom===1?'카메라 확대':'전체 경기장';resize()});
- document.body.append(dialog);try{dialog.showModal();active=dialog;if(typeof ResizeObserver==='function'){observer=new ResizeObserver(resize);observer.observe(stage)}root.addEventListener('resize',resize);resize();return true}catch(e){cleanup();throw e}
+ document.body.append(dialog);try{dialog.showModal();active=dialog;if(typeof ResizeObserver==='function'){observer=new ResizeObserver(resize);observer.observe(stage)}root.addEventListener('resize',resize);root.addEventListener('keydown',keydown,true);root.addEventListener('keyup',keyup,true);root.addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',clearKeys);session.start();resize();refreshHUD();raf=root.requestAnimationFrame(tick);return true}catch(e){cleanup();throw e}
 }
-root.ElevosPitchD0801=Object.freeze({open,camera,draw,createPlayers,drawPlayers});
+root.ElevosPitchD0801=Object.freeze({open,camera,draw,createPlayers,drawPlayers,movePlayer});
 })(globalThis);
