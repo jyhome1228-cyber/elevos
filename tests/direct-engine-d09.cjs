@@ -125,3 +125,17 @@ assert.equal(offender.sentOff,true);
 assert.equal(rulesMatch.discipline[1].card,'red');
 assert.deepEqual(rulesMatch.score,[0,0]);
 console.log('D09 referee checks passed');
+
+const hudPlayers=api.createPlayers(context),hudMatch=api.createMatch(),hudBall=api.createBall(hudPlayers[1]);
+hudPlayers[1].fitness=83.7;hudPlayers[12].sentOff=true;
+hudMatch.score=[2,1];hudMatch.half=2;hudMatch.elapsed=200;
+const hud=api.hudSnapshot(hudMatch,hudPlayers,hudBall,hudPlayers[1],62.4);
+assert.equal(hud.time,'60:00');
+assert.equal(hud.half,'후반');
+assert.equal(hud.score,'2 : 1');
+assert.deepEqual(hud.reds,[0,1]);
+assert.equal(hud.fitness,84);
+assert.equal(hud.power,62);
+assert.equal(hud.possession,'우리 팀 공격');
+assert.equal(api.hudSnapshot(hudMatch,hudPlayers,hudBall,hudPlayers[1],150).power,100);
+console.log('D09 HUD snapshot checks passed');
