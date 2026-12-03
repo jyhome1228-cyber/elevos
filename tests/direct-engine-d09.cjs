@@ -179,3 +179,21 @@ const strongBody={...skillHigh,x:50,y:30},weakBody={...skillLow,id:9999,x:51,y:3
 api.resolveContacts([strongBody,weakBody],1/60);
 assert.ok(50-strongBody.x<weakBody.x-51);
 console.log('D10 individual action skill checks passed');
+
+const tRaw={mentality:'attack',width:90,line:90,tempo:85,passing:80,pressure:90};
+const tSnapshot=globalThis.ElevosDirectD07.normalizeTactics(tRaw);
+tRaw.width=0;
+assert.equal(tSnapshot.width,90);
+assert.ok(Object.isFrozen(tSnapshot));
+assert.equal(globalThis.ElevosDirectD07.normalizeTactics({pressure:120}).pressure,100);
+const tBase={...passer,position:'CB',baseX:25,baseY:15,side:0};
+const tBall={x:52.5,y:34};
+const highShape=api.tacticalShape({...tBase,tactics:tSnapshot},tBall,false);
+const lowShape=api.tacticalShape({...tBase,tactics:{mentality:'defend',line:10,width:10,pressure:10}},tBall,false);
+assert.ok(highShape.x>lowShape.x);
+assert.ok(highShape.y<lowShape.y);
+assert.equal(highShape.pressCount,3);
+assert.equal(lowShape.pressCount,1);
+const reverseShape=api.tacticalShape({...tBase,side:1,baseX:80,baseY:53,tactics:tSnapshot},tBall,false);
+assert.ok(Math.abs(reverseShape.x+highShape.x-105)<1e-9);
+console.log('D10 tactical snapshot and mirrored shape checks passed');
