@@ -107,3 +107,21 @@ assert.equal(rebound.ownerId,null);
 assert.ok(rebound.vx>0&&rebound.vz>0);
 assert.equal(rebound.lastTouchPlayer,keeper.id);
 console.log('D09 keeper prediction and save checks passed');
+
+const op={...passer,id:1001,x:60,y:34,side:0,teamIndex:0};
+const off={...op,id:1002,x:85};
+const on={...op,id:1003,x:69};
+const backs=[{...op,id:1004,teamIndex:1,side:1,x:90},{...op,id:1005,teamIndex:1,side:1,x:75}];
+assert.deepEqual(api.offsideCandidates(op,[op,off,on,...backs],api.createBall(op)),[off.id]);
+const rulesPawns=api.createPlayers(context),rulesBall=api.createBall(rulesPawns[1]),rulesMatch=api.createMatch();
+const offender=rulesPawns.find(p=>p.teamIndex===1&&p.position!=='GK');
+for(let i=0;i<2;i++){
+ rulesBall.ruleEvent={kind:'freeKick',team:0,x:40,y:34,offender:offender.id,card:'yellow'};
+ api.advanceRules(rulesMatch,rulesPawns,rulesBall,.05);
+ assert.equal(rulesMatch.phase,'restart');
+ api.advanceRules(rulesMatch,rulesPawns,rulesBall,2);
+}
+assert.equal(offender.sentOff,true);
+assert.equal(rulesMatch.discipline[1].card,'red');
+assert.deepEqual(rulesMatch.score,[0,0]);
+console.log('D09 referee checks passed');
