@@ -323,3 +323,18 @@ api.updateCameraMode(cameraViewD11,'broadcast',cameraBallD11,cameraPawnD11,{},[c
 assert.ok(cameraViewD11.x>52.5&&cameraViewD11.x<92);
 assert.ok(cameraViewD11.zoom>1&&cameraViewD11.zoom<1.78);
 console.log('D11 adaptive camera checks passed');
+
+const replayPawnsD11=[{id:1,teamIndex:0,x:10,y:20,facing:0}],replayBallD11={x:10,y:20,z:0,vx:4,vy:0};
+const replayFramesD11=[];
+api.pushReplayFrame(replayFramesD11,api.replayFrame(replayPawnsD11,replayBallD11,0));
+replayPawnsD11[0].x=12;replayBallD11.x=14;
+api.pushReplayFrame(replayFramesD11,api.replayFrame(replayPawnsD11,replayBallD11,.05));
+const replayMidD11=api.sampleReplay(replayFramesD11,.025);
+assert.equal(replayMidD11.ball.x,12);
+assert.equal(replayMidD11.pawns[0].x,11);
+assert.equal(replayPawnsD11[0].x,12);
+assert.equal(replayFramesD11[0].pawns[0].x,10);
+for(let i=0;i<80;i++)api.pushReplayFrame(replayFramesD11,api.replayFrame(replayPawnsD11,replayBallD11,i));
+assert.equal(replayFramesD11.length,61);
+assert.equal(api.sampleReplay([],0),null);
+console.log('D11 bounded replay and snapshot isolation checks passed');
