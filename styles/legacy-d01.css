@@ -110,3 +110,13 @@ dialog.d0801-preview .d0809-banner[data-kind="goal"]{background:#145538ed;color:
 .d09-power progress::-moz-progress-bar{background:#efc567}
 dialog.d0801-preview>footer>span{font-size:12px;line-height:1.6;color:#c6d4e0}
 @media(max-width:600px){dialog.d0801-preview>header.d09-match-header{flex-wrap:wrap;padding:8px!important}.d09-scoreboard{flex-basis:100%;gap:6px}.d09-player-hud{grid-template-columns:1fr 1fr;gap:10px}.d09-player-identity{grid-column:1/-1}.d09-team strong{font-size:12px!important}.d09-team{gap:4px}.d09-score-center{min-width:60px}dialog.d0801-preview .d09-score{font-size:21px}}
+
+/* D10-04: paused match management panel */
+.d0801-preview .d10-management{position:absolute;inset:0;z-index:4;background:#15212df7;color:#f0f4f8;overflow:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-content:start}
+.d0801-preview .d10-management[hidden]{display:none!important}
+.d10-management h3{font-size:16px;margin:8px 0;align-self:center}
+.d10-management select{width:100%;min-width:0;background:#202e3b;color:#f0f4f8;border:1px solid #526373;padding:8px;font:inherit}
+.d10-management .d10-tactic-row{display:grid;gap:5px;font-size:13px;padding:6px 0}
+.d10-management input[type=range]{width:100%;accent-color:#78adff}
+.d10-management p{font-size:12px;margin:0}
+@media(max-width:550px){.d0801-preview .d10-management{grid-template-columns:1fr;padding:12px}}
