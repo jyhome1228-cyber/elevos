@@ -52,3 +52,17 @@ assert.equal(api.chooseControl([passer,receiver],passBall,passer),receiver);
 const lob=api.createBall(passer);assert.ok(api.kickBall(lob,passer,[passer,receiver],'lob',.5,new Set(['ArrowRight'])));
 assert.ok(lob.vz>0&&Number.isFinite(lob.landingX));
 console.log('D09 ball physics checks passed');
+
+const attacker={...passer,id:601,own:false,teamIndex:1,teamId:1,x:50,y:34};
+const defender={...receiver,id:602,own:true,teamIndex:0,teamId:0,x:51.6,y:34};
+const duel=api.createBall(attacker);
+assert.equal(api.stepDefense([attacker,defender],duel,defender,1/60,false),false);
+assert.equal(api.stepDefense([attacker,defender],duel,defender,1/60,true),true);
+assert.equal(duel.ownerId,defender.id);
+assert.equal(api.stepDefense([attacker,defender],duel,defender,1/60,true),false);
+defender.x=70;defender.tackleCooldown=0;const distant=api.createBall(attacker);
+assert.equal(api.stepDefense([attacker,defender],distant,defender,1/60,true),false);
+defender.x=attacker.x;defender.y=attacker.y;
+for(let i=0;i<8;i++)api.resolveContacts([attacker,defender],1/60);
+assert.ok(Math.hypot(attacker.x-defender.x,attacker.y-defender.y)>2.1);
+console.log('D09 collision and defense checks passed');
