@@ -25,11 +25,11 @@ function cameraTarget(mode,ball,selected,match,pawns=[]){
  if(mode==='ball')return {x:clamp(bx+(ball.vx||0)*.16,0,W),y:clamp(by+(ball.vy||0)*.12,0,H),zoom:1.65};
  const goalDistance=Math.min(bx,W-bx),goalEvent=match?.restart?.kind==='goal';
  const close=goalDistance<22&&Math.abs(by-H/2)<23;
- const zoom=goalEvent?1.95:close?1.78:Math.hypot(ball.vx||0,ball.vy||0)>22?1.35:1.5;
+ const zoom=goalEvent?1.75:close?1.48:Math.hypot(ball.vx||0,ball.vy||0)>22?1.18:1.30;
  return {x:clamp(bx+direction*(close?3:7)+(ball.vx||0)*.12,0,W),y:clamp(H/2+(by-H/2)*.72+(ball.vy||0)*.08,0,H),zoom};
 }
 function updateCameraMode(view,mode,ball,selected,match,pawns,dt){
- const target=cameraTarget(mode,ball,selected,match,pawns),step=Math.max(0,Math.min(.1,Number(dt)||0)),pan=1-Math.exp(-5*step),zoom=1-Math.exp(-3.5*step);
+ const target=cameraTarget(mode,ball,selected,match,pawns),step=Math.max(0,Math.min(.1,Number(dt)||0)),pan=1-Math.exp(-7*step),zoom=1-Math.exp(-3.0*step);
  view.x+=(target.x-view.x)*pan;view.y+=(target.y-view.y)*pan;view.zoom+=(target.zoom-view.zoom)*zoom;
  return view;
 }
@@ -91,6 +91,10 @@ function draw(ctx,width,height,zoom,pawns=[],ball=null,focus=null,clock=0){
  const c=camera(width,height,zoom,focus);
  if(cache){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#142c24';ctx.fillRect(0,0,width,height);const ratio=c.scale/cache.base.scale;ctx.drawImage(cache.layer,c.x-cache.base.x*ratio,c.y-cache.base.y*ratio,cache.layer.width*ratio,cache.layer.height*ratio);ctx.translate(c.x,c.y);ctx.scale(c.scale,c.scale)}else drawPitch(ctx,width,height,zoom,focus);
  drawPlayers(ctx,pawns,clock);drawBall(ctx,ball);
+ // G08: identify only the controlled player and ball carrier to avoid clutter.
+ ctx.setTransform(1,0,0,1,0,0);const size=Math.max(12,Math.min(24,c.scale*1.05));ctx.font='600 '+size+'px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const p of pawns.filter(p=>!p.sentOff&&(p.selected||p.id===ball?.ownerId))){if(!p.name)continue;const x=c.x+p.x*c.scale,y=c.y+p.y*c.scale+Math.max(18,c.scale*2.0);const label=String(p.name).slice(0,25),w=ctx.measureText(label).width+size*.9;if(y<0||y>height||x<0||x>width)continue;const lx=Math.max(w/2,Math.min(width-w/2,x));ctx.fillStyle='#101b28d9';ctx.fillRect(lx-w/2,y-size*.7,w,size*1.4);ctx.fillStyle=p.selected?'#ffe36b':'#fff';ctx.fillText(label,lx,y);}
+
 }
 /* D08-02: convert vertical formation coordinates into opposing kickoff halves.
  * Mutable practice pawns are separate from the frozen career roster snapshot. */
@@ -475,7 +479,7 @@ function keeperIntercept(ball,goalX){
 function keeperSaveProfile(p,velocity,distance,height){
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  const skill=attributeSkill(p,['reflex','handling','gkPosition']),fitness=clamp(p.fitness/100,0,1);
- return {reach:1.35+skill*.95+fitness*.25,chance:clamp(.79+skill*.24+fitness*.08-velocity*.009-distance*.06-height*.08,.18,.97),catchChance:clamp(.85+skill*.18-velocity*.015-height*.09,.12,.95)};
+ return {reach:1.45+skill*1.05+fitness*.25,chance:clamp(.79+skill*.24+fitness*.08-velocity*.0075-distance*.06-height*.08,.18,.97),catchChance:clamp(.85+skill*.18-velocity*.015-height*.09,.12,.95)};
 }
 function stepKeepers(pawns,ball,selected,dt,random=Math.random){
  dt=Math.max(0,Math.min(.05,Number(dt)||0));if(!dt)return false;
@@ -490,7 +494,7 @@ function stepKeepers(pawns,ball,selected,dt,random=Math.random){
   const owner=pawns.find(q=>q.id===ball.ownerId);
   if(owner===p){
    p.heldFor=(p.heldFor||0)+dt;p.reactionFor=0;
-   if(p!==selected&&p.heldFor>1.2){
+   if(p!==selected&&p.heldFor>.85){
     p.facing=dir===1?0:Math.PI;
     if(kickBall(ball,p,pawns,'pass',.6,new Set())){p.heldFor=0;changed=true}
    }
@@ -501,20 +505,20 @@ function stepKeepers(pawns,ball,selected,dt,random=Math.random){
   const threat=incoming&&keeperIntercept(ball,goal);
   const onTarget=threat&&threat.time<1.8&&Math.abs(threat.y-H/2)<5&&threat.z<2.8;
   p.reactionFor=onTarget?(p.reactionFor||0)+dt:0;
-  const ready=p.reactionFor>=.25-skill*.15;
+  const ready=p.reactionFor>=.20-skill*.13;
   let tx=goal+dir*clamp(2+depth*.055,2,6),ty=H/2+clamp((ball.y-H/2)*.28,-6,6);
   if(onTarget&&ready){const intercept=keeperIntercept(ball,tx);if(intercept)ty=clamp(intercept.y,H/2-4.8,H/2+4.8)}
   if(depth>0&&depth<12&&(!owner||owner.side!==p.side)&&Math.abs(ball.y-H/2)<15&&!incoming){tx=goal+dir*clamp(depth,2,10);ty=clamp(ball.y,H/2-11,H/2+11)}
   if(p!==selected){
-   const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy),speed=(3.8+skill*3.2)*(.65+.35*clamp(p.fitness/100,0,1));
-   if(steerPlayer(p,d?dx/d*Math.min(speed,d*5):0,d?dy/d*Math.min(speed,d*5):0,dt,16))changed=true;
+   const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy),speed=(4.5+skill*3.6)*(.65+.35*clamp(p.fitness/100,0,1));
+   if(steerPlayer(p,d?dx/d*Math.min(speed,d*5):0,d?dy/d*Math.min(speed,d*5):0,dt,22))changed=true;
   }
   const sx=(ball.vx||0)*dt,sy=(ball.vy||0)*dt,len=sx*sx+sy*sy;
   const t=len?clamp(((p.x-ball.x)*sx+(p.y-ball.y)*sy)/len,0,1):0;
   const distance=Math.hypot(p.x-ball.x-sx*t,p.y-ball.y-sy*t),velocity=Math.hypot(ball.vx||0,ball.vy||0);
   const profile=keeperSaveProfile(p,velocity,distance,ball.z||0);
   const diving=onTarget&&ready&&distance>1.25;
-  if(depth>=0&&depth<17&&Math.abs(ball.y-H/2)<20.16&&ball.z<2.2&&!p.saveCooldown&&(!owner||owner.side!==p.side)&&distance<profile.reach+(diving?.45:0)){
+  if(depth>=0&&depth<17&&Math.abs(ball.y-H/2)<20.16&&ball.z<2.2&&!p.saveCooldown&&(!owner||owner.side!==p.side)&&distance<profile.reach+(diving?.65:0)){
    p.saveCooldown=.65;
    if(diving){p.diveTimer=.38;p.diveDirection=ball.y>=p.y?1:-1;triggerMotion(p,'dive',p.facing)}
    if(random()<profile.chance){
@@ -695,7 +699,7 @@ function hudSnapshot(match,pawns,ball,selected,charge=0){
 }
 /* D11-05: bounded visual-only replay buffer, sampled at 20 Hz. */
 function replayFrame(pawns,ball,clock){
- const fields=['id','teamIndex','position','number','x','y','facing','sentOff','selected','moving','motionX','motionY','visualPhase','visualBlend','visualTime','visualAction','visualAngle','diveTimer','diveDirection','saveFlash','hasBall'];
+ const fields=['id','teamIndex','position','number','name','x','y','facing','sentOff','selected','moving','motionX','motionY','visualPhase','visualBlend','visualTime','visualAction','visualAngle','diveTimer','diveDirection','saveFlash','hasBall'];
  return {clock,pawns:pawns.map(p=>Object.fromEntries(fields.map(k=>[k,p[k]]))),ball:{x:ball.x,y:ball.y,z:ball.z,vx:ball.vx,vy:ball.vy}};
 }
 function pushReplayFrame(buffer,frame,max=61){buffer.push(frame);while(buffer.length>max)buffer.shift();return buffer}
