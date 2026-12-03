@@ -1,0 +1,7 @@
+body.elevos-d01 #d01-utilities{display:flex;flex-wrap:wrap;align-items:center;gap:6px;grid-column:1/-1;min-width:0;padding:4px 0}
+body.elevos-d01 #d01-utilities[hidden]{display:none!important}
+body.elevos-d01 #d01-utilities .btn{min-height:34px;font-size:13px;padding:6px 12px}
+body.elevos-d01 #nav.sidebar{display:flex!important;gap:4px!important;overflow-x:auto!important;min-width:0;max-width:100%;padding:4px!important;position:static!important}
+body.elevos-d01 #nav.sidebar .nav{flex:1 0 auto!important;min-width:90px!important;max-width:none!important;min-height:44px!important;white-space:nowrap!important;font-size:14px!important;border-radius:3px!important}
+body.elevos-d01 #primary-subnav{min-width:0;max-width:100%;overflow-x:auto}
+body.elevos-d01 #d01-utilities [aria-current="page"]{outline:2px solid currentColor;outline-offset:-3px}

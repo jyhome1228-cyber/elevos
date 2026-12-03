@@ -26,6 +26,12 @@ function schedule(ids){let x=ids.slice(),n=x.length,arr=[];for(let r=0;r<n-1;r++
 for(let i=0;i<LEAGUES.length;i++)if(!fixtures[i])fixtures[i]=schedule(clubs.filter(c=>c.league===i).map(c=>c.id));
 function standing(li){return clubs.filter(c=>c.league===li).sort((a,b)=>{const x=points[a.id],y=points[b.id];return(y.w*3+y.d)-(x.w*3+x.d)||(y.gf-y.ga)-(x.gf-x.ga)||(y.gf-x.gf)||b.rating-a.rating})}
 function shield(c){return '<div class="crest" style="--c:'+c.color+'">'+c.name.split(' ').slice(0,2).map(x=>x[0]).join('')+'</div>'}
+function renderD01Utilities(host,visible){
+ let bar=document.getElementById('d01-utilities');if(!bar){bar=document.createElement('div');bar.id='d01-utilities';host.parentElement.prepend(bar)}
+ bar.hidden=!visible;if(!visible)return;
+ const items=window.ElevosNavigationD01.utilities;
+ replaceStaticMarkupQ07(bar,items.map(([id,label])=>'<button type="button" class="btn sub" aria-current="'+(page===id?'page':'false')+'" onclick="go(\''+id+'\')">'+label+'</button>').join('')+'<button type="button" class="btn sub" onclick="go(\'enhance\')">강화</button><button type="button" class="btn" onclick="go(\'match\')">'+(simState?'경기 돌아가기':'경기 시작')+'</button>');
+}
 function nav(){let items=[['start','구단 선택'],['dashboard','대시보드'],['squad','선수단 · 육성'],['tactics','전술 설정'],['match','경기 센터'],['league','리그 순위'],['market','이적시장']];document.getElementById('nav').innerHTML=items.map(([id,label])=>'<button class="nav '+(page===id?'active':'')+'" onclick="go(\''+id+'\')">'+label+'</button>').join('')}
 function go(p){if(manager===null&&p!=='start'&&p!=='league')return;if(p!=='match')clearPitchNotices116();page=p;render()}
 function chooseLeague(li){selectedLeague=li;render()}
@@ -903,14 +909,17 @@ function updatePrimaryNavP10(host,groups,active,markup){
 }
 function nav(){
  const host=document.getElementById('nav');let sub=document.getElementById('primary-subnav');if(!sub){sub=document.createElement('div');sub.id='primary-subnav';host.insertAdjacentElement('afterend',sub)}
+ const v2=window.ElevosNavigationD01?.enabled()===true;const groups=v2?window.ElevosNavigationD01.groups:NAV_GROUPS;
+ document.body.classList.toggle('elevos-d01',v2&&manager!==null);
+ if(v2)renderD01Utilities(host,manager!==null);
  if(manager===null){replaceStaticMarkupQ07(host,'');host.hidden=true;replaceStaticMarkupQ07(sub,'');sub._navKeyP19=null;sub.hidden=true;return}host.hidden=false;
- const active=Math.max(0,NAV_GROUPS.findIndex(g=>g[1].some(x=>x[0]===page)||g[0]==='경기 센터'&&['leagueCup','worldCup','europaPro','worldLegend','oneChamp','derbyShield','nationsLegend','legendarySilver','legendaryGold'].includes(page)));
- updatePrimaryNavP10(host,NAV_GROUPS,active,()=>NAV_GROUPS.map(([label,entries],i)=>'<button aria-current="'+(i===active?'page':'false')+'" class="nav '+(i===active?'active':'')+'" onclick="go(\''+entries[0][0]+'\')">'+label+'</button>').join(''));
+ const active=v2?window.ElevosNavigationD01.owner(page):Math.max(0,NAV_GROUPS.findIndex(g=>g[1].some(x=>x[0]===page)||g[0]==='경기 센터'&&['leagueCup','worldCup','europaPro','worldLegend','oneChamp','derbyShield','nationsLegend','legendarySilver','legendaryGold'].includes(page)));
+ updatePrimaryNavP10(host,groups,active,()=>groups.map(([label,entries],i)=>'<button aria-current="'+(i===active?'page':'false')+'" class="nav '+(i===active?'active':'')+'" onclick="go(\''+entries[0][0]+'\')">'+label+'</button>').join(''));
  sub.hidden=false;
- const subKeyP19=JSON.stringify([active,page,coachPacks.length,coachCards.length]);if(sub._navKeyP19===subKeyP19&&sub.hasChildNodes())return;const entries=NAV_GROUPS[active][1],hallColors={hallRed:'#ed8397',hallLegend:'#c5a1ec',hallMoment:'#83d7b6',hallBallon:'#e7c67b',hallPioneers:'#d3cbb9',hallLN:'#C3A574'},hallNames={hallRed:'RED ELITE',hallLegend:'LEGEND ELITE',hallMoment:'ONE MOMENT',hallBallon:'BALLON D’OR',hallPioneers:'PIONEERS',hallLN:'LOST NATIONS'};
+ const subKeyP19=JSON.stringify([v2,active,page,coachPacks.length,coachCards.length]);if(sub._navKeyP19===subKeyP19&&sub.hasChildNodes())return;const entries=active<0?[]:groups[active][1],hallColors={hallRed:'#ed8397',hallLegend:'#c5a1ec',hallMoment:'#83d7b6',hallBallon:'#e7c67b',hallPioneers:'#d3cbb9',hallLN:'#C3A574'},hallNames={hallRed:'RED ELITE',hallLegend:'LEGEND ELITE',hallMoment:'ONE MOMENT',hallBallon:'BALLON D’OR',hallPioneers:'PIONEERS',hallLN:'LOST NATIONS'};
  const button=([id,label])=>{const hall=!!hallColors[id],count=id==='packs'?coachPacks.length:id==='cards'?coachCards.length:null;return '<button type="button" aria-current="'+(page===id?'page':'false')+'" class="subnav-tile-v31 '+(page===id?'on ':'')+(hall?'hall-tab-v31 ':'')+(id==='difficulty'?'league-difficulty-nav-v3':'')+'" '+(hall?'style="--sub-accent:'+hallColors[id]+'" title="'+txt(label)+'"':'')+' onclick="go(\''+id+'\')">'+(hall?'<span class="subnav-medal-v31" aria-hidden="true">'+(id==='hallLN'?lnEmblem173():seasonRankEmblem(({hallRed:110,hallLegend:120,hallMoment:125,hallBallon:130,hallPioneers:123})[id]))+'</span>':'')+'<span class="subnav-label-v31">'+txt(hall?hallNames[id]:label)+'</span>'+(count!==null?'<b class="subnav-count-v31">'+count.toLocaleString('ko-KR')+'</b>':'')+'</button>'};
- sub.classList.toggle('subnav-cards-v31',active===3);sub._navKeyP19=subKeyP19;
- replaceStaticMarkupQ07(sub,active===3?'<div class="subnav-group-v31">'+entries.filter(e=>!hallColors[e[0]]).map(button).join('')+'</div><div class="subnav-group-v31 subnav-halls-v31" role="group" aria-label="명예의 전당"><span class="subnav-group-title-v31">HALL OF FAME</span>'+entries.filter(e=>hallColors[e[0]]).map(button).join('')+'</div>': '<div class="subnav-group-v31">'+entries.map(button).join('')+'</div>');
+ sub.classList.toggle('subnav-cards-v31',active===(v2?5:3));sub._navKeyP19=subKeyP19;
+ replaceStaticMarkupQ07(sub,active===(v2?5:3)?'<div class="subnav-group-v31">'+entries.filter(e=>!hallColors[e[0]]).map(button).join('')+'</div><div class="subnav-group-v31 subnav-halls-v31" role="group" aria-label="명예의 전당"><span class="subnav-group-title-v31">HALL OF FAME</span>'+entries.filter(e=>hallColors[e[0]]).map(button).join('')+'</div>': '<div class="subnav-group-v31">'+entries.map(button).join('')+'</div>');
 
 }
 function pioneersHallCard(r,i,owned,interactive=true){return '<'+(interactive?'button':'article')+' class="hall-player season-hall-card57 pioneers-hall-card'+(owned?' archive-owned60':'')+'" '+(interactive?'type="button" onclick="pioneersStory('+i+')"':'')+'><div class="hall-player-top"><b>'+r.ovr+'</b><span>'+r.pos+'</span></div><div class="season-portrait57">'+pioneersPortrait(i,120)+pioneersEmblem()+'</div><strong>'+txt(displayLanguage==='en'?r.en:r.name)+'</strong><small>'+txt(r.nation)+' · '+r.year+'년 · '+r.age+'세</small><div class="ballon-award59">◆ '+r.year+' PIONEER ◆</div><div class="ballon-epithet59">'+txt(r.title)+'<p class="pnr-card-copy">'+txt(r.story)+'</p><div class="pnr-card-traits">'+r.traits.map(t=>'<span>'+txt(t)+'</span>').join('')+'</div></div><div class="hall-player-foot"><span>THE PIONEERS</span><span>'+(owned?'보유':'미보유')+'</span></div></'+(interactive?'button':'article')+'>'}
