@@ -503,9 +503,9 @@ function practiceResult(context,match,session){
  }
  if(counts.some((n,i)=>n!==match.score[i]))throw Error('스코어와 득점 기록이 일치하지 않습니다.');
  const own=context.teams.findIndex(t=>t.id===context.manager),diff=match.score[own]-match.score[1-own];
- return Object.freeze({practice:true,manager:context.manager,season:context.season,round:context.round,competition:context.competition,teams:Object.freeze(context.teams.map(t=>t.name)),score:Object.freeze(match.score.slice()),events:Object.freeze(events),outcome:diff>0?'승리':diff<0?'패배':'무승부',careerApplied:false});
+ return Object.freeze({practice:true,manager:context.manager,season:context.season,round:context.round,competition:context.competition,teams:Object.freeze(context.teams.map(t=>t.name)),score:Object.freeze(match.score.slice()),events:Object.freeze(events),substitutions:Object.freeze((match.substitutions||[]).map(e=>Object.freeze({...e}))),outcome:diff>0?'승리':diff<0?'패배':'무승부',careerApplied:false});
 }
-function renderPracticeResult(stage,result){
+function renderPracticeResult(stage,result,onSettlement){
  const panel=document.createElement('section');panel.className='d0810-result';
  const add=(tag,text,parent=panel)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el};
  add('h2','FULL TIME · '+result.outcome);
@@ -514,7 +514,12 @@ function renderPracticeResult(stage,result){
  const list=add('div','');list.className='d0810-events';
  if(!result.events.length)add('p','득점 없음',list);
  for(const e of result.events)add('p',Math.floor(e.second/60)+"′ · "+result.teams[e.team]+' · '+e.name+(e.ownGoal?' (자책골)':''),list);
- add('p','연습 경기 결과입니다. 리그 승점, 경험치, 게임머니 및 보상은 지급되지 않습니다.');
+ if(typeof onSettlement==='function'){
+  add('p','정식 경기 결과를 확정하면 기존 리그·컵 정산 방식이 적용됩니다.');
+  const confirm=add('button','경기 결과 확정');confirm.type='button';
+  const notice=add('p','');let submitted=false;
+  confirm.onclick=()=>{if(submitted)return;submitted=true;confirm.disabled=true;try{onSettlement(result);notice.textContent='경기 결과 처리 요청 완료. 구단 화면에서 확인하세요.'}catch(e){notice.textContent=String(e?.message||e)+' · 중복 방지를 위해 재확정하지 않습니다.'}};
+ }else add('p','연습 경기 결과입니다. 리그 승점, 경험치, 게임머니 및 보상은 지급되지 않습니다.');
  stage.replaceChildren(panel);
 }
 /* D09-08: match HUD and lightweight tactical radar. */
@@ -530,7 +535,7 @@ function hudSnapshot(match,pawns,ball,selected,charge=0){
  return {time:String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),half:match.half===1?'전반':'후반',score:match.score.join(' : '),reds:[0,1].map(i=>pawns.filter(p=>p.teamIndex===i&&p.sentOff).length),name:selected?.name||'—',meta:selected?selected.position+' · OVR '+selected.ovr:'',fitness:Math.round(Math.max(0,Math.min(100,selected?.fitness||0))),power:Math.round(Math.max(0,Math.min(100,charge))),possession:owner?owner.own?'우리 팀 공격':'상대 팀 공격':'볼 경합',message:match.message||''};
 }
 let active=null;
-function open(context){
+function open(context,options={}){
  if(active)return false;
  const session=root.ElevosDirectD07.createSession(context),pawns=createPlayers(context);
  let selected=pawns.find(p=>p.own&&p.position==='ST')||pawns.find(p=>p.own&&p.position!=='GK')||pawns.find(p=>p.own);if(selected)selected.selected=true;
@@ -600,10 +605,10 @@ function open(context){
   if(now-lastRadar>=66){lastRadar=now;const radarCtx=radar.getContext('2d');if(radarCtx)drawRadar(radarCtx,pawns,ball,radar.width,radar.height);}
   followCamera(view,ball,frame,tracking);
   const ctx=canvas.getContext('2d');if(ctx)draw(ctx,canvas.width,canvas.height,view.zoom,pawns,ball,view,clock);
-  if(match.phase!=='finished')raf=root.requestAnimationFrame(tick);else{try{renderPracticeResult(stage,practiceResult(context,match,session));exit.textContent='경기 준비로 돌아가기';toggle.disabled=true;manage.disabled=true;observer?.disconnect()}catch(e){banner.textContent='결과 검증 실패 · 연습 경기 기록 미반영';banner.hidden=false}}
+  if(match.phase!=='finished')raf=root.requestAnimationFrame(tick);else{try{renderPracticeResult(stage,practiceResult(context,match,session),options.onSettlement);exit.textContent='경기 준비로 돌아가기';toggle.disabled=true;manage.disabled=true;observer?.disconnect()}catch(e){banner.textContent='결과 검증 실패 · 연습 경기 기록 미반영';banner.hidden=false}}
  };
  const resize=()=>{if(closed||!canvas.isConnected)return;const rect=stage.getBoundingClientRect(),dpr=Math.min(2,root.devicePixelRatio||1);if(rect.width<1||rect.height<1)return;const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;const ctx=canvas.getContext('2d');if(ctx)draw(ctx,canvas.width,canvas.height,view.zoom,pawns,ball,view,clock)};
- const cleanup=()=>{if(closed)return;closed=true;observer?.disconnect();root.cancelAnimationFrame(raf);root.removeEventListener('resize',resize);root.removeEventListener('keydown',keydown,true);root.removeEventListener('keyup',keyup,true);root.removeEventListener('blur',clearKeys);document.removeEventListener('visibilitychange',clearKeys);keys.clear();chargeStart.clear();pitchCache.delete(canvas);session.cancel();dialog.remove();active=null};
+ const cleanup=()=>{if(closed)return;closed=true;observer?.disconnect();root.cancelAnimationFrame(raf);root.removeEventListener('resize',resize);root.removeEventListener('keydown',keydown,true);root.removeEventListener('keyup',keyup,true);root.removeEventListener('blur',clearKeys);document.removeEventListener('visibilitychange',clearKeys);keys.clear();chargeStart.clear();pitchCache.delete(canvas);session.cancel();dialog.remove();active=null;options.onClose?.()};
  const confirmExit=()=>match.phase==='finished'||root.confirm('연습 경기를 종료하시겠습니까? 진행 기록은 저장되지 않습니다.');exit.addEventListener('click',()=>{if(confirmExit())dialog.close()});dialog.addEventListener('cancel',e=>{if(!confirmExit())e.preventDefault()});dialog.addEventListener('close',cleanup);toggle.addEventListener('click',()=>{tracking=!tracking;toggle.textContent=tracking?'전체 경기장':'공 추적 카메라';toggle.setAttribute('aria-pressed',String(tracking))});
  document.body.append(dialog);try{dialog.showModal();active=dialog;if(typeof ResizeObserver==='function'){observer=new ResizeObserver(resize);observer.observe(stage)}root.addEventListener('resize',resize);root.addEventListener('keydown',keydown,true);root.addEventListener('keyup',keyup,true);root.addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',clearKeys);session.start();resize();updateScore();refreshHUD();raf=root.requestAnimationFrame(tick);return true}catch(e){cleanup();throw e}
 }
