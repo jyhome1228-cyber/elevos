@@ -18,11 +18,14 @@ function prepare(input){
  const teams=input.teams.map(t=>{
   if(!Number.isInteger(t.id)||clubs.has(t.id)||!Array.isArray(t.players)||t.players.length!==11)throw Error('Invalid team');
   clubs.add(t.id);
-  const players=t.players.map(p=>{
+  const readPlayer=p=>{
    if(!Number.isInteger(p.id)||ids.has(p.id)||!finite(p.ovr,0,300)||!finite(p.fitness,0,100)||!finite(p.x,0,100)||!finite(p.y,0,100))throw Error('Invalid player');
-   ids.add(p.id);return Object.freeze({id:p.id,name:String(p.name),position:String(p.position),ovr:p.ovr,fitness:p.fitness,x:p.x,y:p.y,number:p.number??null,enhancement:finite(p.enhancement,1,11)?p.enhancement:1,positionFit:finite(p.positionFit,0,1)?p.positionFit:1,effectiveStats:snapshotStats(p)});
-  });
-  return Object.freeze({id:t.id,name:String(t.name),formation:String(t.formation),tactics:normalizeTactics(t.tactics),players:Object.freeze(players)});
+   ids.add(p.id);return Object.freeze({id:p.id,name:String(p.name),position:String(p.position),ovr:p.ovr,fitness:p.fitness,x:p.x,y:p.y,number:p.number??null,enhancement:finite(p.enhancement,1,11)?p.enhancement:1,positionFit:finite(p.positionFit,0,1)?p.positionFit:1,effectiveStats:snapshotStats(p),fits:Object.freeze(Object.fromEntries(Object.entries(p.fits||{}).filter(([k,v])=>/^[A-Z]{1,4}$/.test(k)&&finite(v,0,1))))});
+  };
+  const players=t.players.map(readPlayer);
+  if(t.bench!=null&&(!Array.isArray(t.bench)||t.bench.length>8))throw Error('Invalid bench');
+  const bench=(t.bench||[]).map(readPlayer);
+  return Object.freeze({id:t.id,name:String(t.name),formation:String(t.formation),tactics:normalizeTactics(t.tactics),players:Object.freeze(players),bench:Object.freeze(bench)});
  });
  if(!clubs.has(input.manager))throw Error('Manager team missing');
  return Object.freeze({version:1,mode:'direct',practice:true,manager:input.manager,season:input.season,round:input.round,competition:String(input.competition),teams:Object.freeze(teams)});
