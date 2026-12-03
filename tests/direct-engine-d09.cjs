@@ -84,3 +84,26 @@ assert.equal(api.planAIAction(aiCarrier,[aiCarrier,aiRunner,marker]).kind,'shot'
 aiCarrier.side=1;aiCarrier.x=12;
 assert.equal(api.planAIAction(aiCarrier,[aiCarrier,aiRunner,marker]).kind,'shot');
 console.log('D09 tactical AI checks passed');
+
+const shot={x:20,y:32,vx:-30,vy:3,z:0,vz:0,kickKind:'shot'};
+const intercept=api.keeperIntercept(shot,0);
+assert.ok(intercept.time>20/30);
+assert.equal(intercept.y,34);
+assert.equal(api.keeperIntercept(shot,105),null);
+const weakKeeper={ovr:50,fitness:60};
+const strongKeeper={ovr:280,fitness:100};
+assert.ok(api.keeperSaveProfile(strongKeeper,30,1.5,0).chance>api.keeperSaveProfile(weakKeeper,30,1.5,0).chance);
+assert.ok(api.keeperSaveProfile(strongKeeper,30,1.5,0).reach>api.keeperSaveProfile(weakKeeper,30,1.5,0).reach);
+const keeper={id:901,teamId:0,teamIndex:0,side:0,position:'GK',x:3,y:34,facing:0,ovr:250,fitness:100};
+const saveBall={...api.createBall(null),x:4,y:34,vx:-30,ownerId:null,kickKind:'shot',lastTouchTeam:1};
+assert.ok(api.stepKeepers([keeper],saveBall,keeper,1/60,()=>0));
+assert.equal(saveBall.ownerId,keeper.id);
+assert.equal(saveBall.lastTouchTeam,0);
+keeper.saveCooldown=0;
+const rebound={...api.createBall(null),x:4,y:34,vx:-35,ownerId:null,kickKind:'shot',lastTouchTeam:1};
+let rolls=[0,.999];
+assert.ok(api.stepKeepers([keeper],rebound,keeper,1/60,()=>rolls.shift()??.999));
+assert.equal(rebound.ownerId,null);
+assert.ok(rebound.vx>0&&rebound.vz>0);
+assert.equal(rebound.lastTouchPlayer,keeper.id);
+console.log('D09 keeper prediction and save checks passed');
