@@ -207,3 +207,22 @@ body.elevos-d01 .d12-asset-links{display:grid;gap:5px}body.elevos-d01 .d12-asset
 body.elevos-d01 .d12-news>button{width:100%;margin-top:6px;min-height:34px}
 @media(max-width:1100px){body.elevos-d01 .d12-lobby{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}body.elevos-d01 .d12-lobby .d02-right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}body.elevos-d01 .d12-lobby .d12-news{grid-column:1/-1}}
 @media(max-width:680px){body.elevos-d01 .d12-lobby,body.elevos-d01 .d12-lobby .d02-right{grid-template-columns:minmax(0,1fr)}body.elevos-d01 .d12-lineup-grid{grid-template-columns:minmax(0,1fr) minmax(100px,.8fr)}}
+
+/* D12-05: explicit match mode selection */
+body.elevos-d01 .d12-mode-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px}
+body.elevos-d01 .d12-mode-header h3{font-size:15px;margin:0}
+body.elevos-d01 .d12-mode-header span{font-size:12px}
+body.elevos-d01 .d12-modes{gap:10px;margin:10px 0}
+body.elevos-d01 .d12-modes .d12-mode-card{display:grid;grid-template-rows:auto auto 1fr auto auto;gap:8px;padding:16px;border-radius:2px}
+body.elevos-d01 .d12-mode-label{font-size:11px;font-weight:650;letter-spacing:-.02em}
+body.elevos-d01 .d12-modes h3{font-size:18px!important}
+body.elevos-d01 .d12-mode-info{font-size:12px;padding:9px 0;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);line-height:1.5}
+body.elevos-d01 .d12-practice-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+body.elevos-d01 .d12-practice-row h3{font-size:14px;margin:0 0 5px}
+body.elevos-d01 .d12-practice-row p{font-size:12px;margin:0;line-height:1.5}
+body.elevos-d01 .d12-practice-row button{flex:none;min-height:36px}
+body.elevos-d01 .d12-mode-note{font-size:12px;line-height:1.6;padding:10px 0}
+body.elevos-d01 .d12-key-guide{display:flex;flex-wrap:wrap;gap:7px 14px;padding:9px 0;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);font-size:12px}
+body.elevos-d01 .d12-key-guide span{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+body.elevos-d01 .d12-key-guide kbd{font:600 11px Pretendard,Arial,sans-serif;border:1px solid color-mix(in srgb,currentColor 32%,transparent);padding:3px 5px;min-width:18px;text-align:center;border-radius:2px}
+@media(max-width:650px){body.elevos-d01 .d12-practice-row{align-items:stretch;flex-direction:column}body.elevos-d01 .d12-mode-header{flex-wrap:wrap}}
