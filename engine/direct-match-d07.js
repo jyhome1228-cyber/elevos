@@ -30,6 +30,28 @@ function prepare(input){
  if(!clubs.has(input.manager))throw Error('Manager team missing');
  return Object.freeze({version:1,mode:'direct',practice:true,manager:input.manager,season:input.season,round:input.round,competition:String(input.competition),teams:Object.freeze(teams)});
 }
+/* D10-05: validated result adapter. Caller owns persistence and fixture locking. */
+function settlementPayload(context,result,fixture){
+ if(!context||!result||result.careerApplied!==false||result.manager!==context.manager||result.season!==context.season||result.round!==context.round||result.competition!==context.competition)throw Error('Result context mismatch');
+ const pair=context.teams.map(t=>t.id);
+ if(!fixture||fixture.manager!==context.manager||fixture.season!==context.season||fixture.round!==context.round||fixture.competition!==context.competition||!Array.isArray(fixture.pair)||fixture.pair.length!==2||pair.some((id,i)=>id!==fixture.pair[i]))throw Error('Fixture changed');
+ if(!Array.isArray(result.score)||result.score.length!==2||!result.score.every(n=>Number.isSafeInteger(n)&&n>=0)||!Array.isArray(result.events))throw Error('Invalid result');
+ const counts=[0,0],events=[];let prev=0;
+ for(const e of result.events){
+  if(![0,1].includes(e.team)||!Number.isInteger(e.second)||e.second<prev||e.second>5400)throw Error('Invalid goal');
+  prev=e.second;counts[e.team]++;
+  const t=context.teams[e.ownGoal?1-e.team:e.team];
+  if(![...t.players,...t.bench].some(p=>p.id===e.playerId))throw Error('Unknown scorer');
+  events.push({type:'goal',team:pair[e.team],minute:Math.floor(e.second/60),playerId:e.ownGoal?null:e.playerId,ownGoal:!!e.ownGoal,ownGoalPlayerId:e.ownGoal?e.playerId:null,assistId:null});
+ }
+ if(counts.some((n,i)=>n!==result.score[i]))throw Error('Score mismatch');
+ const own=context.teams.find(t=>t.id===context.manager),participants=new Set(own.players.map(p=>p.id)),active=new Set(participants),used=new Set(participants),substitutions=[];
+ for(const e of result.substitutions||[]){
+  if(substitutions.length>=5||!active.has(e.out)||used.has(e.in)||!own.bench.some(p=>p.id===e.in)||!Number.isInteger(e.second)||e.second<0||e.second>5400)throw Error('Invalid substitution');
+  active.delete(e.out);active.add(e.in);used.add(e.in);participants.add(e.in);substitutions.push({out:e.out,in:e.in,minute:Math.floor(e.second/60)});
+ }
+ return {competition:context.competition,cupStageV7:fixture.stage,cupAttemptV12:fixture.attempt||1,pair,homeGoals:counts[0],awayGoals:counts[1],events,participants:[...participants],substitutions,instruction:own.tactics.mentality,shootout:null};
+}
 function createSession(context){if(!context||context.practice!==true||context.mode!=='direct')throw Error('Practice context required');let state='ready';return Object.freeze({context,get state(){return state},start(){if(state!=='ready')return false;state='running';return true},cancel(){if(state==='finished'||state==='cancelled')return false;state='cancelled';return true},finish(){if(state!=='running')return false;state='finished';return true}})}
-root.ElevosDirectD07=Object.freeze({prepare,normalizeTactics,createSession,careerWrites:false});
+root.ElevosDirectD07=Object.freeze({prepare,normalizeTactics,settlementPayload,createSession,careerWrites:false});
 })(globalThis);
