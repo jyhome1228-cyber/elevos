@@ -1,0 +1,25 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({headless:true});try{
+ const page=await browser.newPage({viewport:{width:1440,height:900}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:4173/previews/direct-play-test.html');
+ await page.locator('#difficulty').selectOption('4');await page.locator('#start').click();
+ const dialog=page.locator('dialog.d0801-preview');await dialog.waitFor({state:'visible'});
+ await page.waitForTimeout(1100);
+ assert.equal(await page.evaluate(()=>ElevosPitchD0801.isActive()),true);
+ assert.ok((await dialog.locator('.d09-time').first().textContent()).includes('전반'));
+ await page.keyboard.down('ArrowRight');await page.waitForTimeout(400);await page.keyboard.up('ArrowRight');
+ await page.keyboard.press('KeyS');await page.waitForTimeout(250);
+ await dialog.getByRole('combobox',{name:'카메라 시점'}).selectOption('full');
+ await dialog.getByRole('button',{name:'전술 · 선수 교체'}).click();
+ await dialog.locator('.d10-management').waitFor({state:'visible'});
+ await dialog.getByRole('button',{name:'경기 재개'}).click();
+ await page.setViewportSize({width:900,height:650});await page.waitForTimeout(300);
+ assert.ok(await dialog.locator('.d0801-stage canvas').first().isVisible());
+ await page.screenshot({path:'direct-play-smoke.png'});
+ page.once('dialog',d=>d.accept());await dialog.getByRole('button',{name:'경기 준비로 돌아가기'}).click();
+ await dialog.waitFor({state:'detached'});
+ assert.equal(await page.evaluate(()=>ElevosPitchD0801.isActive()),false);
+ assert.deepEqual(errors,[]);console.log('Chromium direct-play smoke: start, movement, pass input, camera, tactics, resize, exit passed');
+ }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
