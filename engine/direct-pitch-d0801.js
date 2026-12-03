@@ -240,7 +240,7 @@ function stepBall(ball,pawns,dt,keys,live=false){
   if(!ball.touchCooldown&&ball.z<.6&&(!live||(ball.x>-BALL_RADIUS&&ball.x<W+BALL_RADIUS&&ball.y>-BALL_RADIUS&&ball.y<H+BALL_RADIUS))){
    let nearest=null,distance=Infinity;
    const sx=ball.x-oldX,sy=ball.y-oldY,len=sx*sx+sy*sy,speed=Math.hypot(ball.vx,ball.vy);
-   for(const p of pawns){const t=len?clamp(((p.x-oldX)*sx+(p.y-oldY)*sy)/len,0,1):0,d=Math.hypot(p.x-oldX-sx*t,p.y-oldY-sy*t);const receiving=p.id===ball.targetId,profile=actionProfile(p),limit=receiving?28+profile.control*14:ball.kickKind==='shot'?6+profile.tackle*6:12+profile.control*6+profile.tackle*6;if(d<distance&&d<1.35+profile.control*.55&&p.position!=='GK'&&speed<limit){nearest=p;distance=d}}
+   for(const p of pawns){const t=len?clamp(((p.x-oldX)*sx+(p.y-oldY)*sy)/len,0,1):0,d=Math.hypot(p.x-oldX-sx*t,p.y-oldY-sy*t);const receiving=p.id===ball.targetId,profile=actionProfile(p),limit=receiving?39+profile.control*12:ball.kickKind==='shot'?6+profile.tackle*6:12+profile.control*6+profile.tackle*6;if(d<distance&&d<(receiving?1.75:1.35)+profile.control*.55&&p.position!=='GK'&&speed<limit){nearest=p;distance=d}}
    if(nearest){if((ball.offsideIds||[]).includes(nearest.id)){ball.ruleEvent={kind:'offside',team:1-nearest.teamIndex,x:nearest.x,y:nearest.y};ball.offsideIds=[];return true}ball.offsideIds=[];ball.restartKind=null;ball.landingX=null;ball.landingY=null;if(ball.pendingPass&&ball.pendingPass.team===nearest.teamIndex&&ball.pendingPass.playerId!==nearest.id){recordAction(ball,'passComplete',{id:ball.pendingPass.playerId,teamIndex:nearest.teamIndex},{receiverId:nearest.id});ball.assistCandidate={...ball.pendingPass,receiverId:nearest.id}}else if(ball.pendingPass||ball.lastTouchTeam!==nearest.teamIndex)ball.assistCandidate=null;ball.pendingPass=null;ball.lastTouchTeam=nearest.teamIndex;ball.lastTouchPlayer=nearest.id;ball.ownerId=nearest.id;ball.vx=0;ball.vy=0;ball.z=0;ball.vz=0;ball.kickKind=null;ball.targetId=null}
   }
  }
@@ -272,26 +272,26 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
  if(kind==='shot'){tx=p.side===0?W+1:-1;ty=clamp(H/2+(shotOptions?clamp(shotOptions.aim,-1,1)*2.9:ay*(2.7+clamp(charge||0,0,1)*1.4)),0,H)}
  else{
   const passStyle=tacticalProfile(p).passing;
-  const candidates=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q.id!==p.id).map(q=>{const x=q.x-p.x,y=q.y-p.y,d=Math.hypot(x,y),align=(x*ax+y*ay)/Math.max(d,.1);return {q,d,align,score:align*3-Math.abs(d-(kind==='lob'?20+16*passStyle:kind==='through'?12+12*passStyle:6+8*passStyle))/25}}).filter(q=>q.align>0&&q.d>2&&q.d<65).sort((a,b)=>b.score-a.score);
+  const candidates=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q.id!==p.id).map(q=>{const x=q.x-p.x,y=q.y-p.y,d=Math.hypot(x,y),align=(x*ax+y*ay)/Math.max(d,.1);return {q,d,align,score:align*4.5-Math.abs(d-(kind==='lob'?20+16*passStyle:kind==='through'?12+12*passStyle:6+8*passStyle))/25}}).filter(q=>q.align>0&&q.d>2&&q.d<65).sort((a,b)=>b.score-a.score);
   target=(preferredTarget&&!preferredTarget.sentOff&&kind!=='shot'&&pawns.includes(preferredTarget)&&preferredTarget.teamId===p.teamId&&preferredTarget.id!==p.id?preferredTarget:null)||candidates[0]?.q||null;
-  if(target){const lead=Math.min(.65,Math.hypot(target.x-p.x,target.y-p.y)/35);tx=target.x+(target.motionX||0)*lead;ty=target.y+(target.motionY||0)*lead;if(kind==='through'){tx+=(p.side===0?1:-1)*5}}
+  if(target){const lead=Math.min(.45,Math.hypot(target.x-p.x,target.y-p.y)/45);tx=target.x+(target.motionX||0)*lead;ty=target.y+(target.motionY||0)*lead;if(kind==='through'){tx+=(p.side===0?1:-1)*5}}
  }
  // Preserve a deterministic legacy fallback for old snapshots without detailed stats.
  if(p.effectiveStats){
   const precision=kind==='shot'?profile.finish:kind==='pass'?profile.pass:profile.longPass;
-  const distance=Math.hypot(tx-p.x,ty-p.y),spread=(1-precision)*(kind==='shot'?1.5+distance*.055:.35+distance*.025);
+  const distance=Math.hypot(tx-p.x,ty-p.y),spread=(1-precision)*(kind==='shot'?1.5+distance*.055:.25+distance*.018);
   const angle=Math.atan2(ty-p.y,tx-p.x),error=(random()*2-1)*spread;
   ty+=Math.cos(angle)*error;if(kind!=='shot')tx-=Math.sin(angle)*error;
  }
  tx=kind==='shot'?tx:clamp(tx,.3,W-.3);ty=clamp(ty,.3,H-.3);
  const x=tx-ball.x,y=ty-ball.y,d=Math.hypot(x,y);if(d<.1)return false;
  const power=clamp(charge||0,0,1),flight=kind==='lob'?clamp(d/18,.8,2.2):0;
- const arrival=kind==='lob'?flight:clamp(d/(15+power*9),.30,2.0);
+ const arrival=kind==='lob'?flight:clamp(d/(21+power*11),.22,1.65);
  const friction=kind==='lob'?.22:.62;
- const speed=kind==='shot'?(24+power*18)*(p.effectiveStats?.shotPower!=null ? .78+.44*profile.shot : 1):Math.min(48,Math.max(7,d*friction/(1-Math.exp(-friction*arrival))));
+ const speed=kind==='shot'?(24+power*18)*(p.effectiveStats?.shotPower!=null ? .78+.44*profile.shot : 1):Math.min(48,Math.max(10,d*friction/(1-Math.exp(-friction*arrival))));
  triggerMotion(p,kind,Math.atan2(y,x));recordAction(ball,kind==='shot'?'shot':'pass',p);
  if(kind!=='shot'){ball.pendingPass={team:p.teamIndex,playerId:p.id};ball.assistCandidate=null}else ball.pendingPass=null;
- ball.offsideIds=ball.restartKind==='throw'||ball.restartKind==='corner'||ball.restartKind==='goalKick'?[]:offsideCandidates(p,pawns,ball);ball.restartKind=null;ball.lastTouchTeam=p.teamIndex;ball.lastTouchPlayer=p.id;ball.ownerId=null;ball.vx=x/d*speed;ball.vy=y/d*speed;ball.touchCooldown=.22;ball.kickKind=kind;ball.targetId=target?.id??null;ball.z=0;ball.vz=flight?9*flight:0;ball.landingX=flight?tx:null;ball.landingY=flight?ty:null;
+ ball.offsideIds=ball.restartKind==='throw'||ball.restartKind==='corner'||ball.restartKind==='goalKick'?[]:offsideCandidates(p,pawns,ball);ball.restartKind=null;ball.lastTouchTeam=p.teamIndex;ball.lastTouchPlayer=p.id;ball.ownerId=null;ball.vx=x/d*speed;ball.vy=y/d*speed;ball.touchCooldown=kind==='shot'?.22:.12;ball.kickKind=kind;ball.targetId=target?.id??null;ball.z=0;ball.vz=flight?9*flight:0;ball.landingX=target||flight?tx:null;ball.landingY=target||flight?ty:null;
  return true;
 }
 /* D08-06: control selection is independent of career roster and ball ownership. */
@@ -299,7 +299,7 @@ function chooseControl(pawns,ball,current,manual=false,assist=false){
  const own=pawns.filter(p=>p.own&&!p.sentOff);
  const owner=own.find(p=>p.id===ball.ownerId);
  if(owner)return owner;
- if(!manual){if(assist&&ball.ownerId==null&&ball.pendingPass&&own.some(p=>p.id===ball.pendingPass.playerId)){const target=own.find(p=>p.id===ball.targetId&&p.position!=='GK');if(target)return target}return own.includes(current)?current:own.find(p=>p.position!=='GK')||own[0]||null;}
+ if(!manual){if(assist&&ball.ownerId==null&&ball.pendingPass&&own.some(p=>p.id===ball.pendingPass.playerId)){const target=own.find(p=>p.id===ball.targetId&&p.position!=='GK');if(target)return target}if(assist&&ball.ownerId==null&&!ball.targetId&&!own.includes(current)){return own.filter(p=>p.position!=='GK').sort((a,b)=>Math.hypot(a.x-ball.x,a.y-ball.y)-Math.hypot(b.x-ball.x,b.y-ball.y)||a.id-b.id)[0]||own[0]||null}return own.includes(current)?current:own.find(p=>p.position!=='GK')||own[0]||null;}
  const targetX=ball.landingX??ball.x+(ball.vx||0)*.18,targetY=ball.landingY??ball.y+(ball.vy||0)*.18;
  const ranked=own.slice().sort((a,b)=>Math.hypot(a.x-targetX,a.y-targetY)-Math.hypot(b.x-targetX,b.y-targetY)||a.id-b.id);
  return ranked.find(p=>p!==current&&p.position!=='GK')||ranked.find(p=>p!==current)||current;
@@ -716,7 +716,7 @@ function open(context,options={}){
  const refreshHUD=(power=0)=>{const v=hudSnapshot(match,pawns,ball,selected,power);setText(playerNumber,String(selected?.number??'–'));setText(playerName,v.name);setText(playerMeta,v.meta);setText(possession,v.possession);setText(stamina.value,v.fitness+'%');setText(powerMeter.value,v.power+'%');stamina.bar.dataset.low=String(v.fitness<25);powerMeter.bar.dataset.high=String(v.power>90);if(stamina.bar.value!==v.fitness)stamina.bar.value=v.fitness;if(powerMeter.bar.value!==v.power)powerMeter.bar.value=v.power};
  const selectPlayer=p=>{if(!p||!p.own||p.sentOff||p===selected)return false;if(selected){selected.selected=false;selected.moving=false}selected=p;p.selected=true;chargeStart.clear();tackleRequested=false;refreshHUD();return true};
  const keydown=e=>{audio?.start();if(managementOpen)return;if(!controls.has(e.code)||e.ctrlKey||e.metaKey||e.altKey||e.target?.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||''))return;e.preventDefault();if(introRemaining>0||match.phase!=='play')return;if(!e.repeat&&e.code==='KeyS'&&ball.ownerId!==selected?.id){selectPlayer(chooseControl(pawns,ball,selected,true));keys.add(e.code);return}if(!e.repeat&&e.code==='KeyD'&&ball.ownerId!==selected?.id){tackleRequested=true;return}if(kickKeys[e.code]&&!e.repeat&&ball.ownerId===selected?.id&&!chargeStart.size)chargeStart.set(e.code,performance.now());keys.add(e.code)};
- const keyup=e=>{if(managementOpen||e.target?.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'')){keys.delete(e.code);chargeStart.delete(e.code);return}if(controls.has(e.code)){e.preventDefault();if(match.phase==='play'&&chargeStart.has(e.code)){const power=Math.min(1,(performance.now()-chargeStart.get(e.code))/550);chargeStart.delete(e.code);kickBall(ball,selected,pawns.filter(p=>!p.sentOff),kickKeys[e.code],power,keys)}keys.delete(e.code)}};
+ const keyup=e=>{if(managementOpen||e.target?.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'')){keys.delete(e.code);chargeStart.delete(e.code);return}if(controls.has(e.code)){e.preventDefault();if(match.phase==='play'&&chargeStart.has(e.code)){const power=Math.min(1,(performance.now()-chargeStart.get(e.code))/550);chargeStart.delete(e.code);if(kickBall(ball,selected,pawns.filter(p=>!p.sentOff),kickKeys[e.code],power,keys))selectPlayer(chooseControl(pawns,ball,selected,false,true))}keys.delete(e.code)}};
  const clearKeys=()=>{audio?.refresh();tackleRequested=false;keys.clear();chargeStart.clear();last=0;accumulator=0};
  const stopReplay=()=>{if(!replay)return;replay=null;replayBuffer.length=0;replaySampleAt=-Infinity;replaySkip.hidden=true;manage.disabled=false;toggle.disabled=false;clearKeys()};replaySkip.onclick=stopReplay;
  let shownPiece=null,manualKeeper=null;
