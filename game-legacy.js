@@ -806,7 +806,7 @@ function playRound(){
  }
  const incomeV20=matchIncomeV20('league',isWin?'승리':isDraw?'무승부':'패배',ownScore.home,ownScore.away,ownScore.homeGoals,ownScore.awayGoals,simFinalOverride?.events||[],difficultyReward(),priorMatchWinsV20(),teamPower(ownScore.home===manager?ownScore.away:ownScore.home)>=teamPower(manager)+5),money=incomeV20.total,pts=isWin?3:isDraw?1:0;
  walletGBP+=money;
- lastMatch={club:manager,season:y,round:week,difficulty:leagueDifficulty,home:ownScore.home,away:ownScore.away,homeGoals:ownScore.homeGoals,awayGoals:ownScore.awayGoals,formation,lineup:lineupOut,money,incomeV20,totalXP,outcome:isWin?'승리':isDraw?'무승부':'패배',leaguePts:pts,events:simFinalOverride?.events||[],substitutions:simFinalOverride?.substitutions||[],instruction:simFinalOverride?.instruction||tactic};
+ lastMatch={club:manager,season:y,round:week,mode:simFinalOverride?.mode||'automatic',difficulty:leagueDifficulty,home:ownScore.home,away:ownScore.away,homeGoals:ownScore.homeGoals,awayGoals:ownScore.awayGoals,formation,lineup:lineupOut,money,incomeV20,totalXP,outcome:isWin?'승리':isDraw?'무승부':'패배',leaguePts:pts,events:simFinalOverride?.events||[],substitutions:simFinalOverride?.substitutions||[],instruction:simFinalOverride?.instruction||tactic};
  creditCoachMatch(lastMatch);missionMatch(lastMatch);archiveCalendarMatch(lastMatch);clubAfterMatch(lastMatch);marketAfterMatch(lastMatch);
  recoverFitnessAfterMatch([...starterSet]);
  advanceInjuryRecovery(round);
@@ -3901,6 +3901,8 @@ function moveMatchObjects(homeAttack,type){
 function playerFitness(p){return Math.max(0,Math.min(100,Number.isFinite(p.fitness)?p.fitness:100))}
 function playerFitnessFactor(p){return (.70+.30*playerFitness(p)/100)*(1+(p.club===manager?condition40(p)[1]:0))}
 function recoverFitnessAfterMatch(starterIds){
+ const direct=simFinalOverride?.mode==='direct'?simFinalOverride.directFitness:null;
+ if(direct)for(const p of myPlayers())if(Object.prototype.hasOwnProperty.call(direct,p.id))p.fitness=Math.min(playerFitness(p),direct[p.id]);
  const used=new Set(starterIds||[]);
  for(const p of myPlayers()){
   const endurance=detailed(p).stamina;
@@ -4476,7 +4478,7 @@ function playCupMatch(){
  const lineupOut=[];let totalXP=0;
  for(const p of myPlayers()){const used=ids.has(p.id),xp=matchGrowthXPM60(used,key);p.xp+=xp;if(used){totalXP+=xp;lineupOut.push({id:p.id,rating:matchPerformanceRating(p,r.events||[],won?'승리':'패배'),xp})}while(p.xp>=playerLevelXpNeedP21()&&p.level<200){p.xp-=playerLevelXpNeedP21();levelGrowthM33(p)}if(p.level>=200){hiddenXpM34(p);p.xp=0}}
  const championBonus=c.champion===manager?(CUP_RULES[key].prize||1000):0,incomeV20=matchIncomeV20(key,won?'승리':'패배',r.pair[0],r.pair[1],r.homeGoals,r.awayGoals,r.events||[],1,priorMatchWinsV20(),(challengeRuleV1(key)?cupAIPowerV8(key,r.pair.find(x=>x!==manager),playedStage):teamPower(r.pair.find(x=>x!==manager)))>=effectiveLineupPower(manager)+5),baseMoney=incomeV20.total,exitBonus=!won?cupExitPrize(CUP_RULES[key].stages[playedStage]):0,money=baseMoney+(challengeRuleV1(key)?0:championBonus)+exitBonus;walletGBP+=money;
- lastMatch={club:manager,season,round,competition:key,cupAttemptV12:c.attemptV12||1,stage:playedStage,stageLabel:CUP_RULES[key].stages[playedStage],championBonus,baseMoney,exitBonus,cupEliminated:!won,penaltyShootout:shootout,shootout:r.shootout||null,home:r.pair[0],away:r.pair[1],homeGoals:r.homeGoals,awayGoals:r.awayGoals,formation,lineup:lineupOut,money,incomeV20,totalXP,outcome:won?'승리':'패배',leaguePts:0,events:r.events||[],substitutions:r.substitutions||[],instruction:r.instruction||tactic};
+ lastMatch={club:manager,season,round,mode:r.mode||'automatic',competition:key,cupAttemptV12:c.attemptV12||1,stage:playedStage,stageLabel:CUP_RULES[key].stages[playedStage],championBonus,baseMoney,exitBonus,cupEliminated:!won,penaltyShootout:shootout,shootout:r.shootout||null,home:r.pair[0],away:r.pair[1],homeGoals:r.homeGoals,awayGoals:r.awayGoals,formation,lineup:lineupOut,money,incomeV20,totalXP,outcome:won?'승리':'패배',leaguePts:0,events:r.events||[],substitutions:r.substitutions||[],instruction:r.instruction||tactic};
  grantCupAdvanceV22(key,c,lastMatch);if(championBonus&&challengeRuleV1(key))grantChallengePrizeV1(key,c,lastMatch);if(!won&&challengeRuleV1(key))finishChallengeAIV8(key);
  creditCoachMatch(lastMatch);missionMatch(lastMatch);archiveCalendarMatch(lastMatch);clubAfterMatch(lastMatch);marketAfterMatch(lastMatch);
  recoverFitnessAfterMatch([...ids]);advanceInjuryRecovery(round);fixInjuredLineup();
