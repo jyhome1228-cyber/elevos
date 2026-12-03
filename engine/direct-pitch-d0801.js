@@ -53,7 +53,7 @@ function draw(ctx,width,height,zoom,pawns=[],ball=null,focus=null,clock=0){
 function createPlayers(context){
  return context.teams.flatMap((team,side)=>team.players.map(p=>{
   const depth=4+(100-p.y)/100*(W/2-8),width=4+p.x/100*(H-8);
-  return {id:p.id,teamId:team.id,teamIndex:side,side,own:team.id===context.manager,name:p.name,number:p.number,position:p.position,ovr:p.ovr,fitness:p.fitness,enhancement:p.enhancement,positionFit:p.positionFit,effectiveStats:p.effectiveStats,x:side===0?depth:W-depth,y:side===0?width:H-width,baseX:side===0?depth:W-depth,baseY:side===0?width:H-width,facing:side===0?0:Math.PI};
+  return {id:p.id,teamId:team.id,teamIndex:side,side,own:team.id===context.manager,name:p.name,number:p.number,position:p.position,ovr:p.ovr,fitness:p.fitness,enhancement:p.enhancement,positionFit:p.positionFit,effectiveStats:p.effectiveStats,tactics:team.tactics,x:side===0?depth:W-depth,y:side===0?width:H-width,baseX:side===0?depth:W-depth,baseY:side===0?width:H-width,facing:side===0?0:Math.PI};
  }));
 }
 function drawPlayers(ctx,pawns,clock=0){
@@ -170,7 +170,8 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
  const profile=actionProfile(p);let tx=p.x+ax*24,ty=p.y+ay*24,target=null;
  if(kind==='shot'){tx=p.side===0?W+1:-1;ty=clamp(H/2+ay*(2.7+clamp(charge||0,0,1)*1.4),0,H)}
  else{
-  const candidates=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q.id!==p.id).map(q=>{const x=q.x-p.x,y=q.y-p.y,d=Math.hypot(x,y),align=(x*ax+y*ay)/Math.max(d,.1);return {q,d,align,score:align*3-Math.abs(d-(kind==='lob'?28:kind==='through'?18:10))/25}}).filter(q=>q.align>0&&q.d>2&&q.d<65).sort((a,b)=>b.score-a.score);
+  const passStyle=tacticalProfile(p).passing;
+  const candidates=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q.id!==p.id).map(q=>{const x=q.x-p.x,y=q.y-p.y,d=Math.hypot(x,y),align=(x*ax+y*ay)/Math.max(d,.1);return {q,d,align,score:align*3-Math.abs(d-(kind==='lob'?20+16*passStyle:kind==='through'?12+12*passStyle:6+8*passStyle))/25}}).filter(q=>q.align>0&&q.d>2&&q.d<65).sort((a,b)=>b.score-a.score);
   target=(preferredTarget&&!preferredTarget.sentOff&&kind!=='shot'&&pawns.includes(preferredTarget)&&preferredTarget.teamId===p.teamId&&preferredTarget.id!==p.id?preferredTarget:null)||candidates[0]?.q||null;
   if(target){const lead=Math.min(.65,Math.hypot(target.x-p.x,target.y-p.y)/35);tx=target.x+(target.motionX||0)*lead;ty=target.y+(target.motionY||0)*lead;if(kind==='through'){tx+=(p.side===0?1:-1)*5}}
  }
@@ -206,9 +207,21 @@ function tacticalRole(p){
  if(/^(ST|CF|LW|RW|LF|RF|FW|LS|RS)$/.test(pos))return 'attack';
  return 'midfield';
 }
+const DEFAULT_TACTICS=Object.freeze({mentality:'balanced',width:50,line:50,tempo:50,passing:50,pressure:50});
+function tacticalProfile(p){
+ const t=p?.tactics||DEFAULT_TACTICS,scale=k=>(Number.isFinite(t[k])?Math.max(0,Math.min(100,t[k])):50)/100;
+ return {mentality:t.mentality==='attack'?1:t.mentality==='defend'?-1:0,width:scale('width'),line:scale('line'),tempo:scale('tempo'),passing:scale('passing'),pressure:scale('pressure')};
+}
+function tacticalShape(p,ball,attack){
+ const t=tacticalProfile(p),dir=p.side===0?1:-1,role=tacticalRole(p);
+ const shift=Math.max(-19,Math.min(19,(ball.x-W/2)*.38));
+ const advance=(attack?(role==='attack'?9:role==='midfield'?5:1):-(role==='defense'?3:0));
+ const depth=(t.line-.5)*(role==='defense'?16:role==='midfield'?8:3)+t.mentality*(attack?5:3);
+ return {x:p.baseX+shift+dir*(advance+depth),y:H/2+(p.baseY-H/2)*(.75+t.width*.5)+Math.max(-8,Math.min(8,(ball.y-H/2)*(attack?.15:.24))),pressCount:t.pressure<.3?1:t.pressure>.7?3:2};
+}
 function planAIAction(owner,pawns){
  const dir=owner.side===0?1:-1,goalX=dir>0?W:0,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
- const opponents=pawns.filter(p=>p.teamIndex!==owner.teamIndex);
+ const tactics=tacticalProfile(owner),opponents=pawns.filter(p=>p.teamIndex!==owner.teamIndex);
  const nearest=point=>opponents.reduce((d,p)=>Math.min(d,dist(p,point)),40);
  const pressure=nearest(owner),goalDistance=Math.hypot(goalX-owner.x,H/2-owner.y);
  const laneClear=target=>{
@@ -221,7 +234,7 @@ function planAIAction(owner,pawns){
  };
  const candidates=pawns.filter(p=>p.teamIndex===owner.teamIndex&&p.id!==owner.id&&p.position!=='GK').map(p=>{
   const d=dist(owner,p),progress=(p.x-owner.x)*dir,space=nearest(p),lane=laneClear(p);
-  return {p,d,progress,space,lane,score:progress*.17+Math.min(space,10)*.55+Math.min(lane,6)*.65-Math.abs(d-16)*.13};
+  return {p,d,progress,space,lane,score:progress*(.10+.14*tactics.passing)+Math.min(space,10)*.55+Math.min(lane,6)*.65-Math.abs(d-(8+16*tactics.passing))*.13};
  }).filter(c=>c.d>=5&&c.d<=38&&c.lane>1.25&&c.space>1.8).sort((a,b)=>b.score-a.score||a.p.id-b.p.id);
  const best=candidates[0],shotLane=laneClear({x:goalX,y:H/2});
  if(goalDistance<22&&Math.abs(owner.y-H/2)<17&&shotLane>1.4)return {kind:'shot',target:null};
@@ -233,15 +246,14 @@ function stepTeams(pawns,ball,selected,dt,clock){
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
  const owner=pawns.find(p=>p.id===ball.ownerId),target=pawns.find(p=>p.id===ball.targetId);
  const possession=owner?.teamIndex??target?.teamIndex;
- const pressed=[0,1].map(team=>pawns.filter(p=>p.teamIndex===team&&p.position!=='GK'&&p!==selected&&p!==target).sort((a,b)=>dist(a,ball)-dist(b,ball)||a.id-b.id).slice(0,2));
+ const pressed=[0,1].map(team=>pawns.filter(p=>p.teamIndex===team&&p.position!=='GK'&&p!==selected&&p!==target).sort((a,b)=>dist(a,ball)-dist(b,ball)||a.id-b.id).slice(0,tacticalShape(pawns.find(p=>p.teamIndex===team)||{side:team,baseX:W/2,baseY:H/2},ball,false).pressCount));
  let changed=false;
  for(const p of pawns){
   p.aiCooldown=Math.max(0,(p.aiCooldown||0)-dt);
   if(p===selected||p.position==='GK')continue;
   const dir=p.side===0?1:-1,attack=possession===p.teamIndex,role=tacticalRole(p),phase=(clock||0)*.65+p.id*.73;
-  const shift=clamp((ball.x-W/2)*.38,-19,19),wide=Math.abs(p.baseY-H/2)>15;
-  let tx=p.baseX+shift+(attack?dir*(role==='attack'?9:role==='midfield'?5:1):-dir*(role==='defense'?3:0));
-  let ty=p.baseY+clamp((ball.y-H/2)*(attack?.15:.24),-8,8);
+  const tactics=tacticalProfile(p),shape=tacticalShape(p,ball,attack),wide=Math.abs(p.baseY-H/2)>15;
+  let tx=shape.x,ty=shape.y;
   tx+=Math.sin(phase)*1.1;ty+=Math.cos(phase*.8)*1.4;
   if(owner===p){
    const ahead=pawns.filter(q=>q.teamIndex!==p.teamIndex&&(q.x-p.x)*dir>0&&Math.abs(q.y-p.y)<6&&dist(p,q)<10).sort((a,b)=>dist(p,a)-dist(p,b))[0];
@@ -253,7 +265,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
    else{tx=ball.x-dir*7;ty=ball.y+(p.baseY<H/2?-6:6)}
   }else if(attack&&role!=='defense'){
    tx+=dir*(role==='attack'?4:2);
-   if(wide)ty=p.baseY+(p.baseY<H/2?-2:2);
+   if(wide)ty=H/2+(p.baseY-H/2)*(.75+tactics.width*.5)+(p.baseY<H/2?-2:2);
   }else if(!attack&&role==='defense'){
    tx=dir>0?Math.min(tx,ball.x-5):Math.max(tx,ball.x+5);
   }
@@ -262,8 +274,9 @@ function stepTeams(pawns,ball,selected,dt,clock){
   if(d>.15){vx/=d;vy/=d}else{vx=0;vy=0}
   for(const q of pawns){if(q===p)continue;const dx=p.x-q.x,dy=p.y-q.y,len=Math.hypot(dx,dy);if(len>.001&&len<2.8){const repel=(2.8-len)/2.8*1.5;vx+=dx/len*repel;vy+=dy/len*repel}}
   const norm=Math.max(1,Math.hypot(vx,vy)),speed=(3+attributeSkill(p,['sprint','acceleration'])*3)*(.65+.35*clamp(p.fitness,0,100)/100);
-  const targetSpeed=Math.min(speed,Math.max(0,d*5));
-  if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,10))changed=true;
+  const pressing=!attack&&pressed[p.teamIndex].includes(p),intensity=attack?tactics.tempo:pressing?tactics.pressure:.5;
+  const targetSpeed=Math.min(speed*(.85+.3*intensity),Math.max(0,d*5));
+  if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,10)){changed=true;p.fitness=clamp(p.fitness-dt*(.035+.11*intensity)*(1.25-.5*attributeSkill(p,['stamina'])),0,100)}
  }
  if(owner&&!owner.own&&owner.position!=='GK'&&!owner.aiCooldown){
   const action=planAIAction(owner,pawns);
@@ -271,7 +284,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
    if(action.target)owner.facing=Math.atan2(action.target.y-owner.y,action.target.x-owner.x);
    else owner.facing=Math.atan2(H/2-owner.y,(owner.side===0?W:0)-owner.x);
    if(kickBall(ball,owner,pawns,action.kind,.65,new Set(),action.target))changed=true;
-   owner.aiCooldown=1.15;
+   owner.aiCooldown=1.5-.7*tacticalProfile(owner).tempo;
   }else owner.aiCooldown=.24;
  }
  return changed;
@@ -551,5 +564,5 @@ function open(context){
  const confirmExit=()=>match.phase==='finished'||root.confirm('연습 경기를 종료하시겠습니까? 진행 기록은 저장되지 않습니다.');exit.addEventListener('click',()=>{if(confirmExit())dialog.close()});dialog.addEventListener('cancel',e=>{if(!confirmExit())e.preventDefault()});dialog.addEventListener('close',cleanup);toggle.addEventListener('click',()=>{tracking=!tracking;toggle.textContent=tracking?'전체 경기장':'공 추적 카메라';toggle.setAttribute('aria-pressed',String(tracking))});
  document.body.append(dialog);try{dialog.showModal();active=dialog;if(typeof ResizeObserver==='function'){observer=new ResizeObserver(resize);observer.observe(stage)}root.addEventListener('resize',resize);root.addEventListener('keydown',keydown,true);root.addEventListener('keyup',keyup,true);root.addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',clearKeys);session.start();resize();updateScore();refreshHUD();raf=root.requestAnimationFrame(tick);return true}catch(e){cleanup();throw e}
 }
-root.ElevosPitchD0801=Object.freeze({open,camera,followCamera,draw,createPlayers,drawPlayers,steerPlayer,movePlayer,attributeSkill,actionProfile,createBall,stepBall,drawBall,kickBall,offsideCandidates,chooseControl,tacticalRole,planAIAction,stepTeams,resolveContacts,stepDefense,keeperIntercept,keeperSaveProfile,stepKeepers,createMatch,kickoff,boundaryEvent,advanceRules,matchClock,practiceResult,hudSnapshot,drawRadar});
+root.ElevosPitchD0801=Object.freeze({open,camera,followCamera,draw,createPlayers,drawPlayers,steerPlayer,movePlayer,attributeSkill,actionProfile,createBall,stepBall,drawBall,kickBall,offsideCandidates,chooseControl,tacticalRole,tacticalProfile,tacticalShape,planAIAction,stepTeams,resolveContacts,stepDefense,keeperIntercept,keeperSaveProfile,stepKeepers,createMatch,kickoff,boundaryEvent,advanceRules,matchClock,practiceResult,hudSnapshot,drawRadar});
 })(globalThis);
