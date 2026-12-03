@@ -252,3 +252,15 @@ assert.ok(actionPayloadD10.events.some(e=>e.type==='shot'));
 assert.equal(actionPayloadD10.events.find(e=>e.type==='goal').assistId,actionPawnsD10[2].id);
 assert.throws(()=>globalThis.ElevosDirectD07.settlementPayload(subContext,{...actionResultD10,actions:[{type:'shot',team:1,playerId:actionPawnsD10[1].id,second:0}]},fixtureD10));
 console.log('D10 match action and MVP summary checks passed');
+
+const difficultyLowD10=globalThis.ElevosDirectD07.difficultyProfile(1);
+const difficultyHighD10=globalThis.ElevosDirectD07.difficultyProfile(8);
+assert.ok(difficultyHighD10.decisionDelay<difficultyLowD10.decisionDelay);
+assert.ok(difficultyHighD10.pressRadius>difficultyLowD10.pressRadius);
+assert.ok(difficultyHighD10.pressCount>difficultyLowD10.pressCount);
+assert.equal(globalThis.ElevosDirectD07.difficultyProfile(99).level,8);
+const difficultyContextD10=globalThis.ElevosDirectD07.prepare({...subContext,difficulty:8});
+assert.equal(difficultyContextD10.difficulty,8);
+assert.throws(()=>globalThis.ElevosDirectD07.settlementPayload(difficultyContextD10,resultD10,{...fixtureD10,difficulty:1}));
+assert.equal(globalThis.ElevosDirectD07.settlementPayload(difficultyContextD10,resultD10,{...fixtureD10,difficulty:8}).difficulty,8);
+console.log('D10 difficulty snapshot and settlement checks passed');
