@@ -523,7 +523,7 @@ function buildPlayerSummary(context,match){
   return {id:p.id,name:p.name,position:p.position,goals,assists,shots,passes,completed,saves,tackles,yellow,red,rating};
  }).sort((a,b)=>b.rating-a.rating||b.goals-a.goals||b.assists-a.assists||a.id-b.id);
 }
-function renderPracticeResult(stage,result,onSettlement){
+function renderPracticeResult(stage,result,onSettlement,onState=()=>{}){
  const panel=document.createElement('section');panel.className='d0810-result';
  const add=(tag,text,parent=panel)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el};
  add('h2','FULL TIME · '+result.outcome);
@@ -544,7 +544,7 @@ function renderPracticeResult(stage,result,onSettlement){
   add('p','정식 경기 결과를 확정하면 기존 리그·컵 정산 방식이 적용됩니다.');
   const confirm=add('button','경기 결과 확정');confirm.type='button';
   const notice=add('p','');let submitted=false;
-  confirm.onclick=async()=>{if(submitted)return;submitted=true;confirm.disabled=true;notice.textContent='경기 결과와 저장 상태를 확인하고 있습니다.';try{await onSettlement(result);notice.textContent='기기 저장 확인 완료 · 클라우드 자동 저장 상태는 구단 화면에서 확인하세요.'}catch(e){notice.textContent=String(e?.message||e)+' · 중복 방지를 위해 재확정하지 않습니다.'}};
+  confirm.onclick=async()=>{if(submitted)return;submitted=true;confirm.disabled=true;onState('saving');notice.textContent='경기 결과와 저장 상태를 확인하고 있습니다.';try{await onSettlement(result);onState('saved');notice.textContent='기기 저장 확인 완료 · 클라우드 자동 저장 상태는 구단 화면에서 확인하세요.'}catch(e){onState('failed');notice.textContent=String(e?.message||e)+' · 중복 방지를 위해 재확정하지 않습니다.'}};
  }else add('p','연습 경기 결과입니다. 리그 승점, 경험치, 게임머니 및 보상은 지급되지 않습니다.');
  stage.replaceChildren(panel);
 }
@@ -561,11 +561,12 @@ function hudSnapshot(match,pawns,ball,selected,charge=0){
  return {time:String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),half:match.half===1?'전반':'후반',score:match.score.join(' : '),reds:[0,1].map(i=>pawns.filter(p=>p.teamIndex===i&&p.sentOff).length),name:selected?.name||'—',meta:selected?selected.position+' · OVR '+selected.ovr:'',fitness:Math.round(Math.max(0,Math.min(100,selected?.fitness||0))),power:Math.round(Math.max(0,Math.min(100,charge))),possession:owner?owner.own?'우리 팀 공격':'상대 팀 공격':'볼 경합',message:match.message||''};
 }
 let active=null;
+function isActive(){return active!==null}
 function open(context,options={}){
  if(active)return false;
  const session=root.ElevosDirectD07.createSession(context),pawns=createPlayers(context);
  let selected=pawns.find(p=>p.own&&p.position==='ST')||pawns.find(p=>p.own&&p.position!=='GK')||pawns.find(p=>p.own);if(selected)selected.selected=true;
- const ball=createBall(selected),match=createMatch();ball.recordAction=e=>{if(match.phase==='play'&&match.actions.length<10000)match.actions.push({...e,second:matchClock(match)})};const first=kickoff(pawns,ball,0);if(first?.own){if(selected)selected.selected=false;selected=first;selected.selected=true}
+ let settlementState='unconfirmed';const ball=createBall(selected),match=createMatch();ball.recordAction=e=>{if(match.phase==='play'&&match.actions.length<10000)match.actions.push({...e,second:matchClock(match)})};const first=kickoff(pawns,ball,0);if(first?.own){if(selected)selected.selected=false;selected=first;selected.selected=true}
  const dialog=document.createElement('dialog');dialog.className='d0801-preview';dialog.setAttribute('aria-label','직접 플레이 경기장 미리보기');
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
  const header=el('header','d09-match-header'),scoreboard=el('div','d09-scoreboard'),home=el('div','d09-team d09-home'),away=el('div','d09-team d09-away'),homeName=el('strong','',context.teams[0].name),awayName=el('strong','',context.teams[1].name),homeRed=el('span','d09-red'),awayRed=el('span','d09-red'),center=el('div','d09-score-center'),score=el('strong','d09-score','0 : 0'),time=el('span','d09-time');
@@ -631,12 +632,12 @@ function open(context,options={}){
   if(now-lastRadar>=66){lastRadar=now;const radarCtx=radar.getContext('2d');if(radarCtx)drawRadar(radarCtx,pawns,ball,radar.width,radar.height);}
   followCamera(view,ball,frame,tracking);
   const ctx=canvas.getContext('2d');if(ctx)draw(ctx,canvas.width,canvas.height,view.zoom,pawns,ball,view,clock);
-  if(match.phase!=='finished')raf=root.requestAnimationFrame(tick);else{try{renderPracticeResult(stage,practiceResult(context,match,session,pawns),options.onSettlement);exit.textContent='경기 준비로 돌아가기';toggle.disabled=true;manage.disabled=true;observer?.disconnect()}catch(e){banner.textContent='결과 검증 실패 · 연습 경기 기록 미반영';banner.hidden=false}}
+  if(match.phase!=='finished')raf=root.requestAnimationFrame(tick);else{try{renderPracticeResult(stage,practiceResult(context,match,session,pawns),options.onSettlement,state=>{settlementState=state;exit.disabled=state==='saving'});exit.textContent='경기 준비로 돌아가기';toggle.disabled=true;manage.disabled=true;observer?.disconnect()}catch(e){banner.textContent='결과 검증 실패 · 연습 경기 기록 미반영';banner.hidden=false}}
  };
  const resize=()=>{if(closed||!canvas.isConnected)return;const rect=stage.getBoundingClientRect(),dpr=Math.min(2,root.devicePixelRatio||1);if(rect.width<1||rect.height<1)return;const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;const ctx=canvas.getContext('2d');if(ctx)draw(ctx,canvas.width,canvas.height,view.zoom,pawns,ball,view,clock)};
  const cleanup=()=>{if(closed)return;closed=true;observer?.disconnect();root.cancelAnimationFrame(raf);root.removeEventListener('resize',resize);root.removeEventListener('keydown',keydown,true);root.removeEventListener('keyup',keyup,true);root.removeEventListener('blur',clearKeys);document.removeEventListener('visibilitychange',clearKeys);keys.clear();chargeStart.clear();pitchCache.delete(canvas);session.cancel();dialog.remove();active=null;options.onClose?.()};
- const confirmExit=()=>match.phase==='finished'||root.confirm(options.onSettlement?'경기를 종료하시겠습니까? 확정하지 않은 결과와 보상은 반영되지 않습니다.':'연습 경기를 종료하시겠습니까? 진행 기록은 저장되지 않습니다.');exit.addEventListener('click',()=>{if(confirmExit())dialog.close()});dialog.addEventListener('cancel',e=>{if(!confirmExit())e.preventDefault()});dialog.addEventListener('close',cleanup);toggle.addEventListener('click',()=>{tracking=!tracking;toggle.textContent=tracking?'전체 경기장':'공 추적 카메라';toggle.setAttribute('aria-pressed',String(tracking))});
+ const confirmExit=()=>settlementState!=='saving'&&((match.phase==='finished'&&(!options.onSettlement||settlementState==='saved'||settlementState==='failed'))||root.confirm(options.onSettlement?'경기를 종료하시겠습니까? 확정하지 않은 결과와 보상은 반영되지 않습니다.':'연습 경기를 종료하시겠습니까? 진행 기록은 저장되지 않습니다.'));exit.addEventListener('click',()=>{if(confirmExit())dialog.close()});dialog.addEventListener('cancel',e=>{if(!confirmExit())e.preventDefault()});dialog.addEventListener('close',cleanup);toggle.addEventListener('click',()=>{tracking=!tracking;toggle.textContent=tracking?'전체 경기장':'공 추적 카메라';toggle.setAttribute('aria-pressed',String(tracking))});
  document.body.append(dialog);try{dialog.showModal();active=dialog;if(typeof ResizeObserver==='function'){observer=new ResizeObserver(resize);observer.observe(stage)}root.addEventListener('resize',resize);root.addEventListener('keydown',keydown,true);root.addEventListener('keyup',keyup,true);root.addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',clearKeys);session.start();resize();updateScore();refreshHUD();raf=root.requestAnimationFrame(tick);return true}catch(e){cleanup();throw e}
 }
-root.ElevosPitchD0801=Object.freeze({open,camera,followCamera,draw,createPlayers,drawPlayers,steerPlayer,movePlayer,attributeSkill,actionProfile,createBall,stepBall,drawBall,kickBall,offsideCandidates,chooseControl,tacticalRole,tacticalProfile,tacticalShape,planAIAction,stepTeams,resolveContacts,stepDefense,keeperIntercept,keeperSaveProfile,stepKeepers,createMatch,substitutePlayer,applyMatchTactics,kickoff,boundaryEvent,advanceRules,matchClock,practiceResult,buildPlayerSummary,hudSnapshot,drawRadar});
+root.ElevosPitchD0801=Object.freeze({open,isActive,camera,followCamera,draw,createPlayers,drawPlayers,steerPlayer,movePlayer,attributeSkill,actionProfile,createBall,stepBall,drawBall,kickBall,offsideCandidates,chooseControl,tacticalRole,tacticalProfile,tacticalShape,planAIAction,stepTeams,resolveContacts,stepDefense,keeperIntercept,keeperSaveProfile,stepKeepers,createMatch,substitutePlayer,applyMatchTactics,kickoff,boundaryEvent,advanceRules,matchClock,practiceResult,buildPlayerSummary,hudSnapshot,drawRadar});
 })(globalThis);
