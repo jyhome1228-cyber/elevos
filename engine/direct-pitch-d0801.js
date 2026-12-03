@@ -5,7 +5,7 @@ function camera(width,height,zoom=1){
  const scale=Math.min(width/(W+2*M),height/(H+2*M))*zoom;
  return {scale,x:(width-W*scale)/2,y:(height-H*scale)/2};
 }
-function draw(ctx,width,height,zoom,pawns=[]){
+function draw(ctx,width,height,zoom,pawns=[],ball=null){
  const c=camera(width,height,zoom);
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#142c24';ctx.fillRect(0,0,width,height);
  ctx.translate(c.x,c.y);ctx.scale(c.scale,c.scale);
@@ -26,7 +26,7 @@ function draw(ctx,width,height,zoom,pawns=[]){
  for(let k=1;k<5;k++){const yy=(H-7.32)/2+k*7.32/5;ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x-sign*2.2,yy);ctx.stroke()}
  }
  for(const [x,y,start] of [[0,0,0],[W,0,Math.PI/2],[W,H,Math.PI],[0,H,Math.PI*1.5]]){ctx.beginPath();ctx.arc(x,y,1,start,start+Math.PI/2);ctx.stroke()}
- drawPlayers(ctx,pawns);
+ drawPlayers(ctx,pawns);drawBall(ctx,ball);
 }
 /* D08-02: convert vertical formation coordinates into opposing kickoff halves.
  * Mutable practice pawns are separate from the frozen career roster snapshot. */
@@ -63,27 +63,71 @@ function movePlayer(p,keys,dt){
  p.fitness=clamp(p.fitness-dt*(sprint?.8:.12),0,100);
  return true;
 }
+/* D08-04: independent ball physics, practice only. */
+function createBall(p){
+ const facing=p?.facing||0;
+ return {x:p?p.x+Math.cos(facing)*1.6:W/2,y:p?p.y+Math.sin(facing)*1.6:H/2,vx:0,vy:0,ownerId:p?.id??null,touchCooldown:0};
+}
+function stepBall(ball,pawns,dt,keys){
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ dt=clamp(Number(dt)||0,0,.05);
+ if(!dt)return false;
+ ball.touchCooldown=Math.max(0,ball.touchCooldown-dt);
+ const owner=pawns.find(p=>p.id===ball.ownerId);
+ const oldX=ball.x,oldY=ball.y,oldOwner=ball.ownerId;
+ if(owner){
+  const sprint=owner.moving&&keys.has('KeyE')&&owner.fitness>5;
+  const lead=owner.moving?(sprint?2.1:1.65):1.45;
+  const tx=owner.x+Math.cos(owner.facing)*lead,ty=owner.y+Math.sin(owner.facing)*lead;
+  const blend=1-Math.exp(-dt*(sprint?8:15));
+  ball.x+=(tx-ball.x)*blend;ball.y+=(ty-ball.y)*blend;
+  ball.vx=(ball.x-oldX)/dt;ball.vy=(ball.y-oldY)/dt;
+  if(Math.hypot(ball.x-owner.x,ball.y-owner.y)>3.8){ball.ownerId=null;ball.touchCooldown=.18}
+ }else{
+  ball.ownerId=null;
+  ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
+  const drag=Math.exp(-2.5*dt);ball.vx*=drag;ball.vy*=drag;
+  if(Math.hypot(ball.vx,ball.vy)<.08){ball.vx=0;ball.vy=0}
+  if(!ball.touchCooldown&&Math.hypot(ball.vx,ball.vy)<8){
+   let nearest=null,distance=1.65;
+   for(const p of pawns){const d=Math.hypot(p.x-ball.x,p.y-ball.y);if(d<distance){nearest=p;distance=d}}
+   if(nearest){ball.ownerId=nearest.id;ball.vx=0;ball.vy=0}
+  }
+ }
+ // Temporary practice boundary; throw-ins, corners and goals are later stages.
+ if(ball.x<.25||ball.x>W-.25){ball.x=clamp(ball.x,.25,W-.25);ball.vx=0}
+ if(ball.y<.25||ball.y>H-.25){ball.y=clamp(ball.y,.25,H-.25);ball.vy=0}
+ return oldOwner!==ball.ownerId||Math.hypot(ball.x-oldX,ball.y-oldY)>.001;
+}
+function drawBall(ctx,b){
+ if(!b)return;
+ ctx.save();ctx.translate(b.x,b.y);
+ ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(.22,.35,.48,.28,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#fff';ctx.strokeStyle='#17212c';ctx.lineWidth=.12;ctx.beginPath();ctx.arc(0,0,.36,0,Math.PI*2);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#26313a';ctx.beginPath();ctx.arc(-.06,-.05,.12,0,Math.PI*2);ctx.fill();ctx.restore();
+}
 let active=null;
 function open(context){
  if(active)return false;
  const session=root.ElevosDirectD07.createSession(context),pawns=createPlayers(context);
  const selected=pawns.find(p=>p.own&&p.position==='ST')||pawns.find(p=>p.own&&p.position!=='GK')||pawns.find(p=>p.own);if(selected)selected.selected=true;
+ const ball=createBall(selected);
  const dialog=document.createElement('dialog');dialog.className='d0801-preview';dialog.setAttribute('aria-label','직접 플레이 경기장 미리보기');
  const header=document.createElement('header');const title=document.createElement('strong');title.textContent=context.teams.map(t=>t.name).join('  VS  ');header.append(title);
  const exit=document.createElement('button');exit.type='button';exit.textContent='경기 준비로 돌아가기';header.append(exit);
  const stage=document.createElement('div');stage.className='d0801-stage';const canvas=document.createElement('canvas');canvas.setAttribute('aria-label','축구 경기장 탑뷰');stage.append(canvas);
- const footer=document.createElement('footer');const status=document.createElement('span');status.textContent='방향키 이동 · E 달리기 · ESC 종료 · 연습 전용';footer.append(status);
+ const footer=document.createElement('footer');const status=document.createElement('span');status.textContent='방향키 드리블 · E 달리기 · ESC 종료 · 연습 전용';footer.append(status);
  let zoom=1;const toggle=document.createElement('button');toggle.type='button';toggle.textContent='카메라 확대';footer.append(toggle);dialog.append(header,stage,footer);
  let observer=null,closed=false,raf=0,last=0;const keys=new Set();const controls=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyE']);
- const hud=document.createElement('span');footer.append(hud);const refreshHUD=()=>{if(selected)hud.textContent=selected.name+' · 체력 '+Math.round(selected.fitness)+'%'};
+ const hud=document.createElement('span');footer.append(hud);const refreshHUD=()=>{if(selected)hud.textContent=selected.name+' · 체력 '+Math.round(selected.fitness)+'% · '+(ball.ownerId===selected.id?'볼 소유':'볼 미소유')};
  const keydown=e=>{if(!controls.has(e.code)||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();keys.add(e.code)};
  const keyup=e=>{if(controls.has(e.code)){e.preventDefault();keys.delete(e.code)}};
  const clearKeys=()=>{keys.clear();last=0};
- const tick=now=>{if(closed)return;const dt=last?(now-last)/1000:0;last=now;if(selected&&movePlayer(selected,keys,dt)){const ctx=canvas.getContext('2d');if(ctx)draw(ctx,canvas.width,canvas.height,zoom,pawns);refreshHUD()}raf=root.requestAnimationFrame(tick)};
- const resize=()=>{const rect=stage.getBoundingClientRect(),dpr=Math.min(2,root.devicePixelRatio||1);if(rect.width<1||rect.height<1)return;canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);const ctx=canvas.getContext('2d');if(ctx)draw(ctx,canvas.width,canvas.height,zoom,pawns)};
+ const tick=now=>{if(closed)return;const dt=last?(now-last)/1000:0;last=now;const moved=selected&&movePlayer(selected,keys,dt);const ballMoved=stepBall(ball,pawns,dt,keys);if(moved||ballMoved){const ctx=canvas.getContext('2d');if(ctx)draw(ctx,canvas.width,canvas.height,zoom,pawns,ball);refreshHUD()}raf=root.requestAnimationFrame(tick)};
+ const resize=()=>{const rect=stage.getBoundingClientRect(),dpr=Math.min(2,root.devicePixelRatio||1);if(rect.width<1||rect.height<1)return;canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);const ctx=canvas.getContext('2d');if(ctx)draw(ctx,canvas.width,canvas.height,zoom,pawns,ball)};
  const cleanup=()=>{if(closed)return;closed=true;observer?.disconnect();root.cancelAnimationFrame(raf);root.removeEventListener('resize',resize);root.removeEventListener('keydown',keydown,true);root.removeEventListener('keyup',keyup,true);root.removeEventListener('blur',clearKeys);document.removeEventListener('visibilitychange',clearKeys);keys.clear();session.cancel();dialog.remove();active=null};
  exit.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',cleanup);toggle.addEventListener('click',()=>{zoom=zoom===1?1.25:1;toggle.textContent=zoom===1?'카메라 확대':'전체 경기장';resize()});
  document.body.append(dialog);try{dialog.showModal();active=dialog;if(typeof ResizeObserver==='function'){observer=new ResizeObserver(resize);observer.observe(stage)}root.addEventListener('resize',resize);root.addEventListener('keydown',keydown,true);root.addEventListener('keyup',keyup,true);root.addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',clearKeys);session.start();resize();refreshHUD();raf=root.requestAnimationFrame(tick);return true}catch(e){cleanup();throw e}
 }
-root.ElevosPitchD0801=Object.freeze({open,camera,draw,createPlayers,drawPlayers,movePlayer});
+root.ElevosPitchD0801=Object.freeze({open,camera,draw,createPlayers,drawPlayers,movePlayer,createBall,stepBall,drawBall});
 })(globalThis);
