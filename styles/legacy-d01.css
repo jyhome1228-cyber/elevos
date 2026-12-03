@@ -137,3 +137,11 @@ dialog.d0801-preview>footer>span{font-size:12px;line-height:1.6;color:#c6d4e0}
 /* D11-05: replay controls */
 .d0801-preview .d11-replay-skip{position:absolute;right:12px;bottom:12px;z-index:3;background:#25394b;color:#fff;border:1px solid #8da1b5;font-size:12px}
 .d0801-preview .d11-replay-skip[hidden]{display:none!important}
+
+/* D11-06: set piece controls */
+.d0801-preview .d11-set-piece{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:4;width:min(340px,85%);display:grid;gap:10px;background:#182632ed;color:#fff;border:1px solid #7891a5;padding:14px;font-size:13px}
+.d0801-preview .d11-set-piece[hidden]{display:none!important}
+.d11-piece-directions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.d11-set-piece button[aria-pressed=true]{background:#386da3;color:#fff;border-color:#a6cfff}
+.d11-set-piece label{display:grid;gap:5px}.d11-set-piece input{width:100%}
+.d11-piece-timer{text-align:center;color:#dae4ed}
