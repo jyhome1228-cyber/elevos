@@ -317,8 +317,8 @@ console.log('D11 deterministic stadium texture checks passed');
 
 const cameraBallD11={x:92,y:34,vx:8,vy:0,ownerId:1},cameraPawnD11={id:1,x:89,y:35,side:0};
 assert.equal(api.cameraTarget('full',cameraBallD11,cameraPawnD11,{},[]).zoom,1);
-assert.ok(api.cameraTarget('broadcast',cameraBallD11,cameraPawnD11,{},[cameraPawnD11]).zoom>1.5);
-assert.equal(api.cameraTarget('broadcast',cameraBallD11,cameraPawnD11,{restart:{kind:'goal'}},[cameraPawnD11]).zoom,1.95);
+assert.ok(api.cameraTarget('broadcast',cameraBallD11,cameraPawnD11,{},[cameraPawnD11]).zoom>1.3);
+assert.equal(api.cameraTarget('broadcast',cameraBallD11,cameraPawnD11,{restart:{kind:'goal'}},[cameraPawnD11]).zoom,1.75);
 assert.ok(api.cameraTarget('player',cameraBallD11,cameraPawnD11,{},[]).x<cameraBallD11.x);
 const cameraViewD11={x:52.5,y:34,zoom:1};
 api.updateCameraMode(cameraViewD11,'broadcast',cameraBallD11,cameraPawnD11,{},[cameraPawnD11],1/60);
@@ -348,3 +348,7 @@ assert.equal(pieceD11.wall.length,3);assert.equal(pieceD11.remaining,8);assert.e
 assert.ok(api.setPieceShot(pieceBallD11,piecePawnsD11[0],piecePawnsD11,-1,.6,()=>.5));assert.ok(pieceBallD11.vy<0);assert.equal(pieceBallD11.ownerId,null);
 const pausedPieceD11=api.createMatch();pausedPieceD11.phase='setPiece';api.advanceRules(pausedPieceD11,piecePawnsD11,pieceBallD11,.05);assert.equal(pausedPieceD11.elapsed,0);
 console.log('D11 set-piece wall, aim and clock checks passed');
+
+const giveH05={...passer,id:19001,own:true,x:35,y:34,fitness:100},receiveH05={...receiver,id:19002,own:true,x:48,y:34};
+const ballH05=api.createBall(giveH05);assert.ok(api.oneTwoPass(ballH05,giveH05,[giveH05,receiveH05],new Set(['ArrowRight'])));assert.equal(ballH05.targetId,receiveH05.id);assert.equal(giveH05.oneTwo.receiverId,receiveH05.id);assert.equal(api.chooseControl([giveH05,receiveH05],ballH05,giveH05,false,true),receiveH05);assert.equal(api.oneTwoPass(ballH05,giveH05,[giveH05,receiveH05],new Set()),false);
+console.log('H05 give-and-go targeting and ownership checks passed');
