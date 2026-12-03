@@ -1,6 +1,12 @@
 /* D07: isolated practice match contract. No career writes or rewards. */
 (function(root){'use strict';
 const finite=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
+const STAT_KEYS=['acceleration','sprint','finishing','shotPower','positioning','shortPass','longPass','vision','dribble','firstTouch','tackle','interception','marking','stamina','strength','reflex','handling','gkPosition'];
+function snapshotStats(p){
+ if(p.effectiveStats==null)return null;
+ if(!STAT_KEYS.every(k=>finite(p.effectiveStats[k],0,400)))throw Error('Invalid effective stats');
+ return Object.freeze(Object.fromEntries(STAT_KEYS.map(k=>[k,p.effectiveStats[k]])));
+}
 function prepare(input){
  if(!input||!Number.isInteger(input.manager)||!Array.isArray(input.teams)||input.teams.length!==2)throw Error('Invalid match context');
  const ids=new Set(),clubs=new Set();
@@ -9,7 +15,7 @@ function prepare(input){
   clubs.add(t.id);
   const players=t.players.map(p=>{
    if(!Number.isInteger(p.id)||ids.has(p.id)||!finite(p.ovr,0,300)||!finite(p.fitness,0,100)||!finite(p.x,0,100)||!finite(p.y,0,100))throw Error('Invalid player');
-   ids.add(p.id);return Object.freeze({id:p.id,name:String(p.name),position:String(p.position),ovr:p.ovr,fitness:p.fitness,x:p.x,y:p.y,number:p.number??null});
+   ids.add(p.id);return Object.freeze({id:p.id,name:String(p.name),position:String(p.position),ovr:p.ovr,fitness:p.fitness,x:p.x,y:p.y,number:p.number??null,enhancement:finite(p.enhancement,1,11)?p.enhancement:1,positionFit:finite(p.positionFit,0,1)?p.positionFit:1,effectiveStats:snapshotStats(p)});
   });
   return Object.freeze({id:t.id,name:String(t.name),formation:String(t.formation),players:Object.freeze(players)});
  });
