@@ -185,3 +185,25 @@ dialog.d0801-preview .d0809-banner{inset:12px auto auto 50%;transform:translateX
 .d0801-preview .d10-management,.d0801-preview .d11-set-piece{background:#14212ef7;border-color:#60778d}
 @media(max-width:900px){dialog.d0801-preview>footer{grid-template-columns:1fr}.d0801-preview .d11-match-settings{justify-content:flex-start}dialog.d0801-preview .d0801-stage{height:clamp(180px,calc(97dvh - 224px),680px)}}
 @media(max-width:550px){dialog.d0801-preview>header.d09-match-header{flex-wrap:wrap;padding:8px!important;gap:6px}.d0801-preview .d09-scoreboard{flex-basis:100%;gap:6px;grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr)}.d0801-preview .d09-team{gap:4px}.d0801-preview .d11-team-mark{width:22px;height:26px;font-size:8px}.d0801-preview .d09-score-center{padding:4px}.d0801-preview .d09-player-hud{grid-template-columns:1fr 1fr;gap:6px 10px}.d0801-preview .d09-player-identity{grid-column:1/-1}.d0801-preview .d11-controls{gap:4px 8px}.d0801-preview .d11-match-settings{gap:5px}.d0801-preview .d11-sound{gap:5px}dialog.d0801-preview>footer{padding:7px 8px!important}dialog.d0801-preview .d0801-stage{height:clamp(180px,calc(97dvh - 265px),550px)}}
+
+/* D12-04: game-first lobby */
+body.elevos-d01 .d12-lobby{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1.15fr);gap:12px}
+body.elevos-d01 .d12-lobby .card{padding:14px!important;box-shadow:none}
+body.elevos-d01 .d12-lobby .home-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+body.elevos-d01 .d12-lobby .home-heading h2{margin:0}
+body.elevos-d01 .d12-lobby .home-match-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+body.elevos-d01 .d12-lobby .d12-play{grid-column:1/-1;min-height:46px;font-weight:750;font-size:15px!important}
+body.elevos-d01 .d12-lineup-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.75fr);gap:12px;align-items:center}
+body.elevos-d01 .d12-lobby-pitch{position:relative;aspect-ratio:4/5;min-width:0;overflow:hidden;background:repeating-linear-gradient(0deg,#285c3b 0 12.5%,#326b43 12.5% 25%);border:1px solid #86ac89;color:#fff}
+body.elevos-d01 .d12-lobby-pitch:before{content:"";position:absolute;inset:5%;border:1px solid #d0e5d49c;background:linear-gradient(transparent 49.7%,#d0e5d49c 49.7% 50.3%,transparent 50.3%);pointer-events:none}
+body.elevos-d01 .d12-lobby-pitch:after{content:"";position:absolute;width:25%;aspect-ratio:1;border:1px solid #d0e5d49c;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+body.elevos-d01 .d12-pitch-player{position:absolute;z-index:1;transform:translate(-50%,-50%);display:grid;justify-items:center;line-height:1.1;min-width:24px;padding:3px 4px;border:1px solid #9cb9d5;background:#182c43;color:#fff;font-size:10px;border-radius:2px}
+body.elevos-d01 .d12-pitch-player b{font-size:10px}body.elevos-d01 .d12-pitch-player.unavailable{background:#63343b;border-color:#e4a7ae}
+body.elevos-d01 .d12-ready{font-size:12px;margin:8px 0 0;font-weight:650}body.elevos-d01 .d12-ready.ready{color:#25834e}body.elevos-d01 .d12-ready.not-ready{color:#c45b62}
+html[data-elevos-theme=dark] body.elevos-d01 .d12-ready.ready,html[data-elevos-theme=soft] body.elevos-d01 .d12-ready.ready{color:#85d6a4}
+body.elevos-d01 .d12-asset-wallet{display:grid;gap:4px;padding:10px 0 12px;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent);margin-bottom:8px}
+body.elevos-d01 .d12-asset-wallet small{font-size:12px}body.elevos-d01 .d12-asset-wallet strong{font-size:clamp(16px,1.4vw,22px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body.elevos-d01 .d12-asset-links{display:grid;gap:5px}body.elevos-d01 .d12-asset-links button{display:flex;justify-content:space-between;gap:6px;text-align:left;min-height:34px;font-size:12px}
+body.elevos-d01 .d12-news>button{width:100%;margin-top:6px;min-height:34px}
+@media(max-width:1100px){body.elevos-d01 .d12-lobby{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}body.elevos-d01 .d12-lobby .d02-right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}body.elevos-d01 .d12-lobby .d12-news{grid-column:1/-1}}
+@media(max-width:680px){body.elevos-d01 .d12-lobby,body.elevos-d01 .d12-lobby .d02-right{grid-template-columns:minmax(0,1fr)}body.elevos-d01 .d12-lineup-grid{grid-template-columns:minmax(0,1fr) minmax(100px,.8fr)}}
