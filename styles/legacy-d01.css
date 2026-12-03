@@ -22,3 +22,27 @@ body.elevos-d01 .d02-details{display:grid;grid-template-columns:repeat(2,minmax(
 body.elevos-d01 .d02-details>*{min-width:0;max-width:100%}
 @media(max-width:1100px){body.elevos-d01 .d02-lobby{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}body.elevos-d01 .d02-right{grid-column:1/-1}}
 @media(max-width:680px){body.elevos-d01 .d02-lobby,body.elevos-d01 .d02-details{grid-template-columns:minmax(0,1fr)}body.elevos-d01 .d02-center{grid-row:1}body.elevos-d01 .d02-right{grid-column:auto}}
+
+/* D03: team management workspace, only in v2 development UI. */
+body.elevos-d01 .d03-team-header{display:grid;gap:10px;margin:0 0 12px;min-width:0}
+body.elevos-d01 .d03-team-header nav{display:flex;flex-wrap:wrap;gap:6px}
+body.elevos-d01 .d03-team-header nav .btn{flex:1 1 120px;min-height:40px;font-size:13px!important;border-radius:3px!important}
+body.elevos-d01 .d03-team-header nav [aria-current="page"]{outline:2px solid currentColor;outline-offset:-3px;font-weight:800}
+body.elevos-d01 .d03-team-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+body.elevos-d01 .d03-team-counts>div{border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);padding:10px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center;font-size:13px}
+body.elevos-d01 .d03-team-counts strong{font-variant-numeric:tabular-nums}
+body.elevos-d01 .d03-team-content :is(.player-screen,.tactics-workspace){display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;gap:12px!important;align-items:start}
+body.elevos-d01 .d03-team-content :is(.player-screen,.tactics-workspace)>*{min-width:0;max-width:100%;box-sizing:border-box}
+body.elevos-d01 .d03-team-content :is(.card,.game-module){border-radius:3px!important}
+body.elevos-d01 .d03-team-content :is(h2,.module-title h2){font-size:15px!important;line-height:1.4}
+body.elevos-d01 .d03-team-content .squad-filterbar{display:flex!important;flex-wrap:wrap;gap:6px;min-width:0}
+body.elevos-d01 .d03-team-content .squad-filterbar>*{min-width:0;max-width:100%;flex:1 1 105px}
+body.elevos-d01 .d03-team-content .client-roster-table{max-width:100%;overflow:auto;max-height:min(65vh,720px)}
+body.elevos-d01 .d03-team-content .client-roster-table th{position:sticky;top:0;z-index:2}
+body.elevos-d01 .d03-team-content .client-roster-table :is(th,td){font-size:12px!important}
+body.elevos-d01 .d03-team-content .roster-player-meta{min-width:0;overflow-wrap:anywhere}
+body.elevos-d01 .d03-team-content .tactics-settings-m44{grid-column:1/-1}
+body.elevos-d01 .d03-team-content .tactics-reserve-scroll-m45{max-height:340px;overflow:auto;overscroll-behavior:contain}
+body.elevos-d01 .d03-team-content .formation-actions103{flex-wrap:wrap;gap:6px}
+@media(max-width:900px){body.elevos-d01 .d03-team-content :is(.player-screen,.tactics-workspace){grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:600px){body.elevos-d01 .d03-team-counts{grid-template-columns:repeat(2,minmax(0,1fr))}body.elevos-d01 .d03-team-header nav .btn{flex-basis:90px}}
