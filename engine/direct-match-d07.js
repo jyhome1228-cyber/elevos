@@ -42,7 +42,7 @@ function settlementPayload(context,result,fixture){
   prev=e.second;counts[e.team]++;
   const t=context.teams[e.ownGoal?1-e.team:e.team];
   if(![...t.players,...t.bench].some(p=>p.id===e.playerId))throw Error('Unknown scorer');
-  events.push({type:'goal',team:pair[e.team],minute:Math.floor(e.second/60),playerId:e.ownGoal?null:e.playerId,ownGoal:!!e.ownGoal,ownGoalPlayerId:e.ownGoal?e.playerId:null,assistId:null});
+  events.push({type:'goal',team:pair[e.team],minute:Math.floor(e.second/60),playerId:e.ownGoal?null:e.playerId,ownGoal:!!e.ownGoal,ownGoalPlayerId:e.ownGoal?e.playerId:null,assistId:!e.ownGoal&&e.assistId!==e.playerId&&[...t.players,...t.bench].some(p=>p.id===e.assistId)?e.assistId:null});
  }
  if(counts.some((n,i)=>n!==result.score[i]))throw Error('Score mismatch');
  const own=context.teams.find(t=>t.id===context.manager),participants=new Set(own.players.map(p=>p.id)),active=new Set(participants),used=new Set(participants),substitutions=[];
@@ -58,6 +58,13 @@ function settlementPayload(context,result,fixture){
   if(![...offender.players,...offender.bench].some(p=>p.id===e.playerId))throw Error('Unknown offender');
   const record={team:offender.id,minute:Math.floor(e.second/60),playerId:e.playerId};
   events.push({...record,type:'foul'});if(e.card)events.push({...record,type:e.card});
+ }
+ for(const e of result.actions||[]){
+  if(!['shot','pass','passComplete','save','tackle'].includes(e.type)||![0,1].includes(e.team)||!Number.isInteger(e.second)||e.second<0||e.second>5400)throw Error('Invalid action');
+  const team=context.teams[e.team],roster=[...team.players,...team.bench];
+  if(!roster.some(p=>p.id===e.playerId))throw Error('Unknown action player');
+  if(e.type==='passComplete'&&(!roster.some(p=>p.id===e.receiverId)||e.receiverId===e.playerId))throw Error('Invalid pass receiver');
+  events.push({type:e.type,team:team.id,playerId:e.playerId,minute:Math.floor(e.second/60),...(e.type==='passComplete'?{receiverId:e.receiverId}:{})});
  }
  events.sort((a,b)=>a.minute-b.minute);
  return {directFitness:fitness,mode:'direct',competition:context.competition,cupStageV7:fixture.stage,cupAttemptV12:fixture.attempt||1,pair,homeGoals:counts[0],awayGoals:counts[1],events,participants:[...participants],substitutions,instruction:own.tactics.mentality,shootout:null};
