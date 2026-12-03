@@ -26,3 +26,16 @@ m.score[0]++;assert.throws(()=>api.practiceResult(context,m,session));m.score[0]
 const p=pawns[1];p.x=50;p.y=30;const x=p.x;api.movePlayer(p,new Set(['ArrowRight']),.05);assert.ok(p.x>x);
 Object.assign(ball,{x:50,y:-1,z:0,lastTouchTeam:0,ownerId:null});assert.equal(api.boundaryEvent(ball,pawns).team,1);
 console.log('D09 direct-engine checks passed');
+
+const runner={x:50,y:34,facing:0,ovr:100,fitness:100};
+api.movePlayer(runner,new Set(['ArrowRight']),1/60);
+assert.ok(runner.motionX>0&&runner.motionX<7);
+for(let i=0;i<60;i++)api.movePlayer(runner,new Set(['ArrowRight']),1/60);
+const velocity=runner.motionX;
+api.movePlayer(runner,new Set(),1/60);
+assert.ok(runner.motionX>0&&runner.motionX<velocity);
+for(let i=0;i<120;i++)api.movePlayer(runner,new Set(),1/60);
+assert.equal(runner.motionX,0);
+runner.x=103.5;api.movePlayer(runner,new Set(['ArrowRight']),.05);
+assert.equal(runner.x,103.5);assert.equal(runner.motionX,0);
+console.log('D09 movement checks passed');
