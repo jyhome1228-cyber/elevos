@@ -304,3 +304,11 @@ for(let i=0;i<60;i++)api.advanceMotion(motionD11,1/60);
 assert.equal(api.motionPose(motionD11).state,'idle');
 assert.ok(Math.abs(api.motionPose(motionD11).stride)<.001);
 console.log('D11 independent motion transitions passed');
+
+const turfD11=api.stadiumTexture(2026,1800);
+assert.equal(turfD11.length,1800);
+assert.deepEqual(turfD11,api.stadiumTexture(2026,1800));
+assert.notDeepEqual(turfD11.slice(0,5),api.stadiumTexture(2027,5));
+assert.ok(turfD11.every(row=>row.length===3&&row.every(v=>Number.isFinite(v)&&v>=0&&v<1)));
+assert.deepEqual(api.stadiumTexture(1,0),[]);
+console.log('D11 deterministic stadium texture checks passed');
