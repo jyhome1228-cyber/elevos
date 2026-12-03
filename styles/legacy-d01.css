@@ -46,3 +46,24 @@ body.elevos-d01 .d03-team-content .tactics-reserve-scroll-m45{max-height:340px;o
 body.elevos-d01 .d03-team-content .formation-actions103{flex-wrap:wrap;gap:6px}
 @media(max-width:900px){body.elevos-d01 .d03-team-content :is(.player-screen,.tactics-workspace){grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:600px){body.elevos-d01 .d03-team-counts{grid-template-columns:repeat(2,minmax(0,1fr))}body.elevos-d01 .d03-team-header nav .btn{flex-basis:90px}}
+
+/* D06: match preparation — existing simulation entry remains authoritative. */
+body.elevos-d01 .d06-preparation{border-radius:3px!important;min-width:0}
+body.elevos-d01 .d06-preparation h2{font-size:16px!important;line-height:1.4}
+body.elevos-d01 .d06-fixture{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;gap:12px;padding:20px 12px;margin:12px 0;border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+body.elevos-d01 .d06-team{display:grid;justify-items:center;gap:8px;text-align:center;min-width:0;overflow-wrap:anywhere}
+body.elevos-d01 .d06-team svg,body.elevos-d01 .d06-team img{width:64px!important;height:64px!important;object-fit:contain}
+body.elevos-d01 .d06-team strong{font-size:16px}
+body.elevos-d01 .d06-team :is(small,span){font-size:12px}
+body.elevos-d01 .d06-versus{text-align:center;font-size:20px;font-weight:800}
+body.elevos-d01 .d06-readiness,body.elevos-d01 .d06-modes{display:grid;gap:10px;margin:12px 0}
+body.elevos-d01 .d06-readiness{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.elevos-d01 .d06-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.elevos-d01 :is(.d06-readiness>div,.d06-modes>section){display:grid;gap:8px;min-width:0;padding:14px;border:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+body.elevos-d01 .d06-readiness span{font-size:12px}
+body.elevos-d01 .d06-modes h3{font-size:15px;margin:0}
+body.elevos-d01 .d06-modes p{font-size:13px;margin:0;line-height:1.5}
+body.elevos-d01 .d06-modes .btn{min-height:42px;white-space:normal}
+body.elevos-d01 .d06-preparation .pregame-lineups{gap:12px;min-width:0}
+body.elevos-d01 .d06-preparation .pregame-player{min-width:0;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:650px){body.elevos-d01 .d06-modes{grid-template-columns:1fr}body.elevos-d01 .d06-fixture{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:6px}body.elevos-d01 .d06-team strong{font-size:13px}body.elevos-d01 .d06-readiness>div{padding:8px}}
