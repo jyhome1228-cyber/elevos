@@ -247,3 +247,18 @@ dialog.d0801-preview:not(:fullscreen) .d0801-stage{height:clamp(180px,calc(97dvh
 @media(max-width:900px){dialog.d0801-preview:not(:fullscreen) .d0801-stage{height:clamp(180px,calc(97dvh - 190px),720px)}}
 @media(max-width:550px){dialog.d0801-preview:not(:fullscreen) .d0801-stage{height:clamp(180px,calc(97dvh - 235px),600px)}}
 @media(max-height:560px){dialog.d0801-preview:not(:fullscreen) .d0801-stage{height:clamp(180px,calc(96dvh - 160px),440px)}}
+
+/* I02: quieter game-first lobby, preserving all existing actions and theme tokens. */
+body.elevos-d01 .d12-lobby{gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr)}
+body.elevos-d01 .d12-lobby .card{padding:16px!important;margin-bottom:12px!important;border-radius:2px!important;box-shadow:none!important}
+body.elevos-d01 .d12-lobby .home-heading{margin-bottom:12px;gap:10px}
+body.elevos-d01 .d12-lobby .home-datum{min-height:28px;align-items:center;line-height:1.45}
+body.elevos-d01 .d12-lobby .home-match-actions{gap:8px;margin:14px 0 6px}
+body.elevos-d01 .d12-lobby .home-match-actions .d12-play{min-height:52px;background:#163c70!important;border-color:#163c70!important;color:#fff!important;letter-spacing:-.02em}
+body.elevos-d01 .d12-lobby .home-match-actions .d12-play:hover:not(:disabled){background:#214f8d!important}
+body.elevos-d01 .d12-lobby .home-match-actions .btn:focus-visible{outline:2px solid #527fba;outline-offset:2px}
+body.elevos-d01 .d12-lobby .d12-asset-wallet{padding-top:4px;gap:6px}
+body.elevos-d01 .d12-lobby .d12-asset-links button{min-height:38px;align-items:center}
+body.elevos-d01 .d12-lobby .d12-news>button{min-height:38px}
+@media(max-width:1100px){body.elevos-d01 .d12-lobby{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}}
+@media(max-width:680px){body.elevos-d01 .d12-lobby{grid-template-columns:minmax(0,1fr);gap:10px}body.elevos-d01 .d12-lobby .card{padding:12px!important;margin-bottom:10px!important}body.elevos-d01 .d12-lobby .home-match-actions .btn{min-height:44px}body.elevos-d01 .d12-lobby .home-match-actions .d12-play{min-height:50px}}
