@@ -498,6 +498,7 @@ async function boot(){
   A.onAuthStateChanged(auth,u=>{ready=true;if(registering)return;const expected=activationRun+1;activateAccount(u).catch(e=>{if(activationRun===expected&&(auth.currentUser?.uid||null)===(u?.uid||null))authLoadFailure(e)})});
  }catch(e){authLoadFailure(e)}
 }
+let cancelCareerChoiceK08=null;
 function chooseCareerRecord165(pendingLocal){
  return new Promise(resolve=>{
   clearAuthProgress();
@@ -506,16 +507,20 @@ function chooseCareerRecord165(pendingLocal){
   el.querySelector('[data-desc]').textContent=pendingLocal?'이 기기에서 진행한 게임 기록 중 아직 서버에 저장되지 않은 내용이 있습니다. 계속할 기록을 선택해 주세요.':'현재 기기의 기록과 서버의 저장 기록이 서로 다릅니다. 계속할 기록을 선택해 주세요.';
   document.body.appendChild(el);
   const localButton=el.querySelector('[data-local]'),cloudButton=el.querySelector('[data-cloud]');
-  let settled=false;const finish=value=>{if(settled)return;settled=true;el.remove();resolve(value)};
+  let settled=false;const finish=value=>{if(settled)return;settled=true;if(cancelCareerChoiceK08===cancel)cancelCareerChoiceK08=null;el.remove();resolve(value)};
+  const cancel=()=>finish(false);cancelCareerChoiceK08=cancel;
   localButton.onclick=()=>finish(false);cloudButton.onclick=()=>finish(true);
   el.addEventListener('keydown',e=>{if(e.key==='Tab'){if(e.shiftKey&&document.activeElement===localButton){e.preventDefault();cloudButton.focus()}else if(!e.shiftKey&&document.activeElement===cloudButton){e.preventDefault();localButton.focus()}}});
   localButton.focus();
  });
 }
 async function activateAccount(u){
- const run=++activationRun;verifiedPackQaUid187=null;if(user?.uid!==u?.uid){clearTimeout(autoTimer);autoTimer=null;autoQueuedAtP09=null;autoPending=false;autoBlocked=false;resetRetryQ09()}user=u;remoteRevision=null;confirmedPayloadQ02=null;
+ const run=++activationRun;cancelCareerChoiceK08?.();verifiedPackQaUid187=null;if(user?.uid!==u?.uid){clearTimeout(autoTimer);autoTimer=null;autoQueuedAtP09=null;autoPending=false;autoBlocked=false;resetRetryQ09()}user=u;remoteRevision=null;confirmedPayloadQ02=null;
  if(!u){clearInterval(activityTimer);clearAuthProgress();sessionStorage.removeItem('elevos-auth-progress');if(local.uid){sessionStorage.removeItem('elevos-active-uid');sessionStorage.setItem('elevos-signed-out','1');location.replace(location.pathname)}return}
- if(!window.ElevosEntry?.isOpen())return;
+ if(!window.ElevosEntry?.isOpen()){
+  if(local.uid!==u.uid){clearInterval(activityTimer);sessionStorage.removeItem('elevos-active-uid');sessionStorage.setItem('elevos-auth-progress','1');location.replace(location.pathname)}
+  return;
+ }
  authProgress('회원 정보 확인 중');
  sessionStorage.removeItem('elevos-beta-session');sessionStorage.removeItem('elevos-signed-out');
  const uid=u.uid,localKey=local.guestKey+':uid:'+uid;
