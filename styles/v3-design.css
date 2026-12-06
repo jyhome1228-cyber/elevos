@@ -1,0 +1,39 @@
+/* R02: V3 design system. Scoped until R03 mounts the game shell. */
+.elevos-v3 {
+ --v3-bg:#f3f5f7; --v3-surface:#fff; --v3-raised:#edf1f5; --v3-border:#dce1e6;
+ --v3-text:#20252b; --v3-muted:#526071; --v3-primary:#172c48; --v3-on-primary:#fff;
+ --v3-hover:#223e61; --v3-focus:#3268ad; --v3-success:#28663e; --v3-danger:#a32432;
+ --v3-warning:#795009; --v3-selection:#e8eef5;
+ --v3-font:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --v3-xs:12px; --v3-sm:13px; --v3-base:14px; --v3-heading:16px;
+ --v3-space-1:4px; --v3-space-2:8px; --v3-space-3:12px; --v3-space-4:16px; --v3-space-6:24px;
+ --v3-radius:2px; --v3-control:34px; --v3-row:36px;
+ color-scheme:light; font:400 var(--v3-base)/1.45 var(--v3-font);letter-spacing:-.03em;
+ color:var(--v3-text);background:var(--v3-bg);
+}
+.elevos-v3[data-v3-theme="dark"] {
+ --v3-bg:#141b24;--v3-surface:#202a36;--v3-raised:#293747;--v3-border:#485565;
+ --v3-text:#f0f3f6;--v3-muted:#b8c5d2;--v3-primary:#d5e2f1;--v3-on-primary:#172c48;
+ --v3-hover:#b9cde3;--v3-focus:#a5c9f5;--v3-success:#9ad4ab;--v3-danger:#ffa8ae;
+ --v3-warning:#f4cf89;--v3-selection:#304459;color-scheme:dark;
+}
+.elevos-v3 .v3-panel{background:var(--v3-surface);border:1px solid var(--v3-border);border-radius:var(--v3-radius);padding:var(--v3-space-4);min-width:0;box-shadow:none}
+.elevos-v3 .v3-heading{font-size:var(--v3-heading);font-weight:650;line-height:1.3;margin:0 0 var(--v3-space-3)}
+.elevos-v3 .v3-muted{color:var(--v3-muted);font-size:var(--v3-sm)}
+.elevos-v3 :is(.v3-btn,.v3-input,.v3-select){box-sizing:border-box;min-height:var(--v3-control);font:inherit;letter-spacing:inherit;border:1px solid var(--v3-border);border-radius:var(--v3-radius);background:var(--v3-surface);color:var(--v3-text);padding:6px 12px;box-shadow:none}
+.elevos-v3 .v3-btn{cursor:pointer;font-weight:600}
+.elevos-v3 .v3-btn:not(:disabled):hover{background:var(--v3-raised)}
+.elevos-v3 .v3-btn-primary{background:var(--v3-primary);color:var(--v3-on-primary);border-color:var(--v3-primary)}
+.elevos-v3 .v3-btn-primary:not(:disabled):hover{background:var(--v3-hover)}
+.elevos-v3 .v3-btn:disabled{opacity:.55;cursor:not-allowed}
+.elevos-v3 :is(.v3-btn,.v3-input,.v3-select):focus-visible{outline:2px solid var(--v3-focus);outline-offset:2px}
+.elevos-v3 .v3-table-wrap{overflow:auto;min-width:0}
+.elevos-v3 .v3-table{width:100%;border-collapse:collapse;font-size:var(--v3-sm);font-variant-numeric:tabular-nums}
+.elevos-v3 .v3-table :is(th,td){height:var(--v3-row);box-sizing:border-box;padding:6px 10px;border-bottom:1px solid var(--v3-border);text-align:left}
+.elevos-v3 .v3-table th{background:var(--v3-raised);font-weight:600;color:var(--v3-muted)}
+.elevos-v3 .v3-table tr[aria-selected="true"] td{background:var(--v3-selection)}
+.elevos-v3 .v3-table .v3-number{text-align:right;white-space:nowrap}
+.elevos-v3 .v3-tabs{display:flex;gap:2px;border-bottom:1px solid var(--v3-border);overflow-x:auto}
+.elevos-v3 .v3-tab{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--v3-muted);font:inherit;padding:8px 12px;white-space:nowrap;cursor:pointer}
+.elevos-v3 .v3-tab[aria-selected="true"]{border-color:var(--v3-primary);color:var(--v3-text);font-weight:650}
+.elevos-v3 .v3-tab:focus-visible{outline:2px solid var(--v3-focus);outline-offset:-2px}
