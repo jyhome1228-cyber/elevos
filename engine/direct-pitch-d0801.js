@@ -209,9 +209,10 @@ function movePlayer(p,keys,dt){
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));dt=clamp(Number(dt)||0,0,.05);
  let dx=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),dy=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
  const length=Math.hypot(dx,dy),sprint=length>0&&keys.has('KeyE')&&p.fitness>5;
- const speed=(5.8+attributeSkill(p,['sprint','acceleration'])*4.9)*(.6+.4*clamp(p.fitness,0,100)/100)*(sprint?1.5:1);
- const moved=steerPlayer(p,length?dx/length*speed:0,length?dy/length*speed:0,dt,length?38:44);
- if(length&&moved)p.fitness=clamp(p.fitness-dt*(sprint?.8:.12)*(1.25-.5*attributeSkill(p,['stamina'])),0,100);
+ const acceleration=attributeSkill(p,['acceleration']),pace=attributeSkill(p,['sprint']),control=actionProfile(p).control;
+ const speed=(5.8+pace*4.9)*(.6+.4*clamp(p.fitness,0,100)/100)*(sprint?1.5:1)*(p.hasBall?.90+.10*control:1);
+ const moved=steerPlayer(p,length?dx/length*speed:0,length?dy/length*speed:0,dt,length?28+20*acceleration:44);
+ if(length&&moved)p.fitness=clamp(p.fitness-dt*(sprint?.8:.12)*(1.35-.7*attributeSkill(p,['stamina'])),0,100);
  return moved;
 }
 /* D08-04: independent ball physics, practice only. */
@@ -313,7 +314,7 @@ function aerialFinish(ball,p,pawns,keys){
  if(pass&&pass.team===p.teamIndex&&pass.playerId!==p.id){recordAction(ball,'passComplete',{id:pass.playerId,teamIndex:p.teamIndex},{receiverId:p.id});ball.assistCandidate={...pass,receiverId:p.id}}else ball.assistCandidate=null;
  const skill=attributeSkill(p,header?['finishing','strength']:['finishing','shotPower']),speed=header?19+skill*10:29+skill*16;recordAction(ball,'shot',p);triggerMotion(p,kind,Math.atan2(dy,dx));Object.assign(ball,{ownerId:null,lastTouchTeam:p.teamIndex,lastTouchPlayer:p.id,kickKind:'shot',targetId:null,pendingPass:null,offsideIds:[],landingX:null,landingY:null,vx:dx/d*speed,vy:dy/d*speed,vz:header?-.8:1,touchCooldown:.2});return true;
 }
-function feintDribble(ball,p,keys){if(!p||p.sentOff||ball.ownerId!==p.id||p.feintCooldown>0||p.fitness<5)return false;const dx=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),dy=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp')),angle=Math.hypot(dx,dy)?Math.atan2(dy,dx):p.facing+Math.PI/3,skill=actionProfile(p).control;p.feintCooldown=.9;p.fitness=Math.max(0,p.fitness-1);p.facing=angle;triggerMotion(p,'feint',angle);p.motionX=Math.cos(angle)*(5+4*skill);p.motionY=Math.sin(angle)*(5+4*skill);return true;}
+function feintDribble(ball,p,keys){if(!p||p.sentOff||ball.ownerId!==p.id||p.feintCooldown>0||p.fitness<5)return false;const dx=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),dy=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp')),angle=Math.hypot(dx,dy)?Math.atan2(dy,dx):p.facing+Math.PI/3,skill=actionProfile(p).control;p.feintCooldown=1.05-.30*skill;p.fitness=Math.max(0,p.fitness-(1.2-.4*skill));p.facing=angle;triggerMotion(p,'feint',angle);p.motionX=Math.cos(angle)*(5+4*skill);p.motionY=Math.sin(angle)*(5+4*skill);return true;}
 function oneTwoPass(ball,p,pawns,keys){if(!p||!p.own||p.position==='GK'||ball.ownerId!==p.id)return false;if(!kickBall(ball,p,pawns,'pass',.45,keys))return false;if(ball.targetId!=null){p.oneTwo={receiverId:ball.targetId,remaining:3.2};}return true;}
 function chooseControl(pawns,ball,current,manual=false,assist=false){
  const own=pawns.filter(p=>p.own&&!p.sentOff);
@@ -420,11 +421,11 @@ function stepTeams(pawns,ball,selected,dt,clock){
   let vx=tx-p.x,vy=ty-p.y,d=Math.hypot(vx,vy);
   if(d>.15){vx/=d;vy/=d}else{vx=0;vy=0}
   for(const q of pawns){if(q===p)continue;const dx=p.x-q.x,dy=p.y-q.y;if(Math.abs(dx)>=2.8||Math.abs(dy)>=2.8)continue;const len=Math.hypot(dx,dy);if(len>.001&&len<2.8){const repel=(2.8-len)/2.8*1.5;vx+=dx/len*repel;vy+=dy/len*repel}}
-  const norm=Math.max(1,Math.hypot(vx,vy)),speed=(4.8+attributeSkill(p,['sprint','acceleration'])*4.4)*(.65+.35*clamp(p.fitness,0,100)/100);
+  const norm=Math.max(1,Math.hypot(vx,vy)),speed=(4.8+attributeSkill(p,['sprint'])*4.4)*(.65+.35*clamp(p.fitness,0,100)/100);
   const pressing=!attack&&pressed[p.teamIndex].includes(p),intensity=attack?tactics.tempo:pressing?tactics.pressure:.5;
   const pursuit=pressing&&pressed[p.teamIndex][0]===p?1.15:loose&&nearestLoose[p.teamIndex]===p?1.12:attack&&role==='attack'?(p.own?1.18:1.08+.12*tactics.tempo):1;
   const targetSpeed=Math.min(speed*(.85+.3*intensity)*pursuit,Math.max(0,d*7));
-  if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,20)){changed=true;p.fitness=clamp(p.fitness-dt*(.035+.11*intensity)*(1.25-.5*attributeSkill(p,['stamina'])),0,100)}
+  if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,15+10*attributeSkill(p,['acceleration']))){changed=true;p.fitness=clamp(p.fitness-dt*(.035+.11*intensity)*(1.25-.5*attributeSkill(p,['stamina'])),0,100)}
  }
  if(owner&&!owner.own&&owner.position!=='GK'&&!owner.aiCooldown){
   const action=planAIAction(owner,pawns);
