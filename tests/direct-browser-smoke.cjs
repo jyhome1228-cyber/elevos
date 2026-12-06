@@ -3,7 +3,9 @@ const assert=require('node:assert/strict');
 (async()=>{const browser=await chromium.launch({headless:true});try{
  const page=await browser.newPage({viewport:{width:1440,height:900}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('http://127.0.0.1:4173/previews/direct-play-test.html');
+ await page.goto('http://127.0.0.1:4173/');
+ const guest=page.locator('a[href="./previews/direct-play-test.html"]').first();await guest.waitFor({state:'visible'});await guest.click();await page.waitForURL('**/previews/direct-play-test.html');
+ assert.ok(await page.getByRole('heading',{name:'로그인 없이 경기 체험'}).isVisible());
  await page.locator('#difficulty').selectOption('4');await page.locator('#start').click();
  const dialog=page.locator('dialog.d0801-preview');await dialog.waitFor({state:'visible'});
  await dialog.locator('.d0809-banner').waitFor({state:'visible'});
@@ -16,6 +18,7 @@ const assert=require('node:assert/strict');
  await page.keyboard.down('ArrowRight');await page.waitForTimeout(400);await page.keyboard.up('ArrowRight');
  await page.keyboard.press('KeyS');await page.waitForTimeout(250);
  await dialog.getByRole('combobox',{name:'카메라 시점'}).selectOption('full');
+ const help=dialog.locator('.d13-controls-help');assert.equal(await help.evaluate(n=>n.open),false);await help.locator('summary').click();assert.equal(await help.evaluate(n=>n.open),true);await help.locator('summary').click();
  await dialog.getByRole('button',{name:'전술 · 선수 교체'}).click();
  await dialog.locator('.d10-management').waitFor({state:'visible'});
  await dialog.getByRole('button',{name:'경기 재개'}).click();
