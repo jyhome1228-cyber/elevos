@@ -290,3 +290,18 @@ body.elevos-d01 .d03-team-content .client-roster-table :is(th,td){padding-block:
 body.elevos-d01 .d03-team-content .squad-filterbar :is(button,select,input){min-height:36px}
 body.elevos-d01 .d03-team-content :is(button,select,input):focus-visible{outline:2px solid #527fba;outline-offset:2px}
 @media(max-width:600px){body.elevos-d01 .d03-team-content :is(.player-screen,.tactics-workspace){gap:10px!important}body.elevos-d01 .d03-team-counts>div{padding:8px}body.elevos-d01 .d03-team-content .tactics-roster-m44 .tactics-group{flex-wrap:wrap}}
+
+/* I05: compact transfer market, scoped to the game workspace. */
+body.elevos-d01 .transfer-toolbar{display:grid;grid-template-columns:minmax(150px,2fr) minmax(110px,1fr) minmax(110px,1fr) auto;gap:8px;margin:12px 0;align-items:stretch;background:transparent!important}
+body.elevos-d01 .transfer-toolbar :is(input,select,button){box-sizing:border-box;min-width:0;width:100%;min-height:40px;border-radius:2px!important;font-size:13px}
+body.elevos-d01 .client-market-table{overflow:auto;max-width:100%;max-height:65vh;scrollbar-gutter:stable}
+body.elevos-d01 .client-market-table table{width:100%;min-width:720px;border-collapse:separate;border-spacing:0}
+body.elevos-d01 .client-market-table :is(th,td){padding:9px 10px;vertical-align:middle;font-size:12px;white-space:nowrap}
+body.elevos-d01 .client-market-table :is(th,td):nth-child(7){text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
+body.elevos-d01 .client-market-table :is(th,td):nth-child(6){text-align:center;font-variant-numeric:tabular-nums}
+body.elevos-d01 .client-market-table .inventory-player{display:flex;align-items:center;gap:9px;text-align:left}
+body.elevos-d01 .client-market-table .inventory-player b{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+body.elevos-d01 .client-market-table .btn{min-height:32px;border-radius:2px!important;white-space:nowrap}
+body.elevos-d01 .client-market-table td:last-child .btn+.btn{margin-left:4px}
+body.elevos-d01 .transfer-toolbar :is(input,select,button):focus-visible,body.elevos-d01 .client-market-table button:focus-visible{outline:2px solid #527fba;outline-offset:2px}
+@media(max-width:680px){body.elevos-d01 .transfer-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}body.elevos-d01 .transfer-toolbar input{grid-column:1/-1}body.elevos-d01 .transfer-toolbar button{grid-column:1/-1}body.elevos-d01 .client-market-table :is(th,td){padding:8px}}
