@@ -205,8 +205,8 @@ function movePlayer(p,keys,dt){
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));dt=clamp(Number(dt)||0,0,.05);
  let dx=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),dy=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
  const length=Math.hypot(dx,dy),sprint=length>0&&keys.has('KeyE')&&p.fitness>5;
- const speed=(5.2+attributeSkill(p,['sprint','acceleration'])*4.6)*(.6+.4*clamp(p.fitness,0,100)/100)*(sprint?1.5:1);
- const moved=steerPlayer(p,length?dx/length*speed:0,length?dy/length*speed:0,dt,length?32:38);
+ const speed=(5.8+attributeSkill(p,['sprint','acceleration'])*4.9)*(.6+.4*clamp(p.fitness,0,100)/100)*(sprint?1.5:1);
+ const moved=steerPlayer(p,length?dx/length*speed:0,length?dy/length*speed:0,dt,length?38:44);
  if(length&&moved)p.fitness=clamp(p.fitness-dt*(sprint?.8:.12)*(1.25-.5*attributeSkill(p,['stamina'])),0,100);
  return moved;
 }
@@ -293,7 +293,7 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
  tx=kind==='shot'?tx:clamp(tx,.3,W-.3);ty=clamp(ty,.3,H-.3);
  const x=tx-ball.x,y=ty-ball.y,d=Math.hypot(x,y);if(d<.1)return false;
  const power=clamp(charge||0,0,1),flight=kind==='cross'?clamp(d/23,.8,1.7):kind==='lob'?clamp(d/18,.8,2.2):0;
- const arrival=flight?flight:clamp(d/(21+power*11),.22,1.65);
+ const arrival=flight?flight:clamp(d/(24+power*12),.22,1.65);
  const friction=flight?.22:.62;
  const speed=kind==='shot'?(30+power*22)*(p.effectiveStats?.shotPower!=null ? .78+.44*profile.shot : 1):Math.min(48,Math.max(10,d*friction/(1-Math.exp(-friction*arrival))));
  triggerMotion(p,kind,Math.atan2(y,x));recordAction(ball,kind==='shot'?'shot':'pass',p);
@@ -411,11 +411,11 @@ function stepTeams(pawns,ball,selected,dt,clock){
   let vx=tx-p.x,vy=ty-p.y,d=Math.hypot(vx,vy);
   if(d>.15){vx/=d;vy/=d}else{vx=0;vy=0}
   for(const q of pawns){if(q===p)continue;const dx=p.x-q.x,dy=p.y-q.y;if(Math.abs(dx)>=2.8||Math.abs(dy)>=2.8)continue;const len=Math.hypot(dx,dy);if(len>.001&&len<2.8){const repel=(2.8-len)/2.8*1.5;vx+=dx/len*repel;vy+=dy/len*repel}}
-  const norm=Math.max(1,Math.hypot(vx,vy)),speed=(4.4+attributeSkill(p,['sprint','acceleration'])*4.1)*(.65+.35*clamp(p.fitness,0,100)/100);
+  const norm=Math.max(1,Math.hypot(vx,vy)),speed=(4.8+attributeSkill(p,['sprint','acceleration'])*4.4)*(.65+.35*clamp(p.fitness,0,100)/100);
   const pressing=!attack&&pressed[p.teamIndex].includes(p),intensity=attack?tactics.tempo:pressing?tactics.pressure:.5;
   const pursuit=pressing&&pressed[p.teamIndex][0]===p?1.15:loose&&nearestLoose[p.teamIndex]===p?1.12:p.own&&attack&&role==='attack'?1.12:1;
-  const targetSpeed=Math.min(speed*(.85+.3*intensity)*pursuit,Math.max(0,d*6));
-  if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,17)){changed=true;p.fitness=clamp(p.fitness-dt*(.035+.11*intensity)*(1.25-.5*attributeSkill(p,['stamina'])),0,100)}
+  const targetSpeed=Math.min(speed*(.85+.3*intensity)*pursuit,Math.max(0,d*7));
+  if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,20)){changed=true;p.fitness=clamp(p.fitness-dt*(.035+.11*intensity)*(1.25-.5*attributeSkill(p,['stamina'])),0,100)}
  }
  if(owner&&!owner.own&&owner.position!=='GK'&&!owner.aiCooldown){
   const action=planAIAction(owner,pawns);
@@ -824,7 +824,7 @@ function open(context,options={}){
    if(match.phase==='play'){
     if(manualKeeper){manualKeeper.remaining-=dt;if(manualKeeper.remaining<=0){const keeperId=manualKeeper.id;manualKeeper=null;if(selected?.id===keeperId&&ball.ownerId!==keeperId){const next=pawns.filter(p=>p.own&&!p.sentOff&&p.position!=='GK').sort((a,b)=>Math.hypot(a.x-ball.x,a.y-ball.y)-Math.hypot(b.x-ball.x,b.y-ball.y))[0];if(next)selectPlayer(next)}}}
     const activePawns=pawns.filter(p=>!p.sentOff);if(selected?.sentOff)selectPlayer(activePawns.find(p=>p.own&&p.position!=='GK')||activePawns.find(p=>p.own));
-    if(selected&&!(manualKeeper&&manualKeeper.id===selected.id)){const receiving=ball.ownerId===null&&ball.targetId===selected.id&&!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>keys.has(k));if(keys.has('KeyQ')&&ball.ownerId!=null&&activePawns.some(p=>p.id===ball.ownerId&&!p.own)&&selected.position!=='GK'&&!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>keys.has(k))){const dx=ball.x-selected.x,dy=ball.y-selected.y,d=Math.hypot(dx,dy),speed=Math.min(8+attributeSkill(selected,['sprint','acceleration'])*3,Math.max(0,(d-1.8)*5));steerPlayer(selected,d?dx/d*speed:0,d?dy/d*speed:0,dt,24)}else if(receiving){const tx=ball.landingX??(ball.x+ball.vx*.2),ty=ball.landingY??(ball.y+ball.vy*.2),dx=tx-selected.x,dy=ty-selected.y,d=Math.hypot(dx,dy),speed=Math.min(9,d*6);steerPlayer(selected,d?dx/d*speed:0,d?dy/d*speed:0,dt)}else movePlayer(selected,keys,dt)}
+    if(selected&&!(manualKeeper&&manualKeeper.id===selected.id)){const receiving=ball.ownerId===null&&ball.targetId===selected.id&&!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>keys.has(k));if(keys.has('KeyQ')&&ball.ownerId!=null&&activePawns.some(p=>p.id===ball.ownerId&&!p.own)&&selected.position!=='GK'&&!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k=>keys.has(k))){const dx=ball.x-selected.x,dy=ball.y-selected.y,d=Math.hypot(dx,dy),speed=Math.min(8+attributeSkill(selected,['sprint','acceleration'])*3,Math.max(0,(d-1.8)*5));steerPlayer(selected,d?dx/d*speed:0,d?dy/d*speed:0,dt,24)}else if(receiving){const tx=ball.landingX??(ball.x+ball.vx*.2),ty=ball.landingY??(ball.y+ball.vy*.2),dx=tx-selected.x,dy=ty-selected.y,d=Math.hypot(dx,dy),speed=Math.min(10,d*7);steerPlayer(selected,d?dx/d*speed:0,d?dy/d*speed:0,dt,24)}else movePlayer(selected,keys,dt)}
     resolveContacts(activePawns,dt);stepDefense(activePawns,ball,selected,dt,tackleRequested||(keys.has('KeyQ')&&selected&&ball.ownerId!==selected.id&&Math.hypot(selected.x-ball.x,selected.y-ball.y)<2.3));if(!ball.ruleEvent){stepTeams(activePawns,ball,selected,dt,clock);stepKeepers(activePawns,ball,selected,dt);}tackleRequested=false;if(!ball.ruleEvent)stepBall(ball,activePawns,dt,keys,true);if(!ball.ruleEvent&&!manualKeeper)selectPlayer(chooseControl(activePawns,ball,selected,false,true));
    }
    for(const p of pawns){p.feintCooldown=Math.max(0,(p.feintCooldown||0)-dt);p.hasBall=ball.ownerId===p.id;advanceMotion(p,dt)}
