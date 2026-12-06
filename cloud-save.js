@@ -404,7 +404,7 @@ async function upload(options={}){
  const automatic=options.automatic===true;const uid=automatic?user?.uid:requireAccount();if(!uid||local.uid!==uid||auth.currentUser?.uid!==uid)throw Error('계정 연결을 확인해 주세요.');if(!automatic&&!confirm('현재 계정의 로컬 기록을 클라우드에 저장할까요?'))return;
  checkOnlineQ09();const token=dirtyToken(uid),snapshot=local.snapshot();if(snapshot.save?.manager==null){if(automatic&&!token)return;throw Error('저장할 커리어가 없습니다. 현재 저장 대기 기록은 유지됩니다.')}captureBackupQ04(uid,token,snapshot);const groups=split(snapshot),before=await readServerQ01(ptr(uid),'저장 기록 확인',uid),base=before.exists()?before.data().revision:null;
  await reconcileCommitQ09(uid,base);
- if(base&&remoteRevision!==base){if(options.background)throw Error('다른 기기의 저장이 감지되었습니다.');message('기존 클라우드 기록이 있습니다. 저장 여부를 확인하세요.');if(!confirm('현재 기록을 클라우드에 저장할까요? 이전 리비전은 보존됩니다.')){if(automatic)throw Error('클라우드 저장이 취소되었습니다. 로그아웃하지 않았습니다.');return}}
+ if(remoteRevision!==base){if(automatic)throw Error('다른 기기의 저장이 감지되었습니다.');message('기존 클라우드 기록이 있습니다. 저장 여부를 확인하세요.');if(!confirm('현재 기록을 클라우드에 저장할까요? 이전 리비전은 보존됩니다.')){if(automatic)throw Error('클라우드 저장이 취소되었습니다. 로그아웃하지 않았습니다.');return}}
  const prepared=preparePayloadQ02(groups),{payload,counts}=prepared;
  const manifest=before.exists()?manifestQ03(before.data()):null,rev=createSaveRevisionId();
  const delta=planDeltaQ03(prepared,manifest,remoteRevision===base?confirmedPayloadQ02:null,uid,base,rev);
@@ -443,7 +443,7 @@ async function logoutSavedGame(){
  }catch(e){
   window.ElevosDiagnosticsQ10?.record('logout',e);
   if(uid&&auth.currentUser?.uid===uid&&local.uid===uid&&dirtyToken(uid)){
-   autoPending=true;autoBlocked=e.message==='다른 기기의 저장이 감지되었습니다.';autoStatusV10(autoBlocked?'conflict':'failed');
+   captureBackupQ04(uid);autoPending=true;autoBlocked=e.message==='다른 기기의 저장이 감지되었습니다.';autoStatusV10(autoBlocked?'conflict':'failed');
   }
   throw e;
  }finally{
