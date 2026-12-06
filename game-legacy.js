@@ -2824,7 +2824,7 @@ function advanceMinute(){
   simState.finishPending=true;simState.finishAt=Math.max(Date.now()+2100,simState.highlightUntil50||0);simState.paused=false;save();
   if(simBatchMode){commitSimulation(true);return}
   if(finishTimeout!==null)clearTimeout(finishTimeout);
-  finishTimeout=setTimeout(()=>{finishTimeout=null;commitSimulation(true)},Math.max(0,simState.finishAt-Date.now()));
+  const finishingMatchK16=simState;finishTimeout=setTimeout(()=>{finishTimeout=null;if(simState===finishingMatchK16)commitSimulation(true)},Math.max(0,simState.finishAt-Date.now()));
   if(page==='match')render();
   return;
  }
@@ -4717,11 +4717,11 @@ if(typeof document.addEventListener==='function')document.addEventListener('visi
   catchUpSavedSimulation();
  }
 });
-function resumeAuthorizedSimulation(){if(document.getElementById('elevos-entry')||manager===null)return;if(!simState){if(pendingReward?.club===manager){if(autoClaimPendingRewardS06()){matchTab='preview';render()}else{page='match';matchTab='result';render()}}return}page='match';render();
+function resumeAuthorizedSimulation(){if(document.getElementById('elevos-entry')||document.getElementById('game-logout-progress')||manager===null)return;if(simState&&simState.club!==manager)return;if(!simState){if(pendingReward?.club===manager){if(autoClaimPendingRewardS06()){matchTab='preview';render()}else{page='match';matchTab='result';render()}}return}page='match';render();
  if(simState.finishPending){
   const remaining=Math.max(0,(simState.finishAt||0)-Date.now());
   if(simState.shootout&&!simState.shootout.done){simState.paused=false;scheduleShootout();return}
   if(remaining===0)commitSimulation(true);
-  else finishTimeout=setTimeout(()=>commitSimulation(true),remaining);
+  else {if(finishTimeout!==null)clearTimeout(finishTimeout);const finishingMatchK16=simState;finishTimeout=setTimeout(()=>{finishTimeout=null;if(simState===finishingMatchK16)commitSimulation(true)},remaining);}
  }else if(!simState.paused)catchUpSavedSimulation();
 }
