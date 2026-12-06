@@ -2028,6 +2028,16 @@ function viewDashboard(){
  const home=next?clubs[next[0]]:null,away=next?clubs[next[1]]:null;
  const stats=points[manager],squad=myPlayers().slice().sort((a,b)=>overall(b)-overall(a));
  const matchUp=next?dashboardMatchPreview(home,away):'<div class="notice">이번 시즌의 리그 경기를 모두 마쳤습니다.</div>';
+
+ if(new URLSearchParams(location.search).get('ui')==='v3'&&window.ElevosNavigationR03){
+  const row=(label,value)=>'<div class="r04-datum"><span>'+label+'</span><strong>'+value+'</strong></div>';
+  const active=simState?.club===manager,hasMatch=!!(next&&home&&away),pending=pendingReward?.club===manager;
+  const lineup=currentLineup().map(id=>squad.find(p=>p.id===id)).filter(Boolean),avg=lineup.length?Math.round(lineup.reduce((sum,p)=>sum+overall(p),0)/lineup.length):0;
+  const clubPanel='<section class="v3-panel r04-club"><h2 class="v3-heading">나의 구단</h2><div class="r04-identity">'+shield(club)+'<strong>'+txt(club.name)+'</strong><span>'+txt(LEAGUES[club.league][1])+'</span></div>'+row('리그 순위',rank+'위')+row('선발 평균 OVR',avg)+row('시즌 전적',stats.w+'승 '+stats.d+'무 '+stats.l+'패')+'<button class="v3-btn" onclick="go(\'squad\')">선수단 관리</button></section>';
+  const fixture=hasMatch?'<div class="r04-fixture"><div>'+shield(home)+'<strong>'+txt(home.name)+'</strong></div><b>VS</b><div>'+shield(away)+'<strong>'+txt(away.name)+'</strong></div></div>':'<div class="r04-empty">예정된 경기 없음</div>';
+  const matchPanel='<section class="v3-panel r04-match"><div class="r04-heading"><h2 class="v3-heading">'+(active?'진행 중인 경기':'다음 경기')+'</h2><span>'+txt(nextKey==='league'?LEAGUES[club.league][1]+' · '+Math.min(round+1,22)+'R':competitionStageText(nextKey))+'</span></div>'+fixture+'<div class="r04-actions"><button class="v3-btn v3-btn-primary" '+(!hasMatch&&!active?'disabled':'')+' onclick="dashboardOpenNext()">'+(active?'경기 관전':'경기 시작')+'</button><button class="v3-btn" onclick="go(\'tactics\')">선발·전술</button><button class="v3-btn" '+(active||!hasMatch?'disabled':'')+' onclick="openLeagueBatch148()">10경기 자동 진행</button></div>'+(pending?'<button class="v3-btn r04-reward" onclick="openMatchRewards()">미수령 경기 보상</button>':'')+'</section>';
+  return '<div class="r04-lobby">'+clubPanel+matchPanel+'</div><div class="r04-links"><button class="v3-btn" onclick="go(\'league\')">시즌 일정</button><button class="v3-btn" onclick="go(\'cupSchedule194\')">컵대회</button><button class="v3-btn" onclick="openDashboardNotice(true)">공지사항</button><button class="v3-btn" onclick="openDashboardTour(true)">게임 안내</button></div><details class="r04-more"><summary>구단 세부 정보</summary><div class="d02-details">'+coachDashboardCard()+coachGiftDashboard()+friendlyDashboard()+marketRareDashboard()+seasonAwardHTML()+seasonGoalsHTML40()+homeCupOverviewV15()+dashboardCalendar()+cupStatusHTML()+difficultyHTML()+'</div></details>'+cupBracketHTML();
+ }
  const nextAction="dashboardOpenNext()";
  const nextText=simState?.club===manager?'진행 중인 경기 관전':'경기 시뮬레이션 시작';
  let intro='';
