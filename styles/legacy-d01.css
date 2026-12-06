@@ -236,3 +236,14 @@ dialog.d0801-preview .d12-fullscreen[hidden]{display:none!important}
 dialog.d0801-preview .d12-fullscreen{flex:0 0 auto;white-space:nowrap}
 dialog.d0801-preview .d11-match-settings{min-width:0}
 @media(max-height:560px){dialog.d0801-preview:not(:fullscreen){max-height:96dvh;overflow:auto}dialog.d0801-preview>header.d09-match-header{min-height:0;padding:5px 8px!important;gap:6px}dialog.d0801-preview>footer{padding:5px 8px!important;gap:5px}dialog.d0801-preview .d0801-stage{height:clamp(180px,calc(96dvh - 175px),440px)}dialog.d0801-preview:fullscreen .d0801-stage{height:auto}dialog.d0801-preview .d09-player-hud{gap:6px;padding-bottom:4px}dialog.d0801-preview .d11-controls{gap:4px 8px}}
+
+/* H13: compact match chrome; keep the complete keyboard reference available. */
+dialog.d0801-preview>footer{padding:7px 12px!important;gap:5px 10px}
+.d0801-preview .d09-player-hud{padding-bottom:3px;gap:10px}
+.d0801-preview .d13-controls-help{min-width:0;color:#d7e2ec;font-size:12px;align-self:center}
+.d0801-preview .d13-controls-help summary{cursor:pointer;width:max-content;padding:5px 0;font-weight:600}
+.d0801-preview .d13-controls-help[open] .d11-controls{padding:5px 0;gap:6px 10px}
+dialog.d0801-preview:not(:fullscreen) .d0801-stage{height:clamp(180px,calc(97dvh - 160px),800px)}
+@media(max-width:900px){dialog.d0801-preview:not(:fullscreen) .d0801-stage{height:clamp(180px,calc(97dvh - 190px),720px)}}
+@media(max-width:550px){dialog.d0801-preview:not(:fullscreen) .d0801-stage{height:clamp(180px,calc(97dvh - 235px),600px)}}
+@media(max-height:560px){dialog.d0801-preview:not(:fullscreen) .d0801-stage{height:clamp(180px,calc(96dvh - 160px),440px)}}
