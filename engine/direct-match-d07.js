@@ -15,7 +15,7 @@ function normalizeTactics(raw={}){
 function difficultyProfile(level=1){
  const n=Number.isInteger(level)?Math.max(1,Math.min(8,level)):1;
  const t=(n-1)/7;
- return Object.freeze({level:n,decisionDelay:1.45-.65*t,pressRadius:8+6*t,pressCount:n>=7?3:n>=3?2:1,challengeBias:-.08+.16*t,tempo:35+40*t,pressure:30+55*t});
+ return Object.freeze({level:n,decisionDelay:1.45-.65*t,pressRadius:8+6*t,pressCount:n>=7?3:n>=3?2:1,challengeBias:-.08+.16*t,tempo:35+40*t,pressure:30+55*t,shotRange:20+10*t,shotLane:2.2-1.1*t,precisionScale:1.18-.36*t,keeperBias:-.07+.14*t,keeperReactionScale:1.2-.4*t});
 }
 function prepare(input){
  if(!input||!Number.isInteger(input.manager)||!Array.isArray(input.teams)||input.teams.length!==2)throw Error('Invalid match context');
