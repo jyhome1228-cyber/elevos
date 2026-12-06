@@ -947,6 +947,21 @@ const NAV_GROUPS=[
  ['이적시장',[['market','이적시장'],['marketItems','이적시장 아이템']]],
  ['퀘스트',[['missions','퀘스트']]]
 ];
+function renderV3NavR03(host,sub){
+ const n=window.ElevosNavigationR03,visible=manager!==null;document.body.classList.toggle('elevos-v3',visible);document.body.classList.toggle('elevos-d01',visible);document.body.dataset.v3Theme=document.documentElement.dataset.elevosTheme==='light'?'light':'dark';
+ const bar=document.getElementById('d01-utilities');if(bar)bar.hidden=true;
+ const header=document.querySelector('body>header .header-right');let extra=document.getElementById('v3-utilities');
+ if(header&&!extra){extra=document.createElement('details');extra.id='v3-utilities';extra.className='v3-utility';const summary=document.createElement('summary');summary.textContent='더보기';extra.append(summary);const menu=document.createElement('div');menu.className='v3-utility-menu';for(const [id,label] of n.utilities){const button=document.createElement('button');button.type='button';button.textContent=label;button.onclick=()=>{extra.open=false;go(id)};menu.append(button)}extra.append(menu);header.prepend(extra)}
+ if(extra)extra.hidden=!visible;
+ host.hidden=!visible;sub.hidden=!visible;if(!visible){replaceStaticMarkupQ07(host,'');replaceStaticMarkupQ07(sub,'');return}
+ const active=n.owner(page);
+ const makeButton=(id,label,cls,attr,on)=>{const el=document.createElement('button');el.type='button';el.className=cls;el.setAttribute(attr,on);el.setAttribute('onclick',"go('"+id+"')");el.textContent=label;return el.outerHTML};
+ updatePrimaryNavP10(host,n.groups,active,()=>n.groups.map(([label,entries],i)=>makeButton(entries[0][0],label,'nav '+(i===active?'active':''),'aria-current',i===active?'page':'false')).join(''));
+ const entries=active<0?[]:n.groups[active][1],section=active===4?n.secondarySections.cards:active===5?n.secondarySections.shop:null;
+ const button=([id,label])=>makeButton(id,label,'v3-tab','aria-selected',String(page===id));
+ const primary=section?entries.filter(e=>section.primary.includes(e[0])):entries,more=section?entries.filter(e=>section.more.includes(e[0])):[];
+ sub.classList.remove('subnav-cards-v31');sub.hidden=entries.length<2;replaceStaticMarkupQ07(sub,'<div class="v3-tabs">'+primary.map(button).join('')+(more.length?'<details class="v3-sub-more"><summary>더보기</summary><div>'+more.map(button).join('')+'</div></details>':'')+'</div>');
+}
 function updatePrimaryNavP10(host,groups,active,markup){
  const buttons=Array.from(host.children);
  const intact=buttons.length===groups.length&&buttons.every((button,i)=>button.tagName==='BUTTON'&&button.classList.contains('nav')&&button.textContent===groups[i][0]&&button.getAttribute('onclick')==="go('"+groups[i][1][0][0]+"')");
@@ -957,7 +972,9 @@ function updatePrimaryNavP10(host,groups,active,markup){
 }
 function nav(){
  const host=document.getElementById('nav');let sub=document.getElementById('primary-subnav');if(!sub){sub=document.createElement('div');sub.id='primary-subnav';host.insertAdjacentElement('afterend',sub)}
- const v2=window.ElevosNavigationD01?.enabled()===true;const groups=v2?window.ElevosNavigationD01.groups:NAV_GROUPS;
+ const v2=window.ElevosNavigationD01?.enabled()===true;const v3=!!window.ElevosNavigationR03&&new URLSearchParams(location.search).get('ui')==='v3';
+ if(v3){renderV3NavR03(host,sub);return}
+ document.body.classList.remove('elevos-v3');const groups=v2?window.ElevosNavigationD01.groups:NAV_GROUPS;
  document.body.classList.toggle('elevos-d01',v2&&manager!==null);
  if(v2)renderD01Utilities(host,manager!==null);
  if(manager===null){replaceStaticMarkupQ07(host,'');host.hidden=true;replaceStaticMarkupQ07(sub,'');sub._navKeyP19=null;sub.hidden=true;return}host.hidden=false;
