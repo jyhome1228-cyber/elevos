@@ -291,7 +291,7 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
  if(p.effectiveStats){
   const precision=kind==='shot'?profile.finish:kind==='pass'?profile.pass:profile.longPass;
   const distance=Math.hypot(tx-p.x,ty-p.y),spread=(1-precision)*(kind==='shot'?1.25+distance*.055:.25+distance*.018);
-  const angle=Math.atan2(ty-p.y,tx-p.x),error=(random()*2-1)*spread;
+  const angle=Math.atan2(ty-p.y,tx-p.x),error=(random()*2-1)*spread*(p.difficulty?.precisionScale??1);
   ty+=Math.cos(angle)*error;if(kind!=='shot')tx-=Math.sin(angle)*error;
  }
  tx=kind==='shot'?tx:clamp(tx,.3,W-.3);ty=clamp(ty,.3,H-.3);
@@ -364,7 +364,7 @@ function planAIAction(owner,pawns){
  const wideAttack=Math.abs(owner.y-H/2)>19&&Math.abs(goalX-owner.x)<30;
  const crossTarget=wideAttack?candidates.filter(c=>Math.abs(goalX-c.p.x)<24&&Math.abs(c.p.y-H/2)<12&&c.space>3&&c.d>9).sort((a,b)=>b.score-a.score)[0]:null;
  if(crossTarget)return {kind:'cross',target:crossTarget.p};
- if(goalDistance<25&&Math.abs(owner.y-H/2)<17&&shotLane>1.4)return {kind:'shot',target:null};
+ if(goalDistance<(owner.difficulty?.shotRange??25)&&Math.abs(owner.y-H/2)<17&&shotLane>(owner.difficulty?.shotLane??1.4))return {kind:'shot',target:null};
  if(best&&(pressure<5.5||(best.progress>6&&best.space>3.5&&best.score>5)))return {kind:best.progress>12&&best.space>5?'through':'pass',target:best.p};
  const switchTarget=candidates.find(c=>Math.abs(c.p.y-owner.y)>22&&c.d>24&&c.space>5&&c.progress>=-4);
  if(switchTarget&&tactics.passing>=.65)return {kind:'lob',target:switchTarget.p};
@@ -509,7 +509,7 @@ function keeperIntercept(ball,goalX){
 function keeperSaveProfile(p,velocity,distance,height){
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  const skill=attributeSkill(p,['reflex','handling','gkPosition']),fitness=clamp(p.fitness/100,0,1);
- return {reach:1.45+skill*1.05+fitness*.25,chance:clamp(.79+skill*.24+fitness*.08-velocity*.007-distance*.06-height*.08,.18,.97),catchChance:clamp(.85+skill*.18-velocity*.015-height*.09,.12,.95)};
+ return {reach:1.45+skill*1.05+fitness*.25,chance:clamp( .79+skill*.24+fitness*.08-velocity*.007-distance*.06-height*.08+(p.difficulty?.keeperBias??0),.18,.97),catchChance:clamp(.85+skill*.18-velocity*.015-height*.09,.12,.95)};
 }
 function stepKeepers(pawns,ball,selected,dt,random=Math.random){
  dt=Math.max(0,Math.min(.05,Number(dt)||0));if(!dt)return false;
@@ -535,7 +535,7 @@ function stepKeepers(pawns,ball,selected,dt,random=Math.random){
   const threat=incoming&&keeperIntercept(ball,goal);
   const onTarget=threat&&threat.time<1.8&&Math.abs(threat.y-H/2)<5&&threat.z<2.8;
   p.reactionFor=onTarget?(p.reactionFor||0)+dt:0;
-  const ready=p.reactionFor>=.20-skill*.13;
+  const ready=p.reactionFor>=(.20-skill*.13)*(p.difficulty?.keeperReactionScale??1);
   let tx=goal+dir*clamp(2+depth*.055,2,6),ty=H/2+clamp((ball.y-H/2)*.28,-6,6);
   if(onTarget&&ready){const intercept=keeperIntercept(ball,tx);if(intercept)ty=clamp(intercept.y,H/2-4.8,H/2+4.8)}
   if(depth>0&&depth<12&&(!owner||owner.side!==p.side)&&Math.abs(ball.y-H/2)<15&&!incoming){tx=goal+dir*clamp(depth,2,10);ty=clamp(ball.y,H/2-11,H/2+11)}
