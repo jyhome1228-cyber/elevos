@@ -322,3 +322,29 @@ body.elevos-d01 .forge-materialhead232,body.elevos-d01 .forge-poolhead232{gap:8p
 body.elevos-d01 .forge-player232{min-width:0;overflow-wrap:anywhere}
 body.elevos-d01 :is(.growth-buttons-m30,.hidden-row-m34,.growth-pt112,.forge-actions232) button:focus-visible{outline:2px solid #527fba;outline-offset:2px}
 @media(max-width:600px){body.elevos-d01 .enhancement-details{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}body.elevos-d01 .growth-buttons-m30 .btn{min-width:36px;min-height:36px}body.elevos-d01 .player-stat-row{column-gap:5px}}
+
+/* K02: light workspace consistency, preserving card art and pitch colors. */
+html[data-elevos-theme="light"] body.elevos-d01 #main :is(.j06-streak,.j08-season-comparison,.i08-season-focus){background:#fff!important;color:#202b38!important;border:1px solid #d7dee6!important;box-shadow:none!important}
+body.elevos-d01 .j06-streak .career-kpis{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+body.elevos-d01 .j06-streak .career-kpis>div{min-width:0;padding:10px;display:grid;gap:5px;border-radius:2px}
+body.elevos-d01 .j06-streak .career-kpis strong{font-size:20px;font-variant-numeric:tabular-nums}
+body.elevos-d01 :is(.j06-streak,.j08-season-comparison)>small{display:block;margin-top:10px;line-height:1.5;font-size:11px}
+body.elevos-d01 .j08-season-comparison .home-datum{display:grid;grid-template-columns:minmax(80px,.7fr) minmax(0,1.3fr);gap:12px;padding:8px 0}
+body.elevos-d01 .j08-season-comparison .home-datum strong{overflow-wrap:anywhere}
+html[data-elevos-theme="light"] body.elevos-d01 #main .j06-streak .career-kpis>div{background:#f5f7fa!important;border:1px solid #e0e5eb!important;color:#202b38!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main :is(.j06-streak,.j08-season-comparison,.i08-season-focus) :is(h2,strong){color:#202b38!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main :is(.j06-streak,.j08-season-comparison) :is(small,.career-kpis span){color:#536174!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main .j07-opponent{background:#f5f7fa!important;color:#24364c!important;padding:10px 12px;border:1px solid #e0e5eb;margin:8px 0;border-radius:2px}
+html[data-elevos-theme="light"] body.elevos-d01 #main :is(.d06-preparation,.d03-team-content,.client-market-table,.career-inline) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,.game-select-trigger){background:#fff!important;color:#24364c!important;border-color:#b7c3d0!important;border-radius:2px!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main :is(.d06-preparation,.d03-team-content,.career-inline) .game-select-menu{background:#fff!important;color:#24364c!important;border-color:#b7c3d0!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main :is(.client-market-table,.career-inline) th{background:#eef2f6!important;color:#334155!important;border-color:#d7dee6!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main :is(.client-market-table,.career-inline) td{border-bottom-color:#e0e5eb!important}
+html[data-elevos-theme="light"] body.elevos-d01 dialog.d0801-preview{color:#202b38;background:#fff;border-color:#c5d0dc}
+html[data-elevos-theme="light"] body.elevos-d01 dialog.d0801-preview:is(:fullscreen){background:#fff}
+html[data-elevos-theme="light"] body.elevos-d01 dialog.d0801-preview>header.d09-match-header,html[data-elevos-theme="light"] body.elevos-d01 dialog.d0801-preview>footer{background:#f5f7fa!important;color:#24364c!important;border-color:#d7dee6!important}
+html[data-elevos-theme="light"] body.elevos-d01 .d0801-preview :is(.d09-team,.d09-player-identity,.d11-control,.d13-controls-help,.d11-sound){color:#24364c!important}
+html[data-elevos-theme="light"] body.elevos-d01 .d0801-preview :is(.d09-score-center,.d11-control kbd){background:#e9eef4!important;color:#24364c!important;border-color:#c5d0dc!important}
+html[data-elevos-theme="light"] body.elevos-d01 .d0801-preview .d09-score-center :is(strong,span){color:#24364c!important}
+html[data-elevos-theme="light"] body.elevos-d01 dialog.d0801-preview :is(header,footer) :is(button,select){background:#fff;color:#24364c;border-color:#b7c3d0}
+html[data-elevos-theme="light"] body.elevos-d01 dialog.d0801-preview :is(header,footer) :is(button,select):hover:not(:disabled){background:#e5edf6}
+@media(max-width:680px){body.elevos-d01 .j08-season-comparison .home-datum{grid-template-columns:minmax(70px,.7fr) minmax(0,1.3fr)}}
