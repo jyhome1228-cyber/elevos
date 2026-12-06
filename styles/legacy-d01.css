@@ -273,3 +273,20 @@ body.elevos-d01 .i03-key-help{font-size:12px;padding:6px 0}
 body.elevos-d01 .i03-key-help summary{cursor:pointer;font-weight:600;padding:5px 0;width:max-content}
 body.elevos-d01 .i03-key-help summary:focus-visible{outline:2px solid #527fba;outline-offset:3px}
 @media(max-width:650px){body.elevos-d01 .d12-modes{grid-template-columns:minmax(0,1fr)}body.elevos-d01 .d12-modes .d12-mode-card{padding:12px}}
+
+/* I04: compact squad workspace, preserving roster actions and drag targets. */
+body.elevos-d01 .d03-team-header{gap:8px;margin-bottom:16px}
+body.elevos-d01 .d03-team-header nav{gap:8px}
+body.elevos-d01 .d03-team-header nav .btn{min-height:42px;border-radius:2px!important}
+body.elevos-d01 .d03-team-counts>div{padding:9px 12px;min-height:38px;box-sizing:border-box}
+body.elevos-d01 .d03-team-content :is(.player-screen,.tactics-workspace){gap:16px!important}
+body.elevos-d01 .d03-team-content :is(.card,.game-module){border-radius:2px!important;box-shadow:none!important}
+body.elevos-d01 .d03-team-content .tactics-roster-m44 .tactics-group{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0 8px;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);margin-bottom:8px;font-size:13px}
+body.elevos-d01 .d03-team-content .tactics-roster-m44 .tactics-group>span:first-child{font-weight:700}
+body.elevos-d01 .d03-team-content .tactics-roster-m44 .tactics-group>span:last-child{font-size:12px;text-align:right}
+body.elevos-d01 .d03-team-content .tactics-roster-m44 .bench-grid{gap:6px}
+body.elevos-d01 .d03-team-content .tactics-reserve-scroll-m45{max-height:clamp(220px,38vh,380px);scrollbar-gutter:stable}
+body.elevos-d01 .d03-team-content .client-roster-table :is(th,td){padding-block:8px;vertical-align:middle}
+body.elevos-d01 .d03-team-content .squad-filterbar :is(button,select,input){min-height:36px}
+body.elevos-d01 .d03-team-content :is(button,select,input):focus-visible{outline:2px solid #527fba;outline-offset:2px}
+@media(max-width:600px){body.elevos-d01 .d03-team-content :is(.player-screen,.tactics-workspace){gap:10px!important}body.elevos-d01 .d03-team-counts>div{padding:8px}body.elevos-d01 .d03-team-content .tactics-roster-m44 .tactics-group{flex-wrap:wrap}}
