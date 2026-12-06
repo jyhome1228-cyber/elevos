@@ -195,10 +195,9 @@ function steerPlayer(p,vx,vy,dt,rate=14){
  return p.moving;
 }
 function attributeSkill(p,keys){
- const values=keys.map(k=>p.effectiveStats?.[k]);
- if(!values.every(Number.isFinite))return Math.max(0,Math.min(1,(p.ovr||0)/300));
+ let total=0;for(const k of keys){const value=p.effectiveStats?.[k];if(!Number.isFinite(value))return Math.max(0,Math.min(1,(p.ovr||0)/300));total+=value;}
  const fit=Number.isFinite(p.positionFit)?p.positionFit:1;
- return Math.max(0,Math.min(1,values.reduce((sum,v)=>sum+v,0)/values.length/200*fit));
+ return Math.max(0,Math.min(1,total/keys.length/200*fit));
 }
 /* D10-02: use effective card stats once, never add enhancement again. */
 function actionProfile(p){
@@ -376,8 +375,9 @@ function stepTeams(pawns,ball,selected,dt,clock){
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
  const owner=pawns.find(p=>p.id===ball.ownerId),target=pawns.find(p=>p.id===ball.targetId);
  const possession=owner?.teamIndex??target?.teamIndex;
- const loose=!owner&&!target,nearestLoose=[0,1].map(team=>loose?pawns.filter(p=>p.teamIndex===team&&p.position!=='GK'&&p!==selected).sort((a,b)=>dist(a,ball)-dist(b,ball)||a.id-b.id)[0]:null);
- const pressed=[0,1].map(team=>pawns.filter(p=>p.teamIndex===team&&p.position!=='GK'&&p!==selected&&p!==target).sort((a,b)=>dist(a,ball)-dist(b,ball)||a.id-b.id).slice(0,tacticalShape(pawns.find(p=>p.teamIndex===team)||{side:team,baseX:W/2,baseY:H/2},ball,false).pressCount));
+ const ranked=[[],[]];for(const p of pawns){if(p.position==='GK'||p===selected||p===target)continue;ranked[p.teamIndex]?.push({p,d:dist(p,ball)});}for(const team of ranked)team.sort((a,b)=>a.d-b.d||a.p.id-b.p.id);
+ const loose=!owner&&!target,nearestLoose=ranked.map(team=>loose?team[0]?.p:null);
+ const pressed=ranked.map((team,i)=>team.slice(0,tacticalShape(pawns.find(p=>p.teamIndex===i)||{side:i,baseX:W/2,baseY:H/2},ball,false).pressCount).map(x=>x.p));
  let changed=false;
  for(const p of pawns){
   p.aiCooldown=Math.max(0,(p.aiCooldown||0)-dt);
@@ -739,7 +739,8 @@ function pushReplayFrame(buffer,frame,max=61){buffer.push(frame);while(buffer.le
 function sampleReplay(frames,time){
  if(!frames.length)return null;
  const t=Math.max(0,Math.min(frames.length-1,time*20)),i=Math.floor(t),a=frames[i],b=frames[Math.min(i+1,frames.length-1)],f=t-i,lerp=(x,y)=>x+(y-x)*f;
- return {clock:lerp(a.clock,b.clock),ball:{...a.ball,x:lerp(a.ball.x,b.ball.x),y:lerp(a.ball.y,b.ball.y),z:lerp(a.ball.z||0,b.ball.z||0)},pawns:a.pawns.map(p=>{const q=b.pawns.find(v=>v.id===p.id);return q?{...p,x:lerp(p.x,q.x),y:lerp(p.y,q.y)}:{...p}})};
+ const nextPawns=new Map(b.pawns.map(p=>[p.id,p]));
+ return {clock:lerp(a.clock,b.clock),ball:{...a.ball,x:lerp(a.ball.x,b.ball.x),y:lerp(a.ball.y,b.ball.y),z:lerp(a.ball.z||0,b.ball.z||0)},pawns:a.pawns.map(p=>{const q=nextPawns.get(p.id);return q?{...p,x:lerp(p.x,q.x),y:lerp(p.y,q.y)}:{...p}})};
 }
 let active=null;
 function isActive(){return active!==null}
