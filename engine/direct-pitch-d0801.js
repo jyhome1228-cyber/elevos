@@ -224,7 +224,7 @@ function stepBall(ball,pawns,dt,keys,live=false){
  dt=clamp(Number(dt)||0,0,.05);
  if(!dt)return false;
  ball.touchCooldown=Math.max(0,ball.touchCooldown-dt);
- const owner=pawns.find(p=>p.id===ball.ownerId);
+ const owner=pawns.find(p=>!p.sentOff&&p.id===ball.ownerId);
  const oldX=ball.x,oldY=ball.y,oldZ=ball.z,oldOwner=ball.ownerId;
  if(owner){
   ball.lastTouchTeam=owner.teamIndex;ball.lastTouchPlayer=owner.id;
@@ -246,7 +246,7 @@ function stepBall(ball,pawns,dt,keys,live=false){
   if(!ball.touchCooldown&&ball.z<.6&&(!live||(ball.x>-BALL_RADIUS&&ball.x<W+BALL_RADIUS&&ball.y>-BALL_RADIUS&&ball.y<H+BALL_RADIUS))){
    let nearest=null,distance=Infinity;
    const sx=ball.x-oldX,sy=ball.y-oldY,len=sx*sx+sy*sy,speed=Math.hypot(ball.vx,ball.vy);
-   for(const p of pawns){const t=len?clamp(((p.x-oldX)*sx+(p.y-oldY)*sy)/len,0,1):0,d=Math.hypot(p.x-oldX-sx*t,p.y-oldY-sy*t);const receiving=p.id===ball.targetId,profile=actionProfile(p),limit=receiving?39+profile.control*12:ball.kickKind==='shot'?6+profile.tackle*6:12+profile.control*6+profile.tackle*6;if(d<distance&&d<(receiving?1.75:1.35)+profile.control*.55&&p.position!=='GK'&&speed<limit){nearest=p;distance=d}}
+   for(const p of pawns){if(p.sentOff)continue;const t=len?clamp(((p.x-oldX)*sx+(p.y-oldY)*sy)/len,0,1):0,d=Math.hypot(p.x-oldX-sx*t,p.y-oldY-sy*t);const receiving=p.id===ball.targetId,profile=actionProfile(p),limit=receiving?39+profile.control*12:ball.kickKind==='shot'?6+profile.tackle*6:12+profile.control*6+profile.tackle*6;if(d<distance&&d<(receiving?1.75:1.35)+profile.control*.55&&p.position!=='GK'&&speed<limit){nearest=p;distance=d}}
    if(nearest){if((ball.offsideIds||[]).includes(nearest.id)){ball.ruleEvent={kind:'offside',team:1-nearest.teamIndex,x:nearest.x,y:nearest.y};ball.offsideIds=[];return true}ball.offsideIds=[];ball.restartKind=null;ball.landingX=null;ball.landingY=null;if(ball.pendingPass&&ball.pendingPass.team===nearest.teamIndex&&ball.pendingPass.playerId!==nearest.id){recordAction(ball,'passComplete',{id:ball.pendingPass.playerId,teamIndex:nearest.teamIndex},{receiverId:nearest.id});ball.assistCandidate={...ball.pendingPass,receiverId:nearest.id}}else if(ball.pendingPass||ball.lastTouchTeam!==nearest.teamIndex)ball.assistCandidate=null;ball.pendingPass=null;ball.lastTouchTeam=nearest.teamIndex;ball.lastTouchPlayer=nearest.id;ball.ownerId=nearest.id;ball.vx=0;ball.vy=0;ball.z=0;ball.vz=0;ball.kickKind=null;ball.targetId=null}
   }
  }
@@ -434,7 +434,7 @@ function resolveContacts(pawns,dt){
  let changed=false;
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  for(let i=0;i<pawns.length;i++)for(let j=i+1;j<pawns.length;j++){
-  const a=pawns[i],b=pawns[j];let dx=b.x-a.x,dy=b.y-a.y;if(Math.abs(dx)>=2.15||Math.abs(dy)>=2.15)continue;let d=Math.hypot(dx,dy);
+  const a=pawns[i],b=pawns[j];if(a.sentOff||b.sentOff)continue;let dx=b.x-a.x,dy=b.y-a.y;if(Math.abs(dx)>=2.15||Math.abs(dy)>=2.15)continue;let d=Math.hypot(dx,dy);
   if(d>=2.15)continue;
   if(d<.0001){dx=a.id<b.id?1:-1;dy=0;d=1; }
   const actual=Math.hypot(b.x-a.x,b.y-a.y),push=Math.min(.38,(2.15-actual)/2),nx=dx/d,ny=dy/d;
@@ -451,10 +451,10 @@ function stepDefense(pawns,ball,selected,dt,manual=false,random=Math.random){
  dt=Math.max(0,Math.min(.05,Number(dt)||0));if(!dt)return false;
  ball.challengeCooldown=Math.max(0,(ball.challengeCooldown||0)-dt);
  for(const p of pawns)p.tackleCooldown=Math.max(0,(p.tackleCooldown||0)-dt);
- const carrier=pawns.find(p=>p.id===ball.ownerId);
+ const carrier=pawns.find(p=>!p.sentOff&&p.id===ball.ownerId);
  if(!carrier||carrier.position==='GK'||ball.challengeCooldown||ball.z>.4)return false;
  const dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
- const eligible=p=>p&&p.teamIndex!==carrier.teamIndex&&p.position!=='GK'&&!p.tackleCooldown;
+ const eligible=p=>p&&!p.sentOff&&p.teamIndex!==carrier.teamIndex&&p.position!=='GK'&&!p.tackleCooldown;
  const sliding=manual==='slide';
  let rival=manual&&eligible(selected)?selected:null;
  if(manual&&rival){
@@ -482,7 +482,7 @@ function stepDefense(pawns,ball,selected,dt,manual=false,random=Math.random){
   const chance=Math.max(.2,Math.min(.95, .78+(sliding?.16:manual?.1:0)+(defender.tackle-attack.control)*.38+(defender.strength-attack.strength)*.13-distance*.08+(rival.difficulty?.challengeBias??0)));
   if(random()>=chance){ball.challengeCooldown=.25;return false}
  }
- recordAction(ball,'tackle',rival);ball.pendingPass=null;ball.assistCandidate=null;ball.offsideIds=[];ball.restartKind=null;Object.assign(ball,{lastTouchTeam:rival.teamIndex,lastTouchPlayer:rival.id,ownerId:rival.id,vx:0,vy:0,z:0,vz:0,targetId:null,kickKind:null,landingX:null,landingY:null,challengeCooldown:.65});
+ recordAction(ball,'tackle',rival);ball.pendingPass=null;ball.assistCandidate=null;ball.offsideIds=[];ball.restartKind=null;Object.assign(ball,{lastTouchTeam:rival.teamIndex,lastTouchPlayer:rival.id,ownerId:rival.id,x:rival.x+Math.cos(rival.facing||0)*1.15,y:rival.y+Math.sin(rival.facing||0)*1.15,vx:0,vy:0,z:0,vz:0,targetId:null,kickKind:null,landingX:null,landingY:null,touchCooldown:0,challengeCooldown:.65});
  return true;
 }
 /* D08-08: goalkeeper positioning, interception and distribution. */
