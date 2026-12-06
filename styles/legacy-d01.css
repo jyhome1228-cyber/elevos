@@ -262,3 +262,14 @@ body.elevos-d01 .d12-lobby .d12-asset-links button{min-height:38px;align-items:c
 body.elevos-d01 .d12-lobby .d12-news>button{min-height:38px}
 @media(max-width:1100px){body.elevos-d01 .d12-lobby{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}}
 @media(max-width:680px){body.elevos-d01 .d12-lobby{grid-template-columns:minmax(0,1fr);gap:10px}body.elevos-d01 .d12-lobby .card{padding:12px!important;margin-bottom:10px!important}body.elevos-d01 .d12-lobby .home-match-actions .btn{min-height:44px}body.elevos-d01 .d12-lobby .home-match-actions .d12-play{min-height:50px}}
+
+/* I03: direct match selection, compact and keyboard accessible. */
+body.elevos-d01 .d12-mode-header{margin-top:14px}
+body.elevos-d01 .d12-modes .d12-mode-card{grid-template-rows:auto 1fr auto auto;gap:8px;padding:14px}
+body.elevos-d01 .d12-modes .d12-mode-card p{margin:0;font-size:13px;line-height:1.5}
+body.elevos-d01 .d12-modes .d12-mode-card .btn{min-height:44px;width:100%}
+body.elevos-d01 .d12-mode-note{padding:7px 0}
+body.elevos-d01 .i03-key-help{font-size:12px;padding:6px 0}
+body.elevos-d01 .i03-key-help summary{cursor:pointer;font-weight:600;padding:5px 0;width:max-content}
+body.elevos-d01 .i03-key-help summary:focus-visible{outline:2px solid #527fba;outline-offset:3px}
+@media(max-width:650px){body.elevos-d01 .d12-modes{grid-template-columns:minmax(0,1fr)}body.elevos-d01 .d12-modes .d12-mode-card{padding:12px}}
