@@ -284,7 +284,7 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
   const passStyle=tacticalProfile(p).passing;
   const candidates=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q.id!==p.id).map(q=>{const x=q.x-p.x,y=q.y-p.y,d=Math.hypot(x,y),align=(x*ax+y*ay)/Math.max(d,.1);return {q,d,align,score:align*4.5-Math.abs(d-(kind==='lob'?20+16*passStyle:kind==='through'?12+12*passStyle:6+8*passStyle))/25}}).filter(q=>q.align>0&&q.d>2&&q.d<65).sort((a,b)=>b.score-a.score);
   target=(preferredTarget&&!preferredTarget.sentOff&&kind!=='shot'&&pawns.includes(preferredTarget)&&preferredTarget.teamId===p.teamId&&preferredTarget.id!==p.id?preferredTarget:null)||candidates[0]?.q||null;
-  if(kind==='cross'){const goal=p.side===0?W:0;target=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q!==p&&q.position!=='GK'&&Math.abs(q.x-goal)<28&&Math.abs(q.y-H/2)<19).sort((a,b)=>Math.abs(a.x-goal)-Math.abs(b.x-goal)||Math.abs(a.y-H/2)-Math.abs(b.y-H/2))[0]||target;if(!target){tx=goal+(p.side===0?-12:12);ty=H/2;}}
+  if(kind==='cross'&&!preferredTarget){const goal=p.side===0?W:0;target=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q!==p&&q.position!=='GK'&&Math.abs(q.x-goal)<28&&Math.abs(q.y-H/2)<19).sort((a,b)=>Math.abs(a.x-goal)-Math.abs(b.x-goal)||Math.abs(a.y-H/2)-Math.abs(b.y-H/2))[0]||target;if(!target){tx=goal+(p.side===0?-12:12);ty=H/2;}}
   if(target){const lead=Math.min(.45,Math.hypot(target.x-p.x,target.y-p.y)/45);tx=target.x+(target.motionX||0)*lead;ty=target.y+(target.motionY||0)*lead;if(kind==='through'){tx+=(p.side===0?1:-1)*5}}
  }
  // Preserve a deterministic legacy fallback for old snapshots without detailed stats.
@@ -361,8 +361,13 @@ function planAIAction(owner,pawns){
   return {p,d,progress,space,lane,score:progress*(.10+.14*tactics.passing)+Math.min(space,10)*.55+Math.min(lane,6)*.65-Math.abs(d-(8+16*tactics.passing))*.13};
  }).filter(c=>c.d>=5&&c.d<=38&&c.lane>1.25&&c.space>1.8).sort((a,b)=>b.score-a.score||a.p.id-b.p.id);
  const best=candidates[0],shotLane=laneClear({x:goalX,y:H/2});
+ const wideAttack=Math.abs(owner.y-H/2)>19&&Math.abs(goalX-owner.x)<30;
+ const crossTarget=wideAttack?candidates.filter(c=>Math.abs(goalX-c.p.x)<24&&Math.abs(c.p.y-H/2)<12&&c.space>3&&c.d>9).sort((a,b)=>b.score-a.score)[0]:null;
+ if(crossTarget)return {kind:'cross',target:crossTarget.p};
  if(goalDistance<25&&Math.abs(owner.y-H/2)<17&&shotLane>1.4)return {kind:'shot',target:null};
  if(best&&(pressure<5.5||(best.progress>6&&best.space>3.5&&best.score>5)))return {kind:best.progress>12&&best.space>5?'through':'pass',target:best.p};
+ const switchTarget=candidates.find(c=>Math.abs(c.p.y-owner.y)>22&&c.d>24&&c.space>5&&c.progress>=-4);
+ if(switchTarget&&tactics.passing>=.65)return {kind:'lob',target:switchTarget.p};
  return {kind:null,target:null};
 }
 function stepTeams(pawns,ball,selected,dt,clock){
@@ -397,7 +402,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
   }else if(attack&&role!=='defense'){
    tx+=dir*(role==='attack'?4:2);
    if(wide)ty=H/2+(p.baseY-H/2)*(.75+tactics.width*.5)+(p.baseY<H/2?-2:2);
-   if(p.own&&owner&&owner!==p){
+   if(owner&&owner!==p){
     const defenders=pawns.filter(q=>q.teamIndex!==p.teamIndex&&!q.sentOff),line=defenders.map(q=>dir*q.x).sort((a,b)=>b-a)[1];
     const progress=dir*(p.x-owner.x),near=dist(p,owner);
     if(role==='attack'&&near<35&&progress>-10){
@@ -417,7 +422,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
   for(const q of pawns){if(q===p)continue;const dx=p.x-q.x,dy=p.y-q.y;if(Math.abs(dx)>=2.8||Math.abs(dy)>=2.8)continue;const len=Math.hypot(dx,dy);if(len>.001&&len<2.8){const repel=(2.8-len)/2.8*1.5;vx+=dx/len*repel;vy+=dy/len*repel}}
   const norm=Math.max(1,Math.hypot(vx,vy)),speed=(4.8+attributeSkill(p,['sprint','acceleration'])*4.4)*(.65+.35*clamp(p.fitness,0,100)/100);
   const pressing=!attack&&pressed[p.teamIndex].includes(p),intensity=attack?tactics.tempo:pressing?tactics.pressure:.5;
-  const pursuit=pressing&&pressed[p.teamIndex][0]===p?1.15:loose&&nearestLoose[p.teamIndex]===p?1.12:p.own&&attack&&role==='attack'?1.18:1;
+  const pursuit=pressing&&pressed[p.teamIndex][0]===p?1.15:loose&&nearestLoose[p.teamIndex]===p?1.12:attack&&role==='attack'?(p.own?1.18:1.08+.12*tactics.tempo):1;
   const targetSpeed=Math.min(speed*(.85+.3*intensity)*pursuit,Math.max(0,d*7));
   if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,20)){changed=true;p.fitness=clamp(p.fitness-dt*(.035+.11*intensity)*(1.25-.5*attributeSkill(p,['stamina'])),0,100)}
  }
