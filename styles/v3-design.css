@@ -89,3 +89,27 @@ body.elevos-v3 .r04-links{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 body.elevos-v3 .r04-more{border-top:1px solid var(--v3-border);padding:12px 0}
 body.elevos-v3 .r04-more>summary{cursor:pointer;color:var(--v3-muted);font-size:13px}
 @media(max-width:720px){body.elevos-v3 .r04-lobby{grid-template-columns:minmax(0,1fr)}body.elevos-v3 .r04-match{grid-row:1}}
+
+/* R05: compact roster and tactics workspace. Preserve season art and status colors. */
+body.elevos-v3 .r05-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;background:var(--v3-surface);border:1px solid var(--v3-border);margin-bottom:8px;font-size:13px}
+body.elevos-v3 .r05-toolbar .v3-btn{margin-left:auto}
+body.elevos-v3 .r05-player-screen{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(290px,1fr)!important;gap:12px!important;align-items:start}
+body.elevos-v3 :is(.r05-player-screen,.r05-tactics)>*{min-width:0;max-width:100%;box-sizing:border-box}
+body.elevos-v3 :is(.r05-player-screen .squad-list-module,.r05-player-screen .client-player-profile,.r05-tactics>.card){border:1px solid var(--v3-border)!important;border-radius:2px!important;box-shadow:none!important}
+body.elevos-v3 .r05-player-screen .squad-summary{display:none!important}
+body.elevos-v3 .r05-player-screen .squad-filterbar{display:flex!important;flex-wrap:wrap;gap:4px!important}
+body.elevos-v3 .r05-player-screen .squad-filterbar>*{min-width:0;max-width:100%;font-size:12px!important}
+body.elevos-v3 .r05-player-screen .client-roster-table{max-height:65vh;overflow:auto;scrollbar-width:thin}
+body.elevos-v3 .r05-player-screen .client-roster-table th{position:sticky;top:0;z-index:2}
+body.elevos-v3 .r05-player-screen .client-roster-table :is(td,th){padding:6px!important;font-size:12px!important}
+body.elevos-v3 .r05-player-screen .roster-player-meta{min-width:0;overflow-wrap:anywhere}
+body.elevos-v3 .r05-player-screen .player-profile-list{display:grid;gap:2px}
+body.elevos-v3 .r05-player-screen .player-stat-row{min-height:34px;gap:5px}
+body.elevos-v3 .r05-player-screen .growth-panel112 .growth-hint112{font-size:12px}
+body.elevos-v3 .r05-more{margin:8px 0;border:1px solid var(--v3-border);padding:8px 12px;background:var(--v3-surface)}
+body.elevos-v3 .r05-more>summary{cursor:pointer;color:var(--v3-muted);font-size:13px}
+body.elevos-v3 .r05-tactics{gap:12px!important}
+body.elevos-v3 .r05-tactics .formation-actions103{display:flex;flex-wrap:wrap;gap:4px}
+body.elevos-v3 .r05-tactics .drop-note,body.elevos-v3 .r05-tactics .team-composition-note{font-size:12px!important;line-height:1.45;margin:6px 0}
+body.elevos-v3 .r05-tactics .tactics-reserve-scroll-m45{max-height:340px;overflow:auto}
+@media(max-width:1000px){body.elevos-v3 .r05-player-screen{grid-template-columns:minmax(0,1fr)!important}}
