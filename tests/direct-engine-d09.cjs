@@ -269,6 +269,17 @@ assert.ok(difficultyHighD10.decisionDelay<difficultyLowD10.decisionDelay);
 assert.ok(difficultyHighD10.pressRadius>difficultyLowD10.pressRadius);
 assert.ok(difficultyHighD10.pressCount>difficultyLowD10.pressCount);
 assert.equal(globalThis.ElevosDirectD07.difficultyProfile(99).level,8);
+for(let level=2;level<=8;level++){
+ const prev=globalThis.ElevosDirectD07.difficultyProfile(level-1),next=globalThis.ElevosDirectD07.difficultyProfile(level);
+ assert.ok(next.shotRange>prev.shotRange&&next.shotLane<prev.shotLane);
+ assert.ok(next.precisionScale<prev.precisionScale&&next.keeperBias>prev.keeperBias&&next.keeperReactionScale<prev.keeperReactionScale);
+}
+const j03Keeper={ovr:120,fitness:100};
+assert.ok(api.keeperSaveProfile({...j03Keeper,difficulty:difficultyHighD10},30,1.5,0).chance>api.keeperSaveProfile({...j03Keeper,difficulty:difficultyLowD10},30,1.5,0).chance);
+const j03Shooter={id:31003,teamIndex:1,side:0,x:79,y:34};
+assert.equal(api.planAIAction({...j03Shooter,difficulty:difficultyLowD10},[j03Shooter]).kind,null);
+assert.equal(api.planAIAction({...j03Shooter,difficulty:difficultyHighD10},[j03Shooter]).kind,'shot');
+console.log('J03 progressive AI shot and keeper difficulty checks passed');
 const difficultyContextD10=globalThis.ElevosDirectD07.prepare({...subContext,difficulty:8});
 assert.equal(difficultyContextD10.difficulty,8);
 assert.throws(()=>globalThis.ElevosDirectD07.settlementPayload(difficultyContextD10,resultD10,{...fixtureD10,difficulty:1}));
