@@ -37,3 +37,30 @@
 .elevos-v3 .v3-tab{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--v3-muted);font:inherit;padding:8px 12px;white-space:nowrap;cursor:pointer}
 .elevos-v3 .v3-tab[aria-selected="true"]{border-color:var(--v3-primary);color:var(--v3-text);font-weight:650}
 .elevos-v3 .v3-tab:focus-visible{outline:2px solid var(--v3-focus);outline-offset:-2px}
+
+/* R03: compact shell; keep the legacy game panels intact until their respective redesigns. */
+body.elevos-v3{padding-bottom:80px!important}
+body.elevos-v3>header{background:var(--v3-surface)!important;color:var(--v3-text)!important;border-bottom:1px solid var(--v3-border)!important;box-shadow:none!important;padding:8px 16px!important;min-height:48px!important;height:auto!important}
+body.elevos-v3>header .header-right{gap:8px!important;flex-wrap:wrap}
+body.elevos-v3>header .elevos-wordmark{width:120px!important}
+body.elevos-v3[data-v3-theme="light"]>header .elevos-wordmark g{fill:#172c48!important}
+body.elevos-v3>header :is(.wallet-header,.client-coach,.name-lang-button,.client-gifts,.hud-settings-v1>summary){font-size:12px!important;color:var(--v3-text)!important}
+body.elevos-v3>header :is(.name-lang-button,.client-gifts,.hud-settings-v1>summary){background:var(--v3-surface)!important;border:1px solid var(--v3-border)!important;border-radius:2px!important;box-shadow:none!important}
+body.elevos-v3 .wrapper{width:min(100%,1440px)!important;max-width:1440px!important;box-sizing:border-box;margin-inline:auto!important;padding-inline:16px!important}
+body.elevos-v3 .layout{display:block!important;min-width:0}
+body.elevos-v3 #sticky-game-nav52{position:static!important;inset:auto!important;z-index:auto!important;background:transparent!important;box-shadow:none!important}
+body.elevos-v3 #nav.sidebar{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:80!important;width:100%!important;max-width:none!important;box-sizing:border-box;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px!important;padding:8px max(12px,calc((100vw - 1440px)/2 + 16px))!important;margin:0!important;background:var(--v3-surface)!important;border:0!important;border-top:1px solid var(--v3-border)!important;box-shadow:none!important}
+body.elevos-v3 #nav.sidebar .nav{min-width:0!important;min-height:42px!important;padding:6px!important;background:var(--v3-raised)!important;color:var(--v3-text)!important;border:1px solid var(--v3-border)!important;border-radius:2px!important;box-shadow:none!important;font:600 13px var(--v3-font)!important}
+body.elevos-v3 #nav.sidebar .nav.active{background:var(--v3-primary)!important;color:var(--v3-on-primary)!important;border-color:var(--v3-primary)!important}
+body.elevos-v3 #primary-subnav{overflow:visible!important;background:transparent!important;margin:0 0 12px!important;padding:0!important}
+body.elevos-v3 #primary-subnav[hidden],body.elevos-v3 #nav[hidden],body.elevos-v3 #v3-utilities[hidden]{display:none!important}
+body.elevos-v3 .v3-tabs{overflow:visible;flex-wrap:wrap}
+body.elevos-v3 .v3-utility,body.elevos-v3 .v3-sub-more{position:relative}
+body.elevos-v3 :is(.v3-utility,.v3-sub-more)>summary{cursor:pointer;padding:8px 12px;font-size:13px;color:var(--v3-text)}
+body.elevos-v3 :is(.v3-utility-menu,.v3-sub-more>div){position:absolute;right:0;top:100%;z-index:95;min-width:170px;max-height:60vh;overflow:auto;background:var(--v3-surface);border:1px solid var(--v3-border);padding:4px;box-shadow:0 4px 12px #0001}
+body.elevos-v3 .v3-sub-more>div{right:auto;left:0}
+body.elevos-v3 :is(.v3-utility-menu,.v3-sub-more>div)>button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--v3-text);font:inherit;padding:8px 10px;cursor:pointer}
+body.elevos-v3 :is(.v3-utility-menu,.v3-sub-more>div)>button:hover{background:var(--v3-raised)}
+body.elevos-v3 .client-page-heading #heading{font-size:16px!important;letter-spacing:-.03em}
+body.elevos-v3 .client-page-heading #subtitle{display:none!important}
+@media(max-width:700px){body.elevos-v3 #nav.sidebar{gap:2px!important;padding:6px!important}body.elevos-v3 #nav.sidebar .nav{font-size:12px!important;padding:4px 2px!important}body.elevos-v3 .wrapper{padding-inline:8px!important}}
