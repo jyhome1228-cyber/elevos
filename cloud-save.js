@@ -259,10 +259,11 @@ async function redeemCouponV1(code){if(!auth?.currentUser||!ready)throw Error('�
 async function directRevisionGuard(uid){
  if(!uid||!ready||auth?.currentUser?.uid!==uid||local.uid!==uid||autoBlocked)throw Error('계정 또는 저장 상태를 확인하세요.');
  if(autoFlight)await autoFlight;
- if(busy||autoBlocked)throw Error('다른 저장 작업이 진행 중입니다.');
+ if(busy||autoBlocked||autoClosing)throw Error('다른 저장 작업이 진행 중입니다.');
+ const epoch=activationRun,expectedRevision=remoteRevision,expectedDirty=dirtyToken(uid);
  const snap=await readServerQ01(ptr(uid),'경기 저장 상태 확인',uid);
  const revision=snap.exists()?snap.data().revision:null;
- if(auth.currentUser?.uid!==uid||local.uid!==uid||revision!==remoteRevision)throw Error('다른 기기의 저장이 감지되었습니다. 경기 결과를 반영하지 않습니다.');
+ if(auth.currentUser?.uid!==uid||local.uid!==uid||activationRun!==epoch||busy||autoFlight||autoBlocked||autoClosing||dirtyToken(uid)!==expectedDirty||remoteRevision!==expectedRevision||revision!==expectedRevision)throw Error('다른 기기의 저장이 감지되었습니다. 경기 결과를 반영하지 않습니다.');
  return revision;
 }
 window.ElevosCloud={directRevisionGuard,betaSupplyCohort150(uid){if(!uid||!user||user.uid!==uid||auth?.currentUser?.uid!==uid||!ready)return null;const t=Date.parse(user.metadata?.creationTime||'');return Number.isFinite(t)?(t>=Date.parse('2026-11-25T14:40:00+09:00')?'new':'legacy'):null},redeemCouponV1,checkCoachName,open,entryLogin,entryReset,logoutSavedGame,manualSave136,queueCareerSaveV10,isAuthenticatedCareer(uid){const u=auth?.currentUser;return !!(ready&&u&&user?.uid===uid&&u.uid===uid&&local.uid===uid)},isTestAccount(uid){const u=auth?.currentUser;return !!(ready&&u&&user?.uid===uid&&u.uid===uid&&local.uid===uid&&['info@9works.kr','hhs0579@naver.com','kimdanbi1226@naver.com'].includes(String(u.email||'').trim().toLowerCase()))},isPackQaAccount187(uid){return !!(uid&&verifiedPackQaUid187===uid&&ready&&auth?.currentUser?.uid===uid&&user?.uid===uid&&local.uid===uid)},isOriginalTestAccount(uid){const u=auth?.currentUser;return !!(ready&&u&&user?.uid===uid&&u.uid===uid&&local.uid===uid&&String(u.email||'').trim().toLowerCase()==='info@9works.kr')}};
