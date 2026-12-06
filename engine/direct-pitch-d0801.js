@@ -24,13 +24,14 @@ function cameraTarget(mode,ball,selected,match,pawns=[]){
  if(mode==='player'&&selected&&!selected.sentOff)return {x:clamp(selected.x*.72+bx*.28,0,W),y:clamp(selected.y*.72+by*.28,0,H),zoom:1.8};
  if(mode==='ball')return {x:clamp(bx+(ball.vx||0)*.16,0,W),y:clamp(by+(ball.vy||0)*.12,0,H),zoom:1.65};
  const goalDistance=Math.min(bx,W-bx),goalEvent=match?.restart?.kind==='goal';
- const close=goalDistance<22&&Math.abs(by-H/2)<23;
- const zoom=goalEvent?1.75:close?1.48:Math.hypot(ball.vx||0,ball.vy||0)>22?1.18:1.30;
- return {x:clamp(bx+direction*(close?3:7)+(ball.vx||0)*.12,0,W),y:clamp(H/2+(by-H/2)*.72+(ball.vy||0)*.08,0,H),zoom};
+ const proximity=clamp((28-goalDistance)/12,0,1)*clamp((27-Math.abs(by-H/2))/8,0,1),pace=clamp((Math.hypot(ball.vx||0,ball.vy||0)-16)/12,0,1);
+ const zoom=goalEvent?1.75:1.30+.18*proximity-.12*pace*(1-proximity);
+ return {x:clamp(bx+direction*(7-4*proximity)+(ball.vx||0)*.12,0,W),y:clamp(H/2+(by-H/2)*.72+(ball.vy||0)*.08,0,H),zoom};
 }
 function updateCameraMode(view,mode,ball,selected,match,pawns,dt){
- const target=cameraTarget(mode,ball,selected,match,pawns),step=Math.max(0,Math.min(.1,Number(dt)||0)),pan=1-Math.exp(-7*step),zoom=1-Math.exp(-3.0*step);
- view.x+=(target.x-view.x)*pan;view.y+=(target.y-view.y)*pan;view.zoom+=(target.zoom-view.zoom)*zoom;
+ const target=cameraTarget(mode,ball,selected,match,pawns),step=Math.max(0,Math.min(.1,Number(dt)||0)),pan=1-Math.exp(-6*step),zoom=1-Math.exp(-2.5*step);
+ const dx=target.x-view.x,dy=target.y-view.y,d=Math.hypot(dx,dy),move=d?Math.min(pan,48*step/d):0;
+ view.x+=dx*move;view.y+=dy*move;view.zoom+=Math.max(-.8*step,Math.min(.8*step,(target.zoom-view.zoom)*zoom));
  return view;
 }
 /* D11-03: deterministic stadium art; cached independently of gameplay. */
