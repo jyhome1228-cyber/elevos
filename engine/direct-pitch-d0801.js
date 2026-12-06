@@ -124,8 +124,9 @@ function triggerMotion(p,kind,angle=p.facing){
 function advanceMotion(p,dt){
  dt=Math.max(0,Math.min(.05,Number(dt)||0));
  const speed=Math.hypot(p.motionX||0,p.motionY||0),target=p.moving?Math.min(1,speed/9):0;
- p.visualBlend=(p.visualBlend||0)+(target-(p.visualBlend||0))*(1-Math.exp(-12*dt));
- p.visualPhase=((p.visualPhase??((p.id||0)*.7))+(2+Math.min(speed,14)*1.25)*dt)%(Math.PI*2);
+ const previous=p.visualBlend||0;
+ p.visualBlend=previous+(target-previous)*(1-Math.exp(-(target>previous?14:9)*dt));
+ p.visualPhase=((p.visualPhase??((p.id||0)*.7))+(2+Math.min(speed,16)*1.15)*p.visualBlend*dt)%(Math.PI*2);
  p.visualTime=Math.max(0,(p.visualTime||0)-dt);
  if(!p.visualTime)p.visualAction=null;
 }
@@ -134,8 +135,10 @@ function motionPose(p,clock=0){
  const phase=p.visualPhase??(clock*(7+Math.min(speed,10)*.85)+(p.id||0)*.7);
  const kind=p.visualAction,duration=MOTION_DURATION[kind]||1,progress=Math.max(0,Math.min(1,1-(p.visualTime||0)/duration));
  const envelope=kind?Math.sin(Math.PI*Math.pow(progress,.75)):0;
+ const facing=Number.isFinite(p.facing)?p.facing:0,actionAngle=Number.isFinite(p.visualAngle)?p.visualAngle:facing;
+ const turn=Math.atan2(Math.sin(actionAngle-facing),Math.cos(actionAngle-facing));
  const kick=['pass','through','lob','shot','cross','volley'].includes(kind),tackle=kind==='tackle'||kind==='slide',dive=kind==='dive'||(p.diveTimer||0)>0;
- return {state:kind||(speed<.15?'idle':p.hasBall?'dribble':speed>7?'sprint':speed>3.5?'run':'walk'),stride:Math.sin(phase)*blend*(speed>9?.95:.76),arm:Math.sin(phase)*blend*(speed>9?.48:.38),bob:Math.abs(Math.sin(phase))*blend*.075+(1-blend)*Math.sin(clock*3)*.018+(kind==='header'?envelope*.65:0),kick:kick?envelope*(kind==='shot'?1.05:kind==='lob'?.88:.63):0,tackle:tackle?envelope*(kind==='slide'?1.5:1):0,celebrate:kind==='celebrate'?envelope:0,dive:dive?Math.max(envelope,Math.min(1,(p.diveTimer||0)/.25)):0,angle:kind&&Number.isFinite(p.visualAngle)?p.visualAngle+(kind==='feint'?envelope*.65:0):null};
+ return {state:kind||(speed<.15?'idle':p.hasBall?'dribble':speed>7?'sprint':speed>3.5?'run':'walk'),stride:Math.sin(phase)*blend*(speed>9?.95:.76),arm:Math.sin(phase)*blend*(speed>9?.48:.38),bob:Math.abs(Math.sin(phase))*blend*.075+(1-blend)*Math.sin(clock*3)*.018+(kind==='header'?envelope*.65:0),kick:kick?envelope*(kind==='shot'?1.05:kind==='lob'?.88:.63):0,tackle:tackle?envelope*(kind==='slide'?1.5:1):0,celebrate:kind==='celebrate'?envelope:0,dive:dive?Math.max(envelope,Math.min(1,(p.diveTimer||0)/.25)):0,angle:kind&&Number.isFinite(p.visualAngle)?facing+turn*envelope+(kind==='feint'?envelope*.65:0):null};
 }
 function drawPlayers(ctx,pawns,clock=0){
  const ellipse=(x,y,rx,ry,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()};
@@ -152,7 +155,7 @@ function drawPlayers(ctx,pawns,clock=0){
   if(v.keeper&&pose.dive){ctx.rotate((p.diveDirection||1)*.65*pose.dive);ctx.scale(1+.45*pose.dive,1-.18*pose.dive)}else if(pose.tackle){ctx.scale(1+.25*pose.tackle,1-.12*pose.tackle)}
   // Head faces +X. Feet, shorts, arms, jersey and head are distinct layers.
   for(const side of [-1,1]){
-   const swing=stride*side+(side===1?pose.kick*1.35+pose.tackle*.65:0),y=side*.38;
+   const swing=stride*side*(1-Math.min(.8,pose.kick*.65+pose.tackle*.45))+(side===1?pose.kick*1.35+pose.tackle*.65:0),y=side*.38;
    const armSwing=pose.arm*side-pose.kick*.22-pose.celebrate*.65;
    limb(-.35,y,-.92+swing,y,.41,k.shorts);
    limb(-.92+swing,y,-1.25+swing,y,.28,k.socks);
