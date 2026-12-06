@@ -64,3 +64,28 @@ body.elevos-v3 :is(.v3-utility-menu,.v3-sub-more>div)>button:hover{background:va
 body.elevos-v3 .client-page-heading #heading{font-size:16px!important;letter-spacing:-.03em}
 body.elevos-v3 .client-page-heading #subtitle{display:none!important}
 @media(max-width:700px){body.elevos-v3 #nav.sidebar{gap:2px!important;padding:6px!important}body.elevos-v3 #nav.sidebar .nav{font-size:12px!important;padding:4px 2px!important}body.elevos-v3 .wrapper{padding-inline:8px!important}}
+
+/* R04: two-panel lobby, optional details below. */
+body.elevos-v3 .r04-lobby{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2.35fr);gap:12px;align-items:stretch}
+body.elevos-v3 .r04-lobby .v3-panel{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--v3-surface);color:var(--v3-text)}
+body.elevos-v3 .r04-lobby .v3-heading{margin:0!important;color:var(--v3-text)!important;font-size:16px!important}
+body.elevos-v3 .r04-identity{display:grid;justify-items:center;gap:6px;padding:12px 0 16px;border-bottom:1px solid var(--v3-border);text-align:center}
+body.elevos-v3 .r04-identity .crest,body.elevos-v3 .r04-fixture .crest{width:64px!important;height:72px!important;max-width:100%}
+body.elevos-v3 .r04-identity>strong{font-size:17px;overflow-wrap:anywhere}
+body.elevos-v3 .r04-identity>span,body.elevos-v3 .r04-heading>span{font-size:13px;color:var(--v3-muted)}
+body.elevos-v3 .r04-datum{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;min-height:28px}
+body.elevos-v3 .r04-datum span{color:var(--v3-muted)}
+body.elevos-v3 .r04-datum strong{font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+body.elevos-v3 .r04-club>.v3-btn{margin-top:auto;width:100%}
+body.elevos-v3 .r04-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+body.elevos-v3 .r04-fixture{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:center;gap:12px;flex:1;padding:24px 0;text-align:center}
+body.elevos-v3 .r04-fixture>div{display:grid;justify-items:center;gap:12px;min-width:0}
+body.elevos-v3 .r04-fixture strong{font-size:15px;overflow-wrap:anywhere}
+body.elevos-v3 .r04-fixture>b{font-size:22px;color:var(--v3-muted)}
+body.elevos-v3 .r04-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+body.elevos-v3 .r04-actions .v3-btn-primary{grid-column:1/-1;min-height:44px}
+body.elevos-v3 .r04-empty{display:grid;place-items:center;min-height:120px;flex:1;color:var(--v3-muted)}
+body.elevos-v3 .r04-links{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+body.elevos-v3 .r04-more{border-top:1px solid var(--v3-border);padding:12px 0}
+body.elevos-v3 .r04-more>summary{cursor:pointer;color:var(--v3-muted);font-size:13px}
+@media(max-width:720px){body.elevos-v3 .r04-lobby{grid-template-columns:minmax(0,1fr)}body.elevos-v3 .r04-match{grid-row:1}}
