@@ -1,7 +1,7 @@
 name: ELEVOS v2 checks
 on:
   push:
-    branches: [v2-development]
+    branches: [main, v2-development]
   pull_request:
     branches: [main, v2-development]
   workflow_dispatch:
