@@ -3779,6 +3779,7 @@ function flowSupportM19(m,f,dt,excluded){
  if(!step)return;
  m.flowTimeM53=(m.flowTimeM53||0)+step;
  const states=m.flowIndividualM53||(m.flowIndividualM53={}),vel=m.flowVelocityM52||(m.flowVelocityM52={});
+ const snapshotK27=Object.fromEntries(['home','away'].map(side=>[side,(m.positions[side]||[]).map(q=>({id:q.id,x:q.x,y:q.y}))]));
  for(const side of ['home','away']){
   const team=side==='home'?m.home:m.away,own=team===f.team,keeper=activeMatchKeeper(team)?.id,slots=matchSlots103(m,team,(side==='home'?m.homeFormation:m.awayFormation)||'433'),points=m.positions[side]||[],roster=new Map(activeMatchPlayers(team).map(p=>[p.id,p]));
   const direction=side==='home'?1:-1,depth=direction===1?m.ball.x:100-m.ball.x;
@@ -3787,6 +3788,7 @@ function flowSupportM19(m,f,dt,excluded){
    const role=q.id===keeper?'GK':ROLE_FAMILY[slots[i]?.r]||'MF',intent=m.intents123?.[q.id],seed=(Math.abs(Number(q.id)||i+1)*.61803398875)%1,phase=seed*Math.PI*2;
    let state=states[q.id];if(!state)state=states[q.id]={x:q.x,y:q.y,fromX:q.x,fromY:q.y,tx:q.x,ty:q.y,own,next:m.flowTimeM53+seed*.48};
    if(m.flowTimeM53>=state.next||state.own!==own){
+    if(state.own!==own)delete vel[q.id];
     const baseX=intent?(direction===1?intent.depth:100-intent.depth):q.x,baseY=intent?.y??q.y;
     const attack=own?(role==='FW'?3.5:role==='MF'?1.8:.65):0,retreat=own?0:role==='DF'?1.4:role==='MF'?.9:.35;
     const rhythm=m.flowTimeM53*(.65+seed*.55)+phase,lane=(slots[i]?.y??q.y)<50?-1:1;
@@ -3794,7 +3796,7 @@ function flowSupportM19(m,f,dt,excluded){
     let tx=baseX+sign*(attack+retreat)+Math.sin(rhythm)*amplitude,ty=baseY+Math.cos(rhythm*.83+phase)*amplitude*1.5;
     if(role==='GK'){const target=keeperPosition126(depth,m.ball.y,matchPlan79(team).line);tx=direction===1?target.depth:100-target.depth;ty=target.y+Math.sin(rhythm)*.55}
     else if(!own&&role==='DF'){ty+=lane*.7}
-    if(role!=='GK')for(const other of points){if(other.id==null||other.id===q.id||!roster.has(other.id))continue;const dx=q.x-other.x,dy=q.y-other.y,d=Math.hypot(dx,dy*.65);if(d<5){const push=(5-d)*.28;if(d>.01){tx+=dx/d*push;ty+=dy/d*push}else{const angle=phase+(Number(q.id)<Number(other.id)?0:Math.PI);tx+=Math.cos(angle)*push;ty+=Math.sin(angle)*push}}}
+    if(role!=='GK')for(const other of snapshotK27[side]){if(other.id==null||other.id===q.id||!roster.has(other.id))continue;const dx=q.x-other.x,dy=q.y-other.y,d=Math.hypot(dx,dy*.65);if(d<5){const push=(5-d)*.28;if(d>.01){tx+=dx/d*push;ty+=dy/d*push}else{const angle=phase+(Number(q.id)<Number(other.id)?0:Math.PI);tx+=Math.cos(angle)*push;ty+=Math.sin(angle)*push}}}
     state.tx=clamp(tx,role==='GK'?(direction===1?3:87):4,role==='GK'?(direction===1?13:97):96);state.ty=clamp(ty,role==='GK'?34:5,role==='GK'?66:95);state.next=m.flowTimeM53+.32+seed*.62;state.own=own;
    }
    const prior=vel[q.id]||{x:0,y:0},dx=state.tx-q.x,dy=state.ty-q.y,dist=Math.hypot(dx,dy*.65),speed=Math.min(role==='GK'?2.2:role==='DF'?6:8,Math.max(2.2,matchActionStat(p,'sprint')/16))*(.75+seed*.35),want=Math.min(speed,dist*2.1),blend=1-Math.exp(-step*(3.8+seed*2.5));
