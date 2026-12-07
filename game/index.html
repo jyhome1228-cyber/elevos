@@ -3873,4 +3873,20 @@ body.elevos-d01 #main#main .match-result-page .match-continue>.btn{flex:1 1 130p
 html[data-elevos-theme="light"] body.elevos-d01 #main#main .match-result-page .result-rating-row{border-color:#d6dee7;color:#253244}
 @media(max-width:900px){body.elevos-d01 #main#main .match-result-page .result-detail-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style id="design-system-k42">
+/* K42: standard settings and ordinary dialogs only; exclude cinematic rewards. */
+html body .hud-settings-panel-v1{gap:6px;padding:12px;box-sizing:border-box}
+html body .hud-settings-panel-v1>button{min-height:36px;font-size:13px;line-height:1.4;text-align:left}
+html body .hud-settings-panel-v1 .theme-option-l18{font-size:13px;line-height:1.4;min-height:46px}
+html body .hud-settings-v1 summary:focus-visible,html body .hud-settings-panel-v1 button:focus-visible{outline:2px solid #5687bd;outline-offset:2px}
+html body .game-dialog>.game-dialog-content:is(.economy-confirm,.elevos-notice,.shop-receipt):not(.reward-notice58):not(.shop-quantity200){box-sizing:border-box;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
+html body .game-dialog>.game-dialog-content:is(.economy-confirm,.elevos-notice):not(.reward-notice58):not(.shop-quantity200) :is(h3,.economy-dialog-title strong){font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+html body .economy-confirm:not(.shop-quantity200) .economy-dialog-title>div>small{display:none}
+html body .game-dialog>.game-dialog-content:is(.economy-confirm,.elevos-notice):not(.reward-notice58):not(.shop-quantity200) .cost-row{gap:12px;font-size:13px;line-height:1.5;align-items:flex-start}
+html body .game-dialog>.game-dialog-content:is(.economy-confirm,.elevos-notice):not(.reward-notice58):not(.shop-quantity200) .cost-row>strong{min-width:0;overflow-wrap:anywhere;text-align:right;font-variant-numeric:tabular-nums}
+html body .economy-confirm:not(.shop-quantity200) .economy-dialog-actions{display:flex;flex-wrap:wrap;gap:8px}
+html body .economy-confirm:not(.shop-quantity200) .economy-dialog-actions>.btn{flex:1 1 100px;min-height:40px;font-size:13px}
+html body .elevos-notice:not(.reward-notice58) .btn{min-height:40px;font-size:13px}
+html body .game-dialog>.game-dialog-content:is(.economy-confirm,.elevos-notice,.shop-receipt):not(.reward-notice58) button:focus-visible{outline:2px solid #5687bd;outline-offset:2px}
+</style>
 </body></html>
