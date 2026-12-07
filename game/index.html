@@ -3763,4 +3763,26 @@ body.elevos-d01 #main#main .client-player-profile :is(.growth-plus-m30,.growth-a
 body.elevos-d01 #main#main .client-player-profile .growth-plus-m30:disabled{cursor:not-allowed}
 @media(max-width:900px){body.elevos-d01 #main#main .enhance-center-grid{grid-template-columns:minmax(0,1fr)}body.elevos-d01 #main#main .enhance-center-grid>aside{border-left:0;border-top:1px solid var(--theme-line,#414b59)}}
 </style>
+<style id="design-system-k37">
+/* K37: preserve pack artwork and reward animations; normalize surrounding controls. */
+body.elevos-d01 #main#main .pack-inventory-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+body.elevos-d01 #main#main .pack-inventory-head h3{font-size:16px;line-height:1.4;margin:0 0 4px}
+body.elevos-d01 #main#main .pack-inventory-head span{font-size:12px;line-height:1.5}
+body.elevos-d01 #main#main .pack-tier-slot{min-width:0;box-sizing:border-box}
+body.elevos-d01 #main#main .pack-tier-slot>small{min-height:2.9em;font-size:12px;line-height:1.45}
+body.elevos-d01 #main#main .pack-tier-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
+body.elevos-d01 #main#main .pack-tier-head>b{white-space:nowrap;font-variant-numeric:tabular-nums}
+body.elevos-d01 #main#main .pack-tier-slot>.btn{width:100%;min-height:38px;box-sizing:border-box}
+body.elevos-d01 #main#main .pack-batch-pair{gap:6px}
+body.elevos-d01 #main#main .pack-batch-pair>.btn{min-height:34px;line-height:1.4;box-sizing:border-box}
+html[data-elevos-theme="light"] body.elevos-d01 #main#main .pack-tier-slot .pack-batch-pair>.btn:not(:disabled){background:#fff!important;color:#354f6b!important;border-color:#a2b2c4!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main#main .pack-tier-slot .pack-batch-pair>.bulk-open156:not(:disabled){background:#e4edf5!important;color:#253244!important;border-color:#a2b2c4!important}
+body .gift-v5 .gift-kicker-l16{display:none}
+body .gift-v5 .gift-detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+body .gift-v5 .gift-detail-head>strong{font-size:14px;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+body .gift-v5 .gift-detail-head>.btn{min-height:34px;flex-shrink:0}
+body :is(.gift-v5,.gift-acquired-v28) .gift-reward-tiles>div{min-width:0;box-sizing:border-box}
+body :is(.gift-v5,.gift-acquired-v28) .gift-reward-tiles :is(small,strong){overflow-wrap:anywhere;line-height:1.4}
+body .gift-acquired-v28>.btn{min-height:38px}
+</style>
 </body></html>
