@@ -502,7 +502,7 @@ function stepDefense(pawns,ball,selected,dt,manual=false,random=Math.random){
 function keeperIntercept(ball,goalX){
  const dx=goalX-ball.x,vx=ball.vx||0;
  if(Math.abs(vx)<.01||dx*vx<=0)return null;
- const friction=ball.kickKind==='shot'?.32:ball.kickKind?.62:1.8;
+ const friction=(ball.z>0||ball.vz>0)?.22:ball.kickKind==='shot'?.32:ball.kickKind?.62:1.8;
  const ratio=1-friction*dx/vx;
  if(ratio<=0||ratio>1)return null;
  const time=-Math.log(ratio)/friction;
@@ -518,7 +518,7 @@ function stepKeepers(pawns,ball,selected,dt,random=Math.random){
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  let changed=false;
  for(const p of pawns){
-  if(p.position!=='GK')continue;
+  if(p.position!=='GK'||p.sentOff)continue;
   p.saveCooldown=Math.max(0,(p.saveCooldown||0)-dt);
   p.saveFlash=Math.max(0,(p.saveFlash||0)-dt);
   p.diveTimer=Math.max(0,(p.diveTimer||0)-dt);
@@ -555,11 +555,13 @@ function stepKeepers(pawns,ball,selected,dt,random=Math.random){
    if(diving){p.diveTimer=.38;p.diveDirection=ball.y>=p.y?1:-1;triggerMotion(p,'dive',p.facing)}
    if(random()<profile.chance){
     if(ball.kickKind==='shot'&&ball.lastTouchTeam!==p.teamIndex)recordAction(ball,'save',p);ball.pendingPass=null;ball.assistCandidate=null;const caught=velocity<8||random()<profile.catchChance;
+    if(owner)owner.hasBall=false;p.motionX=0;p.motionY=0;p.moving=false;p.reactionFor=0;p.heldFor=0;p.hasBall=caught;
     if(caught){
+     p.facing=dir===1?0:Math.PI;
      Object.assign(ball,{x:p.x+dir*.8,y:p.y,vx:0,vy:0,z:0,vz:0,ownerId:p.id,targetId:null,kickKind:null,landingX:null,landingY:null,touchCooldown:.2,challengeCooldown:1.4});
     }else{
      const lateral=ball.y>=p.y?1:-1;
-     Object.assign(ball,{ownerId:null,vx:dir*(4+velocity*.18),vy:lateral*(3+velocity*.12),z:.35,vz:2,targetId:null,kickKind:null,landingX:null,landingY:null,touchCooldown:.15,challengeCooldown:.4});
+     Object.assign(ball,{ownerId:null,x:clamp(p.x+dir*.9,.25,W-.25),y:clamp(p.y+lateral*.65,.25,H-.25),vx:dir*(4+velocity*.18),vy:lateral*(3+velocity*.12),z:.35,vz:2,targetId:null,kickKind:null,landingX:null,landingY:null,touchCooldown:.15,challengeCooldown:.4});
     }
     ball.offsideIds=[];ball.restartKind=null;ball.lastTouchTeam=p.teamIndex;ball.lastTouchPlayer=p.id;p.saveFlash=.45;changed=true;
    }
