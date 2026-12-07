@@ -600,6 +600,7 @@ function kickoff(pawns,ball,teamIndex,swap=false){
  const candidates=pawns.filter(p=>!p.sentOff&&p.teamIndex===teamIndex&&p.position!=='GK').sort((a,b)=>Math.hypot(a.x-W/2,a.y-H/2)-Math.hypot(b.x-W/2,b.y-H/2));
  for(const q of pawns)q.oneTwo=null;
  const p=candidates[0];if(p){p.x=W/2-(p.side===0?1:-1)*1.45;p.y=H/2}
+ if(p)p.hasBall=true;
  Object.assign(ball,createBall(p),{x:W/2,y:H/2,challengeCooldown:1.2,ruleEvent:null,offsideIds:[],restartKind:null,pendingPass:null,assistCandidate:null});
  return p;
 }
@@ -635,7 +636,9 @@ function setPieceShot(ball,p,pawns,aim,power,random=Math.random){
 function restartAt(pawns,ball,event){
  const pool=pawns.filter(p=>!p.sentOff&&p.teamIndex===event.team&&(event.kind==='goalKick'?p.position==='GK':p.position!=='GK'));
  const p=pool.sort((a,b)=>Math.hypot(a.x-event.x,a.y-event.y)-Math.hypot(b.x-event.x,b.y-event.y))[0];
+ for(const q of pawns){q.hasBall=false;q.oneTwo=null;q.motionX=0;q.motionY=0;q.moving=false;}
  if(p){p.x=Math.max(1.5,Math.min(W-1.5,event.x));p.y=Math.max(1.5,Math.min(H-1.5,event.y));p.facing=Math.atan2(H/2-p.y,W/2-p.x);p.moving=false;p.motionX=0;p.motionY=0}
+ if(p)p.hasBall=true;
  Object.assign(ball,createBall(p),{x:event.x,y:event.y,challengeCooldown:1.2,ruleEvent:null,offsideIds:[],restartKind:event.kind,pendingPass:null,assistCandidate:null});
  if(p&&event.kind==='penalty'){p.facing=p.side===0?0:Math.PI;for(const q of pawns){if(q!==p&&q.position!=='GK'&&!q.sentOff){q.x=q.side===p.side?(p.side===0?Math.min(q.x,W-20):Math.max(q.x,20)):(p.side===0?Math.min(q.x,W-20):Math.max(q.x,20));q.motionX=q.motionY=0}}}
 
@@ -771,7 +774,7 @@ function open(context,options={}){
  const keydown=e=>{if(managementOpen)return;if(!controls.has(e.code)||e.ctrlKey||e.metaKey||e.altKey||e.target?.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||''))return;e.preventDefault();if(introRemaining>0||replay||match.phase!=='play')return;if(!e.repeat)audio?.start();if(e.code==='KeyQ'){keys.add(e.code);return}if(e.code==='KeyX'){if(!e.repeat&&oneTwoPass(ball,selected,pawns.filter(p=>!p.sentOff),keys))selectPlayer(chooseControl(pawns,ball,selected,false,true));return}if(e.code==='KeyZ'){if(!e.repeat)feintDribble(ball,selected,keys);return}if(!e.repeat&&e.code==='KeyD'&&aerialFinish(ball,selected,pawns,keys))return;if(!e.repeat&&e.code==='KeyA'&&ball.ownerId!==selected?.id&&!(ball.ownerId==null&&ball.targetId===selected?.id)){tackleRequested='slide';return}if(!e.repeat&&e.code==='KeyS'&&ball.ownerId!==selected?.id&&!(ball.ownerId==null&&ball.targetId===selected?.id)){selectPlayer(chooseControl(pawns,ball,selected,true));keys.add(e.code);return}if(!e.repeat&&ball.ownerId==null&&ball.targetId===selected?.id&&['KeyS','KeyW','KeyD','KeyA','KeyC'].includes(e.code)){bufferedKick={code:e.code,id:selected.id,at:performance.now(),released:false,aim:new Set(keys)};keys.add(e.code);return}if(!e.repeat&&e.code==='KeyD'&&ball.ownerId!==selected?.id){tackleRequested=true;return}if(kickKeys[e.code]&&!e.repeat&&ball.ownerId===selected?.id&&!chargeStart.size)chargeStart.set(e.code,performance.now());keys.add(e.code)};
  const keyup=e=>{if(managementOpen||e.target?.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'')){keys.delete(e.code);chargeStart.delete(e.code);return}if(controls.has(e.code)){e.preventDefault();if(bufferedKick?.code===e.code){bufferedKick.released=true;bufferedKick.power=Math.max(.15,Math.min(1,(performance.now()-bufferedKick.at)/550));}if(match.phase==='play'&&chargeStart.has(e.code)){const power=Math.min(1,(performance.now()-chargeStart.get(e.code))/550);chargeStart.delete(e.code);if(kickBall(ball,selected,pawns.filter(p=>!p.sentOff),kickKeys[e.code],power,keys))selectPlayer(chooseControl(pawns,ball,selected,false,true))}keys.delete(e.code)}};
  const clearKeys=()=>{audio?.refresh();tackleRequested=false;bufferedKick=null;keys.clear();chargeStart.clear();last=0;accumulator=0};
- const stopReplay=()=>{if(!replay)return;replay=null;replayBuffer.length=0;replaySampleAt=-Infinity;replaySkip.hidden=true;manage.disabled=false;toggle.disabled=false;clearKeys()};replaySkip.onclick=stopReplay;
+ const stopReplay=()=>{if(!replay)return;replay=null;replayBuffer.length=0;replaySampleAt=-Infinity;replaySkip.hidden=true;manage.disabled=false;toggle.disabled=false;clearKeys();if(match.phase==='restart'&&match.restart?.kind==='goal')match.pause=Math.min(match.pause,.45);updateScore()};replaySkip.onclick=stopReplay;
  let shownPiece=null,manualKeeper=null;
  const finishPiece=()=>{
   const piece=match.setPiece;if(match.phase!=='setPiece'||!piece)return;
