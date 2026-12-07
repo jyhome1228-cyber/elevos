@@ -235,7 +235,7 @@ function stepBall(ball,pawns,dt,keys,live=false){
   ball.lastTouchTeam=owner.teamIndex;ball.lastTouchPlayer=owner.id;
   ball.z=0;ball.vz=0;ball.kickKind=null;ball.targetId=null;
   const sprint=owner.selected&&owner.moving&&keys.has('KeyE')&&owner.fitness>5;
-  const control=actionProfile(owner).control,lead=(owner.moving?(sprint?1.95:1.3):1.15)*(1.12-.30*control);
+  const control=attributeSkill(owner,['firstTouch','dribble']),lead=(owner.moving?(sprint?1.95:1.3):1.15)*(1.12-.30*control);
   const tx=owner.x+Math.cos(owner.facing)*lead,ty=owner.y+Math.sin(owner.facing)*lead;
   const blend=1-Math.exp(-dt*(sprint?22+control*12:32+control*16));
   ball.x+=(tx-ball.x)*blend;ball.y+=(ty-ball.y)*blend;
@@ -251,8 +251,8 @@ function stepBall(ball,pawns,dt,keys,live=false){
   if(!ball.touchCooldown&&ball.z<.6&&(!live||(ball.x>-BALL_RADIUS&&ball.x<W+BALL_RADIUS&&ball.y>-BALL_RADIUS&&ball.y<H+BALL_RADIUS))){
    let nearest=null,distance=Infinity;
    const sx=ball.x-oldX,sy=ball.y-oldY,len=sx*sx+sy*sy,speed=Math.hypot(ball.vx,ball.vy);
-   for(const p of pawns){if(p.sentOff)continue;const t=len?clamp(((p.x-oldX)*sx+(p.y-oldY)*sy)/len,0,1):0,d=Math.hypot(p.x-oldX-sx*t,p.y-oldY-sy*t);const receiving=p.id===ball.targetId,profile=actionProfile(p),limit=receiving?39+profile.control*12:ball.kickKind==='shot'?6+profile.tackle*6:12+profile.control*6+profile.tackle*6;if(d<distance&&d<(receiving?1.75:1.35)+profile.control*.55&&p.position!=='GK'&&speed<limit){nearest=p;distance=d}}
-   if(nearest){if((ball.offsideIds||[]).includes(nearest.id)){ball.ruleEvent={kind:'offside',team:1-nearest.teamIndex,x:nearest.x,y:nearest.y};ball.offsideIds=[];return true}ball.offsideIds=[];ball.restartKind=null;ball.landingX=null;ball.landingY=null;if(ball.pendingPass&&ball.pendingPass.team===nearest.teamIndex&&ball.pendingPass.playerId!==nearest.id){recordAction(ball,'passComplete',{id:ball.pendingPass.playerId,teamIndex:nearest.teamIndex},{receiverId:nearest.id});ball.assistCandidate={...ball.pendingPass,receiverId:nearest.id}}else if(ball.pendingPass||ball.lastTouchTeam!==nearest.teamIndex)ball.assistCandidate=null;ball.pendingPass=null;ball.lastTouchTeam=nearest.teamIndex;ball.lastTouchPlayer=nearest.id;ball.ownerId=nearest.id;ball.vx=0;ball.vy=0;ball.z=0;ball.vz=0;ball.kickKind=null;ball.targetId=null}
+   for(const p of pawns){if(p.sentOff||p.position==='GK')continue;const t=len?clamp(((p.x-oldX)*sx+(p.y-oldY)*sy)/len,0,1):0,d=Math.hypot(p.x-oldX-sx*t,p.y-oldY-sy*t);const receiving=p.id===ball.targetId;if(d>=distance||d>=(receiving?2.30:1.90))continue;const profile={control:attributeSkill(p,['firstTouch','dribble']),tackle:attributeSkill(p,['tackle','interception'])},limit=receiving?39+profile.control*12:ball.kickKind==='shot'?6+profile.tackle*6:12+profile.control*6+profile.tackle*6;if(d<distance&&d<(receiving?1.75:1.35)+profile.control*.55&&p.position!=='GK'&&speed<limit){nearest=p;distance=d}}
+   if(nearest){if((ball.offsideIds||[]).includes(nearest.id)){ball.ruleEvent={kind:'offside',team:1-nearest.teamIndex,x:nearest.x,y:nearest.y};ball.offsideIds=[];return true}ball.offsideIds=[];ball.restartKind=null;ball.landingX=null;ball.landingY=null;if(ball.pendingPass&&ball.pendingPass.team===nearest.teamIndex&&ball.pendingPass.playerId!==nearest.id){recordAction(ball,'passComplete',{id:ball.pendingPass.playerId,teamIndex:nearest.teamIndex},{receiverId:nearest.id});ball.assistCandidate={...ball.pendingPass,receiverId:nearest.id}}else if(ball.pendingPass||ball.lastTouchTeam!==nearest.teamIndex)ball.assistCandidate=null;ball.pendingPass=null;ball.lastTouchTeam=nearest.teamIndex;ball.lastTouchPlayer=nearest.id;ball.ownerId=nearest.id;nearest.hasBall=true;ball.vx=0;ball.vy=0;ball.z=0;ball.vz=0;ball.kickKind=null;ball.targetId=null;const offsetX=ball.x-nearest.x,offsetY=ball.y-nearest.y,offset=Math.hypot(offsetX,offsetY);if(offset>1.75){ball.x=nearest.x+offsetX/offset*1.75;ball.y=nearest.y+offsetY/offset*1.75}}
   }
  }
  // Keep legacy preview bounds unless match rules handle the boundary.
@@ -303,7 +303,7 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
  const speed=kind==='shot'?(32+power*23)*(p.effectiveStats?.shotPower!=null ? .78+.44*profile.shot : 1):Math.min(48,Math.max(10,d*friction/(1-Math.exp(-friction*arrival))));
  triggerMotion(p,kind,Math.atan2(y,x));recordAction(ball,kind==='shot'?'shot':'pass',p);
  if(kind!=='shot'){ball.pendingPass={team:p.teamIndex,playerId:p.id};ball.assistCandidate=null}else ball.pendingPass=null;
- ball.offsideIds=ball.restartKind==='throw'||ball.restartKind==='corner'||ball.restartKind==='goalKick'?[]:offsideCandidates(p,pawns,ball);ball.restartKind=null;ball.lastTouchTeam=p.teamIndex;ball.lastTouchPlayer=p.id;ball.ownerId=null;ball.vx=x/d*speed;ball.vy=y/d*speed;ball.touchCooldown=kind==='shot'?.22:.12;ball.kickKind=kind;ball.targetId=target?.id??null;ball.z=0;ball.vz=flight?9*flight:0;ball.landingX=target||flight?tx:null;ball.landingY=target||flight?ty:null;
+ ball.offsideIds=ball.restartKind==='throw'||ball.restartKind==='corner'||ball.restartKind==='goalKick'?[]:offsideCandidates(p,pawns,ball);ball.restartKind=null;ball.lastTouchTeam=p.teamIndex;ball.lastTouchPlayer=p.id;ball.ownerId=null;p.hasBall=false;ball.vx=x/d*speed;ball.vy=y/d*speed;ball.touchCooldown=kind==='shot'?.22:.12;ball.kickKind=kind;ball.targetId=target?.id??null;ball.z=0;ball.vz=flight?9*flight:0;ball.landingX=target||flight?tx:null;ball.landingY=target||flight?ty:null;
  return true;
 }
 /* D08-06: control selection is independent of career roster and ball ownership. */
