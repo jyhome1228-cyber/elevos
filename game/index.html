@@ -3723,4 +3723,23 @@ body.elevos-d01 #main#main .client-roster-table .roster-actions{display:flex;fle
 body.elevos-d01 #main#main .squad-filterbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 body.elevos-d01 #main#main .squad-filterbar>input{min-width:120px;max-width:100%}
 </style>
+<style id="design-system-k35">
+/* K35: compact transfer market, preserve existing transaction logic and rare tiers. */
+body.elevos-d01 #main#main .market-v2{min-width:0}
+body.elevos-d01 #main#main .market-v2 .transfer-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block:12px;min-width:0}
+body.elevos-d01 #main#main .market-v2 .transfer-toolbar input{flex:1 1 180px;min-width:0;max-width:100%}
+body.elevos-d01 #main#main .market-v2 .transfer-toolbar :is(input,select,.game-select-trigger,.btn){box-sizing:border-box;min-height:38px;font-size:13px;line-height:1.4;border-radius:3px}
+body.elevos-d01 #main#main .market-v2 .client-market-table{max-width:100%;overflow-x:auto}
+body.elevos-d01 #main#main .market-v2 .client-market-table table{font-size:13px;line-height:1.4;min-width:680px}
+body.elevos-d01 #main#main .market-v2 .client-market-table :is(th,td){padding:8px;vertical-align:middle}
+body.elevos-d01 #main#main .market-v2 .client-market-table th{font-weight:600;white-space:nowrap}
+body.elevos-d01 #main#main .market-v2 .client-market-table :is(td:nth-child(6),td:nth-child(7)){font-variant-numeric:tabular-nums;white-space:nowrap}
+body.elevos-d01 #main#main .market-v2 .client-market-table td:nth-child(7){font-weight:600}
+body.elevos-d01 #main#main .market-v2 .client-market-table :is(.inventory-player,.client-market-club){display:flex;align-items:center;gap:8px;min-width:0}
+body.elevos-d01 #main#main .market-v2 .client-market-table .inventory-player b{font-size:13px;overflow-wrap:anywhere}
+body.elevos-d01 #main#main .market-v2 .client-market-table td:last-child .btn{min-height:32px;font-size:12px;line-height:1.3;padding:5px 9px;white-space:nowrap;margin:2px}
+body.elevos-d01 #main#main .market-v2 .client-market-table td:last-child .btn:disabled{opacity:.55;cursor:not-allowed}
+html[data-elevos-theme="light"] body.elevos-d01 #main#main .market-v2 .client-market-table td:last-child .btn:not(.sub):not(:disabled){background:#304d6b!important;color:#fff!important;border-color:#304d6b!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main#main .market-v2 .client-market-table td:last-child .btn:not(.sub):not(:disabled):hover{background:#203b55!important}
+</style>
 </body></html>
