@@ -357,12 +357,12 @@ function planAIAction(owner,pawns){
   },8);
  };
  const candidates=pawns.filter(p=>!p.sentOff&&p.teamIndex===owner.teamIndex&&p.id!==owner.id&&p.position!=='GK').map(p=>{
-  const d=dist(owner,p),progress=(p.x-owner.x)*dir,space=nearest(p),lane=laneClear(p);
+  const d=dist(owner,p),progress=(p.x-owner.x)*dir;if(d<5||d>38)return null;const space=nearest(p);if(space<=1.8)return null;const lane=laneClear(p);
   return {p,d,progress,space,lane,score:progress*(.10+.14*tactics.passing)+Math.min(space,10)*.55+Math.min(lane,6)*.65-Math.abs(d-(8+16*tactics.passing))*.13};
- }).filter(c=>c.d>=5&&c.d<=38&&c.lane>1.25&&c.space>1.8).sort((a,b)=>b.score-a.score||a.p.id-b.p.id);
+ }).filter(c=>c&&c.lane>1.25).sort((a,b)=>b.score-a.score||a.p.id-b.p.id);
  const best=candidates[0],shotLane=laneClear({x:goalX,y:H/2});
  const wideAttack=Math.abs(owner.y-H/2)>19&&Math.abs(goalX-owner.x)<30;
- const crossTarget=wideAttack?candidates.filter(c=>Math.abs(goalX-c.p.x)<24&&Math.abs(c.p.y-H/2)<12&&c.space>3&&c.d>9).sort((a,b)=>b.score-a.score)[0]:null;
+ const crossTarget=wideAttack?candidates.find(c=>Math.abs(goalX-c.p.x)<24&&Math.abs(c.p.y-H/2)<12&&c.space>3&&c.d>9):null;
  if(crossTarget)return {kind:'cross',target:crossTarget.p};
  if(goalDistance<(owner.difficulty?.shotRange??25)&&Math.abs(owner.y-H/2)<17&&shotLane>(owner.difficulty?.shotLane??1.4))return {kind:'shot',target:null};
  if(best&&(pressure<5.5||(best.progress>6&&best.space>3.5&&best.score>5)))return {kind:best.progress>12&&best.space>5?'through':'pass',target:best.p};
@@ -388,7 +388,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
   let tx=shape.x,ty=shape.y;
   tx+=Math.sin(phase)*1.1;ty+=Math.cos(phase*.8)*1.4;
   if(owner===p){
-   const ahead=pawns.filter(q=>q.teamIndex!==p.teamIndex&&(q.x-p.x)*dir>0&&Math.abs(q.y-p.y)<6&&dist(p,q)<10).sort((a,b)=>dist(p,a)-dist(p,b))[0];
+   let ahead=null,aheadDistance=10;for(const q of pawns){if(q.teamIndex===p.teamIndex||(q.x-p.x)*dir<=0||Math.abs(q.y-p.y)>=6)continue;const distance=dist(p,q);if(distance<aheadDistance){ahead=q;aheadDistance=distance}}
    tx=p.x+dir*10;ty=ahead?p.y+(ahead.y>=p.y?-6:6):H/2+(p.y-H/2)*.7;
   }else if(p===target&&!owner){
    tx=ball.landingX??(ball.x+ball.vx*.24);ty=ball.landingY??(ball.y+ball.vy*.24);
@@ -411,7 +411,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
      const limit=Math.max(dir*W/2,dir*owner.x,Number.isFinite(line)?line:dir*owner.x)-1.5;
      tx=dir*Math.min(Math.max(dir*tx,run),Math.max(dir*owner.x,limit));
     }else if(role==='midfield'&&near<32){tx=tx*.6+(owner.x-dir*5)*.4;}
-    const marker=defenders.filter(q=>dist(q,p)<8).sort((a,b)=>dist(a,p)-dist(b,p))[0];
+    let marker=null,markerDistance=8;for(const q of defenders){const distance=dist(q,p);if(distance<markerDistance){marker=q;markerDistance=distance}}
     if(marker)ty+=(marker.y>=p.y?-1:1)*(3+3*tactics.width);
    }
   }else if(!attack&&role==='defense'){
