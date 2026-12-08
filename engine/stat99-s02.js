@@ -94,5 +94,19 @@ function matchSnapshot(p,positionKeys,{opponent=false,fitness=100,positionFit=1,
  return {statScale:99,ovr:Math.round(positionKeys.reduce((n,k)=>n+read(k),0)/positionKeys.length),effectiveStats,fitness:clamp(Number(fitness)||0,0,100),positionFit:clamp(Number(positionFit)||0,0,1)};
 }
 function normalizedMatchSkill(snapshot,keys){const scale=snapshot.statScale===99?99:200;const fit=Number.isFinite(snapshot.positionFit)?snapshot.positionFit:1;const values=keys.map(k=>snapshot.effectiveStats?.[k]);if(!values.length||values.some(v=>!Number.isFinite(v)))return clamp((Number(snapshot.ovr)||0)/(scale===99?99:300),0,1);return clamp(values.reduce((n,v)=>n+v,0)/values.length/scale*fit,0,1)}
-const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer,growthPanel,ENHANCE_RATE,enhancementQuote,resolveEnhancement,LEAGUE_AI,CUP_AI,aiProfile,aiStat,aiOverall,matchSnapshot,normalizedMatchSkill});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
+// S03-03: isolated simulation adapter; match stats stay on 99 scale.
+function simulationAction(snapshot,key,{fitness=snapshot.fitness,positionFit=snapshot.positionFit,condition=0}={}){
+ if(snapshot.statScale!==99)throw new Error('99-scale snapshot required');
+ const raw=Number(snapshot.effectiveStats?.[key]);if(!Number.isFinite(raw))throw new RangeError('Unknown stat');
+ const f=clamp(Number(fitness)||0,0,100)/100,fit=clamp(Number(positionFit)||0,0,1);
+ const weight=['sprint','acceleration','dribble','strength'].includes(key)?.46:['finishing','shotPower','tackle','interception','reflex'].includes(key)?.32:['shortPass','longPass','firstTouch','handling'].includes(key)?.25:.18;
+ return clamp(raw*(1+clamp(Number(condition)||0,-.1,.1))*(.5+.5*fit)*(1-weight*(1-f)),0,99);
+}
+function simulationTeamPower(snapshots){
+ if(!Array.isArray(snapshots)||snapshots.length>11)throw new RangeError('Invalid lineup');
+ return snapshots.reduce((sum,p)=>{if(!p||p.sentOff)return sum;if(p.statScale!==99)throw new Error('99-scale snapshot required');return sum+clamp(Number(p.ovr)||0,0,99)*clamp(Number(p.positionFit)||0,0,1)*(.6+.4*clamp(Number(p.fitness)||0,0,100)/100)},0)/11;
+}
+// Convert only at a legacy calculation boundary, never in saved or displayed stats.
+function legacySimulationValue(value){if(!Number.isFinite(value))throw new RangeError('Invalid match value');return clamp(value,0,99)*200/99}
+const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer,growthPanel,ENHANCE_RATE,enhancementQuote,resolveEnhancement,LEAGUE_AI,CUP_AI,aiProfile,aiStat,aiOverall,matchSnapshot,normalizedMatchSkill,simulationAction,simulationTeamPower,legacySimulationValue});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
 })(globalThis);
