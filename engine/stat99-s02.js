@@ -71,5 +71,20 @@ function resolveEnhancement(p,{protect=false,random=Math.random}={}){
  const success=roll<quote.chance;
  return {player:{...p,enhancementLevel:success?quote.target:quote.failureLevel},attempted:true,success,quote,protectionUsed:!success&&!!protect};
 }
-const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer,growthPanel,ENHANCE_RATE,enhancementQuote,resolveEnhancement});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
+// S02-08: deterministic match-only AI profiles; collectible data is never mutated.
+const LEAGUE_AI=Object.freeze([55,61,67,73,79,85,91,96]);
+const CUP_AI=Object.freeze({leagueCup:[65,3],worldCup:[76,2],europaPro:[72,3],worldLegend:[82,2],oneChamp:[87,2],derbyShield:[89,1],nationsLegend:[90,1],legendarySilver:[93,1],legendaryGold:[96,0]});
+function aiHash(p,salt=''){let h=2166136261;for(const c of String(p.id)+':'+String(p.club)+':'+salt)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function aiProfile(p,{difficulty=1,competition='league',stage=0,clubRating=75}={}){
+ const n=clamp(Math.floor(Number(difficulty)||1),1,8),round=clamp(Math.floor(Number(stage)||0),0,5),cup=Object.prototype.hasOwnProperty.call(CUP_AI,competition)?CUP_AI[competition]:null,h=aiHash(p,competition),adj=clamp(Math.round(((Number(clubRating)||75)-75)*.25),-4,4);
+ const target=cup?cup[0]+cup[1]*round:competition==='league'?LEAGUE_AI[n-1]:null;
+ return {target:target===null?null:clamp(target+adj+(h%5)-2,1,99),level:clamp(Math.round((target??55)*3-30+(h%13)-6),1,300),hidden:0};
+}
+function aiStat(p,key,positionKeys,options={}){
+ const profile=aiProfile(p,options),raw=effective(p,key);if(profile.target===null)return raw;
+ const base=overall99(p,positionKeys),delta=clamp(raw-base,-45,18);
+ return clamp(Math.round(profile.target+delta),1,99);
+}
+function aiOverall(p,positionKeys,options={}){if(!Array.isArray(positionKeys)||!positionKeys.length)throw new RangeError('Position keys required');return Math.round(positionKeys.reduce((n,k)=>n+aiStat(p,k,positionKeys,options),0)/positionKeys.length)}
+const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer,growthPanel,ENHANCE_RATE,enhancementQuote,resolveEnhancement,LEAGUE_AI,CUP_AI,aiProfile,aiStat,aiOverall});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
 })(globalThis);
