@@ -19,5 +19,28 @@ function visibleRoutes(routes){return routes.filter(route=>!retiredRoutes.includ
 function effective(p,key){if(p.statSchemaS02!==99)throw new Error('Migrate player first');const base=Number(p.detail?.[key]);if(!Number.isFinite(base))throw new RangeError('Unknown stat');const enhancement=clamp(Math.floor(Number(p.enhancementLevel)||1),1,10);return clamp(Math.round(base+(enhancement-1)),1,MAX_STAT)}
 function overall99(p,keys){if(!Array.isArray(keys)||!keys.length)throw new RangeError('Position keys required');return Math.round(keys.reduce((n,k)=>n+effective(p,k),0)/keys.length)}
 function hiddenBonus(){return 0}
-const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
+// S02-05: dry-run career migration. Never writes storage or cloud data.
+function migrateCareer(save,{materialize,keysFor}={}){
+ if(!save||typeof save!=='object'||!Array.isArray(save.players))throw new TypeError('Invalid career');
+ if(save.simState)return {status:'blocked',reason:'active-match',career:null};
+ const career=JSON.parse(JSON.stringify(save)),report={converted:0,alreadyConverted:0,collections:{}};
+ for(const field of ['players','coachCards','youthVault']){
+  if(career[field]==null){if(field==='players')throw new TypeError('Missing players');continue}
+  if(!Array.isArray(career[field]))throw new TypeError('Invalid '+field);
+  let count=0;
+  career[field]=career[field].map(p=>{
+   if(!p||typeof p!=='object'||p.id==null)throw new TypeError('Invalid player in '+field);
+   if(p.rewardKind)return p;
+   if(p.statSchemaS02===99){report.alreadyConverted++;return p}
+   if(!p.detail){if(typeof materialize!=='function')throw new Error('Missing detail for '+p.id);p.detail=materialize(p)}
+   if(!p.detail||!Object.keys(p.detail).length||Object.values(p.detail).some(v=>!Number.isFinite(v)))throw new Error('Invalid stats for '+p.id);
+   const next=preview(p,typeof keysFor==='function'?keysFor(p):undefined);
+   count++;report.converted++;return next;
+  });
+  report.collections[field]=count;
+ }
+ career.statSchemaS02=99;
+ return {status:'ready',career,report};
+}
+const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
 })(globalThis);
