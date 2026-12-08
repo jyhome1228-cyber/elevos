@@ -42,5 +42,19 @@ function migrateCareer(save,{materialize,keysFor}={}){
  career.statSchemaS02=99;
  return {status:'ready',career,report};
 }
-const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
+// S02-06: compact accessible player growth panel; host owns save and event handling.
+const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function growthPanel(p,groups,positionKeys,{busy=false,xpNeed=100}={}){
+ if(p.statSchemaS02!==99)throw new Error('Migrate player first');
+ const pts=Math.max(0,Math.floor(Number(p.pts)||0)),lv=clamp(Math.floor(Number(p.level)||1),1,MAX_LEVEL),xp=Math.max(0,Number(p.xp)||0);
+ const rows=Object.entries(groups).map(([name,attrs])=>{
+ const cells=attrs.filter(([k])=>Number.isFinite(p.detail[k])).map(([k,label])=>{
+ const v=effective(p,k),disabled=busy||pts===0||v>=MAX_STAT;
+ return '<div class="s99-row"><span>'+escapeHTML(label)+'</span><span class="s99-meter" aria-hidden="true"><i style="width:'+v+'%"></i></span><b>'+v+'</b><button type="button" data-stat99-key="'+escapeHTML(k)+'" aria-label="'+escapeHTML(label)+' 1 증가" '+(disabled?'disabled':'')+'>+1</button></div>';
+ }).join('');
+ return cells?'<section class="s99-group"><h4>'+escapeHTML(name)+'</h4>'+cells+'</section>':'';
+ }).join('');
+ return '<section class="s99-panel"><header class="s99-head"><div><strong>'+escapeHTML(p.name)+'</strong><small>'+escapeHTML(p.pos)+' · Lv. '+lv+' · +'+clamp(Math.floor(Number(p.enhancementLevel)||1),1,10)+'</small></div><div class="s99-ovr"><small>OVR</small><b>'+overall99(p,positionKeys)+'</b></div></header><div class="s99-budget"><span>잔여 포인트</span><b>'+pts+' PT</b></div><div class="s99-xp"><span>'+ (lv===MAX_LEVEL?'최대 레벨':'EXP '+xp+' / '+Math.max(1,Number(xpNeed)||100))+'</span><span class="s99-meter"><i style="width:'+ (lv===MAX_LEVEL?100:clamp(xp/Math.max(1,Number(xpNeed)||100)*100,0,100))+'%"></i></span></div>'+rows+'</section>';
+}
+const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer,growthPanel});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
 })(globalThis);
