@@ -1,0 +1,26 @@
+name: Stat99 regression QA
+on:
+  push:
+    paths:
+      - 'engine/stat99-s02.js'
+      - 'tests/stat99-s03.test.cjs'
+      - '.github/workflows/stat99-qa.yml'
+  pull_request:
+    paths:
+      - 'engine/stat99-s02.js'
+      - 'tests/stat99-s03.test.cjs'
+      - '.github/workflows/stat99-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check engine/stat99-s02.js
+      - run: node tests/stat99-s03.test.cjs
