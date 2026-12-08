@@ -121,5 +121,17 @@ function newPackPlayer(p,positionKeys){
  return {...next,detail,growthBase:{...detail},growthBudgetBaseM39:{...detail},pts:0,level:1,xp:0,enhancementLevel:1};
 }
 function packMinimum99(tier){if(!Object.prototype.hasOwnProperty.call(PACK_MIN_99,tier))throw new RangeError('Unknown pack tier');return PACK_MIN_99[tier]}
-const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer,growthPanel,ENHANCE_RATE,enhancementQuote,resolveEnhancement,LEAGUE_AI,CUP_AI,aiProfile,aiStat,aiOverall,matchSnapshot,normalizedMatchSkill,simulationAction,simulationTeamPower,legacySimulationValue,PACK_MIN_99,newPackPlayer,packMinimum99});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
+// S03-05: preserve collectible rarity independently of displayed OVR.
+const MARKET_ANCHORS=Object.freeze([[1,40],[25,100],[50,500],[60,1000],[66,2500],[72,6000],[76,15000],[79,45000],[82,100000],[87,180000],[99,300000]].map(Object.freeze));
+const RARE_MARKET=Object.freeze({110:[120000,8000,82],120:[250000,12000,84],123:[450000,20000,91],125:[350000,18000,89],128:[450000,20000,88],130:[600000,25000,91]});
+function marketTier99(p){return p.lnSpecial?128:p.ballonSpecial?130:p.momentSpecial?125:p.pioneersSpecial?123:p.legendSpecial?120:p.redSpecial?110:p.growthSpecial?105:Number(p.packTier)||0}
+function marketBase99(ovr){if(!Number.isFinite(ovr))throw new RangeError('Invalid OVR');const v=clamp(ovr,1,99),i=MARKET_ANCHORS.findIndex(a=>a[0]>=v),hi=MARKET_ANCHORS[i],lo=MARKET_ANCHORS[Math.max(0,i-1)];return hi[0]===lo[0]?hi[1]:lo[1]+(hi[1]-lo[1])*(v-lo[0])/(hi[0]-lo[0])}
+function marketQuote99(p,positionKeys){
+ if(p.statSchemaS02!==99)throw new Error('Migrate player first');
+ const ovr=overall99(p,positionKeys),baseOVR= Math.round(positionKeys.reduce((n,k)=>n+clamp(Number(p.detail[k]),1,99),0)/positionKeys.length);
+ const tier=marketTier99(p),rare=RARE_MARKET[tier],level=clamp(Math.floor(Number(p.enhancementLevel)||1),1,10),age=Number(p.age)||27,ageFactor=age<=21?1.2:age<=25?1.1:age<=29?1:age<=32?.85:.7;
+ const base=rare?rare[0]+Math.max(0,baseOVR-rare[2])*rare[1]:marketBase99(baseOVR),factor=1+.035*(level-1),fee=Math.max(40,Math.round(base*factor*(rare?1:ageFactor)/(rare?100:5))*(rare?100:5));
+ return {tier,ovr,baseOVR,enhancement:level,fee,currency:'GBP',rare:!!rare};
+}
+const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer,growthPanel,ENHANCE_RATE,enhancementQuote,resolveEnhancement,LEAGUE_AI,CUP_AI,aiProfile,aiStat,aiOverall,matchSnapshot,normalizedMatchSkill,simulationAction,simulationTeamPower,legacySimulationValue,PACK_MIN_99,newPackPlayer,packMinimum99,marketTier99,marketBase99,marketQuote99});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
 })(globalThis);
