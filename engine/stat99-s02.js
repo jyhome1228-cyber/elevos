@@ -86,5 +86,13 @@ function aiStat(p,key,positionKeys,options={}){
  return clamp(Math.round(profile.target+delta),1,99);
 }
 function aiOverall(p,positionKeys,options={}){if(!Array.isArray(positionKeys)||!positionKeys.length)throw new RangeError('Position keys required');return Math.round(positionKeys.reduce((n,k)=>n+aiStat(p,k,positionKeys,options),0)/positionKeys.length)}
-const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer,growthPanel,ENHANCE_RATE,enhancementQuote,resolveEnhancement,LEAGUE_AI,CUP_AI,aiProfile,aiStat,aiOverall});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
+// S02-09: explicit stat scale at the match boundary.
+function matchSnapshot(p,positionKeys,{opponent=false,fitness=100,positionFit=1,...options}={}){
+ if(p.statSchemaS02!==99)throw new Error('Migrate player first');
+ const read=k=>opponent?aiStat(p,k,positionKeys,options):effective(p,k);
+ const effectiveStats=Object.fromEntries(Object.keys(p.detail).filter(k=>Number.isFinite(p.detail[k])).map(k=>[k,read(k)]));
+ return {statScale:99,ovr:Math.round(positionKeys.reduce((n,k)=>n+read(k),0)/positionKeys.length),effectiveStats,fitness:clamp(Number(fitness)||0,0,100),positionFit:clamp(Number(positionFit)||0,0,1)};
+}
+function normalizedMatchSkill(snapshot,keys){const scale=snapshot.statScale===99?99:200;const fit=Number.isFinite(snapshot.positionFit)?snapshot.positionFit:1;const values=keys.map(k=>snapshot.effectiveStats?.[k]);if(!values.length||values.some(v=>!Number.isFinite(v)))return clamp((Number(snapshot.ovr)||0)/(scale===99?99:300),0,1);return clamp(values.reduce((n,v)=>n+v,0)/values.length/scale*fit,0,1)}
+const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer,growthPanel,ENHANCE_RATE,enhancementQuote,resolveEnhancement,LEAGUE_AI,CUP_AI,aiProfile,aiStat,aiOverall,matchSnapshot,normalizedMatchSkill});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
 })(globalThis);
