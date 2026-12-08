@@ -142,5 +142,18 @@ function marketQuote99(p,positionKeys){
  const base=rare?rare[0]+Math.max(0,baseOVR-rare[2])*rare[1]:marketBase99(baseOVR),factor=1+.035*(level-1),fee=Math.max(40,Math.round(base*factor*(rare?1:ageFactor)/(rare?100:5))*(rare?100:5));
  return {tier,ovr,baseOVR,enhancement:level,fee,currency:'GBP',rare:!!rare};
 }
-const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer,growthPanel,ENHANCE_RATE,enhancementQuote,resolveEnhancement,LEAGUE_AI,CUP_AI,aiProfile,aiStat,aiOverall,matchSnapshot,normalizedMatchSkill,simulationAction,simulationTeamPower,legacySimulationValue,PACK_MIN_99,newPackPlayer,packMinimum99,marketTier99,marketBase99,marketQuote99});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
+// S03-11: prepare a reversible migration package, never commit it to live storage.
+function prepareCareerMigration(save,options={}){
+ const backup=JSON.stringify(save);
+ const result=migrateCareer(JSON.parse(backup),options);
+ if(result.status!=='ready')return result;
+ const candidate=JSON.stringify(result.career);
+ const checked=migrateCareer(JSON.parse(candidate),options);
+ if(checked.status!=='ready'||checked.report.converted!==0||JSON.stringify(checked.career)!==candidate)throw new Error('Migration is not idempotent');
+ const protectedFields=['manager','walletGBP','season','round','coachName','coachProgress','coachPacks','coachItems','lineups','fixtures','matchResults','calendarMatchArchive','pendingReward','latestReward','economyLog','pendingTransfers'];
+ for(const key of protectedFields)if(JSON.stringify(save[key])!==JSON.stringify(result.career[key]))throw new Error('Protected field changed: '+key);
+ if(JSON.stringify(save)!==backup)throw new Error('Original career changed');
+ return {...result,backup,candidate,verified:true,requiresCutover:true};
+}
+const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer,growthPanel,ENHANCE_RATE,enhancementQuote,resolveEnhancement,LEAGUE_AI,CUP_AI,aiProfile,aiStat,aiOverall,matchSnapshot,normalizedMatchSkill,simulationAction,simulationTeamPower,legacySimulationValue,PACK_MIN_99,newPackPlayer,packMinimum99,marketTier99,marketBase99,marketQuote99,prepareCareerMigration});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
 })(globalThis);
