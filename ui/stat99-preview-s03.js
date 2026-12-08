@@ -22,9 +22,12 @@ async function openPreview(button){
   const dlg=document.createElement('dialog');dlg.id='s99-preview-dialog';dlg.setAttribute('aria-label','99 능력치 육성 미리보기');dlg.style.cssText='width:min(460px,calc(100vw - 32px));max-height:85vh;overflow:auto;padding:16px;border:1px solid #aab8c8;border-radius:6px;background:#f2f5f8;color:#233143;box-sizing:border-box';
   const header=document.createElement('div');header.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px';const label=document.createElement('strong');label.textContent='99 능력치 미리보기';const close=document.createElement('button');close.type='button';close.textContent='닫기';close.className='btn sub';close.onclick=()=>dlg.close();header.append(label,close);
   const note=document.createElement('p');note.textContent='현재 선수의 복사본입니다. 포인트 배분은 실제 계정에 저장되지 않습니다.';note.style.cssText='font-size:13px;line-height:1.5';
+  const xpControls=document.createElement('div');xpControls.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:12px 0';const xpStatus=document.createElement('p');xpStatus.setAttribute('role','status');
+  const need=playerLevelXpNeedP21();
+  for(const [label,amount] of [['경기 경험치 +30',30],['레벨업 테스트',need]]){const b=document.createElement('button');b.type='button';b.className='btn sub';b.textContent=label;b.onclick=()=>{if(!authorized()||uid!==cloudLocalUid){dlg.close();return}const before=player;player=api.gainXP(player,amount,need);xpStatus.textContent='레벨 '+before.level+' → '+player.level+' · 획득 '+(player.pts-before.pts)+' PT';renderPanel()};xpControls.append(b)}
   const panel=document.createElement('div');function renderPanel(){panel.innerHTML=api.growthPanel(player,groups,keys,{xpNeed:playerLevelXpNeedP21()})}renderPanel();
   panel.addEventListener('click',event=>{const b=event.target.closest('button[data-stat99-key]');if(!b||b.disabled)return;if(!authorized()||uid!==cloudLocalUid){dlg.close();return}player=api.allocate(player,b.dataset.stat99Key,eligible);renderPanel()});
-  dlg.append(header,note,panel);dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.append(dlg);dlg.showModal();
+  dlg.append(header,note,xpControls,xpStatus,panel);dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.append(dlg);dlg.showModal();
  }catch(e){console.warn('S99 preview',e);if(button.isConnected)button.textContent='미리보기 다시 시도'}finally{button.disabled=false}
 }
 // S03-08: run a real pitch session from 99-scale snapshots without career settlement.
