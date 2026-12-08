@@ -103,7 +103,7 @@ function draw(ctx,width,height,zoom,pawns=[],ball=null,focus=null,clock=0){
 function createPlayers(context){
  return context.teams.flatMap((team,side)=>team.players.map(p=>{
   const depth=4+(100-p.y)/100*(W/2-8),width=4+p.x/100*(H-8);
-  return {id:p.id,teamId:team.id,teamIndex:side,side,own:team.id===context.manager,name:p.name,number:p.number,position:p.position,ovr:p.ovr,fitness:p.fitness,enhancement:p.enhancement,positionFit:p.positionFit,effectiveStats:p.effectiveStats,tactics:team.tactics,difficulty:team.id===context.manager?null:root.ElevosDirectD07.difficultyProfile(context.competition==='league'?context.difficulty:4),x:side===0?depth:W-depth,y:side===0?width:H-width,baseX:side===0?depth:W-depth,baseY:side===0?width:H-width,facing:side===0?0:Math.PI};
+  return {id:p.id,teamId:team.id,teamIndex:side,side,own:team.id===context.manager,name:p.name,number:p.number,position:p.position,ovr:p.ovr,fitness:p.fitness,enhancement:p.enhancement,positionFit:p.positionFit,statScale:p.statScale===99?99:200,effectiveStats:p.effectiveStats,tactics:team.tactics,difficulty:team.id===context.manager?null:root.ElevosDirectD07.difficultyProfile(context.competition==='league'?context.difficulty:4),x:side===0?depth:W-depth,y:side===0?width:H-width,baseX:side===0?depth:W-depth,baseY:side===0?width:H-width,facing:side===0?0:Math.PI};
  }));
 }
 /* D11-01: layered, original top-view footballer silhouettes. */
@@ -196,9 +196,9 @@ function steerPlayer(p,vx,vy,dt,rate=14){
  return p.moving;
 }
 function attributeSkill(p,keys){
- let total=0;for(const k of keys){const value=p.effectiveStats?.[k];if(!Number.isFinite(value))return Math.max(0,Math.min(1,(p.ovr||0)/300));total+=value;}
+ let total=0;for(const k of keys){const value=p.effectiveStats?.[k];if(!Number.isFinite(value))return Math.max(0,Math.min(1,(p.ovr||0)/(p.statScale===99?99:300)));total+=value;}
  const fit=Number.isFinite(p.positionFit)?p.positionFit:1;
- return Math.max(0,Math.min(1,total/keys.length/200*fit));
+ return Math.max(0,Math.min(1,total/keys.length/(p.statScale===99?99:200)*fit));
 }
 /* D10-02: use effective card stats once, never add enhancement again. */
 function actionProfile(p){
@@ -579,7 +579,7 @@ function substitutePlayer(context,match,pawns,ball,outId,inId){
  const out=pawns[index],team=context.teams.find(t=>t.id===context.manager);
  const incoming=team?.bench?.find(p=>p.id===inId);
  if(!out||!incoming||pawns.some(p=>p.id===inId)||match.substitutions.some(e=>e.in===inId||e.out===inId)||(out.position==='GK')!==(incoming.position==='GK'))return null;
- const next={...out,id:incoming.id,name:incoming.name,number:incoming.number,ovr:incoming.ovr,fitness:incoming.fitness,enhancement:incoming.enhancement,effectiveStats:incoming.effectiveStats,positionFit:incoming.fits?.[out.position]??(incoming.position===out.position?incoming.positionFit:.65),selected:false,motionX:0,motionY:0,moving:false,heldFor:0,saveCooldown:0,saveFlash:0,diveTimer:0,reactionFor:0,tackleCooldown:0,aiCooldown:0,yellowCards:0,sentOff:false,visualAction:null,visualTime:0,visualBlend:0,visualPhase:incoming.id*.7,hasBall:false};
+ const next={...out,id:incoming.id,name:incoming.name,number:incoming.number,ovr:incoming.ovr,fitness:incoming.fitness,enhancement:incoming.enhancement,statScale:incoming.statScale===99?99:200,effectiveStats:incoming.effectiveStats,positionFit:incoming.fits?.[out.position]??(incoming.position===out.position?incoming.positionFit:.65),selected:false,motionX:0,motionY:0,moving:false,heldFor:0,saveCooldown:0,saveFlash:0,diveTimer:0,reactionFor:0,tackleCooldown:0,aiCooldown:0,yellowCards:0,sentOff:false,visualAction:null,visualTime:0,visualBlend:0,visualPhase:incoming.id*.7,hasBall:false};
  pawns[index]=next;
  if(ball.ownerId===outId){ball.ownerId=null;ball.vx=ball.vy=0;ball.touchCooldown=.15}
  if(ball.targetId===outId){ball.targetId=null;ball.landingX=ball.landingY=null}
