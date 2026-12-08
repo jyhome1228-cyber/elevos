@@ -27,7 +27,34 @@ async function openPreview(button){
   dlg.append(header,note,panel);dlg.addEventListener('close',()=>dlg.remove(),{once:true});document.body.append(dlg);dlg.showModal();
  }catch(e){console.warn('S99 preview',e);if(button.isConnected)button.textContent='미리보기 다시 시도'}finally{button.disabled=false}
 }
-function mount(){const profile=document.querySelector('#main .client-player-profile');if(!profile||!selected())return;if(profile.querySelector('[data-s99-preview]'))return;const button=document.createElement('button');button.type='button';button.dataset.s99Preview='1';button.className='btn sub';button.textContent='99 능력치 미리보기';button.style.cssText='margin:8px 0;width:100%';button.onclick=()=>openPreview(button);const title=profile.querySelector('.client-inner-title');if(title)title.insertAdjacentElement('afterend',button);else profile.prepend(button)}
+// S03-08: run a real pitch session from 99-scale snapshots without career settlement.
+async function openMatchPreview(button){
+ if(!authorized()||simState||pendingReward||root.ElevosPitchD0801?.isActive?.())return;
+ const uid=cloudLocalUid;button.disabled=true;
+ try{
+  const api=await loadAssets();
+  if(!authorized()||uid!==cloudLocalUid||simState||pendingReward||root.ElevosPitchD0801?.isActive?.())return;
+  const context=directMatchContextD07();
+  const teams=context.teams.map(team=>{
+   const adapt=row=>{
+    const source=players.find(p=>p.id===row.id&&p.club===team.id);if(!source)throw Error('선수 정보를 찾을 수 없습니다.');
+    const copy=JSON.parse(JSON.stringify(source));copy.detail={...detailed(copy)};
+    const keys=OVR_KEYS[copy.pos]||OVR_KEYS.CM,p=api.preview(copy,growthKeysM30(copy));
+    return {...row,...api.matchSnapshot(p,keys,{opponent:team.id!==manager,fitness:row.fitness,positionFit:row.positionFit,difficulty:leagueDifficulty,competition:context.competition,stage:cupState?.[context.competition]?.stage||0,clubRating:clubs[team.id]?.rating||75})};
+   };
+   return {...team,players:team.players.map(adapt),bench:team.bench.map(adapt)};
+  });
+  const next=root.ElevosDirectD07.prepare({...context,statScale:99,teams});
+  if(next.statScale!==99||next.teams.some(t=>t.players.some(p=>p.statScale!==99)))throw Error('99 경기 엔진 업데이트를 확인하세요.');
+  root.ElevosPitchD0801.open(next);
+ }catch(e){if(typeof showGameDialog==='function')showGameDialog('99 연습 경기 준비 불가',[['안내',e.message||'다시 시도하세요.']]);else console.warn(e)}finally{button.disabled=false}
+}
+function mountMatch(){
+ if(!authorized()||typeof page==='undefined'||page!=='match'||simState||pendingReward)return;
+ const main=document.getElementById('main');if(!main||main.querySelector('[data-s99-match]'))return;
+ const button=document.createElement('button');button.type='button';button.dataset.s99Match='1';button.className='btn sub';button.textContent='99 능력치 연습 경기 (저장 없음)';button.onclick=()=>openMatchPreview(button);main.prepend(button)
+}
+function mount(){mountMatch();const profile=document.querySelector('#main .client-player-profile');if(!profile||!selected())return;if(profile.querySelector('[data-s99-preview]'))return;const button=document.createElement('button');button.type='button';button.dataset.s99Preview='1';button.className='btn sub';button.textContent='99 능력치 미리보기';button.style.cssText='margin:8px 0;width:100%';button.onclick=()=>openPreview(button);const title=profile.querySelector('.client-inner-title');if(title)title.insertAdjacentElement('afterend',button);else profile.prepend(button)}
 function start(){const main=document.getElementById('main');if(!main)return;new MutationObserver(mount).observe(main,{childList:true,subtree:true});mount()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })(globalThis);
