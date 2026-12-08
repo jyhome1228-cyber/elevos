@@ -11,5 +11,13 @@ const MAX_LEVEL=300,MAX_STAT=99;
 function levelUp(p){if(p.statSchemaS02!==99)throw new Error('Migrate player first');const lv=clamp(Math.floor(Number(p.level)||1),1,MAX_LEVEL);if(lv>=MAX_LEVEL)return {...p};return {...p,level:lv+1,pts:Math.max(0,Math.floor(Number(p.pts)||0))+1}}
 function allocate(p,key,keys){if(p.statSchemaS02!==99)throw new Error('Migrate player first');if(!Object.prototype.hasOwnProperty.call(p.detail,key)||!Number.isFinite(p.detail[key])||(keys&&!keys.includes(key))||p.detail[key]>=MAX_STAT||!(p.pts>=1))return {...p};return {...p,pts:p.pts-1,detail:{...p.detail,[key]:Math.min(MAX_STAT,p.detail[key]+1)}}}
 function gainXP(p,amount,need){if(p.statSchemaS02!==99)throw new Error('Migrate player first');if(!Number.isFinite(need)||need<=0||!Number.isFinite(amount)||amount<0)throw new RangeError('Invalid XP');let next={...p,xp:Math.max(0,Number(p.xp)||0)+amount};while(next.level<MAX_LEVEL&&next.xp>=need){next.xp-=need;next=levelUp(next)}if(next.level>=MAX_LEVEL)next.xp=0;return next}
-const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
+// S02-04: advanced progression is retired in the new ruleset, not deleted from saved cards.
+const retiredRoutes=Object.freeze(['immortal226','traits','growthUpgrade','starRoad','positionUpgrade','theList']);
+const retiredActions=Object.freeze(['hiddenSpend','hiddenXP','traitUpgrade','growthUpgrade','starRoad','positionUpgrade','theList','immortalUpgrade']);
+function canUseAdvanced(action){return !retiredActions.includes(action)}
+function visibleRoutes(routes){return routes.filter(route=>!retiredRoutes.includes(typeof route==='string'?route:route[0]))}
+function effective(p,key){if(p.statSchemaS02!==99)throw new Error('Migrate player first');const base=Number(p.detail?.[key]);if(!Number.isFinite(base))throw new RangeError('Unknown stat');const enhancement=clamp(Math.floor(Number(p.enhancementLevel)||1),1,10);return clamp(Math.round(base+(enhancement-1)),1,MAX_STAT)}
+function overall99(p,keys){if(!Array.isArray(keys)||!keys.length)throw new RangeError('Position keys required');return Math.round(keys.reduce((n,k)=>n+effective(p,k),0)/keys.length)}
+function hiddenBonus(){return 0}
+const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
 })(globalThis);
