@@ -108,5 +108,18 @@ function simulationTeamPower(snapshots){
 }
 // Convert only at a legacy calculation boundary, never in saved or displayed stats.
 function legacySimulationValue(value){if(!Number.isFinite(value))throw new RangeError('Invalid match value');return clamp(value,0,99)*200/99}
-const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer,growthPanel,ENHANCE_RATE,enhancementQuote,resolveEnhancement,LEAGUE_AI,CUP_AI,aiProfile,aiStat,aiOverall,matchSnapshot,normalizedMatchSkill,simulationAction,simulationTeamPower,legacySimulationValue});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
+// S03-04: new-card conversion. Existing draw probabilities and tier IDs remain intact.
+const PACK_MIN_99=Object.freeze({50:convert(50),60:convert(60),70:convert(70),80:convert(80),90:convert(90),100:convert(100)});
+function newPackPlayer(p,positionKeys){
+ if(!p||p.rewardKind)return p;
+ if(p.statSchemaS02===99)return {...p};
+ if(!Array.isArray(positionKeys)||!positionKeys.length||!p.detail||positionKeys.some(k=>!Number.isFinite(p.detail[k])))throw new TypeError('Incomplete generated player');
+ if((Number(p.level)||1)!==1||Number(p.xp||0)!==0||Number(p.enhancementLevel||1)!==1)throw new Error('New card conversion only');
+ const next=preview(p,positionKeys);
+ // The raw legacy draw is still the source of rarity; no second random draw.
+ const detail=Object.fromEntries(Object.entries(next.detail).map(([k,v])=>[k,clamp(v,1,95)]));
+ return {...next,detail,growthBase:{...detail},growthBudgetBaseM39:{...detail},pts:0,level:1,xp:0,enhancementLevel:1};
+}
+function packMinimum99(tier){if(!Object.prototype.hasOwnProperty.call(PACK_MIN_99,tier))throw new RangeError('Unknown pack tier');return PACK_MIN_99[tier]}
+const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer,growthPanel,ENHANCE_RATE,enhancementQuote,resolveEnhancement,LEAGUE_AI,CUP_AI,aiProfile,aiStat,aiOverall,matchSnapshot,normalizedMatchSkill,simulationAction,simulationTeamPower,legacySimulationValue,PACK_MIN_99,newPackPlayer,packMinimum99});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
 })(globalThis);
