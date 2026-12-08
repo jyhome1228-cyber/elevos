@@ -56,5 +56,20 @@ function growthPanel(p,groups,positionKeys,{busy=false,xpNeed=100}={}){
  }).join('');
  return '<section class="s99-panel"><header class="s99-head"><div><strong>'+escapeHTML(p.name)+'</strong><small>'+escapeHTML(p.pos)+' · Lv. '+lv+' · +'+clamp(Math.floor(Number(p.enhancementLevel)||1),1,10)+'</small></div><div class="s99-ovr"><small>OVR</small><b>'+overall99(p,positionKeys)+'</b></div></header><div class="s99-budget"><span>잔여 포인트</span><b>'+pts+' PT</b></div><div class="s99-xp"><span>'+ (lv===MAX_LEVEL?'최대 레벨':'EXP '+xp+' / '+Math.max(1,Number(xpNeed)||100))+'</span><span class="s99-meter"><i style="width:'+ (lv===MAX_LEVEL?100:clamp(xp/Math.max(1,Number(xpNeed)||100)*100,0,100))+'%"></i></span></div>'+rows+'</section>';
 }
-const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer,growthPanel});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
+// S02-07: transparent basic enhancement; no random reset or card deletion.
+const ENHANCE_RATE=Object.freeze({2:0.95,3:0.90,4:0.80,5:0.67,6:0.51,7:0.40,8:0.35,9:0.30,10:0.15});
+function enhancementQuote(p,{protect=false}={}){
+ if(p.statSchemaS02!==99)throw new Error('Migrate player first');
+ const current=clamp(Math.floor(Number(p.enhancementLevel)||1),1,10);
+ if(current===10)return {available:false,current,target:null,chance:0,failureLevel:current};
+ return {available:!p.locked,current,target:current+1,chance:ENHANCE_RATE[current+1],failureLevel:protect?current:Math.max(1,current-1),protect:!!protect};
+}
+function resolveEnhancement(p,{protect=false,random=Math.random}={}){
+ const quote=enhancementQuote(p,{protect});
+ if(!quote.available)return {player:{...p},attempted:false,success:false,quote};
+ const roll=random();if(!Number.isFinite(roll)||roll<0||roll>=1)throw new RangeError('Invalid random roll');
+ const success=roll<quote.chance;
+ return {player:{...p,enhancementLevel:success?quote.target:quote.failureLevel},attempted:true,success,quote,protectionUsed:!success&&!!protect};
+}
+const api=Object.freeze({MAX_LEVEL,MAX_STAT,convert,budget,preview,levelUp,allocate,gainXP,retiredRoutes,retiredActions,canUseAdvanced,visibleRoutes,effective,overall99,hiddenBonus,migrateCareer,growthPanel,ENHANCE_RATE,enhancementQuote,resolveEnhancement});if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ElevosStat99S02=api;
 })(globalThis);
