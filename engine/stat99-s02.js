@@ -20,22 +20,31 @@ function effective(p,key){if(p.statSchemaS02!==99)throw new Error('Migrate playe
 function overall99(p,keys){if(!Array.isArray(keys)||!keys.length)throw new RangeError('Position keys required');return Math.round(keys.reduce((n,k)=>n+effective(p,k),0)/keys.length)}
 function hiddenBonus(){return 0}
 // S02-05: dry-run career migration. Never writes storage or cloud data.
+function validateMigratedPlayer(p){
+ if(!p.detail||!Object.keys(p.detail).length||Object.values(p.detail).some(v=>!Number.isInteger(v)||v<1||v>99))throw new Error('Invalid migrated stats for '+p.id);
+ if(!Number.isInteger(p.pts)||p.pts<0||p.pts>budget(p.level))throw new Error('Invalid migrated points for '+p.id);
+ if(!Number.isInteger(p.level)||p.level<1||p.level>300)throw new Error('Invalid migrated level for '+p.id);
+}
 function migrateCareer(save,{materialize,keysFor}={}){
  if(!save||typeof save!=='object'||!Array.isArray(save.players))throw new TypeError('Invalid career');
  if(save.simState)return {status:'blocked',reason:'active-match',career:null};
  const career=JSON.parse(JSON.stringify(save)),report={converted:0,alreadyConverted:0,collections:{}};
- for(const field of ['players','coachCards','youthVault']){
-  if(career[field]==null){if(field==='players')throw new TypeError('Missing players');continue}
-  if(!Array.isArray(career[field]))throw new TypeError('Invalid '+field);
+ const sources=[...['players','coachCards','youthVault'].map(field=>({field,host:career,key:field}))];
+ const market=career.marketReloadState;
+ if(market&&typeof market==='object')for(const key of ['rare','heldV37'])sources.push({field:'marketReloadState.'+key,host:market,key});
+ for(const [cup,state] of Object.entries(career.cupState||{}))for(const key of Object.keys(state?.rosters||{}))sources.push({field:'cupState.'+cup+'.rosters.'+key,host:state.rosters,key});
+ for(const {field,host,key} of sources){
+  if(host[key]==null){if(field==='players')throw new TypeError('Missing players');continue}
+  if(!Array.isArray(host[key]))throw new TypeError('Invalid '+field);
   let count=0;
-  career[field]=career[field].map(p=>{
+  host[key]=host[key].map(p=>{
    if(!p||typeof p!=='object'||p.id==null)throw new TypeError('Invalid player in '+field);
    if(p.rewardKind)return p;
-   if(p.statSchemaS02===99){report.alreadyConverted++;return p}
+   if(p.statSchemaS02===99){validateMigratedPlayer(p);report.alreadyConverted++;return p}
    if(!p.detail){if(typeof materialize!=='function')throw new Error('Missing detail for '+p.id);p.detail=materialize(p)}
    if(!p.detail||!Object.keys(p.detail).length||Object.values(p.detail).some(v=>!Number.isFinite(v)))throw new Error('Invalid stats for '+p.id);
    const next=preview(p,typeof keysFor==='function'?keysFor(p):undefined);
-   count++;report.converted++;return next;
+   validateMigratedPlayer(next);count++;report.converted++;return next;
   });
   report.collections[field]=count;
  }
