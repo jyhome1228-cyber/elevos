@@ -9,4 +9,6 @@ function attachMenuToggle(){const host=document.getElementById('nav');if(!host||
 if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()=>{const host=document.getElementById('nav');if(host){new MutationObserver(attachMenuToggle).observe(host,{attributes:true,attributeFilter:['hidden']});attachMenuToggle()}});
 const enabled=()=>root.ELEVOS_DEV_MODE===true&&/(?:^|[?&])ui=v2(?:&|$)/.test(root.location.search);
 root.ElevosNavigationD01=Object.freeze({groups:Object.freeze(new URLSearchParams(root.location.search).get('menu')==='full'?simpleGroups:groups),utilities:Object.freeze(utilities),cups:Object.freeze(cups),owner,enabled});
+// Load the isolated growth preview after the game scripts have initialized.
+if(typeof document!=='undefined'&&enabled())document.addEventListener('DOMContentLoaded',()=>{if(document.querySelector('script[data-s99-preview-loader]'))return;const script=document.createElement('script');script.dataset.s99PreviewLoader='1';script.src=new URL('ui/stat99-preview-s03.js?v=s0302',document.baseURI).href;document.head.append(script)},{once:true});
 })(globalThis);
