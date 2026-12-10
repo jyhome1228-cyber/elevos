@@ -471,6 +471,15 @@ function validateRestoreGroupsB07(groups){
  if(Object.keys(groups.cards).some(k=>!allowed.has(k)))fail('cards');
  for(const key of ['coachCards','coachPacks'])if(!Array.isArray(groups.cards[key])||!groups.cards[key].every(record))fail(key);
  if(!record(groups.cards.coachItems))fail('coachItems');
+ // S03-17: optional legacy-compatible growth ledger validation; never rewrite a save here.
+ const keys=new Set(['acceleration','sprint','finishing','shotPower','positioning','shortPass','longPass','vision','dribble','firstTouch','tackle','interception','marking','stamina','strength','reflex','handling','gkPosition']);
+ const validateGrowth=p=>{
+  if(p.stat99GrowthS03!==undefined){if(!record(p.stat99GrowthS03)||Object.entries(p.stat99GrowthS03).some(([k,v])=>!keys.has(k)||!Number.isSafeInteger(v)||v<0||v>99))fail('stat99GrowthS03')}
+  if(p.growthSinglePointS03!==undefined&&typeof p.growthSinglePointS03!=='boolean')fail('growthSinglePointS03');
+  if(p.growthSinglePointS03===true&&(!Number.isSafeInteger(p.pts)||p.pts<0||!Number.isInteger(p.level)||p.level<1||p.level>300))fail('player growth');
+ };
+ for(const p of [...groups.players,...groups.cards.coachCards])validateGrowth(p);
+ if(Array.isArray(groups.core.youthVault))for(const p of groups.core.youthVault){if(!record(p))fail('youthVault');validateGrowth(p)}
  return groups;
 }
 function assertRestoreContextB07(expected,current){
