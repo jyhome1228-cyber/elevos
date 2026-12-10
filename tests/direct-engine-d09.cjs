@@ -414,3 +414,10 @@ api.kickoff(restartPawnsS601,restartBallS601,1);
 assert.equal(restartBallS601.aiLastPossession,1);
 assert.equal(restartBallS601.aiTransitionRemaining,0);
 console.log('S06-01 dismissed goalkeeper restart and possession reset checks passed');
+
+
+/* S07-01: stable selection and predicted loose-ball destination. */
+const selectionS701=[{id:70101,own:true,position:'CM',x:30,y:34},{id:70102,own:true,position:'CB',x:31,y:34},{id:70103,own:true,position:'ST',x:48,y:34},{id:70104,own:true,position:'GK',x:50,y:34},{id:70105,own:true,position:'CB',x:50,y:34,sentOff:true}];
+assert.equal(api.defensiveControl(selectionS701,{ownerId:999,x:32,y:34},selectionS701[0]).id,70101);
+assert.equal(api.defensiveControl(selectionS701,{ownerId:null,x:30,y:34,vx:20,vy:0,landingX:50,landingY:34},selectionS701[0]).id,70103);
+console.log('S07-01 stable defensive selection and loose-ball prediction checks passed');
