@@ -210,8 +210,8 @@ function movePlayer(p,keys,dt){
  let dx=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),dy=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
  const length=Math.hypot(dx,dy),sprint=length>0&&keys.has('KeyE')&&p.fitness>5;
  const acceleration=attributeSkill(p,['acceleration']),pace=attributeSkill(p,['sprint']),control=p.hasBall?attributeSkill(p,['firstTouch','dribble']):0;
- const speed=(7.0+pace*5.2)*(.78+.22*clamp(p.fitness,0,100)/100)*(sprint?1.42:1)*(p.hasBall?.90+.10*control:1);
- const moved=steerPlayer(p,length?dx/length*speed:0,length?dy/length*speed:0,dt,length?28+20*acceleration:44);
+ const speed=(7.0+pace*5.2)*(.78+.22*clamp(p.fitness,0,100)/100)*(sprint?1.42:1)*(p.hasBall?.86+.14*control:1);
+ const moved=steerPlayer(p,length?dx/length*speed:0,length?dy/length*speed:0,dt,length?28+20*acceleration+(p.hasBall?8*control:0):44);
  if(length&&moved)p.fitness=clamp(p.fitness-dt*(sprint?.48:.08)*(1.35-.7*attributeSkill(p,['stamina'])),0,100);
  return moved;
 }
@@ -235,9 +235,9 @@ function stepBall(ball,pawns,dt,keys,live=false){
   ball.lastTouchTeam=owner.teamIndex;ball.lastTouchPlayer=owner.id;
   ball.z=0;ball.vz=0;ball.kickKind=null;ball.targetId=null;
   const sprint=owner.selected&&owner.moving&&keys.has('KeyE')&&owner.fitness>5;
-  const control=attributeSkill(owner,['firstTouch','dribble']),lead=(owner.moving?(sprint?1.95:1.3):1.15)*(1.12-.30*control);
+  const control=attributeSkill(owner,['firstTouch','dribble']),lead=(owner.moving?(sprint?1.85:1.18):1.05)*(1.12-.30*control);
   const tx=clamp(owner.x+Math.cos(owner.facing)*lead,.45,W-.45),ty=clamp(owner.y+Math.sin(owner.facing)*lead,.45,H-.45);
-  const blend=1-Math.exp(-dt*(sprint?22+control*12:32+control*16));
+  const blend=1-Math.exp(-dt*(sprint?25+control*14:36+control*18));
   ball.x+=(tx-ball.x)*blend;ball.y+=(ty-ball.y)*blend;
   ball.vx=(ball.x-oldX)/dt;ball.vy=(ball.y-oldY)/dt;
   if(Math.hypot(ball.x-owner.x,ball.y-owner.y)>3.2+control*1.6){ball.ownerId=null;ball.touchCooldown=.18}
@@ -278,20 +278,21 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
  if(!p||p.sentOff||ball.ownerId!==p.id||ball.ruleEvent)return false;
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  const dx=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),dy=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
- const aim=Math.hypot(dx,dy)?Math.atan2(dy,dx):p.facing,ax=Math.cos(aim),ay=Math.sin(aim);
+ const directional=!!Math.hypot(dx,dy),aim=directional?Math.atan2(dy,dx):p.facing,ax=Math.cos(aim),ay=Math.sin(aim);
  const profile=actionProfile(p);let tx=p.x+ax*24,ty=p.y+ay*24,target=null;
- if(kind==='shot'){tx=p.side===0?W+1:-1;ty=clamp(H/2+(shotOptions?clamp(shotOptions.aim,-1,1)*2.9:ay*(2.15+clamp(charge||0,0,1)*.65)),0,H)}
+ if(kind==='shot'){tx=p.side===0?W+1:-1;ty=clamp(H/2+(shotOptions?clamp(shotOptions.aim,-1,1)*2.9:(directional?dy/Math.max(1,Math.hypot(dx,dy)):0)*(2.15+clamp(charge||0,0,1)*.65)),0,H)}
  else{
   const passStyle=tacticalProfile(p).passing;
-  const candidates=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q.id!==p.id).map(q=>{const x=q.x-p.x,y=q.y-p.y,d=Math.hypot(x,y),align=(x*ax+y*ay)/Math.max(d,.1);return {q,d,align,score:align*4.5-Math.abs(d-(kind==='lob'?20+16*passStyle:kind==='through'?12+12*passStyle:6+8*passStyle))/25}}).filter(q=>q.align>0&&q.d>2&&q.d<65).sort((a,b)=>b.score-a.score);
+  const desired=kind==='lob'?20+16*passStyle:kind==='through'?12+12*passStyle:6+8*passStyle+Math.max(0,Math.min(1,charge||0))*9;
+  const candidates=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q.id!==p.id).map(q=>{const x=q.x-p.x,y=q.y-p.y,d=Math.hypot(x,y),align=(x*ax+y*ay)/Math.max(d,.1);return {q,d,align,score:align*(directional?7:4.5)-Math.abs(d-desired)/22-(q.position==='GK'&&kind==='through'?2:0)}}).filter(q=>q.align>(directional?.18:-.15)&&q.d>2&&q.d<65).sort((a,b)=>b.score-a.score||a.q.id-b.q.id);
   target=(preferredTarget&&!preferredTarget.sentOff&&kind!=='shot'&&pawns.includes(preferredTarget)&&preferredTarget.teamId===p.teamId&&preferredTarget.id!==p.id?preferredTarget:null)||candidates[0]?.q||null;
   if(kind==='cross'&&!preferredTarget){const goal=p.side===0?W:0;target=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q!==p&&q.position!=='GK'&&Math.abs(q.x-goal)<28&&Math.abs(q.y-H/2)<19).sort((a,b)=>Math.abs(a.x-goal)-Math.abs(b.x-goal)||Math.abs(a.y-H/2)-Math.abs(b.y-H/2))[0]||target;if(!target){tx=goal+(p.side===0?-12:12);ty=H/2;}}
-  if(target){const lead=Math.min(.36,Math.hypot(target.x-p.x,target.y-p.y)/55);tx=target.x+(target.motionX||0)*lead;ty=target.y+(target.motionY||0)*lead;if(kind==='through'){tx+=(p.side===0?1:-1)*5}}
+  if(target){const lead=Math.min(.36,Math.hypot(target.x-p.x,target.y-p.y)/55);tx=target.x+(target.motionX||0)*lead;ty=target.y+(target.motionY||0)*lead;if(kind==='through'){const runX=target.motionX||0,runY=target.motionY||0,run=Math.hypot(runX,runY),dir=p.side===0?1:-1;tx+=run>2?runX/run*5:dir*5;ty+=run>2?runY/run*5:0}}
  }
  // Preserve a deterministic legacy fallback for old snapshots without detailed stats.
  if(p.effectiveStats){
   const precision=kind==='shot'?profile.finish:kind==='pass'?profile.pass:profile.longPass;
-  const distance=Math.hypot(tx-p.x,ty-p.y),spread=(1-precision)*(kind==='shot'?1.05+distance*.047:.20+distance*.014);
+  const distance=Math.hypot(tx-p.x,ty-p.y),spread=(1-precision)*(kind==='shot'? .85+distance*.047+Math.max(0,distance-25)*.025:.20+distance*.014);
   const angle=Math.atan2(ty-p.y,tx-p.x),error=(random()*2-1)*spread*(p.difficulty?.precisionScale??1);
   ty+=Math.cos(angle)*error;if(kind!=='shot')tx-=Math.sin(angle)*error;
  }
