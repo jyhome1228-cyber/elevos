@@ -381,7 +381,9 @@ function stepTeams(pawns,ball,selected,dt,clock){
  const ranked=[[],[]];for(const p of pawns){if(p.position==='GK'||p===selected||p===target)continue;ranked[p.teamIndex]?.push({p,d:dist(p,ball)});}for(const team of ranked)team.sort((a,b)=>a.d-b.d||a.p.id-b.p.id);
  const loose=!owner&&!target,nearestLoose=ranked.map(team=>loose?team[0]?.p:null);
  const pressed=ranked.map((team,i)=>{const shape=tacticalShape(pawns.find(p=>p.teamIndex===i)||{side:i,baseX:W/2,baseY:H/2},ball,false);return team.slice(0,Math.min(2,shape.pressCount)).map(x=>x.p)});
- const runners=ranked.map((team,i)=>team.filter(({p})=>tacticalRole(p)==='attack'&&p!==owner&&p.teamIndex===possession).sort((a,b)=>a.d-b.d||a.p.id-b.p.id).slice(0,2).map(x=>x.p));
+ const runners=ranked.map((team,i)=>team.filter(({p})=>tacticalRole(p)==='attack'&&p!==owner&&p.teamIndex===possession).slice(0,2).map(x=>x.p));
+ const opponents=[pawns.filter(p=>p.teamIndex===1&&!p.sentOff),pawns.filter(p=>p.teamIndex===0&&!p.sentOff)];
+ const lines=opponents.map(team=>{let high=-Infinity,second=-Infinity,low=Infinity,secondLow=Infinity;for(const p of team){if(p.x>high){second=high;high=p.x}else if(p.x>second)second=p.x;if(p.x<low){secondLow=low;low=p.x}else if(p.x<secondLow)secondLow=p.x}return [second,-secondLow]});
  let changed=false;
  for(const p of pawns){
   p.aiCooldown=Math.max(0,(p.aiCooldown||0)-dt);
@@ -390,7 +392,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
   const dir=p.side===0?1:-1,attack=possession===p.teamIndex,role=tacticalRole(p),phase=(clock||0)*.65+p.id*.73;
   const tactics=tacticalProfile(p),shape=tacticalShape(p,ball,attack),wide=Math.abs(p.baseY-H/2)>15;
   let tx=shape.x,ty=shape.y;
-  tx+=Math.sin(phase)*1.1;ty+=Math.cos(phase*.8)*1.4;
+  tx+=Math.sin(phase)*.65;ty+=Math.cos(phase*.8)*.85;
   if(owner===p){
    let ahead=null,aheadDistance=10;for(const q of pawns){if(q.teamIndex===p.teamIndex||(q.x-p.x)*dir<=0||Math.abs(q.y-p.y)>=6)continue;const distance=dist(p,q);if(distance<aheadDistance){ahead=q;aheadDistance=distance}}
    tx=p.x+dir*10;ty=ahead?p.y+(ahead.y>=p.y?-6:6):H/2+(p.y-H/2)*.7;
@@ -401,14 +403,14 @@ function stepTeams(pawns,ball,selected,dt,clock){
    if(pressed[p.teamIndex][0]===p){tx=ball.x+(ball.vx||0)*.12;ty=ball.y+(ball.vy||0)*.12}
    else{tx=ball.x-dir*9;ty=clamp(ball.y+(p.baseY<H/2?-8:8),5,H-5)}
   }else if(p.oneTwo&&attack&&p.own){
-   const partner=pawns.find(q=>q.id===p.oneTwo.receiverId),line=pawns.filter(q=>q.teamIndex!==p.teamIndex&&!q.sentOff).map(q=>dir*q.x).sort((a,b)=>b-a)[1];
+   const partner=pawns.find(q=>q.id===p.oneTwo.receiverId),line=lines[p.teamIndex][p.side];
    const limit=Math.max(dir*W/2,dir*ball.x,Number.isFinite(line)?line:dir*ball.x)-1;
    tx=dir*Math.min(dir*p.x+12,Math.max(dir*ball.x,limit));ty=clamp((partner?.y??ball.y)+(p.baseY<H/2?-9:9),4,H-4);
   }else if(attack&&role!=='defense'){
    tx+=dir*(role==='attack'?4:2);
    if(wide)ty=H/2+(p.baseY-H/2)*(.75+tactics.width*.5)+(p.baseY<H/2?-2:2);
    if(owner&&owner!==p){
-    const defenders=pawns.filter(q=>q.teamIndex!==p.teamIndex&&!q.sentOff),line=defenders.map(q=>dir*q.x).sort((a,b)=>b-a)[1];
+    const defenders=opponents[p.teamIndex],line=lines[p.teamIndex][p.side];
     const progress=dir*(p.x-owner.x),near=dist(p,owner);
     if(role==='attack'&&runners[p.teamIndex].includes(p)&&near<42&&progress>-16){
      const run=dir*owner.x+14+10*tactics.tempo;
@@ -423,13 +425,13 @@ function stepTeams(pawns,ball,selected,dt,clock){
   }
   tx=clamp(tx,2,W-2);ty=clamp(ty,2,H-2);
   let vx=tx-p.x,vy=ty-p.y,d=Math.hypot(vx,vy);
-  if(d>.15){vx/=d;vy/=d}else{vx=0;vy=0}
+  if(d>.25){vx/=d;vy/=d}else{vx=0;vy=0;d=0}
   for(const q of pawns){if(q===p)continue;const dx=p.x-q.x,dy=p.y-q.y;if(Math.abs(dx)>=2.8||Math.abs(dy)>=2.8)continue;const len=Math.hypot(dx,dy);if(len>.001&&len<2.8){const repel=(2.8-len)/2.8*1.5;vx+=dx/len*repel;vy+=dy/len*repel}}
   const norm=Math.max(1,Math.hypot(vx,vy)),speed=(5.8+attributeSkill(p,['sprint'])*4.7)*(.78+.22*clamp(p.fitness,0,100)/100);
   const pressing=!attack&&pressed[p.teamIndex].includes(p),intensity=attack?tactics.tempo:pressing?tactics.pressure:.5;
   const pursuit=pressing&&pressed[p.teamIndex][0]===p?(p.difficulty?1.08+.18*(p.difficulty.level-1)/7:1.26):loose&&nearestLoose[p.teamIndex]===p?1.12:attack&&role==='attack'?(p.own?1.18:1.08+.12*tactics.tempo):1;
   const transitionBoost=ball.aiTransitionRemaining>0?(role==='midfield'||pressing?1.14:1.06):1;
-  const targetSpeed=Math.min(speed*(.85+.3*intensity)*pursuit*transitionBoost,Math.max(0,d*7));
+  const targetSpeed=Math.min(speed*(.85+.3*intensity)*pursuit*transitionBoost,Math.max(0,d*5.5));
   if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,15+12*attributeSkill(p,['acceleration'])+(ball.aiTransitionRemaining>0?5:0))){changed=true;p.fitness=clamp(p.fitness-dt*(.035+.11*intensity)*(1.25-.5*attributeSkill(p,['stamina'])),0,100)}
  }
  if(owner&&!owner.own&&owner.position!=='GK'&&!owner.aiCooldown){
@@ -829,7 +831,7 @@ function open(context,options={}){
  const tick=now=>{
   if(closed)return;
   if(document.hidden||managementOpen){last=0;accumulator=0;raf=root.requestAnimationFrame(tick);return}
-  const frame=last?Math.max(0,Math.min(.1,(now-last)/1000)):0;last=now;
+  const frame=last?Math.max(0,Math.min(.15,(now-last)/1000)):0;last=now;
   if(introRemaining>0){
    introRemaining=Math.max(0,introRemaining-frame);accumulator=0;
    const ctx=canvas.getContext('2d');view.zoom=1.05+(1-introRemaining/2.4)*.45;
@@ -843,7 +845,7 @@ function open(context,options={}){
   if(match.phase==='setPiece'){match.setPiece.remaining-=frame;renderPiece();if(match.setPiece.remaining<=0)finishPiece();const target={x:ball.x+(ball.x>W/2?5:-5),y:ball.y,zoom:2.1};view.x+=(target.x-view.x)*Math.min(1,frame*5);view.y+=(target.y-view.y)*Math.min(1,frame*5);view.zoom+=(target.zoom-view.zoom)*Math.min(1,frame*4);const ctx=canvas.getContext('2d');if(ctx)draw(ctx,canvas.width,canvas.height,view.zoom,pawns,ball,view,clock);updateScore();raf=root.requestAnimationFrame(tick);return}
   accumulator+=frame;
   let steps=0;
-  while(accumulator>=FIXED_STEP&&steps<6&&match.phase!=='finished'){
+  while(accumulator>=FIXED_STEP&&steps<8&&match.phase!=='finished'){
    const dt=FIXED_STEP;accumulator-=dt;steps++;clock+=dt;
    if(match.phase==='play'){
     if(manualKeeper){manualKeeper.remaining-=dt;if(manualKeeper.remaining<=0){const keeperId=manualKeeper.id;manualKeeper=null;if(selected?.id===keeperId&&ball.ownerId!==keeperId){const next=pawns.filter(p=>p.own&&!p.sentOff&&p.position!=='GK').sort((a,b)=>Math.hypot(a.x-ball.x,a.y-ball.y)-Math.hypot(b.x-ball.x,b.y-ball.y))[0];if(next)selectPlayer(next)}}}
@@ -857,9 +859,9 @@ function open(context,options={}){
    if(restarted?.own)selectPlayer(restarted);
    if(prior!==match.phase){if(match.phase==='play'){goalVisual.hidden=true;goalDisplayRemaining=0;}if(match.phase!=='play')manualKeeper=null;if(match.restart?.kind==='goal')audio?.cue('goal');else if(match.phase==='finished')audio?.cue('end');else if(match.phase==='halftime'||match.phase==='restart'&&['freeKick','penalty','offside'].includes(match.restart?.kind))audio?.cue('whistle');else if(match.phase==='restart'&&match.restart?.kind==='goalKick'&&ball.kickKind==='shot')audio?.cue('miss');tackleRequested=false;bufferedKick=null;defensiveKeys.clear();keys.clear();chargeStart.clear();if(match.phase==='setPiece'){accumulator=0;break}if(match.restart?.kind==='goal'){const e=match.events.at(-1),scorer=pawns.find(p=>p.id===e?.playerId);if(scorer&&!e.ownGoal)triggerMotion(scorer,'celebrate',scorer.facing);pushReplayFrame(replayBuffer,replayFrame(pawns,ball,clock));goalTitle.textContent='GOAL!';goalTeam.textContent=context.teams[e.team].name;goalScore.textContent=match.score.join(' : ');const assister=pawns.find(p=>p.id===e.assistId);goalInfo.textContent=(scorer?.name||'득점')+(e.ownGoal?' · 자책골':assister?' · 도움 '+assister.name:'');goalDisplayRemaining=1.6;goalVisual.hidden=false;updateScore();if(replayBuffer.length>1){replay={frames:replayBuffer.slice(),elapsed:0,name:goalMomentLabel(match,e)+' · '+(scorer?.name||'득점')};replaySkip.hidden=false;manage.disabled=true;toggle.disabled=true;accumulator=0;break}}else if(match.phase!=='play'){replayBuffer.length=0;replaySampleAt=-Infinity}if(match.phase==='halftime'){openManagement();break}if(match.phase==='finished')session.finish()}
   }
-  if(steps===6)accumulator=Math.min(accumulator,FIXED_STEP);
+  if(steps===8)accumulator=Math.min(accumulator,2*FIXED_STEP);
   if(now-lastHUD>=66||match.phase!=='play'){lastHUD=now;updateScore();refreshHUD(chargeStart.size?Math.min(100,Math.round((now-Math.min(...chargeStart.values()))/5.5)):0);}
-  if(now-lastRadar>=66){lastRadar=now;const radarCtx=radar.getContext('2d');if(radarCtx)drawRadar(radarCtx,pawns,ball,radar.width,radar.height);if(match.phase==='play')audio?.crowd(Math.max(0,1-Math.min(Math.abs(ball.x),Math.abs(W-ball.x))/35)*.65+Math.min(1,Math.hypot(ball.vx||0,ball.vy||0)/45)*.25);}
+  if(now-lastRadar>=83){lastRadar=now;const radarCtx=radar.getContext('2d');if(radarCtx)drawRadar(radarCtx,pawns,ball,radar.width,radar.height);if(match.phase==='play')audio?.crowd(Math.max(0,1-Math.min(Math.abs(ball.x),Math.abs(W-ball.x))/35)*.65+Math.min(1,Math.hypot(ball.vx||0,ball.vy||0)/45)*.25);}
   updateCameraMode(view,cameraMode,ball,selected,match,pawns,frame);
   const ctx=canvas.getContext('2d');if(ctx)draw(ctx,canvas.width,canvas.height,view.zoom,pawns,ball,view,clock);
   if(match.phase!=='finished')raf=root.requestAnimationFrame(tick);else if(outroRemaining>0){outroRemaining=Math.max(0,outroRemaining-frame);audio?.crowd(0);manage.disabled=true;toggle.disabled=true;setText(banner,'FULL TIME · '+(match.score[context.teams.findIndex(t=>t.id===context.manager)]>match.score[1-context.teams.findIndex(t=>t.id===context.manager)]?'승리':match.score[0]===match.score[1]?'무승부':'패배')+' · '+match.score.join(' : '));banner.hidden=false;banner.dataset.kind='finished';raf=root.requestAnimationFrame(tick)}else{try{renderPracticeResult(stage,practiceResult(context,match,session,pawns),options.onSettlement,state=>{settlementState=state;exit.disabled=state==='saving'},()=>{if(confirmExit())dialog.close()});audio?.crowd(0);exit.textContent='경기 준비로 돌아가기';toggle.disabled=true;manage.disabled=true;observer?.disconnect()}catch(e){audio?.crowd(0);toggle.disabled=true;manage.disabled=true;observer?.disconnect();banner.textContent='결과 검증 실패 · 경기 기록 미반영';banner.hidden=false;settlementState='failed'}}
