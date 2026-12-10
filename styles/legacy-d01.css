@@ -397,3 +397,9 @@ html[data-elevos-theme="light"] body.elevos-d01 .gift-acquired-v28 [data-packs]{
 html[data-elevos-theme="light"] .d0801-preview .s0413-exit{background:#fff;color:#24364c;border-color:#b7c3d0}
 html[data-elevos-theme="light"] .d0801-preview .d11-player-detail :is(span,.d09-possession){color:#475569!important}
 @media(max-width:680px){body.elevos-d01 #main .s0405-actions{grid-template-columns:1fr}body.elevos-d01 .gift-acquired-v28{max-height:88dvh!important}}
+
+/* S04-24: independent exit modal, no tactics selector overlap. */
+.d0801-preview .s0413-exit{position:absolute;z-index:8;box-sizing:border-box;max-height:90%;overflow:auto;background:#14212ef7;color:#f0f4f8}
+.d0801-preview .s0413-exit[hidden]{display:none!important}
+.d0801-preview .s0413-exit button:focus-visible{outline:2px solid #78adff;outline-offset:2px}
+html[data-elevos-theme="light"] .d0801-preview .s0413-exit{background:#fff;color:#24364c}
