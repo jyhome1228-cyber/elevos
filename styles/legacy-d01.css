@@ -348,3 +348,15 @@ html[data-elevos-theme="light"] body.elevos-d01 .d0801-preview .d09-score-center
 html[data-elevos-theme="light"] body.elevos-d01 dialog.d0801-preview :is(header,footer) :is(button,select){background:#fff;color:#24364c;border-color:#b7c3d0}
 html[data-elevos-theme="light"] body.elevos-d01 dialog.d0801-preview :is(header,footer) :is(button,select):hover:not(:disabled){background:#e5edf6}
 @media(max-width:680px){body.elevos-d01 .j08-season-comparison .home-datum{grid-template-columns:minmax(70px,.7fr) minmax(0,1.3fr)}}
+
+/* S04-11: compact controls and consistent disclosure panels. */
+body.elevos-d01 #main :is(.s0406-result,.market-v2,.enhance-center,.client-player-profile,.tactics-growth-new,.pack-inventory) details>summary{cursor:pointer;font-size:13px;font-weight:600;line-height:1.5;padding:8px 0}
+body.elevos-d01 #main :is(.s0409-player-extra,.s0410-pack-guide){margin:10px 0;padding:8px 12px;border:1px solid currentColor;border-color:rgba(128,140,155,.35);border-radius:4px}
+body.elevos-d01 #main :is(.s0406-result,.market-v2,.enhance-center,.pack-inventory) .btn{min-height:34px;border-radius:4px}
+body.elevos-d01 #main .s0406-result .d06-readiness{margin:12px 0}
+body.elevos-d01 #main .s0406-result .match-continue{display:flex;gap:8px;flex-wrap:wrap}
+body.elevos-d01 #main .s0406-result .match-continue .btn{flex:1 1 140px}
+body.elevos-d01 #main :is(.tg-row,.player-stat-row) .growth-buttons-m30 .btn{min-height:32px;min-width:34px}
+body.elevos-d01 #main :is(.s0406-result,.market-v2,.enhance-center,.client-player-profile,.pack-inventory) :is(button,summary,input,select):focus-visible{outline:2px solid #527fba;outline-offset:2px}
+html[data-elevos-theme="light"] body.elevos-d01 #main :is(.s0409-player-extra,.s0410-pack-guide,.s0406-result>details,.market-v2>details){background:#fff;color:#24364c;border-color:#d7dee6;box-shadow:none}
+@media(max-width:680px){body.elevos-d01 #main .s0406-result .match-continue .btn{flex-basis:100%}body.elevos-d01 #main :is(.s0409-player-extra,.s0410-pack-guide){padding:6px 8px}}
