@@ -4119,11 +4119,13 @@ function squadDropOnSlot(ev,i){
 }
 function squadGoTactics(){go('tactics')}
 function squadLineupStrip(){
- const lineup=currentLineup(),slots=FORMATIONS[formation];
- return '<div class="squad-lineup-panel"><div class="row"><div><strong>선발 11명 배치</strong><p class="muted small">선수 카드를 원하는 위치로 드래그해 교체하세요.</p></div><button class="btn sub mini" onclick="squadGoTactics()">포메이션 보기</button></div><div class="squad-lineup-strip">'+slots.map((slot,i)=>{
- const p=players.find(x=>x.id===lineup[i]);
- return '<div class="squad-lineup-slot" data-role="'+(ROLE_FAMILY[slot.r]||'MF')+'" ondragover="event.preventDefault()" ondrop="squadDropOnSlot(event,'+i+')" title="드래그하여 교체"><b>'+slot.r+'</b>'+(p?avatar(p,42):'<span>＋</span>')+'<small>'+txt(p?.name.split(' ').slice(-1)[0]||'빈 자리')+'</small></div>';
- }).join('')+'</div></div>';
+ const lineup=currentLineup(),slots=formationSlots103();
+ if(!window.ElevosNavigationD01?.enabled()){
+ return '<div class="squad-lineup-panel"><div class="row"><strong>선발 11명 배치</strong><button class="btn sub mini" onclick="squadGoTactics()">포메이션 보기</button></div><div class="squad-lineup-strip">'+slots.map((slot,i)=>{const p=players.find(x=>x.id===lineup[i]);return '<div class="squad-lineup-slot" data-role="'+(ROLE_FAMILY[slot.r]||'MF')+'" ondragover="event.preventDefault()" ondrop="squadDropOnSlot(event,'+i+')"><b>'+slot.r+'</b>'+(p?avatar(p,42):'<span>＋</span>')+'<small>'+txt(p?.name.split(' ').slice(-1)[0]||'빈 자리')+'</small></div>'}).join('')+'</div></div>';
+ }
+ const choices=Object.keys(FORMATIONS).map(k=>'<option value="'+k+'" '+(formation===k?'selected':'')+'>'+k.split('').join('-')+'</option>').join('');
+ const spots=slots.map((slot,i)=>{const p=players.find(x=>x.id===lineup[i]&&x.club===manager);return '<button type="button" class="s0404-slot'+(p&&p.id===selectedPlayer?' selected':'')+'" style="left:'+slot.x+'%;top:'+slot.y+'%" data-role="'+txt(slot.r)+'" ondragover="event.preventDefault()" ondrop="squadDropOnSlot(event,'+i+')" '+(p?'onclick="selectPlayer('+p.id+')"':'disabled')+'><span>'+txt(slot.r)+'</span>'+(p?avatar(p,32):'<span>+</span>')+'<b>'+txt(p?.name.split(' ').slice(-1)[0]||'빈 자리')+'</b><small>'+(p?overall(p):'–')+'</small></button>'}).join('');
+ return '<section class="squad-lineup-panel s0404-formation"><div class="row"><strong>선발 포메이션</strong><div class="s0404-controls"><select aria-label="포메이션 선택" onchange="setFormation(this.value)" '+(simState?'disabled':'')+'>'+choices+'</select><button class="btn sub mini" onclick="resetLineup()" '+(simState?'disabled':'')+'>자동 선발</button><button class="btn sub mini" onclick="go(\'tactics\')">세부 전술</button></div></div><div class="s0404-pitch"><div class="s0404-half"></div>'+spots+'</div><small>선수 선택 · 능력치 확인 / 드래그 · 선발 교체</small></section>';
 }
 window.squadDragStart=squadDragStart;window.squadDropOnSlot=squadDropOnSlot;window.squadGoTactics=squadGoTactics;
 
