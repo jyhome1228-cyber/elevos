@@ -50,14 +50,14 @@ function drawPitch(ctx,width,height,zoom,focus=null){
  for(const [x,y,t] of stadiumTexture(811,950)){const xx=-5+x*(W+10),yy=3.9+(t*.9);ctx.fillStyle=crowd[Math.floor(y*crowd.length)];ctx.fillRect(xx,-yy,.28,.23);ctx.fillRect(W-xx,H+yy,.28,.23)}
  ctx.fillStyle='#315d40';ctx.fillRect(-3.6,-3.6,W+7.2,H+7.2);
  ctx.fillStyle='#183128';ctx.fillRect(-3.6,-3.6,W+7.2,.48);ctx.fillRect(-3.6,H+3.12,W+7.2,.48);
- ctx.fillStyle='#2e7544';ctx.fillRect(0,0,W,H);
- for(let i=0;i<14;i++){ctx.fillStyle=i%2?'#367d49':'#2e7140';ctx.fillRect(i*W/14,0,W/14,H)}
+ ctx.fillStyle='#387b43';ctx.fillRect(0,0,W,H);
+ for(let i=0;i<14;i++){ctx.fillStyle=i%2?'#40864b':'#347640';ctx.fillRect(i*W/14,0,W/14,H)}
  for(const [x,y,t] of stadiumTexture()){ctx.fillStyle=t>.5?'#c3e3a40c':'#102c1512';ctx.fillRect(x*W,y*H,.12+t*.12,.09)}
- const light=ctx.createRadialGradient(W*.47,H*.42,8,W/2,H/2,75);light.addColorStop(0,'#e1efb714');light.addColorStop(1,'#0c241d35');ctx.fillStyle=light;ctx.fillRect(0,0,W,H);
+ const light=ctx.createRadialGradient(W*.47,H*.42,8,W/2,H/2,75);light.addColorStop(0,'#e1efb719');light.addColorStop(1,'#0c241d22');ctx.fillStyle=light;ctx.fillRect(0,0,W,H);
  // Neutral, original fictional ad boards.
  const ads=['ELEVOS','TRIPLE FROG','MATCHDAY','ELEVOS FOOTBALL'];
  for(let i=0;i<12;i++){const x=i*W/12+.12,w=W/12-.24;for(const y of [-3.1,H+2.05]){ctx.fillStyle=i%2?'#243f58':'#dce4e4';ctx.fillRect(x,y,w,1.05);ctx.fillStyle=i%2?'#edf4fa':'#284457';ctx.font='bold .60px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ads[i%4],x+w/2,y+.54)}}
- ctx.strokeStyle='#e6f0df';ctx.lineWidth=.18;ctx.strokeRect(0,0,W,H);
+ ctx.strokeStyle='#f1f6e9';ctx.lineWidth=.21;ctx.strokeRect(0,0,W,H);
  ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();
  const circle=(x,y,r)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()};
  const dot=(x,y)=>{ctx.beginPath();ctx.fillStyle='#e6f0df';ctx.arc(x,y,.20,0,Math.PI*2);ctx.fill()};
@@ -150,7 +150,7 @@ function drawPlayers(ctx,pawns,clock=0,visible=null){
   const v=playerVisual(p),k=v.kit;
   const pose=motionPose(p,clock),stride=pose.stride;
   ctx.save();ctx.translate(p.x,p.y);
-  ellipse(.26,.45,1.55,1.02,'#09150d38');ellipse(.13,.28,1.14,.72,'#09150d55');
+  ellipse(.34,.48,1.62,1.02,'#09150d30');ellipse(.12,.25,1.16,.74,'#09150d65');
   if(v.selected){ctx.strokeStyle='#ffe36b';ctx.lineWidth=.19;ctx.beginPath();ctx.ellipse(0,0,1.63,1.32,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffe36b';ctx.beginPath();ctx.moveTo(0,-1.95);ctx.lineTo(-.43,-2.65);ctx.lineTo(.43,-2.65);ctx.closePath();ctx.fill()}
   if(p.saveFlash>0){ctx.strokeStyle='#ffffffbb';ctx.lineWidth=.22;ctx.beginPath();ctx.arc(0,0,2,0,Math.PI*2);ctx.stroke()}
   ctx.save();ctx.translate(0,-pose.bob);ctx.rotate(pose.angle??(Number.isFinite(p.facing)?p.facing:0));
@@ -166,7 +166,7 @@ function drawPlayers(ctx,pawns,clock=0,visible=null){
    ellipse(-.25-armSwing,side*(.97+pose.dive*.24+pose.celebrate*.48),.17,.17,v.keeper?'#f0f3f5':'#bd8867');
   }
   ellipse(-.05,0,.80,.72,k.dark);
-  ellipse(.06,0,.74,.64,k.shirt);
+  ellipse(.06,0,.74,.64,k.shirt);ellipse(.20,-.19,.44,.25,k.light);
   limb(-.38,-.49,.28,-.49,.15,k.light);limb(-.38,.49,.28,.49,.13,k.dark);
   limb(-.10,-.63,-.10,.63,.09,k.trim);
   limb(.37,-.48,.37,.48,.13,k.light);
@@ -210,9 +210,9 @@ function movePlayer(p,keys,dt){
  let dx=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),dy=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
  const length=Math.hypot(dx,dy),sprint=length>0&&keys.has('KeyE')&&p.fitness>5;
  const acceleration=attributeSkill(p,['acceleration']),pace=attributeSkill(p,['sprint']),control=p.hasBall?attributeSkill(p,['firstTouch','dribble']):0;
- const speed=(7.0+pace*5.2)*(.78+.22*clamp(p.fitness,0,100)/100)*(sprint?1.42:1)*(p.hasBall?.86+.14*control:1);
- const moved=steerPlayer(p,length?dx/length*speed:0,length?dy/length*speed:0,dt,length?28+20*acceleration+(p.hasBall?8*control:0):44);
- if(length&&moved)p.fitness=clamp(p.fitness-dt*(sprint?.48:.08)*(1.35-.7*attributeSkill(p,['stamina'])),0,100);
+ const speed=(6.5+pace*6.2)*(.78+.22*clamp(p.fitness,0,100)/100)*(sprint?1.42:1)*(p.hasBall?.86+.14*control:1);
+ const moved=steerPlayer(p,length?dx/length*speed:0,length?dy/length*speed:0,dt,length?26+26*acceleration+(p.hasBall?10*control:0):44);
+ if(length&&moved)p.fitness=clamp(p.fitness-dt*(sprint?.48:.08)*(1.48-.9*attributeSkill(p,['stamina'])),0,100);
  return moved;
 }
 /* D08-04: independent ball physics, practice only. */
@@ -377,6 +377,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
  const owner=pawns.find(p=>p.id===ball.ownerId),target=pawns.find(p=>p.id===ball.targetId);
  const possession=owner?.teamIndex??target?.teamIndex;
+ const transition=possession!=null&&ball.aiLastPossession!=null&&ball.aiLastPossession!==possession;if(transition)ball.aiTransitionRemaining=1.1;ball.aiTransitionRemaining=Math.max(0,(ball.aiTransitionRemaining||0)-dt);if(possession!=null)ball.aiLastPossession=possession;
  const ranked=[[],[]];for(const p of pawns){if(p.position==='GK'||p===selected||p===target)continue;ranked[p.teamIndex]?.push({p,d:dist(p,ball)});}for(const team of ranked)team.sort((a,b)=>a.d-b.d||a.p.id-b.p.id);
  const loose=!owner&&!target,nearestLoose=ranked.map(team=>loose?team[0]?.p:null);
  const pressed=ranked.map((team,i)=>{const shape=tacticalShape(pawns.find(p=>p.teamIndex===i)||{side:i,baseX:W/2,baseY:H/2},ball,false);return team.slice(0,Math.min(2,shape.pressCount)).map(x=>x.p)});
@@ -427,8 +428,9 @@ function stepTeams(pawns,ball,selected,dt,clock){
   const norm=Math.max(1,Math.hypot(vx,vy)),speed=(5.8+attributeSkill(p,['sprint'])*4.7)*(.78+.22*clamp(p.fitness,0,100)/100);
   const pressing=!attack&&pressed[p.teamIndex].includes(p),intensity=attack?tactics.tempo:pressing?tactics.pressure:.5;
   const pursuit=pressing&&pressed[p.teamIndex][0]===p?(p.difficulty?1.08+.18*(p.difficulty.level-1)/7:1.26):loose&&nearestLoose[p.teamIndex]===p?1.12:attack&&role==='attack'?(p.own?1.18:1.08+.12*tactics.tempo):1;
-  const targetSpeed=Math.min(speed*(.85+.3*intensity)*pursuit,Math.max(0,d*7));
-  if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,15+10*attributeSkill(p,['acceleration']))){changed=true;p.fitness=clamp(p.fitness-dt*(.035+.11*intensity)*(1.25-.5*attributeSkill(p,['stamina'])),0,100)}
+  const transitionBoost=ball.aiTransitionRemaining>0?(role==='midfield'||pressing?1.14:1.06):1;
+  const targetSpeed=Math.min(speed*(.85+.3*intensity)*pursuit*transitionBoost,Math.max(0,d*7));
+  if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,15+12*attributeSkill(p,['acceleration'])+(ball.aiTransitionRemaining>0?5:0))){changed=true;p.fitness=clamp(p.fitness-dt*(.035+.11*intensity)*(1.25-.5*attributeSkill(p,['stamina'])),0,100)}
  }
  if(owner&&!owner.own&&owner.position!=='GK'&&!owner.aiCooldown){
   const action=planAIAction(owner,pawns);
