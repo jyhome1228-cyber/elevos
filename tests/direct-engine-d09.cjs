@@ -336,8 +336,9 @@ console.log('D11 deterministic stadium texture checks passed');
 
 const cameraBallD11={x:92,y:34,vx:8,vy:0,ownerId:1},cameraPawnD11={id:1,x:89,y:35,side:0};
 assert.equal(api.cameraTarget('full',cameraBallD11,cameraPawnD11,{},[]).zoom,1);
-assert.ok(api.cameraTarget('broadcast',cameraBallD11,cameraPawnD11,{},[cameraPawnD11]).zoom>1.3);
-assert.equal(api.cameraTarget('broadcast',cameraBallD11,cameraPawnD11,{restart:{kind:'goal'}},[cameraPawnD11]).zoom,1.75);
+const broadcastZoomS0413=api.cameraTarget('broadcast',cameraBallD11,cameraPawnD11,{},[cameraPawnD11]).zoom;
+assert.ok(broadcastZoomS0413>=1.16&&broadcastZoomS0413<=1.26);
+assert.equal(api.cameraTarget('broadcast',cameraBallD11,cameraPawnD11,{restart:{kind:'goal'}},[cameraPawnD11]).zoom,1.45);
 assert.ok(api.cameraTarget('player',cameraBallD11,cameraPawnD11,{},[]).x<cameraBallD11.x);
 const cameraViewD11={x:52.5,y:34,zoom:1};
 api.updateCameraMode(cameraViewD11,'broadcast',cameraBallD11,cameraPawnD11,{},[cameraPawnD11],1/60);
