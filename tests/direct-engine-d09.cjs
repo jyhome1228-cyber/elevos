@@ -399,3 +399,18 @@ assert.ok(api.kickBall(fastBallS25,passS25,[passS25,receiveS25],'pass',.5,new Se
 for(let i=0;i<90&&fastBallS25.ownerId!==receiveS25.id;i++)api.stepBall(fastBallS25,[passS25,receiveS25],1/60,new Set(),true);
 assert.equal(fastBallS25.ownerId,receiveS25.id);
 console.log('S04-25 standing tackle, goal-line possession, defensive depth and quick pass checks passed');
+
+
+/* S06-01: restarts remain playable after goalkeeper dismissal. */
+const restartPawnsS601=api.createPlayers(context),restartBallS601=api.createBall(restartPawnsS601[1]),restartMatchS601=api.createMatch();
+restartPawnsS601.find(p=>p.teamIndex===0&&p.position==='GK').sentOff=true;
+Object.assign(restartMatchS601,{phase:'restart',pause:0,restart:{kind:'goalKick',team:0,x:5.5,y:34}});
+const restartPlayerS601=api.advanceRules(restartMatchS601,restartPawnsS601,restartBallS601,.05);
+assert.ok(restartPlayerS601&&!restartPlayerS601.sentOff&&restartPlayerS601.teamIndex===0);
+assert.equal(restartBallS601.ownerId,restartPlayerS601.id);
+assert.equal(restartBallS601.aiLastPossession,0);
+assert.equal(restartBallS601.aiTransitionRemaining,0);
+api.kickoff(restartPawnsS601,restartBallS601,1);
+assert.equal(restartBallS601.aiLastPossession,1);
+assert.equal(restartBallS601.aiTransitionRemaining,0);
+console.log('S06-01 dismissed goalkeeper restart and possession reset checks passed');
