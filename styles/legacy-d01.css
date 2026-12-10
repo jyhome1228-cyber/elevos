@@ -360,3 +360,40 @@ body.elevos-d01 #main :is(.tg-row,.player-stat-row) .growth-buttons-m30 .btn{min
 body.elevos-d01 #main :is(.s0406-result,.market-v2,.enhance-center,.client-player-profile,.pack-inventory) :is(button,summary,input,select):focus-visible{outline:2px solid #527fba;outline-offset:2px}
 html[data-elevos-theme="light"] body.elevos-d01 #main :is(.s0409-player-extra,.s0410-pack-guide,.s0406-result>details,.market-v2>details){background:#fff;color:#24364c;border-color:#d7dee6;box-shadow:none}
 @media(max-width:680px){body.elevos-d01 #main .s0406-result .match-continue .btn{flex-basis:100%}body.elevos-d01 #main :is(.s0409-player-extra,.s0410-pack-guide){padding:6px 8px}}
+
+/* S04-15 screenshot QA: match preparation, receipts and direct-play overlays. */
+body.elevos-d01 #main .s0405-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 8px}
+body.elevos-d01 #main .s0405-actions .btn{min-height:48px!important;width:100%;margin:0!important;font-size:14px!important}
+body.elevos-d01 #main .s0405-secondary{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+body.elevos-d01 #main .s0405-secondary .btn{min-height:36px;margin:0!important}
+body.elevos-d01 #main .s0405-status:empty{display:none}
+body.elevos-d01 #main .s0405-match details{padding:10px 0;border-top:1px solid rgba(128,140,155,.3)}
+body.elevos-d01 #main .s0405-match summary{cursor:pointer;font-size:13px;font-weight:600}
+html[data-elevos-theme="light"] body.elevos-d01 #main .s0405-match{background:#fff!important;color:#24364c!important;border-color:#d7dee6!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main .s0405-match :is(.d06-fixture,.d06-readiness>div){background:#f5f7fa!important;color:#24364c!important;border-color:#d7dee6!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main .s0405-match :is(h2,strong,summary,.d06-team small,.d06-team span,.d06-readiness span){color:#24364c!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main .s0405-match .s0405-actions .cta-primary{background:#294969!important;color:#fff!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main .s0405-match :is(.s0405-secondary,.s0405-actions) .sub{background:#fff!important;color:#24364c!important;border-color:#b7c3d0!important}
+body.elevos-d01 #nav.sidebar .nav{min-height:42px!important}
+body.elevos-d01 .gift-acquired-v28{width:min(620px,94vw)!important;max-height:min(84dvh,760px)!important;display:flex!important;flex-direction:column;gap:12px;overflow:hidden!important;box-sizing:border-box}
+body.elevos-d01 .gift-acquired-v28>header{flex:none;margin:0!important}
+body.elevos-d01 .gift-acquired-v28 .gift-acquired-list{flex:1 1 auto;min-height:0;overflow:auto!important;overscroll-behavior:contain;padding-right:8px;scrollbar-gutter:stable}
+body.elevos-d01 .gift-acquired-v28 .gift-acquired-group{margin-bottom:12px}
+body.elevos-d01 .gift-acquired-v28 .gift-reward-tiles{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+body.elevos-d01 .gift-acquired-v28>button{flex:none;min-height:40px;margin:0!important}
+html[data-elevos-theme="light"] body.elevos-d01 .gift-acquired-v28{background:#fff!important;color:#24364c!important;border:1px solid #c9d3df!important}
+html[data-elevos-theme="light"] body.elevos-d01 .gift-acquired-v28 :is(h2,h3,p){color:#24364c!important}
+html[data-elevos-theme="light"] body.elevos-d01 .gift-acquired-v28 .gift-reward-tiles>div{background:#f4f6f9!important;border-color:#d7dee6!important;color:#24364c!important}
+html[data-elevos-theme="light"] body.elevos-d01 .gift-acquired-v28 .gift-reward-tiles>div :is(span,small,strong,b){color:#24364c!important}
+html[data-elevos-theme="light"] body.elevos-d01 .gift-acquired-v28 [data-packs]{background:#294969!important;color:#fff!important}
+.d0801-preview .s0413-exit{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(420px,90%);display:flex;flex-direction:column;gap:14px;padding:22px;border:1px solid #60778d;border-radius:8px;box-shadow:0 0 0 100vmax #10192488}
+.d0801-preview .s0413-exit h3{margin:0;font-size:18px}.d0801-preview .s0413-exit p{line-height:1.6;font-size:13px}
+.d0801-preview .s0413-exit-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.d0801-preview .s0413-exit-actions button{min-height:40px}
+.d0801-preview .s0413-goal-visual{position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);width:min(360px,65%);display:grid;gap:6px;padding:12px;background:#142536ef;color:#fff;border:1px solid #91ad9b;text-align:center;pointer-events:none;box-shadow:0 8px 30px #0005}
+.d0801-preview .s0413-goal-visual[hidden],.d0801-preview .s0413-goal-visual img[hidden]{display:none!important}
+.d0801-preview .s0413-goal-visual img{width:100%;max-height:160px;object-fit:contain}
+.d0801-preview .s0413-goal-visual strong{font-size:26px;line-height:1.1}.d0801-preview .s0413-goal-visual span{font-size:14px}
+html[data-elevos-theme="light"] .d0801-preview .s0413-exit{background:#fff;color:#24364c;border-color:#b7c3d0}
+html[data-elevos-theme="light"] .d0801-preview .d11-player-detail :is(span,.d09-possession){color:#475569!important}
+@media(max-width:680px){body.elevos-d01 #main .s0405-actions{grid-template-columns:1fr}body.elevos-d01 .gift-acquired-v28{max-height:88dvh!important}}
