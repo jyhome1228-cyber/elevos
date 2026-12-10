@@ -81,7 +81,7 @@ function drawPitch(ctx,width,height,zoom,focus=null){
  for(const [x,y,start] of [[0,0,0],[W,0,Math.PI/2],[W,H,Math.PI],[0,H,Math.PI*1.5]]){ctx.beginPath();ctx.arc(x,y,1,start,start+Math.PI/2);ctx.stroke()}
  for(const [x,y] of [[0,0],[W,0],[W,H],[0,H]]){ctx.fillStyle='#f2c95b';ctx.fillRect(x-.12,y-.12,.24,.24)}
 }
-const pitchCache=new WeakMap();
+const pitchCache=new WeakMap(),labelCache=new WeakMap();
 function draw(ctx,width,height,zoom,pawns=[],ball=null,focus=null,clock=0){
  const canvas=ctx.canvas;let cache=canvas&&pitchCache.get(canvas);
  // Cache the entire pitch at a fixed resolution; camera moves never rebuild it.
@@ -94,8 +94,8 @@ function draw(ctx,width,height,zoom,pawns=[],ball=null,focus=null,clock=0){
  const visible={left:-c.x/c.scale-4,right:(width-c.x)/c.scale+4,top:-c.y/c.scale-4,bottom:(height-c.y)/c.scale+4};
  drawPlayers(ctx,pawns,clock,visible);drawBall(ctx,ball);
  // G08: identify only the controlled player and ball carrier to avoid clutter.
- ctx.setTransform(1,0,0,1,0,0);const size=Math.max(11,Math.min(19,c.scale*.88));ctx.font='600 '+size+'px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
- for(const p of pawns.filter(p=>!p.sentOff&&(p.selected||p.id===ball?.ownerId))){if(!p.name)continue;const x=c.x+p.x*c.scale,y=c.y+p.y*c.scale+Math.max(18,c.scale*2.0);if(y<0||y>height||x<0||x>width)continue;const label=String(p.name).slice(0,25),w=ctx.measureText(label).width+size*.9;const lx=Math.max(w/2,Math.min(width-w/2,x));ctx.fillStyle='#101b28d9';ctx.fillRect(lx-w/2,y-size*.7,w,size*1.4);ctx.fillStyle=p.selected?'#ffe36b':'#fff';ctx.fillText(label,lx,y);}
+ ctx.setTransform(1,0,0,1,0,0);const size=Math.round(Math.max(11,Math.min(19,c.scale*.88)));ctx.font='600 '+size+'px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const p of pawns.filter(p=>!p.sentOff&&(p.selected||p.id===ball?.ownerId))){if(!p.name)continue;const x=c.x+p.x*c.scale,y=c.y+p.y*c.scale+Math.max(18,c.scale*2.0);if(y<0||y>height||x<0||x>width)continue;const label=String(p.name).slice(0,25);let cached=labelCache.get(p);if(!cached||cached.label!==label||cached.size!==size){cached={label,size,width:ctx.measureText(label).width};labelCache.set(p,cached)}const w=cached.width+size*.9;const lx=Math.max(w/2,Math.min(width-w/2,x));ctx.fillStyle='#101b28d9';ctx.fillRect(lx-w/2,y-size*.7,w,size*1.4);ctx.fillStyle=p.selected?'#ffe36b':'#fff';ctx.fillText(label,lx,y);}
 
 }
 /* D08-02: convert vertical formation coordinates into opposing kickoff halves.
@@ -147,14 +147,14 @@ function drawPlayers(ctx,pawns,clock=0,visible=null){
  const limb=(x1,y1,x2,y2,width,color)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
  for(const p of pawns){
   if(p.sentOff||(visible&&(p.x<visible.left||p.x>visible.right||p.y<visible.top||p.y>visible.bottom)))continue;
-  const v=playerVisual(p),k=v.kit;
+  const keeper=p.position==='GK',k=KITS[(p.teamIndex===1?1:0)+(keeper?2:0)],number=p.number==null?'–':String(p.number).slice(0,3);
   const pose=motionPose(p,clock),stride=pose.stride;
   ctx.save();ctx.translate(p.x,p.y);
   ellipse(.34,.48,1.62,1.02,'#09150d30');ellipse(.12,.25,1.16,.74,'#09150d65');
-  if(v.selected){ctx.strokeStyle='#ffe36b';ctx.lineWidth=.19;ctx.beginPath();ctx.ellipse(0,0,1.63,1.32,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffe36b';ctx.beginPath();ctx.moveTo(0,-1.95);ctx.lineTo(-.43,-2.65);ctx.lineTo(.43,-2.65);ctx.closePath();ctx.fill()}
+  if(p.selected){ctx.strokeStyle='#ffe36b';ctx.lineWidth=.24;ctx.beginPath();ctx.ellipse(0,0,1.63,1.32,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffe36b';ctx.beginPath();ctx.moveTo(0,-1.95);ctx.lineTo(-.43,-2.65);ctx.lineTo(.43,-2.65);ctx.closePath();ctx.fill()}
   if(p.saveFlash>0){ctx.strokeStyle='#ffffffbb';ctx.lineWidth=.22;ctx.beginPath();ctx.arc(0,0,2,0,Math.PI*2);ctx.stroke()}
   ctx.save();ctx.translate(0,-pose.bob);ctx.rotate(pose.angle??(Number.isFinite(p.facing)?p.facing:0));
-  if(v.keeper&&pose.dive){ctx.rotate((p.diveDirection||1)*.65*pose.dive);ctx.scale(1+.45*pose.dive,1-.18*pose.dive)}else if(pose.tackle){ctx.scale(1+.25*pose.tackle,1-.12*pose.tackle)}
+  if(keeper&&pose.dive){ctx.rotate((p.diveDirection||1)*.65*pose.dive);ctx.scale(1+.45*pose.dive,1-.18*pose.dive)}else if(pose.tackle){ctx.scale(1+.25*pose.tackle,1-.12*pose.tackle)}
   // Head faces +X. Feet, shorts, arms, jersey and head are distinct layers.
   for(const side of [-1,1]){
    const swing=stride*side*(1-Math.min(.8,pose.kick*.65+pose.tackle*.45))+(side===1?pose.kick*1.35+pose.tackle*.65:0),y=side*.38;
@@ -163,19 +163,19 @@ function drawPlayers(ctx,pawns,clock=0,visible=null){
    limb(-.92+swing,y,-1.25+swing,y,.28,k.socks);
    ellipse(-1.35+swing,y,.30,.18,'#111c24');limb(-1.49+swing,y,-1.23+swing,y,.08,k.trim);
    limb(.18,side*.65,-.20-armSwing,side*(.96+pose.dive*.24+pose.celebrate*.48),.29,k.shirt);
-   ellipse(-.25-armSwing,side*(.97+pose.dive*.24+pose.celebrate*.48),.17,.17,v.keeper?'#f0f3f5':'#bd8867');
+   ellipse(-.25-armSwing,side*(.97+pose.dive*.24+pose.celebrate*.48),.17,.17,keeper?'#f0f3f5':'#bd8867');
   }
   ellipse(-.05,0,.80,.72,k.dark);
-  ellipse(.06,0,.74,.64,k.shirt);ellipse(.20,-.19,.44,.25,k.light);
+  ellipse(.06,0,.74,.64,k.shirt);ellipse(.20,-.19,.44,.25,k.light);limb(-.53,.35,-.27,.49,.12,k.dark);
   limb(-.38,-.49,.28,-.49,.15,k.light);limb(-.38,.49,.28,.49,.13,k.dark);
   limb(-.10,-.63,-.10,.63,.09,k.trim);
   limb(.37,-.48,.37,.48,.13,k.light);
   limb(-.30,-.51,-.30,.51,.10,k.trim);
   ellipse(.65,0,.24,.25,k.dark);
   const skin=['#c99470','#996442','#e0b08c','#76503b'][Math.abs(Number(p.id)||0)%4];ellipse(.85,0,.38,.34,skin);
-  ellipse(.73,-.05,.28,.30,'#382d29');ellipse(1.02,-.09,.12,.14,skin);
+  ellipse(.73,-.05,.28,.30,'#382d29');ellipse(1.02,-.09,.12,.14,skin);ellipse(.94,.25,.10,.09,skin);
   ctx.restore();
-  ctx.font='bold 1.14px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=v.keeper?'#15212d':'#fff';ctx.strokeStyle=v.keeper?'#e9f2e9':'#14212c';ctx.lineWidth=.17;ctx.strokeText(v.number,0,0);ctx.fillText(v.number,0,0);
+  ctx.font='bold 1.14px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=keeper?'#15212d':'#fff';ctx.strokeStyle=keeper?'#e9f2e9':'#14212c';ctx.lineWidth=.17;ctx.strokeText(number,0,0);ctx.fillText(number,0,0);
   ctx.restore();
  }
 }
