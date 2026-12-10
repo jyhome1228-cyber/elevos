@@ -431,3 +431,20 @@ html[data-elevos-theme="light"] body.elevos-d01 #main .s0607-reward-receipt{back
 html[data-elevos-theme="light"] body.elevos-d01 #main :is(.s0406-result,.market-v2,.enhance-center,.d03-team-content) :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),select){background:#fff;color:#24364c;border-color:#b7c3d0}
 body.elevos-d01 #main :is(.s0405-match,.s0406-result,.market-v2,.enhance-center,.d03-team-content) :is(button,input,select,summary):focus-visible{outline:2px solid #527fba;outline-offset:2px}
 @media(max-width:680px){body.elevos-d01 #main .s0405-match .d06-readiness>div{padding:8px 6px}body.elevos-d01 #main .s0406-result .match-result-hero{padding:10px!important}}
+
+/* S07-04: consistent classic client workspace, scoped to v2. */
+body.elevos-d01 #nav.sidebar .nav{flex:1 1 0!important;min-width:92px!important;letter-spacing:-.025em}
+body.elevos-d01 #main :is(.d12-lobby,.d02-lobby){gap:12px}
+body.elevos-d01 #main :is(.d12-lobby,.d02-lobby) .card{padding:14px!important;margin-bottom:10px!important}
+body.elevos-d01 #main :is(.d12-lobby,.d02-lobby) .home-heading{min-height:24px;margin-bottom:10px;align-items:center}
+body.elevos-d01 #main :is(.d12-lobby,.d02-lobby) .home-match-actions{margin:12px 0 4px}
+body.elevos-d01 #main :is(.s0405-match,.s0406-result,.market-v2,.enhance-center,.d03-team-content) :is(h2,h3){font-size:15px;line-height:1.4}
+body.elevos-d01 #main :is(.s0405-match,.s0406-result,.market-v2,.enhance-center) .btn:not(.mini){min-height:40px}
+body.elevos-d01 #main :is(.market-v2,.enhance-center) .inventory-toolbar{gap:8px;flex-wrap:wrap}
+body.elevos-d01 #main :is(.market-v2,.enhance-center) .inventory-toolbar input{min-width:0;max-width:100%}
+body.elevos-d01 #main :is(.client-market-table,.client-roster-table,.inventory-table) th{font-weight:650;white-space:nowrap}
+html[data-elevos-theme="light"] body.elevos-d01 #main :is(.d12-lobby,.d02-lobby) .card{background:#fff;color:#24364c;border-color:#d7dee6}
+html[data-elevos-theme="light"] body.elevos-d01 #main :is(.client-market-table,.client-roster-table,.inventory-table) th{background:#eef2f6;color:#334155}
+body.elevos-d01 .d0801-preview .d09-player-hud{gap:10px}
+body.elevos-d01 .d0801-preview .d11-match-settings :is(button,select){min-height:34px;font-size:12px}
+@media(max-width:680px){body.elevos-d01 #nav.sidebar .nav{flex:0 0 auto!important;min-width:90px!important}body.elevos-d01 #main :is(.d12-lobby,.d02-lobby) .card{padding:12px!important}}
