@@ -94,7 +94,7 @@ function draw(ctx,width,height,zoom,pawns=[],ball=null,focus=null,clock=0){
  const visible={left:-c.x/c.scale-4,right:(width-c.x)/c.scale+4,top:-c.y/c.scale-4,bottom:(height-c.y)/c.scale+4};
  drawPlayers(ctx,pawns,clock,visible);drawBall(ctx,ball);
  // G08: identify only the controlled player and ball carrier to avoid clutter.
- ctx.setTransform(1,0,0,1,0,0);const size=Math.max(12,Math.min(24,c.scale*1.05));ctx.font='600 '+size+'px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.setTransform(1,0,0,1,0,0);const size=Math.max(11,Math.min(19,c.scale*.88));ctx.font='600 '+size+'px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
  for(const p of pawns.filter(p=>!p.sentOff&&(p.selected||p.id===ball?.ownerId))){if(!p.name)continue;const x=c.x+p.x*c.scale,y=c.y+p.y*c.scale+Math.max(18,c.scale*2.0);if(y<0||y>height||x<0||x>width)continue;const label=String(p.name).slice(0,25),w=ctx.measureText(label).width+size*.9;const lx=Math.max(w/2,Math.min(width-w/2,x));ctx.fillStyle='#101b28d9';ctx.fillRect(lx-w/2,y-size*.7,w,size*1.4);ctx.fillStyle=p.selected?'#ffe36b':'#fff';ctx.fillText(label,lx,y);}
 
 }
@@ -125,10 +125,10 @@ function triggerMotion(p,kind,angle=p.facing){
 }
 function advanceMotion(p,dt){
  dt=Math.max(0,Math.min(.05,Number(dt)||0));
- const speed=Math.hypot(p.motionX||0,p.motionY||0),target=p.moving?Math.min(1,speed/9):0;
+ const speed=Math.hypot(p.motionX||0,p.motionY||0),target=p.moving?Math.min(1,speed/10):0;
  const previous=p.visualBlend||0;
  p.visualBlend=previous+(target-previous)*(1-Math.exp(-(target>previous?14:9)*dt));
- p.visualPhase=((p.visualPhase??((p.id||0)*.7))+(2+Math.min(speed,16)*1.15)*p.visualBlend*dt)%(Math.PI*2);
+ p.visualPhase=((p.visualPhase??((p.id||0)*.7))+(2+Math.min(speed,18)*1.22)*p.visualBlend*dt)%(Math.PI*2);
  p.visualTime=Math.max(0,(p.visualTime||0)-dt);
  if(!p.visualTime)p.visualAction=null;
 }
@@ -184,7 +184,7 @@ function drawPlayers(ctx,pawns,clock=0,visible=null){
 function steerPlayer(p,vx,vy,dt,rate=14){
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));dt=clamp(Number(dt)||0,0,.05);if(!dt)return false;
  const velocity=Math.hypot(p.motionX||0,p.motionY||0),desired=Math.hypot(vx,vy),turn=velocity>.1&&desired>.1?((p.motionX||0)*vx+(p.motionY||0)*vy)/(velocity*desired):1;
- const blend=1-Math.exp(-rate*(turn<0?1.35:1)*dt);
+ const blend=1-Math.exp(-rate*(turn<0?1.65:desired<.1?1.25:1)*dt);
  p.motionX=(p.motionX||0)+(vx-(p.motionX||0))*blend;p.motionY=(p.motionY||0)+(vy-(p.motionY||0))*blend;
  if(Math.hypot(p.motionX,p.motionY)<.035){p.motionX=0;p.motionY=0}
  const oldX=p.x,oldY=p.y;
@@ -192,7 +192,7 @@ function steerPlayer(p,vx,vy,dt,rate=14){
  if((p.x===1.5&&p.motionX<0)||(p.x===W-1.5&&p.motionX>0))p.motionX=0;
  if((p.y===1.5&&p.motionY<0)||(p.y===H-1.5&&p.motionY>0))p.motionY=0;
  p.moving=Math.hypot(p.x-oldX,p.y-oldY)>.0001;
- if(p.moving){const angle=Math.atan2(p.motionY,p.motionX),delta=Math.atan2(Math.sin(angle-p.facing),Math.cos(angle-p.facing));p.facing+=delta*(1-Math.exp(-18*dt))}
+ if(p.moving){const angle=Math.atan2(p.motionY,p.motionX),delta=Math.atan2(Math.sin(angle-p.facing),Math.cos(angle-p.facing));p.facing+=delta*(1-Math.exp(-25*dt))}
  return p.moving;
 }
 function attributeSkill(p,keys){
@@ -395,7 +395,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
   }else if(p===target&&!owner){
    tx=ball.landingX??(ball.x+ball.vx*.24);ty=ball.landingY??(ball.y+ball.vy*.24);
   }else if(loose&&nearestLoose[p.teamIndex]===p){tx=ball.x+(ball.vx||0)*.18;ty=ball.y+(ball.vy||0)*.18;
-  }else if(!attack&&pressed[p.teamIndex].includes(p)&&(pressed[p.teamIndex][0]===p||!p.difficulty||dist(p,ball)<=p.difficulty.pressRadius+8)){
+  }else if(!attack&&pressed[p.teamIndex].includes(p)&&(pressed[p.teamIndex][0]===p||!p.difficulty||dist(p,ball)<=p.difficulty.pressRadius+5)){
    if(pressed[p.teamIndex][0]===p){tx=ball.x+(ball.vx||0)*.12;ty=ball.y+(ball.vy||0)*.12}
    else{tx=ball.x-dir*9;ty=clamp(ball.y+(p.baseY<H/2?-8:8),5,H-5)}
   }else if(p.oneTwo&&attack&&p.own){
@@ -425,7 +425,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
   for(const q of pawns){if(q===p)continue;const dx=p.x-q.x,dy=p.y-q.y;if(Math.abs(dx)>=2.8||Math.abs(dy)>=2.8)continue;const len=Math.hypot(dx,dy);if(len>.001&&len<2.8){const repel=(2.8-len)/2.8*1.5;vx+=dx/len*repel;vy+=dy/len*repel}}
   const norm=Math.max(1,Math.hypot(vx,vy)),speed=(5.8+attributeSkill(p,['sprint'])*4.7)*(.78+.22*clamp(p.fitness,0,100)/100);
   const pressing=!attack&&pressed[p.teamIndex].includes(p),intensity=attack?tactics.tempo:pressing?tactics.pressure:.5;
-  const pursuit=pressing&&pressed[p.teamIndex][0]===p?1.26:loose&&nearestLoose[p.teamIndex]===p?1.12:attack&&role==='attack'?(p.own?1.18:1.08+.12*tactics.tempo):1;
+  const pursuit=pressing&&pressed[p.teamIndex][0]===p?(p.difficulty?1.08+.18*(p.difficulty.level-1)/7:1.26):loose&&nearestLoose[p.teamIndex]===p?1.12:attack&&role==='attack'?(p.own?1.18:1.08+.12*tactics.tempo):1;
   const targetSpeed=Math.min(speed*(.85+.3*intensity)*pursuit,Math.max(0,d*7));
   if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,15+10*attributeSkill(p,['acceleration']))){changed=true;p.fitness=clamp(p.fitness-dt*(.035+.11*intensity)*(1.25-.5*attributeSkill(p,['stamina'])),0,100)}
  }
@@ -821,7 +821,7 @@ function open(context,options={}){
   const swap=el('button','','선수 교체');swap.type='button';swap.disabled=match.substitutions.length>=5;swap.onclick=()=>{if(!outSelect.value||!inSelect.value){feedback.textContent='교체 가능한 후보 선수를 확인하세요.';return}const outId=Number(outSelect.value),next=substitutePlayer(context,match,pawns,ball,outId,Number(inSelect.value));if(!next){feedback.textContent='교체할 수 없습니다.';return}if(selected?.id===outId)selectPlayer(next);openManagement()};
   management.append(subTitle,outSelect,inSelect,swap,feedback);close.focus();
  };
- manage.onclick=()=>managementOpen?closeManagement():openManagement();
+ manage.onclick=()=>{if(!exitPrompt.hidden)return;managementOpen?closeManagement():openManagement()};
  const updateScore=()=>{const v=hudSnapshot(match,pawns,ball,selected);setText(score,v.score);setText(time,v.half+' · '+v.time);setText(homeRed,v.reds[0]?'퇴장 '+v.reds[0]:'');setText(awayRed,v.reds[1]?'퇴장 '+v.reds[1]:'');let message=v.message;if(match.restart?.kind==='goal'){const e=match.events[match.events.length-1],scorer=pawns.find(p=>p.id===e?.playerId);const assist=pawns.find(p=>p.id===e?.assistId);message=goalMomentLabel(match,e)+' · '+match.score.join(' : ')+(scorer?' · '+scorer.name:'')+(e?.ownGoal?' (자책골)':assist?' · 도움 '+assist.name:'')}setText(banner,message);banner.hidden=!message;banner.dataset.kind=match.restart?.kind||match.phase};
  const tick=now=>{
   if(closed)return;
@@ -864,7 +864,7 @@ function open(context,options={}){
  const syncFullscreen=()=>{const expanded=document.fullscreenElement===dialog;fullscreen.textContent=expanded?'전체 화면 종료':'전체 화면';fullscreen.setAttribute('aria-pressed',String(expanded));clearKeys();resize()};
  fullscreen.onclick=async()=>{try{if(document.fullscreenElement===dialog)await document.exitFullscreen();else await dialog.requestFullscreen()}catch(e){fullscreen.textContent='전체 화면 전환 불가';fullscreen.title='브라우저가 전체 화면 전환을 허용하지 않습니다.'}finally{fullscreen.blur()}};
  const cleanup=()=>{if(closed)return;closed=true;document.removeEventListener('fullscreenchange',syncFullscreen);if(document.fullscreenElement===dialog)document.exitFullscreen?.().catch(()=>{});audio?.close();observer?.disconnect();root.cancelAnimationFrame(raf);root.removeEventListener('resize',resize);root.removeEventListener('keydown',keydown,true);root.removeEventListener('keyup',keyup,true);root.removeEventListener('blur',clearKeys);document.removeEventListener('visibilitychange',clearKeys);keys.clear();chargeStart.clear();replayBuffer.length=0;replay=null;pitchCache.delete(canvas);session.cancel();dialog.remove();active=null;options.onClose?.()};
- const exitPrompt=el('section','d10-management s0413-exit');exitPrompt.hidden=true;stage.append(exitPrompt);
+ const exitPrompt=el('section','s0413-exit');exitPrompt.setAttribute('role','alertdialog');exitPrompt.setAttribute('aria-label','경기 종료 확인');exitPrompt.hidden=true;stage.append(exitPrompt);
  const cancelExit=()=>{exitPrompt.hidden=true;managementOpen=false;clearKeys();exit.focus()};
  const confirmExit=()=>{if(settlementState==='saving')return false;if(match.phase==='finished'&&(!options.onSettlement||settlementState==='saved'||settlementState==='failed'))return true;if(!exitPrompt.hidden)return false;management.hidden=true;managementOpen=true;clearKeys();exitPrompt.hidden=false;exitPrompt.replaceChildren(el('h3','','경기를 종료할까요?'),el('p','',options.onSettlement?'확정하지 않은 경기 결과와 보상은 반영되지 않습니다.':'연습 경기 기록은 저장되지 않습니다.'));const row=el('div','s0413-exit-actions'),resume=el('button','','경기 계속'),leave=el('button','','경기 종료');resume.type=leave.type='button';resume.onclick=cancelExit;leave.onclick=()=>dialog.close();row.append(resume,leave);exitPrompt.append(row);resume.focus();return false};exit.addEventListener('click',()=>{if(confirmExit())dialog.close()});dialog.addEventListener('cancel',e=>{e.preventDefault();if(!exitPrompt.hidden){cancelExit();return}if(confirmExit())dialog.close()});dialog.addEventListener('close',cleanup);toggle.addEventListener('change',()=>{if(CAMERA_MODES.includes(toggle.value))cameraMode=toggle.value;toggle.blur()});
  document.body.append(dialog);try{dialog.showModal();document.addEventListener('fullscreenchange',syncFullscreen);active=dialog;audio?.start();dialog.addEventListener('pointerdown',()=>audio?.start(),{passive:true});if(typeof ResizeObserver==='function'){observer=new ResizeObserver(resize);observer.observe(stage)}root.addEventListener('resize',resize);root.addEventListener('keydown',keydown,true);root.addEventListener('keyup',keyup,true);root.addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',clearKeys);session.start();view.zoom=1.05;manage.disabled=true;toggle.disabled=true;resize();updateScore();refreshHUD();setText(banner,'경기장 준비 완료');banner.hidden=false;banner.dataset.kind='intro';raf=root.requestAnimationFrame(tick);return true}catch(e){cleanup();throw e}
