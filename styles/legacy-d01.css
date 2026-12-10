@@ -403,3 +403,18 @@ html[data-elevos-theme="light"] .d0801-preview .d11-player-detail :is(span,.d09-
 .d0801-preview .s0413-exit[hidden]{display:none!important}
 .d0801-preview .s0413-exit button:focus-visible{outline:2px solid #78adff;outline-offset:2px}
 html[data-elevos-theme="light"] .d0801-preview .s0413-exit{background:#fff;color:#24364c}
+
+/* S05-09: compact broadcast HUD and goal celebration. */
+.d0801-preview .s0413-goal-visual{width:min(340px,76%);gap:5px;padding:14px 18px;border-radius:4px;background:#132638f5;border-color:#a8c0ac}
+.d0801-preview .s0413-goal-visual img{max-height:min(145px,23vh)}
+.d0801-preview .s0508-goal-team{font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.d0801-preview .s0508-goal-score{font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.d0801-preview .d09-score-center{font-variant-numeric:tabular-nums}
+.d0801-preview .d11-controls{gap:6px 12px}
+.d0801-preview .d11-control{white-space:nowrap;font-size:12px}
+.d0801-preview .d11-control kbd{min-width:24px;text-align:center}
+.d0801-preview .d11-match-settings{gap:8px;flex-wrap:wrap}
+.d0801-preview .d09-player-identity{min-width:0}
+.d0801-preview .d11-player-detail{overflow-wrap:anywhere}
+.d0801-preview .d09-meter progress{height:7px}
+@media(max-height:560px){.d0801-preview .s0413-goal-visual img{max-height:85px}.d0801-preview .s0413-goal-visual{padding:8px 12px;gap:3px}.d0801-preview .s0508-goal-score{font-size:19px}}
