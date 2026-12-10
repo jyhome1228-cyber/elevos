@@ -376,3 +376,26 @@ console.log('D11 set-piece wall, aim and clock checks passed');
 const giveH05={...passer,id:19001,own:true,x:35,y:34,fitness:100},receiveH05={...receiver,id:19002,own:true,x:48,y:34};
 const ballH05=api.createBall(giveH05);assert.ok(api.oneTwoPass(ballH05,giveH05,[giveH05,receiveH05],new Set(['ArrowRight'])));assert.equal(ballH05.targetId,receiveH05.id);assert.equal(giveH05.oneTwo.receiverId,receiveH05.id);assert.equal(api.chooseControl([giveH05,receiveH05],ballH05,giveH05,false,true),receiveH05);assert.equal(api.oneTwoPass(ballH05,giveH05,[giveH05,receiveH05],new Set()),false);
 console.log('H05 give-and-go targeting and ownership checks passed');
+
+
+/* S04-25: regression coverage for user-reported direct-play issues. */
+const carrierS25={...passer,id:25001,teamId:1,teamIndex:1,side:1,own:false,x:50,y:34,facing:Math.PI,hasBall:true};
+const defenderS25={...receiver,id:25002,teamId:0,teamIndex:0,side:0,own:true,x:46,y:34,tackleCooldown:0};
+const duelS25=api.createBall(carrierS25);
+assert.equal(api.stepDefense([carrierS25,defenderS25],duelS25,defenderS25,1/60,'stand',()=>0),true);
+assert.equal(duelS25.ownerId,defenderS25.id);
+assert.equal(duelS25.ruleEvent,undefined);
+assert.equal(api.stepDefense([carrierS25,defenderS25],duelS25,carrierS25,1/60,'stand',()=>0),false);
+const edgeS25={...passer,id:25003,x:103.5,y:34,facing:0,moving:true,selected:true};
+const edgeBallS25=api.createBall(edgeS25);
+for(let i=0;i<30;i++)api.stepBall(edgeBallS25,[edgeS25],1/60,new Set(),true);
+assert.ok(edgeBallS25.x<=105-.45+1e-9);
+assert.equal(edgeBallS25.ownerId,edgeS25.id);
+const shapeS25={position:'CB',side:0,baseX:17,baseY:25};
+assert.ok(api.tacticalShape(shapeS25,{x:1,y:34},false).x>=9);
+const passS25={...passer,id:25004,x:25,y:34}, receiveS25={...receiver,id:25005,x:45,y:34};
+const fastBallS25=api.createBall(passS25);
+assert.ok(api.kickBall(fastBallS25,passS25,[passS25,receiveS25],'pass',.5,new Set(['ArrowRight'])));
+for(let i=0;i<90&&fastBallS25.ownerId!==receiveS25.id;i++)api.stepBall(fastBallS25,[passS25,receiveS25],1/60,new Set(),true);
+assert.equal(fastBallS25.ownerId,receiveS25.id);
+console.log('S04-25 standing tackle, goal-line possession, defensive depth and quick pass checks passed');
