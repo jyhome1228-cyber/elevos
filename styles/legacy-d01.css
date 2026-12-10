@@ -418,3 +418,16 @@ html[data-elevos-theme="light"] .d0801-preview .s0413-exit{background:#fff;color
 .d0801-preview .d11-player-detail{overflow-wrap:anywhere}
 .d0801-preview .d09-meter progress{height:7px}
 @media(max-height:560px){.d0801-preview .s0413-goal-visual img{max-height:85px}.d0801-preview .s0413-goal-visual{padding:8px 12px;gap:3px}.d0801-preview .s0508-goal-score{font-size:19px}}
+
+/* S06-05/06: compact client workspace and consistent action hierarchy. */
+body.elevos-d01 #main :is(.d02-lobby,.d12-lobby,.d03-team-content,.s0405-match,.s0406-result,.market-v2,.enhance-center) :is(h2,h3){letter-spacing:-.025em;line-height:1.4}
+body.elevos-d01 #main :is(.d03-team-content,.s0405-match,.s0406-result,.market-v2,.enhance-center) :is(input,select){min-height:34px;box-sizing:border-box}
+body.elevos-d01 #main :is(.d03-team-content,.s0405-match,.s0406-result,.market-v2,.enhance-center) .btn{line-height:1.4}
+body.elevos-d01 #main .s0405-match .d06-fixture{padding:16px 12px;gap:8px}
+body.elevos-d01 #main .s0405-match .d06-readiness>div{padding:10px 12px;gap:4px}
+body.elevos-d01 #main .s0406-result .match-result-hero{padding:16px!important}
+body.elevos-d01 #main .s0607-reward-receipt{padding:10px 12px;margin:10px 0;border:1px solid currentColor;border-color:rgba(128,140,155,.35);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+html[data-elevos-theme="light"] body.elevos-d01 #main .s0607-reward-receipt{background:#f4f7fa;color:#294969;border-color:#d7dee6}
+html[data-elevos-theme="light"] body.elevos-d01 #main :is(.s0406-result,.market-v2,.enhance-center,.d03-team-content) :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),select){background:#fff;color:#24364c;border-color:#b7c3d0}
+body.elevos-d01 #main :is(.s0405-match,.s0406-result,.market-v2,.enhance-center,.d03-team-content) :is(button,input,select,summary):focus-visible{outline:2px solid #527fba;outline-offset:2px}
+@media(max-width:680px){body.elevos-d01 #main .s0405-match .d06-readiness>div{padding:8px 6px}body.elevos-d01 #main .s0406-result .match-result-hero{padding:10px!important}}
