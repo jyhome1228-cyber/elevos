@@ -1,0 +1,36 @@
+'use strict';
+const {test,expect}=require('@playwright/test');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+test('direct match opens, accepts keyboard input and closes cleanly',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/*',route=>route.abort());
+ await page.setViewportSize({width:1280,height:800});
+ await page.setContent('<html><body></body></html>');
+ await page.addStyleTag({path:path.join(root,'game-base.css')});
+ await page.addStyleTag({path:path.join(root,'styles/legacy-d01.css')});
+ await page.addStyleTag({content:'dialog.d0801-preview{width:1100px;height:700px;max-width:95vw;max-height:95vh}.d0801-stage{height:480px;min-height:200px} .d0801-stage>canvas:first-child{width:100%;height:100%}'});
+ await page.addScriptTag({path:path.join(root,'engine/direct-match-d07.js')});
+ await page.addScriptTag({path:path.join(root,'engine/direct-pitch-d0801.js')});
+ await page.evaluate(()=>{
+  const positions=['GK','LB','CB','CB','RB','CM','CM','CAM','LW','ST','RW'];
+  const teams=[1,2].map(id=>({id,name:'QA Team '+id,formation:'433',players:positions.map((position,i)=>({id:id*100+i,name:'Player '+i,number:i+1,position,ovr:75,fitness:100,x:10+(i%5)*20,y:i===0?100:i<5?75:i<8?50:20}))}));
+  const context=window.ElevosDirectD07.prepare({manager:1,season:2026,round:0,competition:'league',difficulty:1,statScale:99,teams});
+  if(!window.ElevosPitchD0801.open(context))throw Error('Match did not open');
+ });
+ const dialog=page.getByRole('dialog',{name:'직접 플레이 경기장'});
+ await expect(dialog).toBeVisible();
+ await expect(dialog.locator('.d09-score')).toHaveText('0 : 0');
+ await expect(dialog.locator('.d0801-stage canvas').first()).toBeVisible();
+ await expect(dialog.getByRole('button',{name:'전술 · 선수 교체'})).toBeEnabled({timeout:10000});
+ await dialog.getByText('조작 안내',{exact:true}).click();
+ await expect(dialog.locator('.d13-controls-help')).toHaveJSProperty('open',true);
+ await page.keyboard.down('ArrowRight');await page.waitForTimeout(350);await page.keyboard.up('ArrowRight');
+ await expect(dialog.locator('.d13-controls-help')).toHaveJSProperty('open',false);
+ await page.keyboard.press('KeyS');await page.keyboard.press('KeyD');
+ await dialog.getByRole('button',{name:'경기 준비로 돌아가기'}).click();
+ await dialog.getByRole('button',{name:'경기 종료',exact:true}).click();
+ await expect(dialog).toHaveCount(0);
+ expect(await page.evaluate(()=>window.ElevosPitchD0801.isActive())).toBe(false);
+ expect(errors).toEqual([]);
+});
