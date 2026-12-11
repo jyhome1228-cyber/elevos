@@ -1,0 +1,27 @@
+name: Match engine regression
+on:
+  push:
+    paths:
+      - 'engine/**'
+      - 'tests/**'
+      - '.github/workflows/match-regression.yml'
+  pull_request:
+    paths:
+      - 'engine/**'
+      - 'tests/**'
+      - '.github/workflows/match-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check engine/direct-match-d07.js
+      - run: node --check engine/direct-pitch-d0801.js
+      - run: node --test tests/direct-match-s09.test.cjs
