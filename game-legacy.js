@@ -754,7 +754,7 @@ function inspectDirectMatchD07(official=false){try{
   const payload=window.ElevosDirectD07.settlementPayload(context,result,current);
   if(payload.competition!=='league'&&payload.homeGoals===payload.awayGoals)payload.shootout=cupAIPenaltiesV8(teamPower(payload.pair[0]),teamPower(payload.pair[1]));
   ticket.used=true;ticket.settling=true;simFinalOverride=payload;
-  try{if(payload.competition==='league')playRound();else playCupMatch();if(simFinalOverride)throw Error('정산 완료를 확인하지 못했습니다.');if(!save(true)||!persistCareerArchive())throw Error('기기 저장 실패 · 경기 결과를 다시 확정하지 말고 상단 저장 기능을 이용하세요.');}
+  try{if(payload.competition==='league')playRound();else playCupMatch();if(simFinalOverride)throw Error('정산 완료를 확인하지 못했습니다.');if(!save(true)||!persistCareerArchive())throw Error('기기 저장 실패 · 경기 결과를 다시 확정하지 말고 상단 저장 기능을 이용하세요.');const receipt=careerArchive.matches[fixture.key]||lastMatch;return {totalXP:Number.isFinite(receipt?.totalXP)?receipt.totalXP:null,money:Number.isFinite(receipt?.money)?receipt.money:null,pendingBonus:!!pendingReward};}
   finally{simFinalOverride=null;ticket.settling=false}
  };
  try{if(!window.ElevosPitchD0801.open(context,{onSettlement,onClose:()=>{if(directOfficialD10===ticket)directOfficialD10=null}}))directOfficialD10=null}catch(e){directOfficialD10=null;throw e}
