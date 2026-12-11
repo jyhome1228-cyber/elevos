@@ -717,8 +717,7 @@ function buildPlayerSummary(context,match){
 function renderPracticeResult(stage,result,onSettlement,onState=()=>{},onReturn=()=>{}){
  const panel=document.createElement('section');panel.className='d0810-result';
  const add=(tag,text,parent=panel)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el};
- add('h2','FULL TIME · '+result.outcome);
- add('p',result.teams[0]+'  '+result.score.join(' : ')+'  '+result.teams[1]);
+ const hero=add('div','');hero.className='s0803-result-hero';add('h2',result.outcome,hero);const scores=add('div','',hero);scores.className='s0803-result-score';add('span',result.teams[0],scores);add('strong',result.score.join(' : '),scores);add('span',result.teams[1],scores);
  const best=result.playerSummary?.[0];if(best){const mvp=add('div','');mvp.className='d10-result-mvp';add('strong','MVP · '+best.name,mvp);add('span','평점 '+best.rating.toFixed(1),mvp)}
  add('h3','득점 기록');
  const list=add('div','');list.className='d0810-events';
@@ -732,13 +731,13 @@ function renderPracticeResult(stage,result,onSettlement,onState=()=>{},onReturn=
   for(const p of result.playerSummary){const row=add('tr','',body);for(const value of [p.name+' · '+p.position,p.rating.toFixed(1),p.goals,p.assists,p.shots,p.completed+'/'+p.passes,p.saves,p.tackles,p.yellow+'/'+p.red])add('td',String(value),row)}
  }
  if(typeof onSettlement==='function'){
-  add('p','정식 경기 결과를 확정하면 기존 리그·컵 정산 방식이 적용됩니다.');
-  const confirm=add('button','경기 결과 확정');confirm.type='button';
+  const rewards=add('div','');rewards.className='s0803-rewards';add('h3','경기 보상',rewards);add('p','경기 결과 확정 후 경험치 및 보상이 정산됩니다.',rewards);
+  const confirm=add('button','경기 결과 확정');confirm.className='s0803-primary';confirm.type='button';
   const notice=add('p','');notice.setAttribute('role','status');let submitted=false;
   const back=add('button','경기 준비로 돌아가기');back.type='button';back.disabled=true;back.onclick=onReturn;
   confirm.onclick=async()=>{if(submitted)return;submitted=true;confirm.disabled=true;onState('saving');notice.textContent='경기 결과와 저장 상태를 확인하고 있습니다.';try{await onSettlement(result);onState('saved');back.disabled=false;notice.textContent='기기 저장 확인 완료 · 클라우드 자동 저장 상태는 구단 화면에서 확인하세요.'}catch(e){onState('failed');back.disabled=false;notice.textContent=String(e?.message||e)+' · 중복 방지를 위해 재확정하지 않습니다.'}};
  }else{add('p','연습 경기 결과입니다. 리그 승점, 경험치, 게임머니 및 보상은 지급되지 않습니다.');const back=add('button','경기 준비로 돌아가기');back.type='button';back.onclick=onReturn;}
- stage.replaceChildren(panel);panel.querySelector('button:not(:disabled)')?.focus();
+ const style=document.createElement('style');style.textContent=".d0801-stage>.d0810-result{box-sizing:border-box;width:100%;height:100%;max-height:100%;overflow:auto;padding:clamp(12px,3vw,28px);background:#f3f5f8;color:#253244;font-size:13px;line-height:1.5}.d0810-result .s0803-result-hero{background:#243951;color:white;padding:18px 12px;text-align:center;border-radius:3px}.d0810-result .s0803-result-hero h2{font-size:17px;margin:0 0 10px;color:white}.d0810-result .s0803-result-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}.d0810-result .s0803-result-score strong{font-size:30px;white-space:nowrap;font-variant-numeric:tabular-nums;color:white}.d0810-result .s0803-result-score span{overflow-wrap:anywhere;color:white}.d0810-result h3{font-size:15px;color:#253244;margin:16px 0 8px}.d0810-result .d10-result-mvp,.d0810-result .s0803-rewards{background:white;border:1px solid #d6dee7;padding:12px;margin:10px 0;color:#253244}.d0810-result .d10-result-mvp{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.d0810-result .s0803-rewards h3{margin:0 0 6px}.d0810-result .s0803-rewards p{margin:0}.d0810-result .d0810-events{max-height:140px;overflow:auto;background:white;border:1px solid #d6dee7;padding:8px 12px}.d0810-result .d0810-events p{margin:4px 0;color:#253244}.d0810-result .d10-result-table{overflow:auto;max-height:260px;background:white;border:1px solid #d6dee7}.d0810-result table{border-collapse:collapse;width:100%;font-size:12px;color:#253244;font-variant-numeric:tabular-nums}.d0810-result th,.d0810-result td{padding:8px;text-align:center;white-space:nowrap;border-bottom:1px solid #e2e7ec}.d0810-result th{position:sticky;top:0;background:#e7edf4;color:#253244}.d0810-result td:first-child,.d0810-result th:first-child{text-align:left}.d0810-result>button{min-height:38px;padding:8px 14px;margin:6px 8px 6px 0;border:1px solid #aab8c6;border-radius:3px;background:white;color:#253244}.d0810-result>button.s0803-primary{background:#243951;color:white;border-color:#243951}.d0810-result>button:disabled{opacity:.5}.d0810-result [role=status]{overflow-wrap:anywhere;color:#253244}";stage.replaceChildren(style,panel);panel.querySelector('button:not(:disabled)')?.focus();
 }
 /* D09-08: match HUD and lightweight tactical radar. */
 function drawRadar(ctx,pawns,ball,width=180,height=112){
