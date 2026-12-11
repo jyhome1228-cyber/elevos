@@ -210,8 +210,8 @@ function movePlayer(p,keys,dt){
  let dx=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),dy=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
  const length=Math.hypot(dx,dy),sprint=length>0&&keys.has('KeyE')&&p.fitness>5;
  const acceleration=attributeSkill(p,['acceleration']),pace=attributeSkill(p,['sprint']),control=p.hasBall?attributeSkill(p,['firstTouch','dribble']):0;
- const speed=(6.5+pace*6.2)*(.78+.22*clamp(p.fitness,0,100)/100)*(sprint?1.42:1)*(p.hasBall?.86+.14*control:1);
- const moved=steerPlayer(p,length?dx/length*speed:0,length?dy/length*speed:0,dt,length?26+26*acceleration+(p.hasBall?10*control:0):44);
+ const speed=(7.2+pace*6.4)*(.78+.22*clamp(p.fitness,0,100)/100)*(sprint?1.45:1)*(p.hasBall?.90+.10*control:1);
+ const moved=steerPlayer(p,length?dx/length*speed:0,length?dy/length*speed:0,dt,length?32+28*acceleration+(p.hasBall?10*control:0):56);
  if(length&&moved)p.fitness=clamp(p.fitness-dt*(sprint?.48:.08)*(1.48-.9*attributeSkill(p,['stamina'])),0,100);
  return moved;
 }
