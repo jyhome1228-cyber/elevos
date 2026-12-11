@@ -4,6 +4,8 @@ on:
     paths:
       - 'engine/**'
       - 'tests/browser-match-s09.spec.cjs'
+      - 'game/index.html'
+      - 'game-legacy.js'
       - 'game-base.css'
       - 'styles/legacy-d01.css'
       - '.github/workflows/browser-match.yml'
