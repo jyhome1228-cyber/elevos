@@ -3349,7 +3349,7 @@ const ROLE_TITLES={FW:'공격수',MF:'미드필더',DF:'수비수',GK:'골키퍼
 function playerRole(p){return ROLE_FAMILY[p.pos]||'MF'}
 function positionBadge(p){const r=playerRole(p);return '<span class="squad-role-name" data-role="'+txt(r)+'"><i class="role-dot" style="--role-color:'+ROLE_COLORS[r]+'"></i>'+p.pos+' · '+ROLE_TITLES[r]+'</span>'}
 // S03-15: preserve legacy raw stats and project them onto the new scale.
-function stat99ConvertS03(value){const n=Math.max(0,Math.min(200,Number(value)||0)),bands=[[0,1],[40,40],[59,59],[79,72],[99,79],[110,82],[120,87],[130,91],[140,95],[200,99]];for(let i=1;i<bands.length;i++){const [b,y]=bands[i],[a,x]=bands[i-1];if(n<=b)return Math.max(1,Math.min(99,Math.round(x+(n-a)*(y-x)/(b-a))))}return 99}
+function stat99ConvertS03(value){const n=Math.max(0,Math.min(200,Number(value)||0)),bands=[[0,1],[40,40],[59,57],[79,69],[99,75],[110,78],[120,81],[130,83],[140,85],[200,87]];for(let i=1;i<bands.length;i++){const [b,y]=bands[i],[a,x]=bands[i-1];if(n<=b)return Math.max(1,Math.min(99,Math.round(x+(n-a)*(y-x)/(b-a))))}return 99}
 function effectiveStat(p,k){const raw=Number(detailed(p)[k])||0,base=p.statSchemaS02===99?raw:stat99ConvertS03(raw),added=Math.max(0,Math.floor(Number(p.stat99GrowthS03?.[k])||0)),enh=Math.min(10,enhancementLevel(p))-1;return Math.max(1,Math.min(99,Math.round(base+added+enh)))}
 const OVR_MAX_M42=99;
 function positionalOverallM42(p,read=k=>effectiveStat(p,k)){const keys=OVR_KEYS[p.pos]||OVR_KEYS.CM;return keys.reduce((sum,k)=>sum+Math.max(0,Math.min(99,Number(read(k))||0)),0)/keys.length}
