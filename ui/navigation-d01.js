@@ -4,18 +4,19 @@ const groups=[["로비",[["dashboard","구단 현황"],["news","구단 소식"]]
 const retiredGrowth=new Set(['immortal226','traits','growthUpgrade','starRoad','positionUpgrade','theList']);
 const primaryGroups=[
  ['로비',groups[0][1]],
+ ['감독 관리',[['coach','감독 정보'],['missions','미션']]],
  ['선수단',[...groups[1][1],['cards','보유 선수']]],
  ['경기',groups[2][1]],
  ['이적시장',[['market','이적시장'],['trade','트레이드']]],
  ['강화',[['enhance','선수 강화']]],
  ['상점',groups[4][1]]
 ];
-const simpleGroups=primaryGroups.map(([label,entries],i)=>[label,[...entries,...(i===0?groups[5][1]:i===1?advanced[1]:i===3?[['marketItems','이적시장 아이템']]:i===5?advanced[4].filter(([id])=>id!=='marketItems'):[])].filter(([route])=>!retiredGrowth.has(route))]);
+const simpleGroups=primaryGroups.map(([label,entries],i)=>[label,[...entries,...(i===0?groups[5][1]:i===2?advanced[1]:i===4?[['marketItems','이적시장 아이템']]:i===6?advanced[4].filter(([id])=>id!=='marketItems'):[])].filter(([route])=>!retiredGrowth.has(route))]);
 // Keep the original route ownership for legacy deep links, but do not advertise retired growth.
 const routeAllowed=route=>!retiredGrowth.has(route);
 // Advanced routes remain visible when visited; keep ordinary navigation concise.
 for(const g of groups){g[1].forEach(Object.freeze);Object.freeze(g[1]);Object.freeze(g)}utilities.forEach(Object.freeze);
-const owner=route=>route==='hall'?0:cups.includes(route)?2:retiredGrowth.has(route)?4:simpleGroups.findIndex(g=>g[1].some(e=>e[0]===route));
+const owner=route=>route==='hall'?0:cups.includes(route)?3:retiredGrowth.has(route)?5:simpleGroups.findIndex(g=>g[1].some(e=>e[0]===route));
 function attachMenuToggle(){const host=document.getElementById('nav');if(!host||!host.parentElement)return;let link=document.getElementById('d01-full-menu-toggle');if(!link){link=document.createElement('a');link.id='d01-full-menu-toggle';link.style.cssText='display:inline-block;padding:6px 10px;font-size:12px;color:inherit;text-decoration:underline';const u=new URL(root.location.href);const full=u.searchParams.get('menu')==='full';if(full)u.searchParams.delete('menu');else u.searchParams.set('menu','full');link.href=u.href;link.textContent=full?'간단 메뉴':'전체 메뉴';host.insertAdjacentElement('afterend',link)}link.hidden=host.hidden||!enabled();link.style.display=link.hidden?'none':'inline-block';}
 if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()=>{const host=document.getElementById('nav');if(host){new MutationObserver(attachMenuToggle).observe(host,{attributes:true,attributeFilter:['hidden']});attachMenuToggle()}});
 const enabled=()=>root.ELEVOS_DEV_MODE===true&&/(?:^|[?&])ui=v2(?:&|$)/.test(root.location.search);
