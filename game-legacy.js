@@ -4122,16 +4122,17 @@ window.releaseYouth=releaseYouth;
 let squadDragId=null;
 function squadDragStart(ev,id){if(playerUnavailable(players.find(p=>p.id===id))||isBTeam213(players.find(p=>p.id===id))){ev?.preventDefault();return}squadDragId=id;if(ev&&ev.dataTransfer){ev.dataTransfer.effectAllowed='move';ev.dataTransfer.setData('text/plain','squad:'+id)}}
 function squadDropOnSlot(ev,i){
- if(ev&&ev.preventDefault)ev.preventDefault();
- if(simState)return;let id=squadDragId==null?NaN:Number(squadDragId);
- if(!Number.isFinite(id)&&ev&&ev.dataTransfer)id=Number((ev.dataTransfer.getData('text/plain')||'').split(':').pop());
- squadDragId=null;
- const p=players.find(p=>p.id===id&&p.club===manager&&!playerUnavailable(p)&&!isBTeam213(p));if(!p)return;
- const lineup=currentLineup(),from=lineup.indexOf(id),out=lineup[i];
- if(from===i)return;
- if(from>=0)lineup[from]=out;
- lineup[i]=id;selectedPlayer=id;save();render();
+ ev?.preventDefault();const raw=ev?.dataTransfer?.getData('text/plain')||'',id=/^squad:\d+$/.test(raw)?Number(raw.split(':')[1]):NaN;squadDragId=null;
+ if(simState||!Number.isInteger(i)||i<0||i>=11||!Number.isFinite(id))return;
+ const p=myPlayers().find(p=>p.id===id&&!playerUnavailable(p)&&!isBTeam213(p));if(!p)return;
+ const lineup=currentLineup(),from=lineup.indexOf(id),out=lineup[i];if(from===i)return;
+ if(from<0){squadAssignStarter(id,i,out);return}
+ const old=lineup.slice();lineup[from]=out;lineup[i]=id;lineups[manager+':'+formation]=lineup;selectedPlayer=id;
+ if(!save(true)){lineups[manager+':'+formation]=old;showGameDialog('저장 실패',[['안내','선발 배치를 복구했습니다.']]);return}render();
 }
+let tmSwapArmed=false;
+function tmToggleSwap(){if(simState)return;tmSwapArmed=!tmSwapArmed;render()}
+function tmSelectSlot(i){const lineup=currentLineup(),id=lineup[i];if(tmSwapArmed&&!simState){tmSwapArmed=false;const p=myPlayers().find(p=>p.id===selectedPlayer&&!playerUnavailable(p)&&!isBTeam213(p));if(p){squadDropOnSlot({preventDefault(){},dataTransfer:{getData(){return 'squad:'+p.id}}},i);return}}if(id!=null)selectPlayer(id);else render()}
 function squadGoTactics(){go('tactics')}
 function squadLineupStrip(){
  const lineup=currentLineup(),slots=formationSlots103();
@@ -4139,8 +4140,8 @@ function squadLineupStrip(){
  return '<div class="squad-lineup-panel"><div class="row"><strong>선발 11명 배치</strong><button class="btn sub mini" onclick="squadGoTactics()">포메이션 보기</button></div><div class="squad-lineup-strip">'+slots.map((slot,i)=>{const p=players.find(x=>x.id===lineup[i]);return '<div class="squad-lineup-slot" data-role="'+(ROLE_FAMILY[slot.r]||'MF')+'" ondragover="event.preventDefault()" ondrop="squadDropOnSlot(event,'+i+')"><b>'+slot.r+'</b>'+(p?avatar(p,42):'<span>＋</span>')+'<small>'+txt(p?.name.split(' ').slice(-1)[0]||'빈 자리')+'</small></div>'}).join('')+'</div></div>';
  }
  const choices=Object.keys(FORMATIONS).map(k=>'<option value="'+k+'" '+(formation===k?'selected':'')+'>'+k.split('').join('-')+'</option>').join('');
- const spots=slots.map((slot,i)=>{const p=players.find(x=>x.id===lineup[i]&&x.club===manager);return '<button type="button" class="s0404-slot'+(p&&p.id===selectedPlayer?' selected':'')+'" style="left:'+slot.x+'%;top:'+slot.y+'%" data-role="'+txt(slot.r)+'" ondragover="event.preventDefault()" ondrop="squadDropOnSlot(event,'+i+')" '+(p?'onclick="selectPlayer('+p.id+')"':'disabled')+'><span>'+txt(slot.r)+'</span>'+(p?avatar(p,32):'<span>+</span>')+'<b>'+txt(p?.name.split(' ').slice(-1)[0]||'빈 자리')+'</b><small>'+(p?overall(p):'–')+'</small></button>'}).join('');
- return '<section class="squad-lineup-panel s0404-formation"><div class="row"><strong>선발 포메이션</strong><div class="s0404-controls"><select aria-label="포메이션 선택" onchange="setFormation(this.value)" '+(simState?'disabled':'')+'>'+choices+'</select><button class="btn sub mini" onclick="resetLineup()" '+(simState?'disabled':'')+'>자동 선발</button><button class="btn sub mini" onclick="go(\'tactics\')">세부 전술</button></div></div><div class="s0404-pitch"><div class="s0404-half"></div>'+spots+'</div><small>선수 선택 · 능력치 확인 / 드래그 · 선발 교체</small></section>';
+ const spots=slots.map((slot,i)=>{const p=players.find(x=>x.id===lineup[i]&&x.club===manager),family=ROLE_FAMILY[slot.r]||'MF';return '<button type="button" class="s0404-slot tm-pitch-dot'+(p&&p.id===selectedPlayer?' selected':'')+'" style="left:'+slot.x+'%;top:'+slot.y+'%" data-family="'+family+'" title="'+escapeAttr(slot.r+' · '+(p?.name||'빈 자리'))+'" aria-label="'+escapeAttr(slot.r+' · '+(p?.name||'빈 자리'))+'" draggable="'+!!(p&&!simState&&!playerUnavailable(p))+'" '+(p?'ondragstart="squadDragStart(event,'+p.id+')" ':'')+'ondragend="squadDragId=null" ondragover="event.preventDefault();this.classList.add(\'drop-ready\')" ondragleave="this.classList.remove(\'drop-ready\')" ondrop="this.classList.remove(\'drop-ready\');squadDropOnSlot(event,'+i+')" onclick="tmSelectSlot('+i+')"><span>'+txt(slot.r)+'</span></button>'}).join('');
+ return '<section class="squad-lineup-panel s0404-formation tm-mini-formation"><div class="s0404-pitch"><div class="s0404-half"></div>'+spots+'</div><div class="tm-formation-controls"><select aria-label="포메이션 선택" onchange="setFormation(this.value)" '+(simState?'disabled':'')+'>'+choices+'</select><button class="btn sub mini" onclick="resetLineup()" '+(simState?'disabled':'')+'>자동</button></div><button class="btn sub mini tm-swap-toggle" aria-pressed="'+tmSwapArmed+'" onclick="tmToggleSwap()" '+(simState?'disabled':'')+'>'+(tmSwapArmed?'교체할 위치 선택 · 취소':'선택 선수 배치')+'</button></section>';
 }
 window.squadDragStart=squadDragStart;window.squadDropOnSlot=squadDropOnSlot;window.squadGoTactics=squadGoTactics;
 
