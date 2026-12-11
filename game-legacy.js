@@ -838,7 +838,7 @@ function showNews(type){
  const messages={
  fixture:['다음 경기 안내','이번 라운드의 상대와 경기 일정이 확정되었습니다. 포메이션과 선발 11명, 선수단의 능력치를 확인한 뒤 경기를 진행하세요.'],
  league:['리그 경쟁 현황',txt(c.name)+'의 현재 성적은 '+r.w+'승 '+r.d+'무 '+r.l+'패, 승점 '+(r.w*3+r.d)+'점입니다. 정규 시즌 성적에 따라 우승과 승격·강등이 결정됩니다.'],
- player:['선수 육성 소식','경기에 출전한 선수는 경험치를 획득합니다. 레벨이 올라가면 스탯 포인트를 사용해 원하는 능력치를 최대 300까지 올릴 수 있습니다.'],
+ player:['선수 육성 소식','경기에 출전한 선수는 경험치를 획득합니다. 레벨업마다 스탯 포인트 1개를 획득하며, 원하는 능력치를 최대 99까지 올릴 수 있습니다.'],
  result:['최근 경기 결과',last?clubs[last.home].name+' '+last.homeGoals+' : '+last.awayGoals+' '+clubs[last.away].name+' — '+last.outcome+'. 경기 결과 화면에서 선수 평점과 보상을 확인할 수 있습니다.':'첫 경기를 진행하면 결과와 보상 정보가 표시됩니다.']
  };
  const item=messages[type]||messages.fixture;
