@@ -4,12 +4,13 @@ const groups=[["로비",[["dashboard","구단 현황"],["news","구단 소식"]]
 const retiredGrowth=new Set(['immortal226','traits','growthUpgrade','starRoad','positionUpgrade','theList']);
 const primaryGroups=[
  ['로비',groups[0][1]],
- ['감독 관리',[['coach','감독 정보'],['missions','미션']]],
+ ['감독 관리',[['coach','감독 정보']]],
  ['선수단',[...groups[1][1],['cards','보유 선수']]],
  ['경기',groups[2][1]],
  ['이적시장',[['market','이적시장'],['trade','트레이드']]],
  ['강화',[['enhance','선수 강화']]],
- ['상점',groups[4][1]]
+ ['상점',groups[4][1]],
+ ['미션',[['missions','미션']]]
 ];
 const simpleGroups=primaryGroups.map(([label,entries],i)=>[label,[...entries,...(i===0?groups[5][1]:i===2?advanced[1]:i===4?[['marketItems','이적시장 아이템']]:i===6?advanced[4].filter(([id])=>id!=='marketItems'):[])].filter(([route])=>!retiredGrowth.has(route))]);
 // Keep the original route ownership for legacy deep links, but do not advertise retired growth.
