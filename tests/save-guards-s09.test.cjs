@@ -46,3 +46,36 @@ test('account-scoped restore markers never overwrite another account',()=>{
  assert.equal(localMap.get('career:uid:a:cloud-revision'),'r1');assert.equal(localMap.get('career:uid:b:cloud-revision'),'r2');
  assert.equal(sessionMap.get('elevos-restored-revision:a'),'r1');assert.equal(sessionMap.get('elevos-restored-revision:b'),'r2');
 });
+
+function deltaHarness(){
+ const s=harness();
+ const names=['join','chunks','validRevisionQ03','sameGroupQ03'];
+ const single=names.map(name=>{const line=src.split(/\r?\n/).find(l=>l.startsWith('function '+name+'('));assert.ok(line);return line});
+ const partsLine=src.split(/\r?\n/).find(l=>l.startsWith('const parts='));
+ assert.ok(partsLine);
+ vm.runInContext([partsLine,...single,...['split','preparePayloadQ02','manifestQ03','planDeltaQ03','classifyCommitQ09'].map(extract)].join('\n'),s);
+ return s;
+}
+test('career serialization preserves roster, upgrades, packs and match archive',()=>{
+ const s=deltaHarness();
+ const data={save:{version:2,manager:1,clubs:[{id:1}],walletGBP:300,players:[{id:7,level:3,enhancementLevel:4}],coachCards:[{id:8,enhancementLevel:5}],coachPacks:[{id:'p1',tier:80}],coachItems:{protect:1},calendarMatchArchive:{m:1},economyLog:[{amount:20}]},archive:{matches:{m:{score:[2,1]}},seasons:{},cups:{},leagueScores:{}}};
+ const restored=s.join(JSON.parse(JSON.stringify(s.split(data))));
+ assert.deepEqual(JSON.parse(JSON.stringify(restored)),data);
+});
+test('delta save writes changed cards and keeps confirmed unchanged groups',()=>{
+ const s=deltaHarness(),groups=restoreFixture(),before=s.preparePayloadQ02(groups);
+ const manifest=s.manifestQ03({schema:1,revision:'r1',counts:before.counts});
+ const confirmed={uid:'a',rev:'r1',refs:manifest.refs,payload:before.payload};
+ groups.cards.coachCards.push({id:8,enhancementLevel:4});
+ const after=s.preparePayloadQ02(groups),plan=s.planDeltaQ03(after,manifest,confirmed,'a','r1','r2');
+ assert.equal(plan.schema,2);assert.deepEqual(Array.from(plan.jobs,j=>j[0]),['cards']);assert.equal(plan.refs.cards,'r2');assert.equal(plan.refs.players,'r1');
+ const foreign=s.planDeltaQ03(after,manifest,confirmed,'b','r1','r2');assert.equal(foreign.schema,1);assert.equal(foreign.jobs.length,after.jobs.length);
+});
+test('invalid save manifests cannot point to missing or invalid parts',()=>{
+ const s=deltaHarness(),p=s.preparePayloadQ02(restoreFixture());
+ assert.throws(()=>s.manifestQ03({schema:1,revision:'r1',counts:{...p.counts,cards:0}}));
+ assert.throws(()=>s.manifestQ03({schema:2,revision:'r1',counts:p.counts,partRevisions:{}}));
+});
+test('uncertain commit waits rather than assuming server failure',()=>{
+ const s=deltaHarness();assert.equal(s.classifyCommitQ09(null,'r1'),'none');assert.equal(s.classifyCommitQ09({rev:'r2',state:'pending'},'r1'),'wait');assert.equal(s.classifyCommitQ09({rev:'r2',state:'pending'},'r2'),'confirmed');assert.equal(s.classifyCommitQ09({rev:'r2',state:'rejected'},'r1'),'settled');
+});
