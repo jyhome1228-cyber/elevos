@@ -196,9 +196,9 @@ function steerPlayer(p,vx,vy,dt,rate=14){
  return p.moving;
 }
 function attributeSkill(p,keys){
- let total=0;for(const k of keys){const value=p.effectiveStats?.[k];if(!Number.isFinite(value))return Math.max(0,Math.min(1,(p.ovr||0)/(p.statScale===99?99:300)));total+=value;}
+ let total=0;for(const k of keys){const value=p.effectiveStats?.[k];if(!Number.isFinite(value))return Math.max(0,Math.min(p.statScale===99?110/99:1,(p.ovr||0)/(p.statScale===99?99:300)));total+=value;}
  const fit=Number.isFinite(p.positionFit)?p.positionFit:1;
- return Math.max(0,Math.min(1,total/keys.length/(p.statScale===99?99:200)*fit));
+ return Math.max(0,Math.min(p.statScale===99?110/99:1,total/keys.length/(p.statScale===99?99:200)*fit));
 }
 /* D10-02: use effective card stats once, never add enhancement again. */
 function actionProfile(p){
