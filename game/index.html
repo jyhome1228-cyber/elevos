@@ -3950,4 +3950,29 @@ html body.elevos-d01 #main#main button.s0404-slot:focus-visible{outline:2px soli
 html body.elevos-d01 #main#main .s0404-formation>small{display:block;margin-top:7px;font-size:11px}
 @media(max-width:900px){html body.elevos-d01 #main#main .s0404-pitch{height:400px}html body.elevos-d01 #main#main button.s0404-slot{width:56px}}
 </style>
+
+<style id="lobby-unified-s0806">
+/* S08-06: scoped lobby and navigation refinement; preserve controls and game data. */
+body.elevos-d01 #main#main .d12-lobby{gap:12px!important;min-width:0}
+body.elevos-d01 #main#main .d12-lobby :is(.d02-center,.d02-right){min-width:0;gap:12px}
+body.elevos-d01 #main#main .d12-lobby .card{border-radius:3px!important;box-shadow:none!important;padding:14px!important;min-width:0;box-sizing:border-box}
+body.elevos-d01 #main#main .d12-lobby .home-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+body.elevos-d01 #main#main .d12-lobby :is(h2,h3){font-size:16px!important;line-height:1.4!important;margin:0 0 8px;letter-spacing:-.03em}
+body.elevos-d01 #main#main .d12-lobby .home-heading h2{margin:0}
+body.elevos-d01 #main#main .d12-lobby .home-match-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+body.elevos-d01 #main#main .d12-lobby .home-match-actions .d12-play{grid-column:1/-1;min-height:42px!important;font-size:14px!important}
+body.elevos-d01 #main#main .d12-lobby :is(.home-match-actions,.d12-asset-links) .btn{min-width:0;min-height:34px;font-size:12px;line-height:1.4;white-space:normal;border-radius:3px!important;box-shadow:none!important}
+body.elevos-d01 #main#main .d12-lobby .home-datum{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-block:7px;font-size:12px}
+body.elevos-d01 #main#main .d12-lobby .home-datum strong{font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+body.elevos-d01 #main#main .d12-lobby .d12-asset-wallet strong{font-size:20px!important;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body.elevos-d01 #main#main .d12-lobby .home-standing-table{font-size:12px;font-variant-numeric:tabular-nums}
+body.elevos-d01 #main#main .d12-lobby .home-standing-table :is(td,th){padding:7px 5px}
+body.elevos-d01 #main#main .d12-lobby .k26-rival-details summary,body.elevos-d01 #main#main .s0403-extra>summary{font-size:13px;line-height:1.4;padding:10px;cursor:pointer}
+body.elevos-d01 #main#main .dashboard-session{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+body.elevos-d01 #main#main .dashboard-session .btn{min-height:30px;font-size:12px;border-radius:3px!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main#main .d12-lobby .card{border-color:#d5dde6!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main#main .d12-lobby .home-heading{border-color:#d5dde6}
+body.elevos-d01 #main#main .d12-lobby :is(button,summary):focus-visible{outline:2px solid #5687bd;outline-offset:2px}
+@media(max-width:760px){body.elevos-d01 #main#main .d12-lobby .card{padding:10px!important}body.elevos-d01 #main#main .d12-lobby .home-match-actions{grid-template-columns:minmax(0,1fr)}}
+</style>
 </body></html>
