@@ -2,14 +2,14 @@
 const {test,expect}=require('@playwright/test');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
-test('direct match opens, accepts keyboard input and closes cleanly',async({page})=>{
+for(const variant of [{name:'desktop light',width:1280,height:800,theme:'light'},{name:'desktop dark',width:1280,height:800,theme:'dark'},{name:'tablet light',width:820,height:1180,theme:'light'},{name:'tablet landscape dark',width:1180,height:820,theme:'dark'}]){
+ test('direct match opens and closes cleanly: '+variant.name,async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/*',route=>route.abort());
- await page.setViewportSize({width:1280,height:800});
- await page.setContent('<html><body></body></html>');
+ await page.setViewportSize({width:variant.width,height:variant.height});
+ await page.setContent('<html data-elevos-theme="'+variant.theme+'"><body></body></html>');
  await page.addStyleTag({path:path.join(root,'game-base.css')});
  await page.addStyleTag({path:path.join(root,'styles/legacy-d01.css')});
- await page.addStyleTag({content:'dialog.d0801-preview{width:1100px;height:700px;max-width:95vw;max-height:95vh}.d0801-stage{height:480px;min-height:200px} .d0801-stage>canvas:first-child{width:100%;height:100%}'});
  await page.addScriptTag({path:path.join(root,'engine/direct-match-d07.js')});
  await page.addScriptTag({path:path.join(root,'engine/direct-pitch-d0801.js')});
  await page.evaluate(()=>{
@@ -22,6 +22,8 @@ test('direct match opens, accepts keyboard input and closes cleanly',async({page
  await expect(dialog).toBeVisible();
  await expect(dialog.locator('.d09-score')).toHaveText('0 : 0');
  await expect(dialog.locator('.d0801-stage canvas').first()).toBeVisible();
+ const bounds=await dialog.boundingBox();expect(bounds).not.toBeNull();expect(bounds.x).toBeGreaterThanOrEqual(-1);expect(bounds.y).toBeGreaterThanOrEqual(-1);expect(bounds.x+bounds.width).toBeLessThanOrEqual(variant.width+1);expect(bounds.y+bounds.height).toBeLessThanOrEqual(variant.height+1);
+ const hud=dialog.locator('.d09-player-hud');await expect(hud).toBeVisible();await expect(dialog.locator('.d09-score')).toHaveCSS('color','rgb(255, 255, 255)');
  await expect(dialog.getByRole('button',{name:'전술 · 선수 교체'})).toBeEnabled({timeout:10000});
  await dialog.getByText('조작 안내',{exact:true}).click();
  await expect(dialog.locator('.d13-controls-help')).toHaveJSProperty('open',true);
@@ -34,3 +36,4 @@ test('direct match opens, accepts keyboard input and closes cleanly',async({page
  await expect.poll(()=>page.evaluate(()=>window.ElevosPitchD0801.isActive()),{timeout:5000}).toBe(false);
  expect(errors).toEqual([]);
 });
+}
