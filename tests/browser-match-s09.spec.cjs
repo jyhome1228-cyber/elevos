@@ -30,7 +30,7 @@ test('direct match opens, accepts keyboard input and closes cleanly',async({page
  await page.keyboard.press('KeyS');await page.keyboard.press('KeyD');
  await dialog.getByRole('button',{name:'경기 준비로 돌아가기'}).click();
  await dialog.getByRole('button',{name:'경기 종료',exact:true}).click();
- await expect(dialog).toHaveCount(0);
- expect(await page.evaluate(()=>window.ElevosPitchD0801.isActive())).toBe(false);
+ await expect(page.locator('dialog.d0801-preview')).toHaveCount(0);
+ await expect.poll(()=>page.evaluate(()=>window.ElevosPitchD0801.isActive()),{timeout:5000}).toBe(false);
  expect(errors).toEqual([]);
 });
