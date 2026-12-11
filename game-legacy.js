@@ -29,8 +29,8 @@ function shield(c){return '<div class="crest" style="--c:'+c.color+'">'+c.name.s
 function renderD01Utilities(host,visible){
  let bar=document.getElementById('d01-utilities');if(!bar){bar=document.createElement('div');bar.id='d01-utilities';host.parentElement.prepend(bar)}
  bar.hidden=!visible;if(!visible)return;
- const items=window.ElevosNavigationD01.utilities;
- replaceStaticMarkupQ07(bar,items.map(([id,label])=>'<button type="button" class="btn sub" aria-current="'+(page===id?'page':'false')+'" onclick="go(\''+id+'\')">'+label+'</button>').join('')+'<button type="button" class="btn sub" onclick="go(\'enhance\')">강화</button><button type="button" class="btn" onclick="go(\'match\')">'+(simState?'경기 돌아가기':'경기 시작')+'</button>');
+ const items=window.ElevosNavigationD01.utilities.filter(([id])=>id!=='gifts');
+ replaceStaticMarkupQ07(bar,items.map(([id,label])=>'<button type="button" class="btn sub" aria-current="'+(page===id?'page':'false')+'" onclick="go(\''+id+'\')">'+label+'</button>').join('')+(simState?'<button type="button" class="btn" onclick="go(\'match\')">경기 돌아가기</button>':''));
 }
 function nav(){let items=[['start','구단 선택'],['dashboard','대시보드'],['squad','선수단 · 육성'],['tactics','전술 설정'],['match','경기 센터'],['league','리그 순위'],['market','이적시장']];document.getElementById('nav').innerHTML=items.map(([id,label])=>'<button class="nav '+(page===id?'active':'')+'" onclick="go(\''+id+'\')">'+label+'</button>').join('')}
 function go(p){if(manager===null&&p!=='start'&&p!=='league')return;if(p!=='match')clearPitchNotices116();page=p;render()}
