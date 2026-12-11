@@ -321,7 +321,25 @@ function chooseControl(pawns,ball,current,manual=false,assist=false,autoLoose=fa
  const own=pawns.filter(p=>p.own&&!p.sentOff);
  const owner=own.find(p=>p.id===ball.ownerId);
  if(owner)return owner;
- if(!manual){if(assist&&ball.ownerId==null&&ball.pendingPass&&own.some(p=>p.id===ball.pendingPass.playerId)){const target=own.find(p=>p.id===ball.targetId&&p.position!=='GK');if(target)return target}if(assist&&ball.ownerId==null&&ball.targetId==null&&(!own.includes(current)||(autoLoose&&!ball.pendingPass&&ball.kickKind!=='shot'))){const next=defensiveControl(pawns,ball,current);if(!own.includes(current))return own.includes(next)?next:own[0]||null;const d=p=>Math.hypot(p.x-ball.x,p.y-ball.y);if(next&&next!==current&&d(current)>12&&d(current)-d(next)>8)return next;}return own.includes(current)?current:own.find(p=>p.position!=='GK')||own[0]||null;}
+ if(!manual){
+  const field=own.filter(p=>p.position!=='GK');
+  const valid=field.includes(current);
+  const fallback=field[0]||own[0]||null;
+  if(!assist)return own.includes(current)?current:fallback;
+  if(ball.ownerId==null&&ball.pendingPass&&own.some(p=>p.id===ball.pendingPass.playerId)){
+   const target=field.find(p=>p.id===ball.targetId);if(target)return target;
+  }
+  if(!valid||autoLoose){
+   const next=defensiveControl(pawns,ball,current);
+   if(!valid)return field.includes(next)?next:fallback;
+   const tx=ball.ownerId==null?(ball.landingX??ball.x+(ball.vx||0)*.18):ball.x;
+   const ty=ball.ownerId==null?(ball.landingY??ball.y+(ball.vy||0)*.18):ball.y;
+   const d=p=>Math.hypot(p.x-tx,p.y-ty);
+   const enemyOwner=ball.ownerId!=null&&pawns.some(p=>p.id===ball.ownerId&&!p.own);
+   if(next&&next!==current&&(enemyOwner||(ball.ownerId==null&&!ball.pendingPass&&ball.kickKind!=='shot'))&&d(current)>7&&d(current)-d(next)>4)return next;
+  }
+  return valid?current:fallback;
+ }
  const targetX=ball.landingX??ball.x+(ball.vx||0)*.18,targetY=ball.landingY??ball.y+(ball.vy||0)*.18;
  const ranked=own.slice().sort((a,b)=>Math.hypot(a.x-targetX,a.y-targetY)-Math.hypot(b.x-targetX,b.y-targetY)||a.id-b.id);
  return ranked.find(p=>p!==current&&p.position!=='GK')||ranked.find(p=>p!==current)||current;
