@@ -4,7 +4,7 @@ const finite=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=ma
 const STAT_KEYS=['acceleration','sprint','finishing','shotPower','positioning','shortPass','longPass','vision','dribble','firstTouch','tackle','interception','marking','stamina','strength','reflex','handling','gkPosition'];
 function snapshotStats(p,scale){
  if(p.effectiveStats==null)return null;
- if(!STAT_KEYS.every(k=>finite(p.effectiveStats[k],0,scale===99?99:400)))throw Error('Invalid effective stats');
+ if(!STAT_KEYS.every(k=>finite(p.effectiveStats[k],0,scale===99?110:400)))throw Error('Invalid effective stats');
  return Object.freeze(Object.fromEntries(STAT_KEYS.map(k=>[k,p.effectiveStats[k]])));
 }
 function normalizeTactics(raw={}){
@@ -25,7 +25,7 @@ function prepare(input){
   if(!Number.isInteger(t.id)||clubs.has(t.id)||!Array.isArray(t.players)||t.players.length!==11)throw Error('Invalid team');
   clubs.add(t.id);
   const readPlayer=p=>{
-   if(!Number.isInteger(p.id)||ids.has(p.id)||!finite(p.ovr,0,scale===99?99:300)||!finite(p.fitness,0,100)||!finite(p.x,0,100)||!finite(p.y,0,100))throw Error('Invalid player');
+   if(!Number.isInteger(p.id)||ids.has(p.id)||!finite(p.ovr,0,scale===99?110:300)||!finite(p.fitness,0,100)||!finite(p.x,0,100)||!finite(p.y,0,100))throw Error('Invalid player');
    ids.add(p.id);return Object.freeze({id:p.id,name:String(p.name),position:String(p.position),ovr:p.ovr,fitness:p.fitness,x:p.x,y:p.y,number:p.number??null,enhancement:finite(p.enhancement,1,11)?p.enhancement:1,positionFit:finite(p.positionFit,0,1)?p.positionFit:1,statScale:scale,effectiveStats:snapshotStats(p,scale),fits:Object.freeze(Object.fromEntries(Object.entries(p.fits||{}).filter(([k,v])=>/^[A-Z]{1,4}$/.test(k)&&finite(v,0,1))))});
   };
   const players=t.players.map(readPlayer);
