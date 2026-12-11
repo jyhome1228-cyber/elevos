@@ -4,12 +4,14 @@ on:
     paths:
       - 'engine/**'
       - 'game-legacy.js'
+      - 'cloud-save.js'
       - 'tests/**'
       - '.github/workflows/match-regression.yml'
   pull_request:
     paths:
       - 'engine/**'
       - 'game-legacy.js'
+      - 'cloud-save.js'
       - 'tests/**'
       - '.github/workflows/match-regression.yml'
   workflow_dispatch:
@@ -26,4 +28,4 @@ jobs:
           node-version: '22'
       - run: node --check engine/direct-match-d07.js
       - run: node --check engine/direct-pitch-d0801.js
-      - run: node --test tests/direct-match-s09.test.cjs tests/growth-s09.test.cjs
+      - run: node --test tests/direct-match-s09.test.cjs tests/growth-s09.test.cjs tests/save-guards-s09.test.cjs
