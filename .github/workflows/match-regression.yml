@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'engine/**'
+      - 'game/index.html'
       - 'game-legacy.js'
       - 'cloud-save.js'
       - 'tests/**'
@@ -10,6 +11,7 @@ on:
   pull_request:
     paths:
       - 'engine/**'
+      - 'game/index.html'
       - 'game-legacy.js'
       - 'cloud-save.js'
       - 'tests/**'
@@ -26,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --check game-legacy.js
+      - run: node --check cloud-save.js
       - run: node --check engine/direct-match-d07.js
       - run: node --check engine/direct-pitch-d0801.js
       - run: node --test tests/direct-match-s09.test.cjs tests/growth-s09.test.cjs tests/save-guards-s09.test.cjs tests/squad-cards-s11.test.cjs
