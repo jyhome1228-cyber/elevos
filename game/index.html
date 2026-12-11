@@ -4143,4 +4143,19 @@ html[data-elevos-theme="light"] body :is(#main,.game-dialog){scrollbar-color:#a5
 html:is([data-elevos-theme="dark"],[data-elevos-theme="soft"]) body :is(#main,.game-dialog){scrollbar-color:#65778c #202a36}
 html body :is(#main,.game-dialog) :is(.tablewrap,.player-profile-list,.economy-dialog-body,.trade-inventory238){scrollbar-width:thin;scrollbar-color:inherit}
 @media(max-width:600px){html body .game-dialog .economy-dialog-actions{padding:10px 12px}html body .game-dialog .economy-dialog-actions .btn{flex:1 1 80px}}
+</style><style id="qa01-compact-header">
+html body.elevos-d01:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;align-items:center!important;column-gap:12px!important;row-gap:0!important;margin:0 0 14px!important}
+html body.elevos-d01 #sticky-game-nav52>#nav{grid-column:1/-1;grid-row:1;width:100%;margin:0!important}
+html body.elevos-d01 #sticky-game-nav52>#primary-subnav:not([hidden]){grid-column:1!important;grid-row:2;justify-content:flex-start!important;align-items:center;min-height:40px!important;width:100%;padding:5px 0!important;overflow-x:auto}
+html body.elevos-d01 #sticky-game-nav52>#d01-utilities:not([hidden]){grid-column:2;grid-row:2;order:0!important;justify-content:flex-end!important;flex-wrap:nowrap!important;margin:0!important;padding:0!important;gap:4px!important}
+html body.elevos-d01 #sticky-game-nav52>.subnav-page-tools265{grid-column:3;grid-row:2;justify-content:flex-end!important;flex-wrap:nowrap!important;margin:0!important;padding:0!important;gap:4px!important}
+html body.elevos-d01 #sticky-game-nav52>.dashboard-session button[onclick="requestGameLogout()"]{display:none!important}
+html body.elevos-d01 #sticky-game-nav52>#d01-full-menu-toggle:not([hidden]){grid-column:3;grid-row:2;justify-self:end;align-self:center;padding:0 4px!important;white-space:nowrap;font-size:11px!important;text-decoration:none!important}
+html body.elevos-d01 #sticky-game-nav52:has(>.subnav-page-tools265)>#d01-full-menu-toggle:not([hidden]){grid-column:4}
+html body.elevos-d01 #sticky-game-nav52:has(>.subnav-page-tools265){grid-template-columns:minmax(0,1fr) auto auto auto}
+html body.elevos-d01 #sticky-game-nav52>#nav .nav{min-height:40px!important}
+html body.elevos-d01 #sticky-game-nav52 :is(#d01-utilities,.subnav-page-tools265) .btn{min-height:30px!important;height:30px!important;padding:4px 8px!important;font-size:12px!important;white-space:nowrap}
+html[data-elevos-theme="light"] body.elevos-d01 #sticky-game-nav52 #d01-utilities .btn{background:#fff!important;color:#34465c!important;border:1px solid #d5dde6!important}
+html[data-elevos-theme="light"] body.elevos-d01 #sticky-game-nav52 #d01-utilities .btn[aria-current="page"]{background:#e0e8f2!important;outline:none!important;border-color:#a6b6c8!important}
+@media(max-width:1000px){html body.elevos-d01:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52{grid-template-columns:minmax(0,1fr) auto!important}html body.elevos-d01 #sticky-game-nav52>#primary-subnav:not([hidden]){grid-column:1/-1!important}html body.elevos-d01 #sticky-game-nav52>#d01-utilities:not([hidden]){grid-column:1;grid-row:3;justify-content:flex-start!important}html body.elevos-d01 #sticky-game-nav52>.subnav-page-tools265{grid-column:2;grid-row:3}html body.elevos-d01 #sticky-game-nav52>#d01-full-menu-toggle:not([hidden]),html body.elevos-d01 #sticky-game-nav52:has(>.subnav-page-tools265)>#d01-full-menu-toggle:not([hidden]){grid-column:2;grid-row:4}}
 </style></body></html>
