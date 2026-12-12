@@ -421,7 +421,8 @@ function stepTeams(pawns,ball,selected,dt,clock){
  const loose=!owner&&!target,nearestLoose=ranked.map(team=>loose?team[0]?.p:null);
  const pressed=ranked.map((team,i)=>{const shape=tacticalShape(pawns.find(p=>p.teamIndex===i)||{side:i,baseX:W/2,baseY:H/2},ball,false);return team.slice(0,Math.max(0,Math.min(2,shape.pressCount)-(selected?.teamIndex===i&&dist(selected,ball)<9?1:0))).map(x=>x.p)});
  const runners=ranked.map((team,i)=>team.filter(({p})=>tacticalRole(p)==='attack'&&p!==owner&&p.teamIndex===possession).slice(0,2).map(x=>x.p));
- const support=ranked.map(team=>team.filter(({p})=>tacticalRole(p)==='midfield'&&p!==owner).slice(0,2).map(x=>x.p));
+ const priorSupport=shapeState.support||[[],[]];
+ const support=ranked.map((team,i)=>team.filter(({p})=>tacticalRole(p)==='midfield'&&p!==owner).sort((a,b)=>(a.d-(priorSupport[i].includes(a.p.id)?5:0))-(b.d-(priorSupport[i].includes(b.p.id)?5:0))||a.p.id-b.p.id).slice(0,2).map(x=>x.p));shapeState.support=support.map(team=>team.map(p=>p.id));
  const opponents=[pawns.filter(p=>p.teamIndex===1&&!p.sentOff),pawns.filter(p=>p.teamIndex===0&&!p.sentOff)];
  const lines=opponents.map(team=>{let high=-Infinity,second=-Infinity,low=Infinity,secondLow=Infinity;for(const p of team){if(p.x>high){second=high;high=p.x}else if(p.x>second)second=p.x;if(p.x<low){secondLow=low;low=p.x}else if(p.x<secondLow)secondLow=p.x}return [second,-secondLow]});
  let changed=false;
@@ -452,14 +453,16 @@ function stepTeams(pawns,ball,selected,dt,clock){
    const ownGoal=dir>0?0:W;tx=ownGoal+dir*clamp((tx-ownGoal)*dir,8,Math.max(8,(ball.x-ownGoal)*dir-19));
   }else if(attack&&role!=='defense'){
    tx+=dir*(role==='attack'?4:2);
-   if(wide)ty=H/2+(p.baseY-H/2)*(.75+tactics.width*.5)+(p.baseY<H/2?-2:2);
-   if(owner&&owner!==p){
+   if(wide)ty=H/2+(p.baseY-H/2)*(.85+tactics.width*.5)+(p.baseY<H/2?-3:3);
+   const reference=owner||target;
+   if(reference&&reference!==p){
+    const owner=reference;
     const defenders=opponents[p.teamIndex],line=lines[p.teamIndex][p.side];
     const progress=dir*(p.x-owner.x),near=dist(p,owner);
     if(role==='attack'&&runners[p.teamIndex].includes(p)&&near<42&&progress>-16){
      const run=dir*owner.x+14+10*tactics.tempo;
      const limit=Math.max(dir*W/2,dir*owner.x,Number.isFinite(line)?line:dir*owner.x)-1.5;
-     tx=dir*Math.min(Math.max(dir*tx,run),Math.max(dir*owner.x,limit));ty=clamp(ty*.65+(owner.y+(p.baseY<H/2?-10:10))*.35,5,H-5);
+     tx=dir*Math.min(Math.max(dir*tx,run),Math.max(dir*owner.x,limit));ty=clamp(ty*(wide?.85:.65)+(owner.y+(p.baseY<H/2?-12:12))*(wide?.15:.35),5,H-5);
     }else if(role==='midfield'&&support[p.teamIndex].includes(p)){
      const slot=support[p.teamIndex].indexOf(p),flank=slot===0?(owner.y>H/2?-1:1):(owner.y>H/2?1:-1);
      const sx=owner.x+dir*(slot===0?5:-9),sy=owner.y+flank*(slot===0?11:15);
@@ -653,6 +656,15 @@ function substitutePlayer(context,match,pawns,ball,outId,inId){
  ball.offsideIds=(ball.offsideIds||[]).filter(id=>id!==outId);
  match.fitnessExited[outId]=out.fitness;match.substitutions.push({out:outId,in:inId,second:matchClock(match)});
  return next;
+}
+/* P08-01: conservative fatigue substitutions at safe stoppages. */
+function autoFatigueSubstitution(context,match,pawns,ball){
+ if(match.substitutions.length>=5||!['halftime','restart'].includes(match.phase))return null;
+ const team=context.teams.find(t=>t.id===context.manager),used=new Set([...pawns.map(p=>p.id),...match.substitutions.flatMap(e=>[e.in,e.out])]);
+ const threshold=match.phase==='halftime'?38:25;
+ const exhausted=pawns.filter(p=>p.own&&!p.sentOff&&p.position!=='GK'&&p.fitness<=threshold&&!match.substitutions.some(e=>e.in===p.id||e.out===p.id)).sort((a,b)=>a.fitness-b.fitness||a.id-b.id);
+ for(const out of exhausted){const options=(team?.bench||[]).filter(p=>!used.has(p.id)&&p.position!=='GK'&&p.fitness>=Math.max(55,out.fitness+20)).map(p=>({p,fit:p.fits?.[out.position]??(p.position===out.position?1:.65)})).filter(x=>x.fit>=.85).sort((a,b)=>(b.fit-a.fit)*100+(b.p.fitness-a.p.fitness)*.35+(b.p.ovr-a.p.ovr)*.25);if(options.length){const next=substitutePlayer(context,match,pawns,ball,out.id,options[0].p.id);if(next)return {out,next};}}
+ return null;
 }
 function applyMatchTactics(pawns,raw){
  const t=root.ElevosDirectD07.normalizeTactics(raw);
@@ -917,8 +929,9 @@ function open(context,options={}){
    for(const p of pawns){p.feintCooldown=Math.max(0,(p.feintCooldown||0)-dt);p.hasBall=ball.ownerId===p.id;advanceMotion(p,dt)}
    if(match.phase==='play'&&clock-replaySampleAt>=.05){pushReplayFrame(replayBuffer,replayFrame(pawns,ball,clock));replaySampleAt=clock}
    const prior=match.phase,restarted=advanceRules(match,pawns,ball,dt);
+   if(prior==='play'&&match.phase==='restart'&&['throw','goalKick','corner'].includes(match.restart?.kind)){const auto=autoFatigueSubstitution(context,match,pawns,ball);if(auto&&selected?.id===auto.out.id)selectPlayer(auto.next);if(auto)match.message+=' · '+auto.out.name+' → '+auto.next.name;}
    if(restarted?.own)selectPlayer(restarted);
-   if(prior!==match.phase){if(match.phase==='play'){goalVisual.hidden=true;goalDisplayRemaining=0;}if(match.phase!=='play')manualKeeper=null;if(match.restart?.kind==='goal')audio?.cue('goal');else if(match.phase==='finished')audio?.cue('end');else if(match.phase==='halftime'||match.phase==='restart'&&['freeKick','penalty','offside'].includes(match.restart?.kind))audio?.cue('whistle');else if(match.phase==='restart'&&match.restart?.kind==='goalKick'&&ball.kickKind==='shot')audio?.cue('miss');tackleRequested=false;standingUntil=-Infinity;bufferedKick=null;defensiveKeys.clear();keys.clear();chargeStart.clear();if(match.phase==='setPiece'){accumulator=0;break}if(match.restart?.kind==='goal'){const e=match.events.at(-1),scorer=pawns.find(p=>p.id===e?.playerId);if(scorer&&!e.ownGoal)triggerMotion(scorer,'celebrate',scorer.facing);pushReplayFrame(replayBuffer,replayFrame(pawns,ball,clock));goalTitle.textContent='GOAL!';goalTeam.textContent=context.teams[e.team].name;goalScore.textContent=match.score.join(' : ');const assister=pawns.find(p=>p.id===e.assistId);goalInfo.textContent=(scorer?.name||'득점')+(e.ownGoal?' · 자책골':assister?' · 도움 '+assister.name:'');goalDisplayRemaining=2.2;goalVisual.hidden=false;banner.hidden=true;updateScore();if(replayBuffer.length>1){replay={frames:replayBuffer.slice(),elapsed:0,name:goalMomentLabel(match,e)+' · '+(scorer?.name||'득점')};replaySkip.hidden=false;manage.disabled=true;toggle.disabled=true;}accumulator=0;break}else if(match.phase!=='play'){replayBuffer.length=0;replaySampleAt=-Infinity}if(match.phase==='halftime'){openManagement();break}if(match.phase==='finished')session.finish()}
+   if(prior!==match.phase){if(match.phase==='play'){goalVisual.hidden=true;goalDisplayRemaining=0;}if(match.phase!=='play')manualKeeper=null;if(match.restart?.kind==='goal')audio?.cue('goal');else if(match.phase==='finished')audio?.cue('end');else if(match.phase==='halftime'||match.phase==='restart'&&['freeKick','penalty','offside'].includes(match.restart?.kind))audio?.cue('whistle');else if(match.phase==='restart'&&match.restart?.kind==='goalKick'&&ball.kickKind==='shot')audio?.cue('miss');tackleRequested=false;standingUntil=-Infinity;bufferedKick=null;defensiveKeys.clear();keys.clear();chargeStart.clear();if(match.phase==='setPiece'){accumulator=0;break}if(match.restart?.kind==='goal'){const e=match.events.at(-1),scorer=pawns.find(p=>p.id===e?.playerId);if(scorer&&!e.ownGoal)triggerMotion(scorer,'celebrate',scorer.facing);pushReplayFrame(replayBuffer,replayFrame(pawns,ball,clock));goalTitle.textContent='GOAL!';goalTeam.textContent=context.teams[e.team].name;goalScore.textContent=match.score.join(' : ');const assister=pawns.find(p=>p.id===e.assistId);goalInfo.textContent=(scorer?.name||'득점')+(e.ownGoal?' · 자책골':assister?' · 도움 '+assister.name:'');goalDisplayRemaining=2.2;goalVisual.hidden=false;banner.hidden=true;updateScore();if(replayBuffer.length>1){replay={frames:replayBuffer.slice(),elapsed:0,name:goalMomentLabel(match,e)+' · '+(scorer?.name||'득점')};replaySkip.hidden=false;manage.disabled=true;toggle.disabled=true;}accumulator=0;break}else if(match.phase!=='play'){replayBuffer.length=0;replaySampleAt=-Infinity}if(match.phase==='halftime'){const auto=autoFatigueSubstitution(context,match,pawns,ball);if(auto&&selected?.id===auto.out.id)selectPlayer(auto.next);openManagement();break}if(match.phase==='finished')session.finish()}
   }
   if(steps===8)accumulator=Math.min(accumulator,2*FIXED_STEP);
   if(now-lastHUD>=100||match.phase!=='play'){lastHUD=now;updateScore();refreshHUD(chargeStart.size?Math.min(100,Math.round((now-Math.min(...chargeStart.values()))/5.5)):0);}
