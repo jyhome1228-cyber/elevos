@@ -591,20 +591,23 @@ function stepKeepers(pawns,ball,selected,dt,random=Math.random){
   const threat=incoming&&keeperIntercept(ball,goal);
   const onTarget=threat&&threat.time<1.8&&Math.abs(threat.y-H/2)<5&&threat.z<2.8;
   p.reactionFor=onTarget?(p.reactionFor||0)+dt:0;
-  const ready=p.reactionFor>=(.18-skill*.12)*(p.difficulty?.keeperReactionScale??1);
-  let tx=goal+dir*clamp(2+depth*.045,2,5),ty=H/2+clamp((ball.y-H/2)*.22,-4.5,4.5);
+  const ready=p.reactionFor>=clamp((.35-skill*.17)*(p.difficulty?.keeperReactionScale??1),.15,.45);
+  let tx=goal+dir*clamp(1.6+depth*.035,1.6,3.8),ty=H/2+clamp((ball.y-H/2)*.16,-3.6,3.6);
   if(onTarget&&ready){const intercept=keeperIntercept(ball,tx);if(intercept)ty=clamp(intercept.y,H/2-4.8,H/2+4.8)}
-  if(depth>0&&depth<11&&(!owner||owner.side!==p.side)&&Math.abs(ball.y-H/2)<12&&!incoming){tx=goal+dir*clamp(depth*((owner&&owner.side!==p.side)?0.65:0.85),2,8);ty=clamp(ball.y,H/2-7,H/2+7)}
+  if(depth>0&&depth<10&&(!owner||owner.side!==p.side)&&Math.abs(ball.y-H/2)<9&&!incoming){tx=goal+dir*clamp(depth*(owner&&owner.side!==p.side ? .55 : .65),1.6,6);ty=clamp(ball.y,H/2-5.5,H/2+5.5)}
   if(p!==selected){
-   const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy),speed=(4.5+skill*3.6)*(.65+.35*clamp(p.fitness/100,0,1));
-   if(steerPlayer(p,d?dx/d*Math.min(speed,d*5):0,d?dy/d*Math.min(speed,d*5):0,dt,22))changed=true;
+   const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy),speed=(3.2+skill*2.6)*(.65+.35*clamp(p.fitness/100,0,1));
+   const limit=p.diveTimer>0?0:Math.min(speed,d*3.5);
+   if(steerPlayer(p,d?dx/d*limit:0,d?dy/d*limit:0,dt, p.diveTimer>0?24:13+skill*4))changed=true;
   }
   const sx=(ball.vx||0)*dt,sy=(ball.vy||0)*dt,len=sx*sx+sy*sy;
   const t=len?clamp(((p.x-ball.x)*sx+(p.y-ball.y)*sy)/len,0,1):0;
   const distance=Math.hypot(p.x-ball.x-sx*t,p.y-ball.y-sy*t),velocity=Math.hypot(ball.vx||0,ball.vy||0);
   const profile=keeperSaveProfile(p,velocity,distance,ball.z||0);
   const diving=onTarget&&ready&&distance>1.25;
-  if(depth>=0&&depth<17&&Math.abs(ball.y-H/2)<20.16&&ball.z<2.2&&!p.saveCooldown&&(!owner||owner.side!==p.side)&&distance<profile.reach+(diving?.65:0)){
+  const reactingShot=!owner&&ball.kickKind==='shot'&&incoming;
+  const canReact=!reactingShot||ready||distance<=.75;
+  if(canReact&&depth>=0&&depth<17&&Math.abs(ball.y-H/2)<20.16&&ball.z<2.2&&!p.saveCooldown&&(!owner||owner.side!==p.side)&&distance<profile.reach+(diving?.65:0)){
    p.saveCooldown=.65;
    if(diving){p.diveTimer=.38;p.diveDirection=ball.y>=p.y?1:-1;triggerMotion(p,'dive',p.facing)}
    if(random()<profile.chance){
