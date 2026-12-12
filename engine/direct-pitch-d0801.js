@@ -128,7 +128,7 @@ function advanceMotion(p,dt){
  const speed=Math.hypot(p.motionX||0,p.motionY||0),target=p.moving?Math.min(1,speed/10):0;
  const previous=p.visualBlend||0;
  p.visualBlend=previous+(target-previous)*(1-Math.exp(-(target>previous?14:9)*dt));
- p.visualPhase=((p.visualPhase??((p.id||0)*.7))+(2+Math.min(speed,18)*1.22)*p.visualBlend*dt)%(Math.PI*2);
+ p.visualPhase=((p.visualPhase??((p.id||0)*.7))+Math.min(18,speed*(p.hasBall?1.55:1.32))*dt)%(Math.PI*2);
  p.visualTime=Math.max(0,(p.visualTime||0)-dt);
  if(!p.visualTime)p.visualAction=null;
 }
@@ -137,10 +137,12 @@ function motionPose(p,clock=0){
  const phase=p.visualPhase??(clock*(7+Math.min(speed,10)*.85)+(p.id||0)*.7);
  const kind=p.visualAction,duration=MOTION_DURATION[kind]||1,progress=Math.max(0,Math.min(1,1-(p.visualTime||0)/duration));
  const envelope=kind?Math.sin(Math.PI*Math.pow(progress,.75)):0;
+ const strike=kind?Math.sin(Math.PI*Math.min(1,progress/.86)):0;
+ const gait=Math.sin(phase),lift=Math.cos(phase),dribbling=!!p.hasBall;
  const facing=Number.isFinite(p.facing)?p.facing:0,actionAngle=Number.isFinite(p.visualAngle)?p.visualAngle:facing;
  const turn=Math.atan2(Math.sin(actionAngle-facing),Math.cos(actionAngle-facing));
  const kick=['pass','through','lob','shot','cross','volley'].includes(kind),tackle=kind==='tackle'||kind==='slide',dive=kind==='dive'||(p.diveTimer||0)>0;
- return {state:kind||(speed<.15?'idle':p.hasBall?'dribble':speed>7?'sprint':speed>3.5?'run':'walk'),stride:Math.sin(phase)*blend*(speed>9?.95:.76),arm:Math.sin(phase)*blend*(speed>9?.48:.38),bob:Math.abs(Math.sin(phase))*blend*.075+(1-blend)*Math.sin(clock*3)*.018+(kind==='header'?envelope*.65:0),kick:kick?envelope*(kind==='shot'?1.05:kind==='lob'?.88:.63):0,tackle:tackle?envelope*(kind==='slide'?1.5:1):0,celebrate:kind==='celebrate'?envelope:0,dive:dive?Math.max(envelope,Math.min(1,(p.diveTimer||0)/.25)):0,angle:kind&&Number.isFinite(p.visualAngle)?facing+turn*envelope+(kind==='feint'?envelope*.65:0):null};
+ return {state:kind||(speed<.15?'idle':p.hasBall?'dribble':speed>7?'sprint':speed>3.5?'run':'walk'),stride:gait*blend*(dribbling?.69:speed>9?1.04:.82),arm:-gait*blend*(dribbling?.28:speed>9?.58:.40),lift:lift*blend,bob:Math.abs(lift)*blend*.11+(1-blend)*Math.sin(clock*3)*.018+(kind==='header'?envelope*.65:0),kick:kick?strike*(kind==='shot'?1.15:kind==='lob'||kind==='cross'?.94:kind==='through'?.78:.60):0,tackle:tackle?envelope*(kind==='slide'?1.5:1):0,celebrate:kind==='celebrate'?envelope:0,dive:dive?Math.max(envelope,Math.min(1,(p.diveTimer||0)/.25)):0,angle:kind&&Number.isFinite(p.visualAngle)?facing+turn*envelope+(kind==='feint'?envelope*.65:0):null};
 }
 function drawPlayers(ctx,pawns,clock=0,visible=null){
  const ellipse=(x,y,rx,ry,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()};
@@ -155,14 +157,16 @@ function drawPlayers(ctx,pawns,clock=0,visible=null){
   if(p.selected){ctx.strokeStyle='#ffe36b';ctx.lineWidth=.24;ctx.beginPath();ctx.ellipse(0,0,1.63,1.32,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffe36b';ctx.beginPath();ctx.moveTo(0,-1.95);ctx.lineTo(-.43,-2.65);ctx.lineTo(.43,-2.65);ctx.closePath();ctx.fill()}
   if(p.saveFlash>0){ctx.strokeStyle='#ffffffbb';ctx.lineWidth=.22;ctx.beginPath();ctx.arc(0,0,2,0,Math.PI*2);ctx.stroke()}
   ctx.save();ctx.translate(0,-pose.bob-.18);ctx.rotate(pose.angle??(Number.isFinite(p.facing)?p.facing:0));ctx.scale(1.08,1.02);
-  if(keeper&&pose.dive){ctx.rotate((p.diveDirection||1)*.65*pose.dive);ctx.scale(1+.45*pose.dive,1-.18*pose.dive)}else if(pose.tackle){ctx.scale(1+.25*pose.tackle,1-.12*pose.tackle)}
+  if(keeper&&pose.dive){ctx.translate(0,(p.diveDirection||1)*.35*pose.dive);ctx.rotate((p.diveDirection||1)*.95*pose.dive);ctx.scale(1+.32*pose.dive,1-.24*pose.dive)}else if(pose.tackle){ctx.translate(.12*pose.tackle,0);ctx.scale(1+.25*pose.tackle,1-.12*pose.tackle)}
   // Head faces +X. Feet, shorts, arms, jersey and head are distinct layers.
   for(const side of [-1,1]){
    const swing=stride*side*(1-Math.min(.8,pose.kick*.65+pose.tackle*.45))+(side===1?pose.kick*1.35+pose.tackle*.65:0),y=side*.38;
    const armSwing=pose.arm*side-pose.kick*.22-pose.celebrate*.65;
-   const knee=-.82+swing*.60,ankle=-1.30+swing;
-   limb(-.36,y,knee,y,.49,k.dark);limb(-.36,y-.045,knee,y-.045,.36,k.shorts);
-   limb(knee,y,knee-.16,y,.30,skin);
+   const bend=Math.max(0,pose.lift*side)*.16+pose.kick*.07;
+   const knee=-.82+swing*.56+bend,ankle=-1.30+swing;
+   const kneeY=y+side*bend*.42;
+   limb(-.36,y,knee,kneeY,.49,k.dark);limb(-.36,y-.045,knee,kneeY-.045,.36,k.shorts);
+   limb(knee,kneeY,knee-.16,y,.30,skin);
    limb(knee-.16,y,ankle,y,.30,k.dark);limb(knee-.16,y-.025,ankle,y-.025,.23,k.socks);ellipse(knee-.19,y,.055,.13,k.trim);
    ellipse(-1.35+swing,y+.035,.35,.21,'#101923');ellipse(-1.32+swing,y-.035,.29,.15,'#354352');limb(-1.49+swing,y-.03,-1.23+swing,y-.03,.07,k.trim);
    const elbowX=.02-armSwing*.5,elbowY=side*(.91+pose.dive*.18+pose.celebrate*.25),handX=-.30-armSwing,handY=side*(1.04+pose.dive*.32+pose.celebrate*.48);
