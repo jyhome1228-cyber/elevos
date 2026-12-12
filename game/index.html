@@ -4680,4 +4680,39 @@ html body.elevos-d01 #main#main .tm-manage-row{grid-template-columns:minmax(0,1f
 html body.elevos-d01 #main#main .tm-selected-summary{gap:8px}
 html body.elevos-d01 #main#main .tm-manage>.tm-more>summary{padding:10px 12px;font-size:12px}
 @media(max-width:850px){html body.elevos-d01 #main#main .guaranteed-pack-art-tm09{height:132px}html body.elevos-d01 #main#main .guaranteed-pack-art-tm09 .pack-art{width:80px;height:120px}}
+</style><style id="tm10-team-design">
+/* Scoped design tokens: do not recolor season card artwork. */
+html body.elevos-d01 #main#main .tm-workspace{--tm-bg:#fff;--tm-head:#f5f7fa;--tm-text:#263344;--tm-muted:#526174;--tm-line:#dbe1e8;--tm-hover:#eef4fa;--tm-accent:#315b87;--tm-on-accent:#fff;grid-template-columns:minmax(210px,.8fr) minmax(360px,1.65fr) minmax(220px,.85fr);gap:16px;font-family:Pretendard,Arial,sans-serif;font-size:13px;letter-spacing:-.025em;color:var(--tm-text)!important}
+html[data-elevos-theme="dark"] body.elevos-d01 #main#main .tm-workspace{--tm-bg:#19222e;--tm-head:#222e3c;--tm-text:#e4ebf3;--tm-muted:#b1bfd0;--tm-line:#394758;--tm-hover:#27384b;--tm-accent:#315b87}
+html[data-elevos-theme="soft"] body.elevos-d01 #main#main .tm-workspace{--tm-bg:#f7f8f9;--tm-head:#e8edf2;--tm-text:#263344;--tm-muted:#526174;--tm-line:#cfd8e2;--tm-hover:#e4edf7}
+html body.elevos-d01 #main#main .tm-workspace>:is(.tm-left,.tm-center,.tm-right){gap:12px}
+html body.elevos-d01 #main#main .tm-workspace :is(.tm-panel,.tm-roster-panel,.tm-left>.tm-more,.tm-reserve){background:var(--tm-bg)!important;color:var(--tm-text)!important;border:1px solid var(--tm-line)!important;border-radius:4px!important;margin:0!important;box-shadow:none!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-title{background:var(--tm-head)!important;color:var(--tm-text)!important;border-bottom:1px solid var(--tm-line)!important;min-height:36px;padding:8px 12px!important;font-size:13px!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-title small{color:var(--tm-muted)!important;font-size:12px!important}
+html body.elevos-d01 #main#main .tm-workspace :is(.tm-toolbar-body,.tm-growth-body,.tm-player-body){padding:12px!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-roster-table th{background:var(--tm-head)!important;color:var(--tm-text)!important;font-weight:600;height:32px}
+html body.elevos-d01 #main#main .tm-workspace .tm-roster-table tbody tr:not(.selected) td{background:var(--tm-bg)!important;color:var(--tm-text)!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-roster-table tbody tr:not(.selected):hover td{background:var(--tm-hover)!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-roster-table :is(th,td){border-bottom:1px solid var(--tm-line)!important;padding:5px 6px!important;font-size:12px!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-roster-table tbody tr:last-child td{border-bottom:0!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-roster-table tbody tr.selected td{background:var(--tm-accent)!important;color:var(--tm-on-accent)!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-roster-table tbody tr:not(.selected) :is(.tm-name>b,.tm-pos,.tm-number,.tm-fitness-text,.roster-status){color:var(--tm-text)!important;opacity:1}
+html body.elevos-d01 #main#main .tm-workspace .tm-roster-table tbody tr.selected :is(.tm-name>b,.tm-pos,.tm-number,.tm-fitness-text,.roster-status){color:var(--tm-on-accent)!important;opacity:1}
+html body.elevos-d01 #main#main .tm-workspace :is(.tm-growth-simple small,.tm-growth-simple strong,.tm-growth-manual summary,.tm-simple-stat span,.tm-simple-stat strong,.tm-stat-note,.tm-stat-group b,.tm-more>summary,.tm-reserve>summary,.tm-search>summary,.tm-player-info dt,.tm-roster-tabs button){color:var(--tm-text)!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-value{color:#315b87!important;font-weight:700}
+html[data-elevos-theme="dark"] body.elevos-d01 #main#main .tm-workspace .tm-value{color:#a9c9ed!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-roster-tabs button.active{border-bottom-color:var(--tm-accent);font-weight:700}
+html body.elevos-d01 #main#main .tm-workspace :is(.tm-selected-summary .btn,.tm-formation-controls .btn,.tm-formation-controls select,.tm-formation-controls .game-select-trigger,.tm-swap-toggle,.growth-auto-m30,.squad-filterbar .btn){min-height:32px!important;font-size:12px!important;border-radius:3px!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-action .btn{min-height:28px!important;font-size:11px!important;border-radius:3px!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-manage-row{background:transparent!important;color:var(--tm-text)!important;border-bottom:1px solid var(--tm-line)!important;min-height:36px}
+html body.elevos-d01 #main#main .tm-workspace .tm-manage-row:not(:disabled):hover{background:var(--tm-hover)!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-manage-row.tm-danger:not(:disabled){color:#b74646!important}
+html[data-elevos-theme="dark"] body.elevos-d01 #main#main .tm-workspace .tm-manage-row.tm-danger:not(:disabled){color:#f19a9a!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-manage>.tm-more{border:0!important;border-radius:0!important;border-bottom:1px solid var(--tm-line)!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-manage>.tm-more:last-child{border-bottom:0!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-mini-formation .tm-pitch-dot{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important}
+html body.elevos-d01 #main#main .tm-workspace .tm-mini-formation .tm-pitch-dot>span{font-size:9px!important}
+@media(min-width:1051px){html body.elevos-d01 #main#main .tm-workspace>.tm-right{grid-column:auto;display:flex}}
+@media(max-width:1050px){html body.elevos-d01 #main#main .tm-workspace{grid-template-columns:minmax(210px,.8fr) minmax(0,1.65fr)}html body.elevos-d01 #main#main .tm-workspace>.tm-right{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){html body.elevos-d01 #main#main .tm-workspace,html body.elevos-d01 #main#main .tm-workspace>.tm-right{grid-template-columns:minmax(0,1fr)}html body.elevos-d01 #main#main .tm-workspace>.tm-center{grid-row:1}}
 </style></body></html>
