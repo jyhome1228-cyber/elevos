@@ -564,8 +564,8 @@ function keeperIntercept(ball,goalX){
 }
 function keeperSaveProfile(p,velocity,distance,height){
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
- const skill=attributeSkill(p,['reflex','handling','gkPosition']),fitness=clamp(p.fitness/100,0,1);
- return {reach:1.45+skill*1.05+fitness*.25,chance:clamp( .79+skill*.24+fitness*.08-velocity*.007-distance*.06-height*.08+(p.difficulty?.keeperBias??0),.18,.97),catchChance:clamp(.85+skill*.18-velocity*.015-height*.09,.12,.95)};
+ const reflex=attributeSkill(p,['reflex']),handling=attributeSkill(p,['handling']),positioning=attributeSkill(p,['gkPosition']),fitness=clamp(p.fitness/100,0,1);
+ return {reach:1.35+reflex*.85+positioning*.20+fitness*.20,chance:clamp(.73+reflex*.19+positioning*.10+fitness*.06-velocity*.0075-distance*.075-height*.085+(p.difficulty?.keeperBias??0),.12,.96),catchChance:clamp(.79+handling*.21-velocity*.017-distance*.065-height*.10,.06,.96),handling};
 }
 function stepKeepers(pawns,ball,selected,dt,random=Math.random){
  dt=Math.max(0,Math.min(.05,Number(dt)||0));if(!dt)return false;
@@ -580,7 +580,7 @@ function stepKeepers(pawns,ball,selected,dt,random=Math.random){
   const owner=pawns.find(q=>q.id===ball.ownerId);
   if(owner===p){
    p.heldFor=(p.heldFor||0)+dt;p.reactionFor=0;
-   if(p!==selected&&p.heldFor>.65){
+   if(p!==selected&&p.heldFor>1.05&&p.diveTimer<=0){
     p.facing=dir===1?0:Math.PI;
     if(kickBall(ball,p,pawns,'pass',.6,new Set())){p.heldFor=0;changed=true}
    }
@@ -608,17 +608,18 @@ function stepKeepers(pawns,ball,selected,dt,random=Math.random){
   const reactingShot=!owner&&ball.kickKind==='shot'&&incoming;
   const canReact=!reactingShot||ready||distance<=.75;
   if(canReact&&depth>=0&&depth<17&&Math.abs(ball.y-H/2)<20.16&&ball.z<2.2&&!p.saveCooldown&&(!owner||owner.side!==p.side)&&distance<profile.reach+(diving?.65:0)){
-   p.saveCooldown=.65;
+   p.saveCooldown=diving?.95:.68;
    if(diving){p.diveTimer=.38;p.diveDirection=ball.y>=p.y?1:-1;triggerMotion(p,'dive',p.facing)}
    if(random()<profile.chance){
-    if(ball.kickKind==='shot'&&ball.lastTouchTeam!==p.teamIndex)recordAction(ball,'save',p);ball.pendingPass=null;ball.assistCandidate=null;const caught=velocity<8||random()<profile.catchChance;
+    if(ball.kickKind==='shot'&&ball.lastTouchTeam!==p.teamIndex)recordAction(ball,'save',p);ball.pendingPass=null;ball.assistCandidate=null;const caught=(velocity<5&&distance<1.1&&(ball.z||0)<.8)||random()<profile.catchChance*(diving?.72:1);
     if(owner)owner.hasBall=false;p.motionX=0;p.motionY=0;p.moving=false;p.reactionFor=0;p.heldFor=0;p.hasBall=caught;
     if(caught){
      p.facing=dir===1?0:Math.PI;
      Object.assign(ball,{x:p.x+dir*.8,y:p.y,vx:0,vy:0,z:0,vz:0,ownerId:p.id,targetId:null,kickKind:null,landingX:null,landingY:null,touchCooldown:.2,challengeCooldown:1.4});
     }else{
-     const lateral=ball.y>=p.y?1:-1;
-     Object.assign(ball,{ownerId:null,x:clamp(p.x+dir*.9,.25,W-.25),y:clamp(p.y+lateral*.65,.25,H-.25),vx:dir*(4+velocity*.18),vy:lateral*(3+velocity*.12),z:.35,vz:2,targetId:null,kickKind:null,landingX:null,landingY:null,touchCooldown:.15,challengeCooldown:.4});
+     const lateral=ball.y>=p.y?1:-1,high=(ball.z||0)>.85,clean=clamp(.22+profile.handling*.42-distance*.07,0,.85),punch=high||random()<clean;
+     const forward=punch?5+velocity*.22:2+velocity*.09,sideways=punch?5+velocity*.18:1.4+velocity*.08;
+     Object.assign(ball,{ownerId:null,x:clamp(p.x+dir*.9,.25,W-.25),y:clamp(p.y+lateral*.65,.25,H-.25),vx:dir*forward,vy:lateral*sideways,z:punch?.45:.12,vz:punch?3.4:.7,targetId:null,kickKind:null,landingX:null,landingY:null,touchCooldown:.08,challengeCooldown:.15});
     }
     ball.offsideIds=[];ball.restartKind=null;ball.lastTouchTeam=p.teamIndex;ball.lastTouchPlayer=p.id;p.saveFlash=.45;changed=true;
    }
