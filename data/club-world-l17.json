@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "fictional": true,
-  "description": "ELEVOS fictional club canon; pending values are intentionally null. Stable IDs match game-legacy.js LEAGUES.",
+  "description": "ELEVOS fictional club canon; stable IDs match game-legacy.js LEAGUES. All venue names, capacities and nicknames are fictional settings, not real-world stadium data.",
   "clubs": [
     {
       "id": 0,
@@ -13,9 +13,11 @@
       "founded": 1887,
       "identity": "전통 명문",
       "history": "북부 교량 건설 노동자들의 친선팀에서 출발해 전국적인 명문으로 성장했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Northbridge",
+      "stadium": "Founders Bridge Park",
+      "nickname": "The Bridgebuilders",
+      "stadiumCapacity": 62000,
+      "venueStatus": "authored"
     },
     {
       "id": 1,
@@ -27,9 +29,11 @@
       "founded": 1894,
       "identity": "지역 연합",
       "history": "서부 방직공장 팀들이 연합하여 창단한 시민 중심 구단이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Westford",
+      "stadium": "Union Loom Ground",
+      "nickname": "The Weavers",
+      "stadiumCapacity": 44800,
+      "venueStatus": "authored"
     },
     {
       "id": 2,
@@ -41,9 +45,11 @@
       "founded": 1902,
       "identity": "항구 명문",
       "history": "왕실 무역항의 상인과 선원들이 창단했으며 측면 공격을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Kingsport",
+      "stadium": "Crown Quay Stadium",
+      "nickname": "The Mariners",
+      "stadiumCapacity": 51000,
+      "venueStatus": "authored"
     },
     {
       "id": 3,
@@ -55,9 +61,11 @@
       "founded": 1921,
       "identity": "도시 강호",
       "history": "동부 신도시의 체육회에서 출발해 현대적인 육성 체계를 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Eastmere",
+      "stadium": "Eastmere Arena",
+      "nickname": "The Citizens",
+      "stadiumCapacity": 46500,
+      "venueStatus": "authored"
     },
     {
       "id": 4,
@@ -69,9 +77,11 @@
       "founded": 1898,
       "identity": "전통 도전자",
       "history": "붉은 언덕의 광산 노동자들이 만든 팀으로 투지와 역습이 전통이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Redmont",
+      "stadium": "Red Hill Ground",
+      "nickname": "The Miners",
+      "stadiumCapacity": 38200,
+      "venueStatus": "authored"
     },
     {
       "id": 5,
@@ -83,9 +93,11 @@
       "founded": 1913,
       "identity": "육성 구단",
       "history": "애시본 계곡의 학교 축구를 기반으로 지역 유소년을 발굴해 왔다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Ashbourne",
+      "stadium": "Vale Academy Park",
+      "nickname": "The Ash Trees",
+      "stadiumCapacity": 27400,
+      "venueStatus": "authored"
     },
     {
       "id": 6,
@@ -97,9 +109,11 @@
       "founded": 1906,
       "identity": "지역 명문",
       "history": "남부 계곡의 철도 노동자들이 창단한 조직력 중심의 구단이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Southvale",
+      "stadium": "South Rail Park",
+      "nickname": "The Railwaymen",
+      "stadiumCapacity": 34200,
+      "venueStatus": "authored"
     },
     {
       "id": 7,
@@ -111,9 +125,11 @@
       "founded": 1889,
       "identity": "수비 전통",
       "history": "석회암 채석장 마을의 축구 모임에서 출발해 단단한 수비로 이름을 얻었다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Whitestone",
+      "stadium": "Chalkstone Ground",
+      "nickname": "The White Walls",
+      "stadiumCapacity": 30500,
+      "venueStatus": "authored"
     },
     {
       "id": 8,
@@ -125,9 +141,11 @@
       "founded": 1927,
       "identity": "시민 구단",
       "history": "습지 개간 지역의 주민들이 만든 구단으로 지역 공동체의 상징이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Marshfield",
+      "stadium": "Marsh Commons",
+      "nickname": "The Herons",
+      "stadiumCapacity": 24800,
+      "venueStatus": "authored"
     },
     {
       "id": 9,
@@ -139,9 +157,11 @@
       "founded": 1910,
       "identity": "항구 구단",
       "history": "부두 노동자들의 팀으로 출발해 빠른 측면 전개를 구단 전통으로 삼았다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Harbourgate",
+      "stadium": "Dockside Park",
+      "nickname": "The Dockers",
+      "stadiumCapacity": 29000,
+      "venueStatus": "authored"
     },
     {
       "id": 10,
@@ -153,9 +173,11 @@
       "founded": 1932,
       "identity": "육성 구단",
       "history": "오크민스터의 지역 학교 연맹을 바탕으로 성장한 기술 중심 구단이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Oakminster",
+      "stadium": "Oak Grove Stadium",
+      "nickname": "The Oaks",
+      "stadiumCapacity": 23600,
+      "venueStatus": "authored"
     },
     {
       "id": 11,
@@ -167,9 +189,11 @@
       "founded": 1891,
       "identity": "재건 명문",
       "history": "회색 해안의 오래된 구단으로 재정 위기 이후 시민들의 힘으로 재건했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Greyhaven",
+      "stadium": "Old Haven Park",
+      "nickname": "The Grey Tide",
+      "stadiumCapacity": 35500,
+      "venueStatus": "authored"
     },
     {
       "id": 12,
@@ -181,9 +205,11 @@
       "founded": 1908,
       "identity": "지역 연합",
       "history": "브래컨필드의 두 아마추어 팀이 합병해 만든 지역 대표 구단이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Brackenfield",
+      "stadium": "Fernbank Ground",
+      "nickname": "The Ferns",
+      "stadiumCapacity": 21300,
+      "venueStatus": "authored"
     },
     {
       "id": 13,
@@ -195,9 +221,11 @@
       "founded": 1935,
       "identity": "시민 구단",
       "history": "농촌 장터의 친선 경기를 계기로 창단한 소규모 지역 구단이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Larkspur",
+      "stadium": "Market Meadow",
+      "nickname": "The Larks",
+      "stadiumCapacity": 12800,
+      "venueStatus": "authored"
     },
     {
       "id": 14,
@@ -209,9 +237,11 @@
       "founded": 1885,
       "identity": "재건 명문",
       "history": "고성 주변에서 창단한 오랜 구단으로 과거의 명성을 되찾으려 한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Moorcastle",
+      "stadium": "Castle End Park",
+      "nickname": "The Keepers",
+      "stadiumCapacity": 29500,
+      "venueStatus": "authored"
     },
     {
       "id": 15,
@@ -223,9 +253,11 @@
       "founded": 1919,
       "identity": "육성 구단",
       "history": "강변 학교들의 축구대회에서 출발한 패스 중심 구단이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Riverstone",
+      "stadium": "Riverside School Ground",
+      "nickname": "The River Stones",
+      "stadiumCapacity": 17600,
+      "venueStatus": "authored"
     },
     {
       "id": 16,
@@ -237,9 +269,11 @@
       "founded": 1904,
       "identity": "전통 도전자",
       "history": "숲 인근 목재 노동자들의 팀으로 적극적인 압박을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Thornwick",
+      "stadium": "Thornwood Park",
+      "nickname": "The Thorns",
+      "stadiumCapacity": 18400,
+      "venueStatus": "authored"
     },
     {
       "id": 17,
@@ -251,9 +285,11 @@
       "founded": 1968,
       "identity": "신흥 강호",
       "history": "구리 산업의 발전과 함께 창단하여 체계적인 선수 영입을 추진해 왔다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Copperhill",
+      "stadium": "Copperworks Arena",
+      "nickname": "The Coppers",
+      "stadiumCapacity": 26800,
+      "venueStatus": "authored"
     },
     {
       "id": 18,
@@ -265,9 +301,11 @@
       "founded": 1924,
       "identity": "시민 구단",
       "history": "온천 마을의 체육회에서 출발하여 지역 팬의 지지를 받아 성장했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Wellsbury",
+      "stadium": "Springfield Ground",
+      "nickname": "The Springs",
+      "stadiumCapacity": 14200,
+      "venueStatus": "authored"
     },
     {
       "id": 19,
@@ -279,9 +317,11 @@
       "founded": 1899,
       "identity": "지역 연합",
       "history": "동부 절벽의 어촌 팀들이 연합해 창단한 끈끈한 조직력의 구단이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Eastcliff",
+      "stadium": "Cliffside Park",
+      "nickname": "The Cliffmen",
+      "stadiumCapacity": 19000,
+      "venueStatus": "authored"
     },
     {
       "id": 20,
@@ -293,9 +333,11 @@
       "founded": 1912,
       "identity": "육성 구단",
       "history": "스탠퍼드 계곡의 학교 스포츠를 바탕으로 젊은 선수를 육성한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Stanford Vale",
+      "stadium": "Scholar's Meadow",
+      "nickname": "The Scholars",
+      "stadiumCapacity": 15600,
+      "venueStatus": "authored"
     },
     {
       "id": 21,
@@ -307,9 +349,11 @@
       "founded": 1946,
       "identity": "항구 구단",
       "history": "전후 항만 복구에 참여한 주민들이 창단한 지역 밀착형 구단이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Bellhaven",
+      "stadium": "Bell Quay Ground",
+      "nickname": "The Bellmen",
+      "stadiumCapacity": 16500,
+      "venueStatus": "authored"
     },
     {
       "id": 22,
@@ -321,9 +365,11 @@
       "founded": 1958,
       "identity": "시민 구단",
       "history": "삼나무 다리 주변의 신도시 주민들이 만든 구단으로 기술 축구를 지향한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Cedarbridge",
+      "stadium": "Cedar Arch Stadium",
+      "nickname": "The Cedars",
+      "stadiumCapacity": 17800,
+      "venueStatus": "authored"
     },
     {
       "id": 23,
@@ -335,9 +381,11 @@
       "founded": 1901,
       "identity": "전통 도전자",
       "history": "고원 지대의 마을 연합에서 시작해 체력과 공중볼 경쟁을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Highmoor",
+      "stadium": "Highland Common",
+      "nickname": "The Moorlanders",
+      "stadiumCapacity": 15800,
+      "venueStatus": "authored"
     },
     {
       "id": 24,
@@ -349,9 +397,11 @@
       "founded": 1896,
       "identity": "전통 명문",
       "history": "금빛 계곡의 상인 조합이 창단해 정교한 점유 축구의 전통을 세웠다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Valdoro",
+      "stadium": "Stadio Valle d'Oro",
+      "nickname": "Gli Aurei",
+      "stadiumCapacity": 58000,
+      "venueStatus": "authored"
     },
     {
       "id": 25,
@@ -363,9 +413,11 @@
       "founded": 1908,
       "identity": "항구 구단",
       "history": "바람이 거센 항구의 선박 수리공들이 결성해 측면 역습을 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Portovento",
+      "stadium": "Stadio del Vento",
+      "nickname": "I Venti",
+      "stadiumCapacity": 39000,
+      "venueStatus": "authored"
     },
     {
       "id": 26,
@@ -377,9 +429,11 @@
       "founded": 1924,
       "identity": "육성 구단",
       "history": "산악 마을 학교 연맹에서 출범해 지역 출신 미드필더를 길러 왔다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Monteverde",
+      "stadium": "Stadio dei Pini",
+      "nickname": "I Montanari",
+      "stadiumCapacity": 32000,
+      "venueStatus": "authored"
     },
     {
       "id": 27,
@@ -391,9 +445,11 @@
       "founded": 1911,
       "identity": "도시 강호",
       "history": "해안 관광도시의 체육협회에서 독립해 공격적인 축구로 성장했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Bellacosta",
+      "stadium": "Arena della Costa",
+      "nickname": "Le Onde",
+      "stadiumCapacity": 42000,
+      "venueStatus": "authored"
     },
     {
       "id": 28,
@@ -405,9 +461,11 @@
       "founded": 1903,
       "identity": "수비 명문",
       "history": "강변 요새의 주민 체육회에서 시작해 밀집 수비를 전통으로 삼았다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Rivaforte",
+      "stadium": "Stadio della Fortezza",
+      "nickname": "I Bastioni",
+      "stadiumCapacity": 36500,
+      "venueStatus": "authored"
     },
     {
       "id": 29,
@@ -419,9 +477,11 @@
       "founded": 1930,
       "identity": "시민 구단",
       "history": "산 루첸테의 청년 모임이 창단해 지역 후원으로 운영 기반을 마련했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "San Lucente",
+      "stadium": "Campo della Luce",
+      "nickname": "I Lucenti",
+      "stadiumCapacity": 23000,
+      "venueStatus": "authored"
     },
     {
       "id": 30,
@@ -433,9 +493,11 @@
       "founded": 1899,
       "identity": "전통 도전자",
       "history": "검은 성곽 주변의 장인들이 만든 팀으로 강한 대인 수비를 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Castelnero",
+      "stadium": "Stadio delle Mura Nere",
+      "nickname": "I Corvi",
+      "stadiumCapacity": 35000,
+      "venueStatus": "authored"
     },
     {
       "id": 31,
@@ -447,9 +509,11 @@
       "founded": 1907,
       "identity": "도시 명문",
       "history": "아우렐리아의 여러 학교 팀이 연합해 도시 대표 구단으로 성장했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Citta Aurelia",
+      "stadium": "Arena Civica Aurelia",
+      "nickname": "Le Aquile d'Oro",
+      "stadiumCapacity": 48000,
+      "venueStatus": "authored"
     },
     {
       "id": 32,
@@ -461,9 +525,11 @@
       "founded": 1922,
       "identity": "항구 구단",
       "history": "석재 운송 부두의 노동자들이 결성한 팀으로 공중볼 경쟁에 강한 전통을 갖는다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Pietramare",
+      "stadium": "Stadio della Pietra",
+      "nickname": "I Scalpellini",
+      "stadiumCapacity": 27000,
+      "venueStatus": "authored"
     },
     {
       "id": 33,
@@ -475,9 +541,11 @@
       "founded": 1948,
       "identity": "육성 구단",
       "history": "전후 지역 체육 재건 사업에서 출발해 유소년 지도자 양성에 집중했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Rosalba",
+      "stadium": "Campo delle Rose",
+      "nickname": "Le Rose",
+      "stadiumCapacity": 22000,
+      "venueStatus": "authored"
     },
     {
       "id": 34,
@@ -489,9 +557,11 @@
       "founded": 1912,
       "identity": "산업 구단",
       "history": "호숫가 제철소의 사내팀이 독립하여 조직력 중심의 축구를 정착시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Lagoferro",
+      "stadium": "Stadio delle Acciaierie",
+      "nickname": "I Ferrovieri",
+      "stadiumCapacity": 32500,
+      "venueStatus": "authored"
     },
     {
       "id": 35,
@@ -503,9 +573,11 @@
       "founded": 1974,
       "identity": "신흥 강호",
       "history": "신도시 스포츠 시설을 기반으로 창단해 분석과 현대적 훈련을 도입했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Novacielo",
+      "stadium": "Arena del Cielo",
+      "nickname": "Gli Azzurri del Cielo",
+      "stadiumCapacity": 38500,
+      "venueStatus": "authored"
     },
     {
       "id": 36,
@@ -517,9 +589,11 @@
       "founded": 1926,
       "identity": "지역 구단",
       "history": "해안 농어촌의 친선 리그에서 출발해 지역 선수 중심의 운영을 이어 왔다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Verdemare",
+      "stadium": "Campo della Marea Verde",
+      "nickname": "I Pescatori",
+      "stadiumCapacity": 15800,
+      "venueStatus": "authored"
     },
     {
       "id": 37,
@@ -531,9 +605,11 @@
       "founded": 1905,
       "identity": "시민 구단",
       "history": "언덕 위 구시가지 주민들의 모금으로 창단한 생활체육 기반 구단이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Borgo Alto",
+      "stadium": "Stadio del Borgo",
+      "nickname": "I Borghigiani",
+      "stadiumCapacity": 18400,
+      "venueStatus": "authored"
     },
     {
       "id": 38,
@@ -545,9 +621,11 @@
       "founded": 1918,
       "identity": "전통 도전자",
       "history": "큰 탑 주변의 수공업자들이 만든 팀으로 세트피스 훈련을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Torregrande",
+      "stadium": "Stadio della Torre",
+      "nickname": "I Torrieri",
+      "stadiumCapacity": 21000,
+      "venueStatus": "authored"
     },
     {
       "id": 39,
@@ -559,9 +637,11 @@
       "founded": 1893,
       "identity": "재건 명문",
       "history": "흰 성곽의 오래된 축구 모임에서 출발해 운영난 이후 지역 협동조합의 지원으로 재건했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Castelbianco",
+      "stadium": "Stadio delle Mura Bianche",
+      "nickname": "I Castellani",
+      "stadiumCapacity": 26500,
+      "venueStatus": "authored"
     },
     {
       "id": 40,
@@ -573,9 +653,11 @@
       "founded": 1934,
       "identity": "수비 전통",
       "history": "언덕 요새의 야간 체육 모임에서 시작해 인내심 있는 수비 축구를 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Lunaforte",
+      "stadium": "Campo della Luna",
+      "nickname": "I Lunari",
+      "stadiumCapacity": 16000,
+      "venueStatus": "authored"
     },
     {
       "id": 41,
@@ -587,9 +669,11 @@
       "founded": 1952,
       "identity": "항구 구단",
       "history": "항만 확장기에 선원들의 친선팀으로 출발해 빠른 공격 전환을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Portosole",
+      "stadium": "Arena del Porto Sole",
+      "nickname": "I Gabbiani",
+      "stadiumCapacity": 19500,
+      "venueStatus": "authored"
     },
     {
       "id": 42,
@@ -601,9 +685,11 @@
       "founded": 1920,
       "identity": "시민 구단",
       "history": "여름 축제의 축구대회를 계기로 창단해 지역 자원봉사자들이 운영을 지원한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "San Verano",
+      "stadium": "Campo dell'Estate",
+      "nickname": "I Festivi",
+      "stadiumCapacity": 13700,
+      "venueStatus": "authored"
     },
     {
       "id": 43,
@@ -615,9 +701,11 @@
       "founded": 1949,
       "identity": "육성 구단",
       "history": "산악 지역 학교 교사들이 창단해 기술 교육과 유소년 대회를 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Arcomonte",
+      "stadium": "Stadio dell'Arco",
+      "nickname": "Gli Arcieri",
+      "stadiumCapacity": 17500,
+      "venueStatus": "authored"
     },
     {
       "id": 44,
@@ -629,9 +717,11 @@
       "founded": 1910,
       "identity": "전통 도전자",
       "history": "계곡의 직물공장 팀에서 시작해 체력과 짧은 패스에 집중해 왔다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Valnera",
+      "stadium": "Stadio dei Tessitori",
+      "nickname": "I Tessitori",
+      "stadiumCapacity": 19200,
+      "venueStatus": "authored"
     },
     {
       "id": 45,
@@ -643,9 +733,11 @@
       "founded": 1962,
       "identity": "신흥 구단",
       "history": "샘터 주변 주거지 개발과 함께 창단해 지역 기업의 지원으로 성장했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Bellafonte",
+      "stadium": "Arena della Fonte",
+      "nickname": "Le Fontane",
+      "stadiumCapacity": 15200,
+      "venueStatus": "authored"
     },
     {
       "id": 46,
@@ -657,9 +749,11 @@
       "founded": 1909,
       "identity": "산업 구단",
       "history": "회색 강변의 철도 작업장 팀에서 출발해 실용적인 역습 축구를 추구한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Rivagrigia",
+      "stadium": "Campo del Fiume Grigio",
+      "nickname": "I Grigi",
+      "stadiumCapacity": 16400,
+      "venueStatus": "authored"
     },
     {
       "id": 47,
@@ -671,9 +765,11 @@
       "founded": 1938,
       "identity": "지역 구단",
       "history": "산과 호수를 잇는 마을들의 공동 체육회가 창단한 균형형 구단이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Montelago",
+      "stadium": "Stadio dei Due Monti",
+      "nickname": "I Lacustri",
+      "stadiumCapacity": 18200,
+      "venueStatus": "authored"
     },
     {
       "id": 48,
@@ -685,9 +781,11 @@
       "founded": 1895,
       "identity": "전통 명문",
       "history": "호숫가 조정 클럽의 축구부로 시작해 기술적인 중앙 전개를 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Montelac",
+      "stadium": "Stade du Grand Lac",
+      "nickname": "Les Rameurs",
+      "stadiumCapacity": 54500,
+      "venueStatus": "authored"
     },
     {
       "id": 49,
@@ -699,9 +797,11 @@
       "founded": 1901,
       "identity": "도시 명문",
       "history": "발세른 시민 체육축제에서 출발해 여러 종목을 아우르는 스포츠 구단이 되었다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Valcerne",
+      "stadium": "Stade Olympique de Valcerne",
+      "nickname": "Les Olympiens",
+      "stadiumCapacity": 49000,
+      "venueStatus": "authored"
     },
     {
       "id": 50,
@@ -713,9 +813,11 @@
       "founded": 1919,
       "identity": "지역 강호",
       "history": "강과 산을 잇는 철도 도시의 직원들이 창단해 조직적인 압박을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Rivemont",
+      "stadium": "Stade des Rails",
+      "nickname": "Les Cheminots",
+      "stadiumCapacity": 36000,
+      "venueStatus": "authored"
     },
     {
       "id": 51,
@@ -727,9 +829,11 @@
       "founded": 1925,
       "identity": "육성 구단",
       "history": "벨쿠르 학교 체육회가 만든 팀으로 어린 선수의 전술 교육에 투자해 왔다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Belcour",
+      "stadium": "Parc des Écoles",
+      "nickname": "Les Écoliers",
+      "stadiumCapacity": 28500,
+      "venueStatus": "authored"
     },
     {
       "id": 52,
@@ -741,9 +845,11 @@
       "founded": 1906,
       "identity": "수비 전통",
       "history": "옛 수도원 인근의 청년 체육회에서 시작해 수비 간격 유지에 집중한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Saint Veraine",
+      "stadium": "Stade du Cloître",
+      "nickname": "Les Gardiens",
+      "stadiumCapacity": 31000,
+      "venueStatus": "authored"
     },
     {
       "id": 53,
@@ -755,9 +861,11 @@
       "founded": 1936,
       "identity": "해안 강호",
       "history": "푸른 해안의 여가 스포츠 모임에서 출발해 창의적인 측면 공격을 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Azurienne",
+      "stadium": "Arena du Littoral",
+      "nickname": "Les Azuréens",
+      "stadiumCapacity": 42000,
+      "venueStatus": "authored"
     },
     {
       "id": 54,
@@ -769,9 +877,11 @@
       "founded": 1898,
       "identity": "지역 연합",
       "history": "라베르네의 세 지역 팀이 합쳐져 공동체를 대표하는 구단으로 성장했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Lavernay",
+      "stadium": "Stade des Trois Quartiers",
+      "nickname": "Les Unis",
+      "stadiumCapacity": 34000,
+      "venueStatus": "authored"
     },
     {
       "id": 55,
@@ -783,9 +893,11 @@
       "founded": 1961,
       "identity": "신흥 강호",
       "history": "도시 확장기에 지어진 종합운동장을 중심으로 창단해 공격 축구를 추구한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Grandelle",
+      "stadium": "Grandelle Métropole",
+      "nickname": "Les Géants",
+      "stadiumCapacity": 46500,
+      "venueStatus": "authored"
     },
     {
       "id": 56,
@@ -797,9 +909,11 @@
       "founded": 1912,
       "identity": "항구 구단",
       "history": "항만 창고 노동자들의 팀으로 출발해 빠른 롱패스와 역습을 전통으로 삼았다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Port Celeste",
+      "stadium": "Stade des Docks Célestes",
+      "nickname": "Les Mouettes",
+      "stadiumCapacity": 30000,
+      "venueStatus": "authored"
     },
     {
       "id": 57,
@@ -811,9 +925,11 @@
       "founded": 1889,
       "identity": "재건 명문",
       "history": "오브르쿠르의 오래된 체육회에서 시작해 전후 시민 후원으로 운영을 회복했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Aubrecourt",
+      "stadium": "Parc des Anciens",
+      "nickname": "Les Chênes",
+      "stadiumCapacity": 37500,
+      "venueStatus": "authored"
     },
     {
       "id": 58,
@@ -825,9 +941,11 @@
       "founded": 1947,
       "identity": "육성 구단",
       "history": "전후 지역 학교 리그의 우수 선수를 모으면서 창단했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Merival",
+      "stadium": "Stade des Jeunes",
+      "nickname": "Les Espoirs",
+      "stadiumCapacity": 24500,
+      "venueStatus": "authored"
     },
     {
       "id": 59,
@@ -839,9 +957,11 @@
       "founded": 1928,
       "identity": "시민 구단",
       "history": "샘과 정원이 있는 마을의 축제 대회를 통해 탄생한 패스 중심 구단이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Fontelune",
+      "stadium": "Parc des Fontaines",
+      "nickname": "Les Lunaires",
+      "stadiumCapacity": 26000,
+      "venueStatus": "authored"
     },
     {
       "id": 60,
@@ -853,9 +973,11 @@
       "founded": 1904,
       "identity": "지역 명문",
       "history": "벨몽 언덕의 장인 조합이 만든 팀으로 전통적인 윙 플레이를 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Bellemont",
+      "stadium": "Stade des Artisans",
+      "nickname": "Les Artisans",
+      "stadiumCapacity": 23500,
+      "venueStatus": "authored"
     },
     {
       "id": 61,
@@ -867,9 +989,11 @@
       "founded": 1923,
       "identity": "시민 구단",
       "history": "생 칼레의 시장 상인들이 창단해 소규모 후원자 중심의 운영을 이어 왔다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Saint Calais",
+      "stadium": "Parc du Marché",
+      "nickname": "Les Marchands",
+      "stadiumCapacity": 16500,
+      "venueStatus": "authored"
     },
     {
       "id": 62,
@@ -881,9 +1005,11 @@
       "founded": 1931,
       "identity": "수비 전통",
       "history": "석회암 채석장 마을의 노동자 팀에서 출발해 강한 몸싸움을 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Rocheclair",
+      "stadium": "Stade des Carrières",
+      "nickname": "Les Rochers",
+      "stadiumCapacity": 18400,
+      "venueStatus": "authored"
     },
     {
       "id": 63,
@@ -895,9 +1021,11 @@
       "founded": 1910,
       "identity": "지역 연합",
       "history": "마리벨의 강 양쪽에 있던 아마추어 팀들이 공동 구단을 결성했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Marivelle",
+      "stadium": "Stade des Deux Rives",
+      "nickname": "Les Riverains",
+      "stadiumCapacity": 21000,
+      "venueStatus": "authored"
     },
     {
       "id": 64,
@@ -909,9 +1037,11 @@
       "founded": 1956,
       "identity": "육성 구단",
       "history": "계곡 지역의 방과 후 스포츠 사업에서 출범해 젊은 선수 기용을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Valdorne",
+      "stadium": "Parc des Académies",
+      "nickname": "Les Cadets",
+      "stadiumCapacity": 15200,
+      "venueStatus": "authored"
     },
     {
       "id": 65,
@@ -923,9 +1053,11 @@
       "founded": 1937,
       "identity": "지역 구단",
       "history": "꽃과 목재를 거래하던 마을의 상인 체육회가 창단한 구단이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Boisfleur",
+      "stadium": "Stade des Bois Fleuris",
+      "nickname": "Les Fleuristes",
+      "stadiumCapacity": 13800,
+      "venueStatus": "authored"
     },
     {
       "id": 66,
@@ -937,9 +1069,11 @@
       "founded": 1909,
       "identity": "전통 도전자",
       "history": "라쿠르의 종합체육회에서 독립하여 빠른 공격 전환을 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Lacour",
+      "stadium": "Stade de la Cour",
+      "nickname": "Les Courriers",
+      "stadiumCapacity": 22400,
+      "venueStatus": "authored"
     },
     {
       "id": 67,
@@ -951,9 +1085,11 @@
       "founded": 1945,
       "identity": "재건 구단",
       "history": "전후 귀향한 주민들이 마을 운동장을 복구하면서 창단했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Montprel",
+      "stadium": "Parc de la Renaissance",
+      "nickname": "Les Phénix",
+      "stadiumCapacity": 16800,
+      "venueStatus": "authored"
     },
     {
       "id": 68,
@@ -965,9 +1101,11 @@
       "founded": 1972,
       "identity": "신흥 구단",
       "history": "해안 신도시의 스포츠 센터를 기반으로 출범해 기술 훈련을 강조한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Azurville",
+      "stadium": "Arena Nouvelle Côte",
+      "nickname": "Les Bleus du Sud",
+      "stadiumCapacity": 20600,
+      "venueStatus": "authored"
     },
     {
       "id": 69,
@@ -979,9 +1117,11 @@
       "founded": 1914,
       "identity": "시민 구단",
       "history": "넓은 농경지의 지역 축구대회에서 출발해 공동체 중심 운영을 유지했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Champbrune",
+      "stadium": "Stade des Moissons",
+      "nickname": "Les Moissonneurs",
+      "stadiumCapacity": 13200,
+      "venueStatus": "authored"
     },
     {
       "id": 70,
@@ -993,9 +1133,11 @@
       "founded": 1929,
       "identity": "육성 구단",
       "history": "베르네의 교사와 학생들이 만든 체육회에서 시작해 선수 교육을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Vernet",
+      "stadium": "Parc des Professeurs",
+      "nickname": "Les Apprentis",
+      "stadiumCapacity": 14900,
+      "venueStatus": "authored"
     },
     {
       "id": 71,
@@ -1007,9 +1149,11 @@
       "founded": 1951,
       "identity": "항구 구단",
       "history": "작은 어항의 조선소 팀이 독립하여 체력과 빠른 측면 전개를 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Portelle",
+      "stadium": "Stade du Petit Port",
+      "nickname": "Les Chalutiers",
+      "stadiumCapacity": 17500,
+      "venueStatus": "authored"
     },
     {
       "id": 72,
@@ -1021,9 +1165,11 @@
       "founded": 1897,
       "identity": "산업 명문",
       "history": "철과 숲의 산업지대에서 제철 노동자들이 창단해 강한 압박을 정착시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Eisenwald",
+      "stadium": "Eisenforst Stadion",
+      "nickname": "Die Eisenwölfe",
+      "stadiumCapacity": 61000,
+      "venueStatus": "authored"
     },
     {
       "id": 73,
@@ -1035,9 +1181,11 @@
       "founded": 1904,
       "identity": "전통 명문",
       "history": "북부 암벽 마을의 체조협회에서 출발해 체계적인 수비 조직을 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Nordfels",
+      "stadium": "Nordwand Arena",
+      "nickname": "Die Felsen",
+      "stadiumCapacity": 50500,
+      "venueStatus": "authored"
     },
     {
       "id": 74,
@@ -1049,9 +1197,11 @@
       "founded": 1920,
       "identity": "항구 강호",
       "history": "녹색 항만의 운송 회사 팀에서 시작해 측면 전환을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Grunhafen",
+      "stadium": "Grüner Kai Stadion",
+      "nickname": "Die Hafenkräne",
+      "stadiumCapacity": 39000,
+      "venueStatus": "authored"
     },
     {
       "id": 75,
@@ -1063,9 +1213,11 @@
       "founded": 1909,
       "identity": "도시 명문",
       "history": "블라우하임 청년 체육회에서 출발해 짧은 패스와 기술 훈련에 집중했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Blauheim",
+      "stadium": "Blauheim Sportpark",
+      "nickname": "Die Blauen",
+      "stadiumCapacity": 47500,
+      "venueStatus": "authored"
     },
     {
       "id": 76,
@@ -1077,9 +1229,11 @@
       "founded": 1911,
       "identity": "지역 강호",
       "history": "장미 정원과 교량을 잇는 도시의 학교 팀들이 결성한 구단이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Rosenbruck",
+      "stadium": "Rosenbogen Stadion",
+      "nickname": "Die Rosen",
+      "stadiumCapacity": 35000,
+      "venueStatus": "authored"
     },
     {
       "id": 77,
@@ -1091,9 +1245,11 @@
       "founded": 1907,
       "identity": "산업 구단",
       "history": "은광 지역의 노동자 체육회에서 출발해 체력과 공중볼을 전통으로 삼았다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Silberstadt",
+      "stadium": "Silbergrube Arena",
+      "nickname": "Die Silberminen",
+      "stadiumCapacity": 39500,
+      "venueStatus": "authored"
     },
     {
       "id": 78,
@@ -1105,9 +1261,11 @@
       "founded": 1926,
       "identity": "지역 연합",
       "history": "숲속 교회 마을의 아마추어 팀들이 연합해 공동 구단을 세웠다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Waldkirch",
+      "stadium": "Kirchwald Stadion",
+      "nickname": "Die Waldhüter",
+      "stadiumCapacity": 27800,
+      "venueStatus": "authored"
     },
     {
       "id": 79,
@@ -1119,9 +1277,11 @@
       "founded": 1908,
       "identity": "수비 전통",
       "history": "서쪽 계곡의 철도 작업장 팀에서 시작해 효율적인 수비와 역습을 추구한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Westtal",
+      "stadium": "Westtal Gleispark",
+      "nickname": "Die Talwacht",
+      "stadiumCapacity": 32800,
+      "venueStatus": "authored"
     },
     {
       "id": 80,
@@ -1133,9 +1293,11 @@
       "founded": 1963,
       "identity": "신흥 강호",
       "history": "크론펠트의 산업 신도시가 조성되면서 창단해 전문적인 훈련 체계를 도입했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Kronfeld",
+      "stadium": "Kronfeld Arena",
+      "nickname": "Die Kronen",
+      "stadiumCapacity": 44000,
+      "venueStatus": "authored"
     },
     {
       "id": 81,
@@ -1147,9 +1309,11 @@
       "founded": 1932,
       "identity": "육성 구단",
       "history": "동부 정원 도시의 학교 리그에서 출발해 지역 유소년을 길러 왔다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Ostgarten",
+      "stadium": "Gartenstadt Sportpark",
+      "nickname": "Die Gärtner",
+      "stadiumCapacity": 25000,
+      "venueStatus": "authored"
     },
     {
       "id": 82,
@@ -1161,9 +1325,11 @@
       "founded": 1949,
       "identity": "시민 구단",
       "history": "전후 주민 체육 모임으로 시작해 회원 중심 운영과 빠른 공격을 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Falkenau",
+      "stadium": "Falkenwiese Stadion",
+      "nickname": "Die Falken",
+      "stadiumCapacity": 31800,
+      "venueStatus": "authored"
     },
     {
       "id": 83,
@@ -1175,9 +1341,11 @@
       "founded": 1906,
       "identity": "전통 도전자",
       "history": "고지대 마을의 체조 클럽 축구부에서 출발해 활동량을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Hohenried",
+      "stadium": "Hochland Stadion",
+      "nickname": "Die Hochländer",
+      "stadiumCapacity": 29000,
+      "venueStatus": "authored"
     },
     {
       "id": 84,
@@ -1189,9 +1357,11 @@
       "founded": 1905,
       "identity": "지역 명문",
       "history": "산기슭 농촌의 공동 체육회에서 출발해 지역대회의 전통을 이어 왔다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Bergfeld",
+      "stadium": "Bergwiese Stadion",
+      "nickname": "Die Bergbauern",
+      "stadiumCapacity": 20800,
+      "venueStatus": "authored"
     },
     {
       "id": 85,
@@ -1203,9 +1373,11 @@
       "founded": 1913,
       "identity": "수비 구단",
       "history": "차가운 강의 교량 건설 노동자들이 창단해 수비 조직력을 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Kaltenbruck",
+      "stadium": "Kalte Brücke Arena",
+      "nickname": "Die Brückenbauer",
+      "stadiumCapacity": 19500,
+      "venueStatus": "authored"
     },
     {
       "id": 86,
@@ -1217,9 +1389,11 @@
       "founded": 1928,
       "identity": "시민 구단",
       "history": "숲 뒤편의 작은 마을들이 공동 운동장을 만들면서 탄생한 구단이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Hinterwald",
+      "stadium": "Hinterwald Sportplatz",
+      "nickname": "Die Förster",
+      "stadiumCapacity": 14800,
+      "venueStatus": "authored"
     },
     {
       "id": 87,
@@ -1231,9 +1405,11 @@
       "founded": 1911,
       "identity": "육성 구단",
       "history": "녹색 암벽 지역 학교들이 창단해 기본기 교육과 유소년 발굴에 집중했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Grunfels",
+      "stadium": "Grünfels Sportpark",
+      "nickname": "Die Bergfüchse",
+      "stadiumCapacity": 18300,
+      "venueStatus": "authored"
     },
     {
       "id": 88,
@@ -1245,9 +1421,11 @@
       "founded": 1954,
       "identity": "산업 구단",
       "history": "제철 공장의 전후 재건 과정에서 결성되어 강한 체력 훈련을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Stahlgarten",
+      "stadium": "Stahlwerk Stadion",
+      "nickname": "Die Stahlarbeiter",
+      "stadiumCapacity": 23500,
+      "venueStatus": "authored"
     },
     {
       "id": 89,
@@ -1259,9 +1437,11 @@
       "founded": 1903,
       "identity": "재건 명문",
       "history": "서부 농장 연합의 체육회에서 출발해 운영난 이후 회원 모금으로 재건했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Westerhof",
+      "stadium": "Alter Hof Stadion",
+      "nickname": "Die Hofleute",
+      "stadiumCapacity": 26400,
+      "venueStatus": "authored"
     },
     {
       "id": 90,
@@ -1273,9 +1453,11 @@
       "founded": 1931,
       "identity": "지역 연합",
       "history": "자작나무 숲 주변의 두 구단이 합병하여 조직적인 팀 축구를 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Birkstadt",
+      "stadium": "Birkenhain Arena",
+      "nickname": "Die Birken",
+      "stadiumCapacity": 17500,
+      "venueStatus": "authored"
     },
     {
       "id": 91,
@@ -1287,9 +1469,11 @@
       "founded": 1908,
       "identity": "강변 구단",
       "history": "라인강 유역을 본뜬 가상 강변 마을의 선박 운송팀에서 출발했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Rheindorf",
+      "stadium": "Uferstadion Rheindorf",
+      "nickname": "Die Schiffer",
+      "stadiumCapacity": 21200,
+      "venueStatus": "authored"
     },
     {
       "id": 92,
@@ -1301,9 +1485,11 @@
       "founded": 1946,
       "identity": "지역 구단",
       "history": "전후 상부 계곡 주민들이 운동장을 복구하며 창단한 구단이다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Oberthal",
+      "stadium": "Obertal Sportpark",
+      "nickname": "Die Talstürmer",
+      "stadiumCapacity": 15000,
+      "venueStatus": "authored"
     },
     {
       "id": 93,
@@ -1315,9 +1501,11 @@
       "founded": 1904,
       "identity": "전통 도전자",
       "history": "햇빛이 드는 교량 마을의 체조협회 축구부에서 시작해 역습을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Sonnenbruck",
+      "stadium": "Sonnenbogen Stadion",
+      "nickname": "Die Sonnen",
+      "stadiumCapacity": 18700,
+      "venueStatus": "authored"
     },
     {
       "id": 94,
@@ -1329,9 +1517,11 @@
       "founded": 1967,
       "identity": "육성 구단",
       "history": "호수 인근의 스포츠 학교에서 출발해 젊은 선수의 실전 경험에 집중한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Adlersee",
+      "stadium": "Adlersee Akademiepark",
+      "nickname": "Die Seeadler",
+      "stadiumCapacity": 16300,
+      "venueStatus": "authored"
     },
     {
       "id": 95,
@@ -1343,9 +1533,11 @@
       "founded": 1982,
       "identity": "신흥 구단",
       "history": "신도시 주거단지의 축구 교실이 성장해 성인 구단으로 발전했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Neustadt Blau",
+      "stadium": "Neustadt Arena",
+      "nickname": "Die Jungblauen",
+      "stadiumCapacity": 19200,
+      "venueStatus": "authored"
     },
     {
       "id": 96,
@@ -1357,9 +1549,11 @@
       "founded": 1902,
       "identity": "해안 명문",
       "history": "북부 거친 해안의 어업 협회에서 출발해 빠른 측면 공격을 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Costa Brava Norte",
+      "stadium": "Estadio del Acantilado",
+      "nickname": "Los Acantilados",
+      "stadiumCapacity": 43000,
+      "venueStatus": "authored"
     },
     {
       "id": 97,
@@ -1371,9 +1565,11 @@
       "founded": 1918,
       "identity": "기술 명문",
       "history": "햇빛이 드는 산악 마을의 학생 팀에서 시작해 세밀한 패스 축구를 추구한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Monteluz",
+      "stadium": "Estadio Luz de la Sierra",
+      "nickname": "Los Luceros",
+      "stadiumCapacity": 49000,
+      "venueStatus": "authored"
     },
     {
       "id": 98,
@@ -1385,9 +1581,11 @@
       "founded": 1909,
       "identity": "항구 강호",
       "history": "황금 항구의 무역상들이 창단해 국제적인 교류와 공격 전개를 중시했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Puerto Dorado",
+      "stadium": "Estadio del Muelle Dorado",
+      "nickname": "Los Dorados",
+      "stadiumCapacity": 46500,
+      "venueStatus": "authored"
     },
     {
       "id": 99,
@@ -1399,9 +1597,11 @@
       "founded": 1935,
       "identity": "육성 구단",
       "history": "맑은 계곡의 지역 학교 연맹에서 출발해 기술 교육에 투자해 왔다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Valle Claro",
+      "stadium": "Campo del Valle Claro",
+      "nickname": "Los Canteranos",
+      "stadiumCapacity": 29500,
+      "venueStatus": "authored"
     },
     {
       "id": 100,
@@ -1413,9 +1613,11 @@
       "founded": 1899,
       "identity": "전통 명문",
       "history": "솔비에라의 도시 체육회에서 출발해 왕실 후원을 받았다는 가상 전통을 갖는다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Real Solviera",
+      "stadium": "Estadio Corona del Sol",
+      "nickname": "Los Reales",
+      "stadiumCapacity": 72000,
+      "venueStatus": "authored"
     },
     {
       "id": 101,
@@ -1427,9 +1629,11 @@
       "founded": 1924,
       "identity": "전통 도전자",
       "history": "베르데나의 노동자 체육회에서 출발해 전통 명문에 맞서는 시민 구단이 되었다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Verdena",
+      "stadium": "Estadio Popular de Verdena",
+      "nickname": "Los Obreros",
+      "stadiumCapacity": 56000,
+      "venueStatus": "authored"
     },
     {
       "id": 102,
@@ -1441,9 +1645,11 @@
       "founded": 1912,
       "identity": "수비 전통",
       "history": "흰 바위 절벽의 채석 노동자들이 창단해 단단한 수비를 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Roca Blanca",
+      "stadium": "Estadio de la Roca",
+      "nickname": "Los Riscos",
+      "stadiumCapacity": 35000,
+      "venueStatus": "authored"
     },
     {
       "id": 103,
@@ -1455,9 +1661,11 @@
       "founded": 1948,
       "identity": "지역 연합",
       "history": "푸른 바다 인근의 어촌 팀들이 통합해 측면 전개 중심 구단을 세웠다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Marazul",
+      "stadium": "Estadio Unión del Mar",
+      "nickname": "Los Marineros Azules",
+      "stadiumCapacity": 31000,
+      "venueStatus": "authored"
     },
     {
       "id": 104,
@@ -1469,9 +1677,11 @@
       "founded": 1927,
       "identity": "강변 구단",
       "history": "거센 강 주변의 운송 노동자들이 만든 팀으로 빠른 역습을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Rio Fuerte",
+      "stadium": "Estadio del Río Bravo",
+      "nickname": "Los Torrentes",
+      "stadiumCapacity": 28500,
+      "venueStatus": "authored"
     },
     {
       "id": 105,
@@ -1483,9 +1693,11 @@
       "founded": 1965,
       "identity": "신흥 구단",
       "history": "해안 관광지의 도시 개발과 함께 창단해 공격적인 축구를 지향한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Costa Serena",
+      "stadium": "Arena de la Bahía Serena",
+      "nickname": "Los Delfines",
+      "stadiumCapacity": 34000,
+      "venueStatus": "authored"
     },
     {
       "id": 106,
@@ -1497,9 +1709,11 @@
       "founded": 1933,
       "identity": "시민 구단",
       "history": "빌라도로의 시장 상인들이 창단해 지역 후원과 회원 중심 운영을 이어 왔다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Villadoro",
+      "stadium": "Campo del Mercado Viejo",
+      "nickname": "Los Mercaderes",
+      "stadiumCapacity": 24800,
+      "venueStatus": "authored"
     },
     {
       "id": 107,
@@ -1511,9 +1725,11 @@
       "founded": 1957,
       "identity": "육성 구단",
       "history": "산 에스트레야의 지역 체육학교에서 시작해 창의적인 공격수를 육성한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "San Estrella",
+      "stadium": "Estadio de las Estrellas",
+      "nickname": "Los Estelares",
+      "stadiumCapacity": 27000,
+      "venueStatus": "authored"
     },
     {
       "id": 108,
@@ -1525,9 +1741,11 @@
       "founded": 1898,
       "identity": "항구 명문",
       "history": "맑은 항구의 무역상과 선원들이 창단해 점유 중심 축구를 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Porto Claro",
+      "stadium": "Estádio da Doca Clara",
+      "nickname": "Os Navegantes",
+      "stadiumCapacity": 51000,
+      "venueStatus": "authored"
     },
     {
       "id": 109,
@@ -1539,9 +1757,11 @@
       "founded": 1916,
       "identity": "육성 구단",
       "history": "계곡의 별 축제와 학교 대회를 기반으로 창단해 유소년을 발굴한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Estrela do Vale",
+      "stadium": "Estádio da Estrela",
+      "nickname": "Os Estrelados",
+      "stadiumCapacity": 34000,
+      "venueStatus": "authored"
     },
     {
       "id": 110,
@@ -1553,9 +1773,11 @@
       "founded": 1922,
       "identity": "해양 구단",
       "history": "해안의 선박 정비공들이 결성하여 측면 공격과 활동량을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Marinha Verde",
+      "stadium": "Estádio da Maré Verde",
+      "nickname": "Os Marinheiros",
+      "stadiumCapacity": 29000,
+      "venueStatus": "authored"
     },
     {
       "id": 111,
@@ -1567,9 +1789,11 @@
       "founded": 1907,
       "identity": "전통 도전자",
       "history": "모우라의 지역 장인 체육회에서 출발해 끈질긴 압박을 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Moura",
+      "stadium": "Estádio dos Artesãos",
+      "nickname": "Os Artesãos",
+      "stadiumCapacity": 32000,
+      "venueStatus": "authored"
     },
     {
       "id": 112,
@@ -1581,9 +1805,11 @@
       "founded": 1950,
       "identity": "신흥 강호",
       "history": "새 해안 주거지역의 체육회에서 출발해 빠른 공격 축구를 정착시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Costa Nova",
+      "stadium": "Arena da Costa Nova",
+      "nickname": "Os Surfistas",
+      "stadiumCapacity": 36500,
+      "venueStatus": "authored"
     },
     {
       "id": 113,
@@ -1595,9 +1821,11 @@
       "founded": 1913,
       "identity": "지역 명문",
       "history": "브라가 알타의 언덕 마을들이 공동 구단을 세워 조직력을 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Braga Alta",
+      "stadium": "Estádio das Colinas",
+      "nickname": "Os Altos",
+      "stadiumCapacity": 31000,
+      "venueStatus": "authored"
     },
     {
       "id": 114,
@@ -1609,9 +1837,11 @@
       "founded": 1938,
       "identity": "시민 구단",
       "history": "빌라 세레나의 주민 체육축제에서 시작해 지역 선수 중심 운영을 유지했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Vila Serena",
+      "stadium": "Campo da Vila",
+      "nickname": "Os Serenos",
+      "stadiumCapacity": 18200,
+      "venueStatus": "authored"
     },
     {
       "id": 115,
@@ -1623,9 +1853,11 @@
       "founded": 1925,
       "identity": "강변 구단",
       "history": "황금빛 강의 수운 노동자들이 창단해 긴 패스와 역습을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Rio Dourado",
+      "stadium": "Estádio do Rio de Ouro",
+      "nickname": "Os Barqueiros",
+      "stadiumCapacity": 27000,
+      "venueStatus": "authored"
     },
     {
       "id": 116,
@@ -1637,9 +1869,11 @@
       "founded": 1947,
       "identity": "육성 구단",
       "history": "남쪽 산악 지역 교사들의 축구 교육 모임이 성인 구단으로 성장했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Montesul",
+      "stadium": "Parque da Academia Sul",
+      "nickname": "Os Monteses",
+      "stadiumCapacity": 19500,
+      "venueStatus": "authored"
     },
     {
       "id": 117,
@@ -1651,9 +1885,11 @@
       "founded": 1971,
       "identity": "신흥 구단",
       "history": "신도시의 아침 체육 모임에서 시작해 현대적 훈련을 도입했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Alvorada",
+      "stadium": "Arena do Amanhecer",
+      "nickname": "Os Alvorenses",
+      "stadiumCapacity": 22500,
+      "venueStatus": "authored"
     },
     {
       "id": 118,
@@ -1665,9 +1901,11 @@
       "founded": 1904,
       "identity": "수비 전통",
       "history": "호수 주변의 오래된 주민 체육회에서 출발해 안정적인 수비를 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Santo Lago",
+      "stadium": "Estádio do Lago Santo",
+      "nickname": "Os Guardiões do Lago",
+      "stadiumCapacity": 25800,
+      "venueStatus": "authored"
     },
     {
       "id": 119,
@@ -1679,9 +1917,11 @@
       "founded": 1910,
       "identity": "지역 연합",
       "history": "북부 여러 마을의 축구 모임이 합쳐져 공동체 대표 구단이 되었다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Norte",
+      "stadium": "Estádio da União do Norte",
+      "nickname": "Os Unidos do Norte",
+      "stadiumCapacity": 27500,
+      "venueStatus": "authored"
     },
     {
       "id": 120,
@@ -1693,9 +1933,11 @@
       "founded": 1896,
       "identity": "전통 명문",
       "history": "북부 운하의 상인 체육회에서 시작해 기술적인 점유 축구를 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Noorderdam",
+      "stadium": "Noorderkanaal Stadion",
+      "nickname": "De Kanaalbouwers",
+      "stadiumCapacity": 52000,
+      "venueStatus": "authored"
     },
     {
       "id": 121,
@@ -1707,9 +1949,11 @@
       "founded": 1908,
       "identity": "항구 명문",
       "history": "라인 항만을 본뜬 가상 무역 도시의 부두 팀에서 출발해 전진 패스를 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Rijnhaven",
+      "stadium": "Rijnkade Arena",
+      "nickname": "De Havenmannen",
+      "stadiumCapacity": 48500,
+      "venueStatus": "authored"
     },
     {
       "id": 122,
@@ -1721,9 +1965,11 @@
       "founded": 1923,
       "identity": "육성 구단",
       "history": "남부 호수의 학교 연맹이 창단해 유소년의 포지션 교육에 집중했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Zuidmeer",
+      "stadium": "Zuidmeer Sportpark",
+      "nickname": "De Meerkoeten",
+      "stadiumCapacity": 31000,
+      "venueStatus": "authored"
     },
     {
       "id": 123,
@@ -1735,9 +1981,11 @@
       "founded": 1955,
       "identity": "지역 연합",
       "history": "농경지 신도시의 여러 지역 팀이 합병해 공격적인 팀 축구를 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Veldstad",
+      "stadium": "Veldstad Arena",
+      "nickname": "De Veldlopers",
+      "stadiumCapacity": 33000,
+      "venueStatus": "authored"
     },
     {
       "id": 124,
@@ -1749,9 +1997,11 @@
       "founded": 1904,
       "identity": "항구 구단",
       "history": "하벤부르흐 조선소의 직원들이 창단해 활동량과 압박을 전통으로 삼았다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Havenburg",
+      "stadium": "Scheepswerf Stadion",
+      "nickname": "De Scheepsbouwers",
+      "stadiumCapacity": 37000,
+      "venueStatus": "authored"
     },
     {
       "id": 125,
@@ -1763,9 +2013,11 @@
       "founded": 1930,
       "identity": "시민 구단",
       "history": "동부 이탄지 마을의 주민 체육회에서 출발해 지역 후원으로 성장했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Oostveen",
+      "stadium": "Veenpark",
+      "nickname": "De Veenwerkers",
+      "stadiumCapacity": 23500,
+      "venueStatus": "authored"
     },
     {
       "id": 126,
@@ -1777,9 +2029,11 @@
       "founded": 1917,
       "identity": "수비 전통",
       "history": "서쪽 호수의 수문 관리 노동자들이 창단해 간격 유지와 역습을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Westermeer",
+      "stadium": "Sluiswachters Stadion",
+      "nickname": "De Sluiswachters",
+      "stadiumCapacity": 27000,
+      "venueStatus": "authored"
     },
     {
       "id": 127,
@@ -1791,9 +2045,11 @@
       "founded": 1948,
       "identity": "육성 구단",
       "history": "전후 튤립 농가의 자녀들을 위한 축구 교실에서 시작했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Tulpenhof",
+      "stadium": "Tulpenpark Stadion",
+      "nickname": "De Tulpen",
+      "stadiumCapacity": 24500,
+      "venueStatus": "authored"
     },
     {
       "id": 128,
@@ -1805,9 +2061,11 @@
       "founded": 1975,
       "identity": "신흥 구단",
       "history": "녹색 도시 계획과 함께 창단해 공간 활용과 기술 훈련을 추구한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "De Groene Stad",
+      "stadium": "Groenstad Arena",
+      "nickname": "De Groenen",
+      "stadiumCapacity": 32000,
+      "venueStatus": "authored"
     },
     {
       "id": 129,
@@ -1819,9 +2077,11 @@
       "founded": 1901,
       "identity": "전통 도전자",
       "history": "제방 건설 노동자들의 친선 경기에서 출발해 강한 조직력을 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Dijkdam",
+      "stadium": "Dijkwerk Stadion",
+      "nickname": "De Dijkbouwers",
+      "stadiumCapacity": 28500,
+      "venueStatus": "authored"
     },
     {
       "id": 130,
@@ -1833,9 +2093,11 @@
       "founded": 1939,
       "identity": "지역 연합",
       "history": "언덕 주변 마을들의 공동 축구대회가 통합 구단으로 발전했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Bergveen",
+      "stadium": "Heuvelpark",
+      "nickname": "De Heuvels",
+      "stadiumCapacity": 19800,
+      "venueStatus": "authored"
     },
     {
       "id": 131,
@@ -1847,9 +2109,11 @@
       "founded": 1909,
       "identity": "해안 구단",
       "history": "해안 마을의 어업 종사자들이 결성해 빠른 측면 전개를 전통으로 삼았다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Kustwijk",
+      "stadium": "Duinrand Stadion",
+      "nickname": "De Duinlopers",
+      "stadiumCapacity": 22000,
+      "venueStatus": "authored"
     },
     {
       "id": 132,
@@ -1861,9 +2125,11 @@
       "founded": 1894,
       "identity": "전통 명문",
       "history": "브라벨의 시민 체육회에서 출발해 가상 왕실 후원을 받은 역사와 기술 축구를 갖는다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Bravelle",
+      "stadium": "Stade de la Couronne Bravelle",
+      "nickname": "Les Couronnés",
+      "stadiumCapacity": 49500,
+      "venueStatus": "authored"
     },
     {
       "id": 133,
@@ -1875,9 +2141,11 @@
       "founded": 1903,
       "identity": "무역 도시 강호",
       "history": "안트베르프를 모티프로 한 가상 무역 지역의 상인 팀에서 시작했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Antwerp Vale",
+      "stadium": "Handelspark Arena",
+      "nickname": "De Handelaars",
+      "stadiumCapacity": 42000,
+      "venueStatus": "authored"
     },
     {
       "id": 134,
@@ -1889,9 +2157,11 @@
       "founded": 1919,
       "identity": "항구 구단",
       "history": "북부 항만 노동자들의 체육회에서 출발해 빠른 역습을 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Noordhaven",
+      "stadium": "Noordkaai Stadion",
+      "nickname": "De Noordzeilers",
+      "stadiumCapacity": 32000,
+      "venueStatus": "authored"
     },
     {
       "id": 135,
@@ -1903,9 +2173,11 @@
       "founded": 1928,
       "identity": "육성 구단",
       "history": "생트 마렌의 학교와 지역 체육교사들이 창단해 기본기 교육에 투자했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Sainte Marenne",
+      "stadium": "Stade des Écoliers",
+      "nickname": "Les Marennais",
+      "stadiumCapacity": 23500,
+      "venueStatus": "authored"
     },
     {
       "id": 136,
@@ -1917,9 +2189,11 @@
       "founded": 1906,
       "identity": "지역 명문",
       "history": "브뤼헤를 모티프로 한 가상 고지대의 장인 팀들이 모여 창단했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Brugge Heights",
+      "stadium": "Hoogtepark Stadion",
+      "nickname": "De Torens",
+      "stadiumCapacity": 36000,
+      "venueStatus": "authored"
     },
     {
       "id": 137,
@@ -1931,9 +2205,11 @@
       "founded": 1912,
       "identity": "산업 구단",
       "history": "왈론 산업 지역을 모티프로 한 가상 광산 마을에서 출발해 체력과 압박을 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Wallonne",
+      "stadium": "Stade des Mineurs Wallons",
+      "nickname": "Les Mineurs",
+      "stadiumCapacity": 35000,
+      "venueStatus": "authored"
     },
     {
       "id": 138,
@@ -1945,9 +2221,11 @@
       "founded": 1898,
       "identity": "재건 명문",
       "history": "에버몬트의 옛 체육회에서 시작해 운영 위기 이후 회원 주도로 재건했다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Evermont",
+      "stadium": "Stade Royal des Anciens",
+      "nickname": "Les Anciens",
+      "stadiumCapacity": 38500,
+      "venueStatus": "authored"
     },
     {
       "id": 139,
@@ -1959,9 +2237,11 @@
       "founded": 1964,
       "identity": "신흥 강호",
       "history": "벨포르의 도시 확장과 함께 창단해 빠른 공격 전개를 추구한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Belfort",
+      "stadium": "Arena de la Nouvelle Ville",
+      "nickname": "Les Citadins",
+      "stadiumCapacity": 34000,
+      "venueStatus": "authored"
     },
     {
       "id": 140,
@@ -1973,9 +2253,11 @@
       "founded": 1934,
       "identity": "강변 구단",
       "history": "리벨의 강변 상인과 운송 노동자들이 결성해 균형형 전술을 발전시켰다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Rivelle",
+      "stadium": "Stade des Berges",
+      "nickname": "Les Bateliers",
+      "stadiumCapacity": 24500,
+      "venueStatus": "authored"
     },
     {
       "id": 141,
@@ -1987,9 +2269,11 @@
       "founded": 1921,
       "identity": "지역 도전자",
       "history": "동부 플랑드르를 모티프로 한 가상 농촌 연맹에서 출발해 실용적인 축구를 중시한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "East Flanders",
+      "stadium": "Oostveld Stadion",
+      "nickname": "De Akkermannen",
+      "stadiumCapacity": 26500,
+      "venueStatus": "authored"
     },
     {
       "id": 142,
@@ -2001,9 +2285,11 @@
       "founded": 1953,
       "identity": "지역 연합",
       "history": "몽벨의 언덕 마을들이 공동 운동장을 조성하면서 통합 구단을 세웠다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Montbel",
+      "stadium": "Stade des Collines Unies",
+      "nickname": "Les Montagnards",
+      "stadiumCapacity": 20500,
+      "venueStatus": "authored"
     },
     {
       "id": 143,
@@ -2015,9 +2301,11 @@
       "founded": 1946,
       "identity": "시민 구단",
       "history": "은빛 개울 마을의 전후 체육 재건 모임에서 출발해 지역 유소년을 지원한다.",
-      "city": null,
-      "stadium": null,
-      "nickname": null
+      "city": "Zilverbeek",
+      "stadium": "Zilverstroom Park",
+      "nickname": "De Zilverreigers",
+      "stadiumCapacity": 19500,
+      "venueStatus": "authored"
     }
   ]
 }
