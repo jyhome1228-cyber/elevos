@@ -224,14 +224,14 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
  }
  for(const [x,y] of [[0,0],[W,0],[W,H],[0,H]]){const base=goalPoint(x,y,0),tip=goalPoint(x,y,1.5),u=pr.s*pr.depth(y);goalLine(base,tip,Math.max(.65,u*.055),'#e8ece0');ctx.fillStyle='#e5bd39';ctx.beginPath();ctx.moveTo(tip.x,tip.y);ctx.lineTo(tip.x+u*.43,tip.y+u*.12);ctx.lineTo(tip.x,tip.y+u*.29);ctx.closePath();ctx.fill();}
  // V03: cast all shadows onto the ground before drawing any upright actors.
- const actors=pawns.filter(p=>!p.sentOff).map(p=>({y:p.y,p}));if(ball)actors.push({y:ball.y,ball});actors.sort((a,b)=>a.y-b.y);
+ const actors=pawns.filter(p=>!p.sentOff).map(p=>({y:p.y,p}));if(ball)actors.push({y:ball.y,ball});actors.sort((a,b)=>a.y-b.y);const framePoses=new Map();const poseFor=p=>{let pose=framePoses.get(p);if(!pose){pose=motionPose(p,clock);framePoses.set(p,pose);}return pose;};
  for(const actor of actors){
   const p=actor.p||actor.ball,q=pr.point(p.x,p.y);
   if(q.x<-100||q.x>width+100||q.y<-100||q.y>height+100)continue;
   ctx.save();ctx.translate(q.x,q.y);ctx.scale(pr.s*pr.depth(p.y),pr.s*pr.depth(p.y));
   if(actor.ball){drawBallShadowIG19(ctx,p);}
   else{
-   const pose=motionPose(p,clock),f=pose.angle??p.facing??0,side=Math.cos(f),heightFactor=1-Math.min(.6,(pose.dive||0)*.4+(pose.tackle||0)*.23),dx=-2.35*heightFactor,dy=-1.24*heightFactor;
+   const pose=poseFor(p),f=pose.angle??p.facing??0,side=Math.cos(f),heightFactor=1-Math.min(.6,(pose.dive||0)*.4+(pose.tackle||0)*.23),dx=-2.35*heightFactor,dy=-1.24*heightFactor;
    ctx.globalAlpha=.44;ctx.lineCap='round';
    const stroke=(x,y,a,b,w)=>line(x,y,a,b,w,'#111d0d');
    for(const n of [-1,1]){const foot=n*.19+pose.stride*n*.34;stroke(foot,0,dx*.46+n*.15,dy*.46,.22);}
@@ -247,7 +247,7 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   const actorMargin=actor.ball?Math.max(70,((p.z||0)*.72+.5)*scale):Math.max(70,4*scale);if(pos.x<-actorMargin||pos.x>width+actorMargin||pos.y<-actorMargin||pos.y>height+actorMargin)continue;
   ctx.save();ctx.translate(pos.x,pos.y);ctx.scale(scale,scale);
   if(actor.ball){drawBallSurfaceIG19(ctx,p,-.35-Math.max(0,p.z||0)*.72);ctx.restore();continue;}
-  const k=clubPitchKitL11(p),pose=motionPose(p,clock),skin=['#c99470','#996442','#e0b08c','#76503b'][Math.abs(Number(p.id)||0)%4];
+  const k=clubPitchKitL11(p),pose=poseFor(p),skin=['#c99470','#996442','#e0b08c','#76503b'][Math.abs(Number(p.id)||0)%4];
   const f=pose.angle??p.facing??0,dirPose=directionalBodyQL02(f),{side,front}=dirPose,profile=dirPose.width,state=pose.state;
   const progress=Math.max(0,Math.min(1,1-(p.visualTime||0)/(MOTION_DURATION[state]||1))),envelope=Math.sin(progress*Math.PI);
   const skill=state==='stepover'||state==='feint'||state==='cut',slide=state==='slide',dive=pose.dive||0;
@@ -256,7 +256,7 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   if(p.selected){ctx.strokeStyle='#ffe36b';ctx.lineWidth=.14;ctx.beginPath();ctx.ellipse(0,0,1.0,.43,0,0,Math.PI*2);ctx.stroke();}
   ctx.save();const dp=pose.divePose,ds=p.diveDirection||1;ctx.translate(-ds*(dp.extend*.42+dp.ground*.22),-pose.bob-(state==='header'?envelope*.12:0)-dp.lift+dp.drop);
   const sp=pose.slidePose;const fall=slide?side*sp.tilt:state==='dive'?ds*dp.tilt:side*pose.tackle*.18;
-  ctx.rotate(lean+fall);if(slide){ctx.translate(0,sp.drop);ctx.scale(1,1-sp.ground*.22);}if(state==='dive')ctx.scale(1+.06*dp.extend,1-.12*dp.crouch);if(pose.keeperReady)ctx.scale(1+.10*pose.keeperReady,1-.085*pose.keeperReady);
+  ctx.rotate(lean+fall);if(slide){ctx.translate(0,sp.drop);ctx.scale(1,1-sp.ground*.22);}if(state==='dive')ctx.scale(1+.06*dp.extend,1-.12*dp.crouch);if(pose.keeperReady)ctx.scale(1+.10*pose.keeperReady,1-pose.keeperSet.crouch*.65);
   // IG16: articulated pseudo-3D body, screen-space height and directional foreshortening.
   const tint=pitchTintQL09;
   const segment=(x,y,a,b,w0,w1,color)=>{const d=Math.hypot(a-x,b-y)||1,nx=-(b-y)/d,ny=(a-x)/d;const g=ctx.createLinearGradient(x+nx*w0/2,y+ny*w0/2,x-nx*w0/2,y-ny*w0/2);g.addColorStop(0,tint(color,.22));g.addColorStop(.43,color);g.addColorStop(1,tint(color,-.38));ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x+nx*w0/2,y+ny*w0/2);ctx.lineTo(a+nx*w1/2,b+ny*w1/2);ctx.quadraticCurveTo(a,b+.025,a-nx*w1/2,b-ny*w1/2);ctx.lineTo(x-nx*w0/2,y-ny*w0/2);ctx.closePath();ctx.fill()};
@@ -264,10 +264,10 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   const body=playerBodyQL01(p);
   ctx.scale(body.build,body.stature);
   const legs=dirPose.order;
-  const joints=legs.map(n=>{const lateral=n*(.22+.09*pose.keeperReady),hip=dirPose.project(lateral,0).x,step=skill?Math.sin(progress*Math.PI*2+n*Math.PI*.5)*envelope*.38:0;
+  const joints=legs.map(n=>{const lateral=n*(.22+.09*pose.keeperReady+pose.keeperSet.spread*.4),hip=dirPose.project(lateral,0).x,step=skill?Math.sin(progress*Math.PI*2+n*Math.PI*.5)*envelope*.38:0;
    const strideGain=.70+.44*Math.max(0,Math.min(1,(Math.hypot(p.motionX||0,p.motionY||0)-2)/6)),foot=pose.feet[n===-1?0:1];const gait=foot.stride*pose.footBlend*(p.hasBall?.69:1)*.72*strideGain*(1-pose.plant*.85);const swing=(gait+step)*(1-sp.ground)+(slide?(n===1?sp.extend*1.15:-sp.bend):n===1?pose.kick*.95-pose.windup*.48+pose.follow*.26+pose.tackle*.55:pose.plant*.15);const lift=foot.lift*pose.footBlend*.30*(1-pose.plant*.9)*(1-sp.ground)+(slide&&n===-1?sp.bend:0)+(n===1?pose.kick*.32+pose.windup*.19+pose.kickHeight:0)+(skill?Math.abs(step)*.25:0);
    const knee=dirPose.project(lateral,swing*.53),toe=dirPose.project(lateral,swing),shoulder=dirPose.project(n*.43,0);return {n,hip,knee:knee.x+(n===1?side*pose.finesse*.18:0),foot:toe.x+(n===1?front*pose.finesse*.22:0),ky:-.86-lift*.48+.11*pose.keeperReady+knee.y,fy:-.13-lift+toe.y,shoulder:shoulder.x};});
-  const arm=j=>{const n=j.n,keeper=p.position==='GK',reach=pose.celebrate*.65+dive*(n===-ds?1.05:.72)+pose.keeperPunch*.60,sw=pose.arm*n*.85*(1-pose.plant*.65)-n*pose.follow*.33,hold=Math.max(pose.keeperHold,pose.keeperCatch),ex=j.shoulder-front*n*(.15+pose.plant*.16+pose.keeperReady*.12)+sw*side,hx=ex-front*n*(.07+pose.keeperReady*.11)+front*n*hold*.40+sw*side*.65,ey=-1.89-reach*.5-Math.abs(sw)*.10+front*sw*.22,hy=-1.51-reach*1.25-Math.abs(sw)*.22-hold*.36-pose.keeperReady*.23+front*sw*.36;
+  const arm=j=>{const n=j.n,keeper=p.position==='GK',reach=pose.celebrate*.65+dive*(n===-ds?1.05:.72)+pose.keeperPunch*.60,sw=pose.arm*n*.85*(1-pose.plant*.65)-n*pose.follow*.33,hold=Math.max(pose.keeperHold,pose.keeperCatch),ex=j.shoulder-front*n*(.15+pose.plant*.16+pose.keeperReady*.12)+sw*side,hx=ex-front*n*(.07+pose.keeperReady*.11)+front*n*hold*.40+sw*side*.65+front*n*pose.keeperSet.handIn*.35,ey=-1.89-reach*.5-Math.abs(sw)*.10+front*sw*.22,hy=-1.51-reach*1.25-Math.abs(sw)*.22-hold*.36-pose.keeperReady*.23+front*sw*.36-pose.keeperSet.handLift*.35;
    const upperX=j.shoulder+(ex-j.shoulder)*.63,upperY=-2.22+(ey+2.22)*.63;
    segment(j.shoulder,-2.22,upperX,upperY,.29,.22,k.shirt);
    if(!keeper){segment(upperX,upperY,ex,ey,.18,.15,skin);oval(ex,ey,.079,.085,skin);}else segment(upperX,upperY,ex,ey,.22,.19,k.shirt);
@@ -407,6 +407,12 @@ function slidePoseQL03(progress){
  const extend=s(t/.26)*(1-s((t-.56)/.44)),ground=s(t/.22)*(1-s((t-.64)/.36));
  return {extend,ground,tilt:extend*.72,drop:ground*.68,bend:ground*.34};
 }
+// QL04: distinguish goalkeeper set, catch, punch and dive arm/leg shapes.
+function keeperSetQL04(ready,hold,punch,dive){
+ const clamp=v=>Math.max(0,Math.min(1,v));
+ ready=clamp(ready);hold=clamp(hold);punch=clamp(punch);dive=clamp(dive);
+ return {crouch:ready*.18+hold*.05,spread:ready*.14+dive*.16,handLift:hold*.48+punch*.65,handIn:hold*.28,reach:dive*.24+punch*.18};
+}
 function motionPose(p,clock=0){
  const speed=Math.hypot(p.motionX||0,p.motionY||0),blend=p.visualBlend??(p.moving?Math.min(1,speed/8):0);
  const phase=p.visualPhase??(clock*(7+Math.min(speed,10)*.85)+(p.id||0)*.7);
@@ -422,8 +428,8 @@ function motionPose(p,clock=0){
  const facing=Number.isFinite(p.facing)?p.facing:0,actionAngle=Number.isFinite(p.visualAngle)?p.visualAngle:facing;
  const turn=Math.atan2(Math.sin(actionAngle-facing),Math.cos(actionAngle-facing));
  const kick=['pass','through','lob','shot','finesse','cross','volley'].includes(kind),tackle=kind==='tackle'||kind==='slide',dive=kind==='dive'||(p.diveTimer||0)>0;
- const divePose=dive?keeperDivePose(kind==='dive'?progress:Math.max(0,1-(p.diveTimer||0)/.86),p.diveHeight??1):keeperDivePose(1);
- return {slidePose:slidePoseQL03(kind==='slide'?progress:1),feet,footBlend:blend,divePose,keeperReady:p.position==='GK'&&!p.hasBall&&!dive&&!kick?Math.max(.15,1-blend*.65):0,keeperHold:p.position==='GK'&&p.hasBall&&!kick?1:0,keeperCatch:kind==='catch'?envelope:0,keeperPunch:kind==='punch'||kind==='parry'?envelope:0,plant:kick?Math.sin(Math.PI*progress)*(.75+.25*power):0,windup:kick&&!p.visualContact?Math.sin(Math.PI*Math.min(1,progress/.34))*kickGain:0,follow:kick?Math.max(0,Math.sin(Math.PI*Math.max(0,(progress-.32)/.68)))*kickGain:0,kickHeight:kind==='volley'?(.45+.35*power)*contactSwing:highKick?(.15+.45*power)*contactSwing:0,finesse:kind==='finesse'?envelope:0,state:kind||(speed<.15?'idle':p.hasBall?'dribble':speed>7?'sprint':speed>3.5?'run':'walk'),stride:gait*blend*(dribbling?.69:strideScale),arm:-gait*blend*(dribbling?.28:.32+.26*speedMix),lift:lift*blend,bob:(feet[0].lift+feet[1].lift)*blend*.055+(1-blend)*Math.sin(clock*3)*.018+(kind==='header'?contactSwing*.55:0),kick:kick?contactSwing*kickGain*(kind==='finesse'?.92:kind==='shot'?1.15:kind==='lob'||kind==='cross'?.94:kind==='through'?.78:.60):0,tackle:tackle?envelope*(kind==='slide'?1.5:1):0,celebrate:kind==='celebrate'?envelope:0,dive:dive?divePose.extend:0,angle:kind&&Number.isFinite(p.visualAngle)?facing+turn*envelope+(kind==='feint'||kind==='cut'?envelope*.65:kind==='stepover'?Math.sin(progress*Math.PI*2)*.42:0):null};
+ const divePose=dive?keeperDivePose(kind==='dive'?progress:Math.max(0,1-(p.diveTimer||0)/.86),p.diveHeight??1):keeperDivePose(1);const keeperReady=p.position==='GK'&&!p.hasBall&&!dive&&!kick?Math.max(.15,1-blend*.65):0,keeperHold=p.position==='GK'&&p.hasBall&&!kick?1:0,keeperCatch=kind==='catch'?envelope:0,keeperPunch=kind==='punch'||kind==='parry'?envelope:0;const keeperSet=keeperSetQL04(keeperReady,Math.max(keeperHold,keeperCatch),keeperPunch,divePose.extend);
+ return {keeperSet,slidePose:slidePoseQL03(kind==='slide'?progress:1),feet,footBlend:blend,divePose,keeperReady:p.position==='GK'&&!p.hasBall&&!dive&&!kick?Math.max(.15,1-blend*.65):0,keeperHold:p.position==='GK'&&p.hasBall&&!kick?1:0,keeperCatch:kind==='catch'?envelope:0,keeperPunch:kind==='punch'||kind==='parry'?envelope:0,plant:kick?Math.sin(Math.PI*progress)*(.75+.25*power):0,windup:kick&&!p.visualContact?Math.sin(Math.PI*Math.min(1,progress/.34))*kickGain:0,follow:kick?Math.max(0,Math.sin(Math.PI*Math.max(0,(progress-.32)/.68)))*kickGain:0,kickHeight:kind==='volley'?(.45+.35*power)*contactSwing:highKick?(.15+.45*power)*contactSwing:0,finesse:kind==='finesse'?envelope:0,state:kind||(speed<.15?'idle':p.hasBall?'dribble':speed>7?'sprint':speed>3.5?'run':'walk'),stride:gait*blend*(dribbling?.69:strideScale),arm:-gait*blend*(dribbling?.28:.32+.26*speedMix),lift:lift*blend,bob:(feet[0].lift+feet[1].lift)*blend*.055+(1-blend)*Math.sin(clock*3)*.018+(kind==='header'?contactSwing*.55:0),kick:kick?contactSwing*kickGain*(kind==='finesse'?.92:kind==='shot'?1.15:kind==='lob'||kind==='cross'?.94:kind==='through'?.78:.60):0,tackle:tackle?envelope*(kind==='slide'?1.5:1):0,celebrate:kind==='celebrate'?envelope:0,dive:dive?divePose.extend:0,angle:kind&&Number.isFinite(p.visualAngle)?facing+turn*envelope+(kind==='feint'||kind==='cut'?envelope*.65:kind==='stepover'?Math.sin(progress*Math.PI*2)*.42:0):null};
 }
 function drawPlayers(ctx,pawns,clock=0,visible=null){
  const ellipse=(x,y,rx,ry,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()};
