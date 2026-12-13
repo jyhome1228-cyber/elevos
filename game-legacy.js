@@ -4634,7 +4634,7 @@ function materialBonus(){return 0}
 function classicMaterialEligible(p,q){return !!p&&!!q&&!q.locked&&!q.rewardKind&&q.id!==p.id&&collectionKey(q)===collectionKey(p)&&collectionTier(q)===collectionTier(p)}
 function openMaterialEnhancement(p,source){
  if(simState||enhancementBusy||p.locked||enhancementLevel(p)>=10)return;
- materialEnhancement={id:p.id,source,level:enhancementLevel(p),ids:[],protect:false};
+ materialEnhancement={id:p.id,source,level:enhancementLevel(p),ids:[],protect:false,gradePS07:'ALL',sortPS07:'low',pageQ08:0};
  drawMaterialEnhancement();
 }
 function materialTarget(){const m=materialEnhancement;return m&&(m.source==='card'?coachCards:players).find(p=>p.id===m.id&&(m.source==='card'?!p.locked:p.club===manager))}
@@ -4644,9 +4644,16 @@ function drawMaterialEnhancement(){
  const m=materialEnhancement,p=materialTarget();if(!m||!p||enhancementLevel(p)!==m.level)return;
  const eligible=sortCardsQ08(coachCards.filter(q=>classicMaterialEligible(p,q))),chosen=eligible.find(q=>m.ids.includes(q.id)),target=m.level+1,cost=enhancementCost(p,target);
  m.ids=chosen?[chosen.id]:[];
+ const filtered=eligible.filter(q=>m.gradePS07==='ALL'||!m.gradePS07||String(enhancementLevel(q))===m.gradePS07).sort((a,b)=>(m.sortPS07==='high'?enhancementLevel(b)-enhancementLevel(a):enhancementLevel(a)-enhancementLevel(b))||a.id-b.id);
+ const info=sliceCardsQ08(filtered,m.pageQ08||0,20);m.pageQ08=info.index;
+ const controls='<div class="ps02-filter-row" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><select aria-label="재료 강화 등급" onchange="ps07MaterialFilter(this.value)">'+['ALL',...Array.from({length:10},(_,i)=>String(i+1))].map(v=>'<option value="'+v+'" '+((m.gradePS07||'ALL')===v?'selected':'')+'>'+(v==='ALL'?'전체 강화':'+'+v+'강')+'</option>').join('')+'</select><select aria-label="재료 정렬" onchange="ps07MaterialSort(this.value)"><option value="low" '+(m.sortPS07!=='high'?'selected':'')+'>낮은 강화순</option><option value="high" '+(m.sortPS07==='high'?'selected':'')+'>높은 강화순</option></select><small>'+filtered.length+' / '+eligible.length+'장</small></div>';
+ const selection=chosen?'<div class="row"><small>선택 재료: '+txt(chosen.name)+' +'+enhancementLevel(chosen)+'</small><button class="btn sub mini" onclick="toggleMaterial('+chosen.id+')">선택 해제</button></div>':'';
  dismissGameDialog();const el=document.createElement('div');el.id='elevos-game-dialog';el.className='game-dialog';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
- el.innerHTML='<div class="game-dialog-content material-modal"><div class="row"><h2>선수 강화</h2><button class="btn sub mini" onclick="dismissGameDialog()">닫기</button></div><div class="material-target">'+avatar(p,64)+'<div><strong>'+txt(p.name)+'</strong><div>+'+m.level+' → +'+target+' · '+formatGBP(cost)+'</div></div></div><div class="row"><strong>동일 선수 · 동일 시즌 재료</strong><small>'+(chosen?1:0)+' / 1장</small></div><div class="material-list">'+(eligible.length?eligible.map(q=>'<button class="material-choice '+(chosen===q?'selected':'')+'" aria-pressed="'+(chosen===q)+'" onclick="toggleMaterial('+q.id+')">'+avatar(q,28)+'<span>'+txt(q.name)+'</span>'+enhancementLabel(q)+'</button>').join(''):'<p>사용 가능한 동일 선수 카드가 없습니다.</p>')+'</div>'+enhancementRiskHTML(target)+'<p class="muted small">성공 여부와 관계없이 재료 1장과 강화 비용이 소모됩니다.</p><button class="btn material-submit" '+(!chosen||walletGBP<cost?'disabled':'')+' onclick="confirmMaterialEnhancement()">강화 시도</button></div>';document.body.appendChild(el);
+ el.innerHTML='<div class="game-dialog-content material-modal"><div class="row"><h2>선수 강화</h2><button class="btn sub mini" onclick="dismissGameDialog()">닫기</button></div><div class="material-target">'+avatar(p,64)+'<div><strong>'+txt(p.name)+'</strong><div>+'+m.level+' → +'+target+' · '+formatGBP(cost)+'</div></div></div><div class="row"><strong>동일 선수 · 동일 시즌 재료</strong><small>'+(chosen?1:0)+' / 1장</small></div>'+controls+selection+'<div class="material-list">'+(info.rows.length?info.rows.map(q=>'<button class="material-choice '+(chosen===q?'selected':'')+'" aria-pressed="'+(chosen===q)+'" onclick="toggleMaterial('+q.id+')">'+avatar(q,28)+'<span>'+txt(q.name)+'</span>'+enhancementLabel(q)+'</button>').join(''):'<p>'+(eligible.length?'선택한 강화 등급의 재료가 없습니다.':'사용 가능한 동일 선수 카드가 없습니다.')+'</p>')+'</div>'+cardPagerQ08(info,filtered.length,'setMaterialPageQ08')+enhancementRiskHTML(target)+'<p class="muted small">성공 여부와 관계없이 재료 1장과 강화 비용이 소모됩니다.</p><button class="btn material-submit" '+(!chosen||walletGBP<cost?'disabled':'')+' onclick="confirmMaterialEnhancement()">강화 시도</button></div>';document.body.appendChild(el);
 }
+function ps07MaterialFilter(value){if(!materialEnhancement)return;materialEnhancement.gradePS07=value;materialEnhancement.pageQ08=0;drawMaterialEnhancement()}
+function ps07MaterialSort(value){if(!materialEnhancement)return;materialEnhancement.sortPS07=value==='high'?'high':'low';materialEnhancement.pageQ08=0;drawMaterialEnhancement()}
+Object.assign(window,{ps07MaterialFilter,ps07MaterialSort,setMaterialPageQ08});
 function toggleMaterial(id){const m=materialEnhancement,p=materialTarget();if(!m||!p)return;const q=coachCards.find(x=>x.id===id);if(!classicMaterialEligible(p,q))return;m.ids=m.ids.includes(id)?[]:[id];drawMaterialEnhancement()}
 function refreshMaterial172(){drawMaterialEnhancement()}
 
