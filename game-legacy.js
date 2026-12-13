@@ -4139,7 +4139,7 @@ function totalStatR26(p){return [...new Set(Object.values(ATTRIBUTE_GROUPS).flat
 function totalStatLabelR26(p){const n=totalStatR26(p);return '<span class="r26-total-stat '+(n>=1500?'r26-stat-red':n>=1400?'r26-stat-yellow':'')+'" title="18개 세부 능력치 합계 (강화 포함)">'+n+'</span>'}
 function retroUniformBadgeR16(p){
  const tier=enhancementTier(p),n=enhancementLevel(p);
- return '<span class="retro-uniform-r16 retro-kit-r19 r26-kit '+tier+'" aria-label="강화 +'+n+'"><span class="kit-shirt-r19" aria-hidden="true"></span><span class="kit-level-r19" aria-hidden="true">+'+n+'</span></span>'+(p?.theList202?theListBadge202(true):'');
+ return '<span class="retro-uniform-r16 retro-kit-r19 r26-kit '+tier+(n===1?' r26-kit-base':' r26-kit-enhanced')+'" aria-label="강화 +'+n+'"><span class="kit-shirt-r19" aria-hidden="true"></span><span class="kit-level-r19" aria-hidden="true">+'+n+'</span></span>'+(p?.theList202?theListBadge202(true):'');
 }
 function enhancementLabel(p){return '<span class="enhancement-tier '+enhancementTier(p)+'">+'+enhancementLevel(p)+'</span>'+(p?.theList202?theListBadge202(true):'')}
 
