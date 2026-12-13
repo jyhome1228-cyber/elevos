@@ -589,6 +589,19 @@ function filterClubDirectoryL28(reset=false){
  for(const tile of document.querySelectorAll('.l28-tile')){const c=clubs[Number(tile.dataset.clubId)],l=LEAGUES[c.league];const show=(!nation||l?.[0]===nation)&&(league.value===''||c.league===Number(league.value))&&(!search||[c.name,c.nameEn,c.nameKo].some(v=>String(v??'').toLocaleLowerCase().includes(search)));tile.hidden=!show;if(show)n++}
  document.getElementById('l28-count').textContent=n+'개 구단';document.getElementById('l28-empty').hidden=n!==0;
 }
+/* L28-05: read-only player dossier, shared card and attribute rendering. */
+function openClubPlayerL28(make,source,trigger){
+ const p=JSON.parse(JSON.stringify(source)),detail=make('dialog',null,'l28-player-dialog');detail.id='club-player-l28';detail.setAttribute('aria-label','선수 상세 정보');
+ const old=document.getElementById(detail.id);if(old)return;
+ const header=make('header'),close=make('button','닫기','btn sub mini');close.type='button';close.onclick=()=>detail.close();header.append(make('h2','선수 상세 정보'),close);
+ const body=make('div',null,'l28-player-body'),hero=make('div',null,'l28-player-hero'),card=make('div',null,'l28-player-card'),info=make('div',null,'l28-player-info');
+ card.innerHTML=officialPlayerCard(p);info.append(make('h3',p.name),make('small',clubs[p.club]?.name||''));const facts=make('dl');
+ for(const [label,value] of [['포지션',p.pos],['국적',p.nationality],['나이',p.age==null?'—':p.age+'세'],['주발',p.foot],['등번호',p.jerseyNumber],['레벨',p.level],['강화','+'+enhancementLevel(p)],['OVR',overall(p)]]){const row=make('div');row.append(make('dt',label),make('dd',value??'—'));facts.append(row)}
+ info.append(facts);hero.append(card,info);body.append(hero);
+ const stats=make('div',null,'l28-player-stats');for(const [group,attrs] of Object.entries(ATTRIBUTE_GROUPS)){if(group==='골키퍼'&&p.pos!=='GK')continue;const panel=make('section');panel.append(make('h3',group));for(const [key,label] of attrs){const row=make('div',null,'l28-player-stat'),value=Math.round(effectiveStat(p,key));row.append(make('span',label),make('strong',Number.isFinite(value)?value:'—'));panel.append(row)}stats.append(panel)}
+ body.append(make('h3','세부 능력치'),stats,make('small','현재 선수 데이터 기준 · 경기별 상대 보정은 별도 적용될 수 있습니다.'));
+ detail.append(header,body);document.body.append(detail);detail.addEventListener('close',()=>{detail.remove();if(trigger.isConnected)trigger.focus({preventScroll:true})},{once:true});detail.showModal();
+}
 function clubRosterL28(make,id){
  const section=make('section',null,'l21-section'),roster=players.filter(p=>p.club!=null&&Number(p.club)===id).map(p=>({p,ovr:overall(p)})).sort((a,b)=>b.ovr-a.ovr||a.p.id-b.p.id);
  section.append(make('h3','현재 선수단 · '+roster.length+'명'));
@@ -596,7 +609,7 @@ function clubRosterL28(make,id){
  section.append(make('small','평균 OVR '+Math.round(roster.reduce((n,r)=>n+r.ovr,0)/roster.length)));
  const wrap=make('div',null,'tablewrap'),table=make('table',null,'l28-squad-table'),head=make('thead'),tr=make('tr'),body=make('tbody');
  for(const label of ['','선수명','포지션','나이','LV','OVR']){const th=make('th',label);th.scope='col';tr.append(th)}head.append(tr);
- for(const {p,ovr} of roster){const row=make('tr'),face=make('td'),name=make('td'),button=make('button',p.name);face.innerHTML=avatar(p,32);button.type='button';button.onclick=()=>{const detail=make('dialog');detail.setAttribute('aria-label','선수 정보');detail.style.cssText='max-width:min(420px,90vw);padding:16px;border:1px solid #aab2bb;border-radius:4px;color:inherit;background:Canvas';const close=make('button','닫기','btn sub mini'),card=make('div');close.type='button';close.onclick=()=>detail.close();card.innerHTML=avatar(p,88);detail.append(close,card,make('h3',p.name),make('p',[p.nationality,p.pos,p.age+'세','LV '+p.level,'OVR '+ovr].filter(Boolean).join(' · ')));for(const [k,v] of Object.entries(p.stats||{}))detail.append(make('p',({pace:'속력',shoot:'슈팅',pass:'패스',defend:'수비',physical:'피지컬'})[k]||k),make('strong',v));document.body.append(detail);detail.addEventListener('close',()=>{detail.remove();button.focus()},{once:true});detail.showModal()};name.append(button,make('small',p.nationality));row.append(face,name,make('td',p.pos),make('td',p.age),make('td',p.level),make('td',ovr));body.append(row)}
+ for(const {p,ovr} of roster){const row=make('tr'),face=make('td'),name=make('td'),button=make('button',p.name);face.innerHTML=avatar(p,32);button.type='button';button.onclick=()=>openClubPlayerL28(make,p,button);name.append(button,make('small',p.nationality));row.append(face,name,make('td',p.pos),make('td',p.age),make('td',p.level),make('td',ovr));body.append(row)}
  table.append(head,body);wrap.append(table);section.append(wrap);return section;
 }
 /* L28-02/03: visual club identity, no design-spec values exposed. */
@@ -668,6 +681,25 @@ function clubInfoStyleL21(){
  html[data-elevos-theme="dark"] #club-info-l21 .l21-stars{color:#e5c477}
  #club-info-l21 button:focus-visible{outline:2px solid #598bcb;outline-offset:2px}
  .l21-profile-action .l21-club-link{width:100%}
+ #club-player-l28{box-sizing:border-box;width:min(780px,calc(100vw - 32px));max-height:85vh;padding:0;border:1px solid #b9c0c8;border-radius:4px;background:#fff;color:#20252b;font-size:13px;overflow:auto}
+ html[data-elevos-theme="dark"] #club-player-l28{background:#232932;color:#f0f3f6}
+ #club-player-l28::backdrop{background:#10182099}
+ #club-player-l28 header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:inherit;border-bottom:1px solid #9aa6b466}
+ #club-player-l28 :is(h2,h3){font-size:14px;margin:0;color:inherit}
+ #club-player-l28 .l28-player-body{display:grid;gap:14px;padding:16px}
+ #club-player-l28 .l28-player-hero{display:grid;grid-template-columns:minmax(130px,190px) minmax(0,1fr);gap:18px;align-items:start}
+ #club-player-l28 .l28-player-card{min-width:0;display:grid;place-items:center}
+ #club-player-l28 .l28-player-info{display:grid;gap:7px}
+ #club-player-l28 .l28-player-info h3{font-size:18px;overflow-wrap:anywhere}
+ #club-player-l28 dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+ #club-player-l28 dl>div,#club-player-l28 .l28-player-stat{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #9aa6b455}
+ #club-player-l28 dd{margin:0;font-weight:600;text-align:right}
+ #club-player-l28 .l28-player-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ #club-player-l28 .l28-player-stats section{border:1px solid #9aa6b466;padding:9px;border-radius:3px}
+ #club-player-l28 .l28-player-stats h3{padding-bottom:6px;border-bottom:1px solid #9aa6b466}
+ #club-player-l28 .l28-player-stat strong{font-variant-numeric:tabular-nums}
+ @media(max-width:650px){#club-player-l28 .l28-player-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#club-player-l28 dl{grid-template-columns:1fr}}
+
  #club-info-l21{width:min(860px,calc(100vw - 32px))}
  #club-info-l21 .l21-body>.l28-branded-hero{min-height:108px;padding:16px 18px;border:1px solid var(--ci-line);border-left:5px solid var(--l28-primary);border-radius:3px;background:linear-gradient(105deg,var(--ci-bg) 35%,color-mix(in srgb,var(--l28-primary) 14%,var(--ci-bg)));gap:16px}
  #club-info-l21 .l28-branded-hero .l21-crest{padding:8px;border:1px solid #d8dde3}
