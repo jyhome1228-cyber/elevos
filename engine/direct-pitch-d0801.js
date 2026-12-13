@@ -645,7 +645,7 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
  const bend=finesse?(ty>=H/2?1:-1)*(p.side===0?1:-1)*(.22+.14*profile.finish):0;
  const launchAngle=Math.atan2(y,x)-bend*.5*Math.min(1.6,d/Math.max(1,speed*.8));
  triggerMotion(p,finesse?'finesse':kind,launchAngle,power);recordAction(ball,kind==='shot'?'shot':'pass',p);
- if(kind!=='shot'){ball.pendingPass={team:p.teamIndex,playerId:p.id};ball.assistCandidate=null}else ball.pendingPass=null;
+ if(kind!=='shot'){ball.pendingPass={team:p.teamIndex,playerId:p.id};ball.assistCandidate=null;if(target&&p.position!=='GK'&&(kind==='pass'||kind==='through'))p.passSupport={receiverId:target.id,remaining:1.8};}else{ball.pendingPass=null;p.passSupport=null;}
  ball.offsideIds=ball.restartKind==='throw'||ball.restartKind==='corner'||ball.restartKind==='goalKick'?[]:offsideCandidates(p,pawns,ball);ball.restartKind=null;ball.lastTouchTeam=p.teamIndex;ball.lastTouchPlayer=p.id;ball.ownerId=null;p.hasBall=false;ball.dribbleOwner=null;ball.dribbleTimer=0;ball.curve=bend;ball.vx=Math.cos(launchAngle)*speed*(finesse?.86:1);ball.vy=Math.sin(launchAngle)*speed*(finesse?.86:1);ball.touchCooldown=kind==='shot'?.22:kind==='pass'?.055:.12;ball.kickKind=kind;ball.targetId=target?.id??null;ball.z=0;ball.vz=kind==='shot'?shotLift:flight?9*flight:0;ball.landingX=target||flight?tx:null;ball.landingY=target||flight?ty:null;
  return true;
 }
@@ -785,7 +785,8 @@ function stepTeams(pawns,ball,selected,dt,clock){
  for(const p of pawns){
   p.aiCooldown=Math.max(0,(p.aiCooldown||0)-dt);
   if(p.oneTwo){p.oneTwo.remaining-=dt;if(p.oneTwo.remaining<=0||possession!==p.teamIndex||!pawns.some(q=>q.id===p.oneTwo.receiverId&&!q.sentOff))p.oneTwo=null;}
-  if(p===selected||p.position==='GK')continue;
+  if(p.passSupport){p.passSupport.remaining-=dt;if(p.passSupport.remaining<=0||possession!==p.teamIndex||!pawns.some(q=>q.id===p.passSupport.receiverId&&!q.sentOff))p.passSupport=null;}
+  if(p===selected||p.position==='GK'||p.sentOff)continue;
   const dir=p.side===0?1:-1,attack=possession===p.teamIndex,role=tacticalRole(p),phase=(clock||0)*.65+p.id*.73;
   const tactics=tacticalProfile(p),shapeBall={x:shapeState.x,y:shapeState.y},attackingShape=tacticalShape(p,shapeBall,true),defendingShape=tacticalShape(p,shapeBall,false),mix=shapeState.teams[p.teamIndex]??.5,shape={x:defendingShape.x+(attackingShape.x-defendingShape.x)*mix,y:defendingShape.y+(attackingShape.y-defendingShape.y)*mix},wide=Math.abs(p.baseY-H/2)>15;
   let tx=shape.x,ty=shape.y;
@@ -804,6 +805,10 @@ function stepTeams(pawns,ball,selected,dt,clock){
    const partner=pawns.find(q=>q.id===p.oneTwo.receiverId),line=lines[p.teamIndex][p.side];
    const limit=Math.max(dir*W/2,dir*ball.x,Number.isFinite(line)?line:dir*ball.x)-1;
    tx=dir*Math.min(dir*p.x+12,Math.max(dir*ball.x,limit));ty=clamp((partner?.y??ball.y)+(p.baseY<H/2?-9:9),4,H-4);
+  }else if(p.passSupport&&attack&&role!=='defense'){
+   const partner=pawns.find(q=>q.id===p.passSupport.receiverId),ref=owner||target||partner,flank=p.baseY===ref.y?(p.id%2?1:-1):Math.sign(p.baseY-ref.y);
+   const line=lines[p.teamIndex][p.side],limit=Math.max(dir*W/2,dir*ball.x,Number.isFinite(line)?line:dir*ball.x)-1.8;
+   tx=dir*Math.min(dir*ref.x+(role==='attack'?5:-5),limit);ty=clamp(ref.y+flank*8,5,H-5);
   }else if(attack&&role==='defense'){
    const depth=dir*(ball.x-W/2),fullback=/^(LB|RB|LWB|RWB)$/.test(p.position),flank=p.baseY<H/2?-1:1;
    const ownGoal=dir>0?0:W;
@@ -842,7 +847,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
    tx+=clamp(spreadX,-3,3);ty+=clamp(spreadY,-4,4);
   }
   // Preserve connected lines around the possession point without overriding press or receiving runs.
-  if(p!==owner&&p!==target&&!pressed[p.teamIndex].includes(p)&&!(loose&&nearestLoose[p.teamIndex]===p)&&!p.oneTwo){
+  if(p!==owner&&p!==target&&!pressed[p.teamIndex].includes(p)&&!(loose&&nearestLoose[p.teamIndex]===p)&&!p.oneTwo&&!p.passSupport){
    const ref=owner||target;
    if(ref&&attack&&role==='midfield'){const progress=(tx-ref.x)*dir;tx=ref.x+dir*clamp(progress,-24,20);}
    if(ref&&!attack&&role==='midfield'){const progress=(tx-ref.x)*dir;tx=ref.x+dir*clamp(progress,-32,8);}
@@ -855,8 +860,8 @@ function stepTeams(pawns,ball,selected,dt,clock){
   const pressing=!attack&&pressed[p.teamIndex].includes(p),intensity=attack?tactics.tempo:pressing?tactics.pressure:.5;
   const pursuit=p===target&&!owner?1.25:attack&&overlap[p.teamIndex]===p?1.28:attack&&runners[p.teamIndex].includes(p)?1.26:!attack&&marks.has(p.id)?1.15:attack&&support[p.teamIndex].includes(p)?1.20:pressing&&pressed[p.teamIndex][0]===p?1.26:loose&&nearestLoose[p.teamIndex]===p?1.12:attack&&role==='attack'?1.18:1;
   const transitionBoost=ball.aiTransitionRemaining>0?(!attack&&role!=='attack'?1.30:attack&&runners[p.teamIndex].includes(p)?1.23:role==='midfield'||pressing?1.18:1.08):1;
-  const urgent=owner===p&&d>4||p===target||pressing||loose&&nearestLoose[p.teamIndex]===p||attack&&(runners[p.teamIndex].includes(p)||overlap[p.teamIndex]===p)||ball.aiTransitionRemaining>0&&!attack&&role!=='attack';
-  const targetSpeed=Math.min(movementSpeed(p,urgent,owner===p),speed*(.88+.3*intensity)*pursuit*transitionBoost*(owner===p?1.16:1),Math.max(0,d*5.5));
+  const urgent=owner===p&&d>4||attack&&!!(p.oneTwo||p.passSupport)&&role!=='defense'||p===target||pressing||loose&&nearestLoose[p.teamIndex]===p||attack&&(runners[p.teamIndex].includes(p)||overlap[p.teamIndex]===p)||ball.aiTransitionRemaining>0&&!attack&&role!=='attack';
+  const targetSpeed=Math.min(movementSpeed(p,urgent,owner===p),speed*(.88+.3*intensity)*pursuit*transitionBoost*(owner===p?1.16:attack&&(p.oneTwo||p.passSupport)&&role!=='defense'?1.20:1),Math.max(0,d*5.5));
   if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,15+12*attributeSkill(p,['acceleration'])+(ball.aiTransitionRemaining>0?5:0))){changed=true;p.fitness=clamp(p.fitness-dt*(.035+.11*intensity)*(1.25-.5*attributeSkill(p,['stamina'])),0,100)}
  }
  if(owner&&!owner.own&&owner.position!=='GK'&&!owner.aiCooldown){
@@ -1070,7 +1075,7 @@ function kickoff(pawns,ball,teamIndex,swap=false){
   p.x=p.baseX;p.y=p.baseY;p.facing=p.side===0?0:Math.PI;p.moving=false;p.motionX=0;p.motionY=0;p.heldFor=0;p.saveCooldown=0;p.saveFlash=0;p.diveTimer=0;p.diveHeight=0;p.reactionFor=0;p.tackleCooldown=0;p.feintCooldown=0;p.skillRemaining=0;p.turnLean=0;p.slideRemaining=0;p.slideRecovery=0;p.slideContact=false;p.aiCooldown=0;p.visualAction=null;p.visualTime=0;p.visualBlend=0;p.hasBall=false;
  }
  const candidates=pawns.filter(p=>!p.sentOff&&p.teamIndex===teamIndex&&p.position!=='GK').sort((a,b)=>Math.hypot(a.x-W/2,a.y-H/2)-Math.hypot(b.x-W/2,b.y-H/2));
- for(const q of pawns)q.oneTwo=null;
+ for(const q of pawns){q.oneTwo=null;q.passSupport=null;}
  const p=candidates[0];if(p){p.x=W/2-(p.side===0?1:-1)*1.45;p.y=H/2}
  if(p)p.hasBall=true;
  Object.assign(ball,createBall(p),{x:W/2,y:H/2,challengeCooldown:1.2,ruleEvent:null,offsideIds:[],restartKind:null,pendingPass:null,assistCandidate:null,aiLastPossession:teamIndex,aiTransitionRemaining:0,aiShapeState:null});
@@ -1108,7 +1113,7 @@ function setPieceShot(ball,p,pawns,aim,power,random=Math.random){
 function restartAt(pawns,ball,event){
  const eligible=pawns.filter(p=>!p.sentOff&&p.teamIndex===event.team),preferred=eligible.filter(p=>event.kind==='goalKick'?p.position==='GK':p.position!=='GK'),pool=preferred.length?preferred:eligible;
  const p=pool.sort((a,b)=>Math.hypot(a.x-event.x,a.y-event.y)-Math.hypot(b.x-event.x,b.y-event.y))[0];
- for(const q of pawns){q.hasBall=false;q.oneTwo=null;q.motionX=0;q.motionY=0;q.moving=false;}
+ for(const q of pawns){q.hasBall=false;q.oneTwo=null;q.passSupport=null;q.motionX=0;q.motionY=0;q.moving=false;}
  if(p){p.x=Math.max(1.5,Math.min(W-1.5,event.x));p.y=Math.max(1.5,Math.min(H-1.5,event.y));p.facing=Math.atan2(H/2-p.y,W/2-p.x);p.moving=false;p.motionX=0;p.motionY=0}
  if(p)p.hasBall=true;
  Object.assign(ball,createBall(p),{x:event.x,y:event.y,challengeCooldown:1.2,ruleEvent:null,offsideIds:[],restartKind:event.kind,pendingPass:null,assistCandidate:null,aiLastPossession:event.team,aiTransitionRemaining:0,aiShapeState:null});
