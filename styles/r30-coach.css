@@ -1,0 +1,17 @@
+
+/* Manager workspace: neutral surfaces and compact controls. */
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r13-coach{--r13-bg:#fff;--r13-head:#e8ebee;--r13-text:#171717;--r13-line:#c8cdd2;--r13-muted:#505861}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r13-coach :is(.r13-panel,.manager-road-v18,.coach-career,.coach-reward-road276){background:#fff!important;border-color:#c8cdd2!important;color:#171717!important;box-shadow:none!important}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r13-coach :is(.r13-panel-head,.manager-road-v18>.row,.coach-reward-road276>.row,.coach-career>h2){background:#e8ebee!important;color:#171717!important;border-color:#c8cdd2!important}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r13-coach .btn.sub:not(:disabled){background:#f5f6f7!important;color:#171717!important;border-color:#c8cdd2!important;box-shadow:none!important}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r13-coach .r13-tabs>.btn.sub.active:not(:disabled){background:#286ba5!important;color:#fff!important;border-color:#245887!important}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r13-coach :is(.coach-career-metrics>div,.coach-trophy,.coach-history-row,.manager-road-item-v18){background:#f5f6f7!important;border-color:#c8cdd2!important;color:#171717!important}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r13-coach .manager-road-item-v18.current{background:#eaf2f9!important;border-color:#286ba5!important}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r13-coach .coach-reward-road276 th{background:#e8ebee!important;color:#171717!important}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r13-coach .coach-reward-road276 td{background:#fff!important;color:#171717!important}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r13-coach .coach-reward-road276 tr:nth-child(even) td{background:#f5f6f7!important}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r13-coach .r13-name-row input{background:#fff!important;color:#171717!important;border-color:#c8cdd2!important}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r13-coach .r13-datum>b{min-width:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r13-coach .r13-tabs{overscroll-behavior-x:contain;scrollbar-width:thin}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r13-coach .r13-tabs>.btn{flex-shrink:0}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r13-coach .coach-reward-road276 .tablewrap{max-width:100%;overscroll-behavior-x:contain}
