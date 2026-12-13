@@ -3,6 +3,26 @@
   'use strict';
   if (root.ElevosClassicShellR31 || typeof document === 'undefined') return;
 
+  const expanded = {season: false, rival: false, extra: false};
+  function node(tag, className, text) {
+    const result = document.createElement(tag);
+    if (className) result.className = className;
+    if (text != null) result.textContent = text;
+    return result;
+  }
+  function rememberDetails(details, key) {
+    if (!details) return;
+    details.open = expanded[key];
+    details.setAttribute('ontoggle', "ElevosClassicShellR31.remember('" + key + "',this.open)");
+  }
+  function lobbyContext() {
+    if (typeof manager === 'undefined' || manager === null) return {pair: null, starters: []};
+    const club = own(), key = dashboardNextCompetition();
+    const pair = simState?.club === manager ? [simState.home, simState.away]
+      : key === 'league' ? (fixtures[club.league]?.[round] || []).find(game => game.includes(manager)) : cupPair(key);
+    return {clubId: manager, pair, starters: currentLineup().map(id => players.find(player => player.id === id))};
+  }
+
   function simplifyLobby(markup) {
     if (typeof markup !== 'string' || !markup.includes('r12-lobby')) return markup;
     const template = document.createElement('template');
@@ -11,6 +31,7 @@
     const lobby = content.querySelector('.r12-lobby');
     if (!lobby || lobby.classList.contains('r31-lobby')) return markup;
     lobby.classList.add('r31-lobby');
+    const context = lobbyContext();
 
     // The club and its formation are one unit, rather than two competing cards.
     const club = lobby.querySelector('.d12-club');
@@ -22,21 +43,46 @@
       if (clubBody && lineupBody) {
         if (heading) heading.textContent = '내 구단';
         club.classList.add('r31-club');
-        const stats = document.createElement('div');
-        stats.className = 'r31-club-summary';
-        clubBody.querySelectorAll(':scope > .home-datum').forEach(row => stats.append(row));
+        const stats = node('div', 'r31-club-summary');
+        clubBody.querySelectorAll(':scope > .home-datum').forEach(row => {
+          const label = row.querySelector('span')?.textContent;
+          if (label === '구단 가치') row.classList.add('r31-club-value');
+          if (label === '리그 순위') row.querySelector('span').textContent = '순위';
+          if (label === '전적') row.classList.add('r31-club-record');
+          stats.append(row);
+        });
         const recent = clubBody.querySelector('.recent-five');
-        if (recent) stats.append(recent);
+        if (recent) {
+          recent.querySelector('strong').textContent = '최근 리그 5경기';
+          recent.title = '왼쪽부터 이전 경기, 오른쪽이 가장 최근 경기입니다.';
+        }
         clubBody.append(stats);
-        const formation = document.createElement('div');
-        formation.className = 'r31-lobby-formation';
+        if (recent) clubBody.append(recent);
+        const formation = node('div', 'r31-lobby-formation');
         while (lineupBody.firstChild) formation.append(lineupBody.firstChild);
-        // Retain the formation, squad health and roster actions. The overall roster
-        // count is already available in the roster, so do not repeat it on the lobby.
+        const fitness = node('div', 'r31-lineup-summary');
         formation.querySelectorAll(':scope > .home-datum').forEach(row => {
           const label = row.querySelector('span');
           if (label?.textContent === '전체 선수') row.remove();
-          if (label?.textContent === '평균 OVR') label.textContent = '평균 능력치';
+          if (label?.textContent === '포메이션') {
+            row.classList.add('r31-formation-heading');
+            const value = row.querySelector('strong');
+            if (/^\d{3,4}$/.test(value.textContent)) value.textContent = value.textContent.split('').join('-');
+          }
+          if (label?.textContent === '선발' || label?.textContent === '평균 OVR') {
+            if (label.textContent === '평균 OVR') label.textContent = '평균 능력치';
+            fitness.append(row);
+          }
+        });
+        const lineupActions = formation.querySelector('.r12-lineup-actions');
+        if (lineupActions) lineupActions.before(fitness);
+        formation.querySelectorAll('.d12-pitch-player').forEach((marker, index) => {
+          const player = context.starters[index];
+          if (!player) return;
+          const description = player.name + ' · ' + marker.querySelector('b').textContent + ' · 능력치 ' + marker.querySelector('span').textContent;
+          marker.title = description;
+          marker.setAttribute('role', 'img');
+          marker.setAttribute('aria-label', description);
         });
         clubBody.append(formation);
         lineup.remove();
@@ -45,16 +91,44 @@
 
     // The next fixture needs club identities, not two decorative player portraits.
     lobby.querySelectorAll('.r12-team-portrait,.r12-team-star').forEach(node => node.remove());
+    const stage = lobby.querySelector('.r12-match-stage');
+    stage?.querySelectorAll('.r12-match-label').forEach(label => label.remove());
+    stage?.querySelectorAll('.r12-team').forEach((team, index) => {
+      const clubId = context.pair?.[index], mine = clubId === context.clubId;
+      const venue = node('div', 'r31-team-venue');
+      venue.append(node('span', '', index === 0 ? 'HOME' : 'AWAY'));
+      if (mine) {
+        team.classList.add('r31-my-team');
+        venue.append(node('b', 'r31-own-team', '내 구단'));
+      }
+      team.prepend(venue);
+      const identity = team.querySelector('.r12-team-name');
+      if (identity && Number.isInteger(clubId) && typeof openClubInfoL21 === 'function') {
+        const button = node('button', 'r12-team-name r31-club-link');
+        button.type = 'button';
+        button.setAttribute('onclick', 'openClubInfoL21(' + clubId + ')');
+        button.setAttribute('aria-label', identity.querySelector('strong').textContent + ' 구단 정보');
+        while (identity.firstChild) button.append(identity.firstChild);
+        identity.replaceWith(button);
+      }
+    });
+    const fixture = lobby.querySelector('.d12-next-match');
+    const competition = fixture?.querySelector('.r12-match-status > span');
+    if (competition) {
+      competition.className = 'r31-fixture-competition';
+      fixture.querySelector('.home-heading').append(competition);
+    }
     const actions = lobby.querySelector('.r12-match-actions');
     if (actions) {
+      const play = actions.querySelector(':scope > .d12-play');
+      if (play?.textContent === '경기 시작') play.textContent = '경기 준비';
       const secondary = actions.querySelector(':scope > div');
       if (secondary) {
-        const options = document.createElement('details');
-        options.className = 'r31-match-options';
-        const summary = document.createElement('summary');
-        summary.textContent = '경기 준비 옵션';
-        options.append(summary, secondary);
-        actions.append(options);
+        secondary.classList.add('r31-match-secondary');
+        // Keep tactics in the formation panel; make batch play directly reachable.
+        secondary.querySelectorAll('button').forEach(button => {
+          if (button.getAttribute('onclick') === "go('tactics')") button.remove();
+        });
       }
     }
 
@@ -64,13 +138,24 @@
     if (season && matchBody) {
       const seasonBody = season.querySelector('.r12-panel-body');
       if (seasonBody) {
-        const details = document.createElement('details');
-        details.className = 'r31-season';
-        const summary = document.createElement('summary');
-        summary.textContent = '시즌 일정';
+        const overview = node('div', 'r31-season-overview');
+        const values = [...seasonBody.querySelectorAll(':scope > .home-datum')];
+        const seasonValue = values[0]?.querySelector('strong')?.textContent;
+        const progressValue = values[1]?.querySelector('strong')?.textContent;
+        const progressLabel = node('div', 'r31-season-line');
+        if (seasonValue) progressLabel.append(node('strong', '', seasonValue + ' 시즌'));
+        if (progressValue) progressLabel.append(node('span', '', '리그 ' + progressValue + '경기'));
+        overview.append(progressLabel);
+        const meter = seasonBody.querySelector('.home-progress-meter');
+        if (meter) overview.append(meter);
+        values.forEach(row => row.remove());
+        const details = node('details', 'r31-season');
+        const summary = node('summary', '', '일정 · 대회');
         details.append(summary);
         while (seasonBody.firstChild) details.append(seasonBody.firstChild);
-        matchBody.append(details);
+        overview.append(details);
+        matchBody.append(overview);
+        rememberDetails(details, 'season');
         season.remove();
       }
     }
@@ -84,12 +169,20 @@
       if (links) {
         const shortcuts = document.createElement('div');
         shortcuts.className = 'r31-lobby-shortcuts';
-        shortcuts.setAttribute('aria-label', '보유 자산과 구단 소식');
+        shortcuts.setAttribute('aria-label', '선수팩과 보유 선수카드');
+        links.querySelectorAll('button').forEach(button => {
+          // The gift counter stays in the client header on every screen size.
+          if (button.getAttribute('onclick') === 'openCoachGifts()') button.remove();
+          const count = button.querySelector('b');
+          if (count && /^\d+$/.test(count.textContent)) count.textContent = Number(count.textContent).toLocaleString('ko-KR');
+        });
         shortcuts.append(links);
         const newsButton = news?.querySelector('button');
         if (newsButton) {
           newsButton.textContent = '구단 소식';
-          links.append(newsButton);
+          newsButton.classList.add('r31-club-news');
+          const clubHeading = club?.querySelector('.home-heading');
+          (clubHeading || links).append(newsButton);
           news.remove();
         }
         standings.append(shortcuts);
@@ -97,14 +190,18 @@
       }
       const heading = standings.querySelector('h2');
       if (heading) heading.textContent = '리그 순위';
+      const all = standings.querySelector('.home-heading button');
+      if (all) all.textContent = '전체 보기';
     }
+    rememberDetails(lobby.querySelector('.k26-rival-details'), 'rival');
+    rememberDetails(content.querySelector('.r12-extra'), 'extra');
 
     // The main match button already expresses this first-match action.
     const firstGuide = content.querySelector('.first-match-guide-v33');
     if (firstGuide) {
       const note = document.createElement('p');
       note.className = 'r31-first-match-note';
-      note.textContent = '경기 시작 후 직접 플레이 또는 자동 진행을 선택하세요.';
+      note.textContent = '경기 준비에서 직접 플레이 또는 자동 진행을 선택하세요.';
       const nextMatch = lobby.querySelector('.d12-next-match > .r12-panel-body');
       if (nextMatch) nextMatch.append(note);
       firstGuide.remove();
@@ -124,6 +221,9 @@
     root.viewDashboard = compactDashboard;
   }
 
-  root.ElevosClassicShellR31 = Object.freeze({simplifyLobby, install});
+  root.ElevosClassicShellR31 = Object.freeze({
+    simplifyLobby, install,
+    remember(key, open) { if (Object.hasOwn(expanded, key)) expanded[key] = !!open; }
+  });
   install();
 })(globalThis);
