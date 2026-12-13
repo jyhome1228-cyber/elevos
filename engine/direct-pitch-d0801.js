@@ -588,7 +588,7 @@ function stepBall(ball,pawns,dt,keys,live=false){
  if(!dt)return false;
  ball.touchCooldown=Math.max(0,ball.touchCooldown-dt);
  const owner=pawns.find(p=>!p.sentOff&&p.id===ball.ownerId);
- const oldX=ball.x,oldY=ball.y,oldZ=ball.z,oldOwner=ball.ownerId;
+ const oldX=ball.x,oldY=ball.y,oldZ=ball.z,oldOwner=ball.ownerId;ball.prevX=oldX;ball.prevY=oldY;ball.prevZ=oldZ;
  if(owner){
   ball.lastTouchTeam=owner.teamIndex;ball.lastTouchPlayer=owner.id;
   ball.z=0;ball.vz=0;ball.kickKind=null;ball.targetId=null;ball.curve=0;
@@ -719,7 +719,7 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
  const friction=flight?.22:kind==='pass'?.88:.62;
  const speed=kind==='shot'?(25+power*35)*(p.effectiveStats?.shotPower!=null ? .78+.44*profile.shot : 1):flight?clamp(d*friction/(1-Math.exp(-friction*arrival)),4,60):Math.min(60,Math.max(7,d*friction/(1-Math.exp(-friction*arrival))));
  // GQ03: shot elevation increases with charge; maximum power risks clearing the crossbar.
- const shotLift=kind==='shot'?(power<.20?.35+power*5:1.35+power*5.8+Math.max(0,power-.82)*18)*(finesse?1.10:1):0;
+ const shotLift=kind==='shot'?(power<.20?.35+power*10.8:1.35+power*5.8+Math.max(0,power-.82)*18)*(finesse?1.10:1):0;
  const bend=finesse?(ty>=H/2?1:-1)*(p.side===0?1:-1)*(.22+.14*profile.finish):0;
  const launchAngle=Math.atan2(y,x)-bend*.5*Math.min(1.6,d/Math.max(1,speed*.8));
  triggerMotion(p,finesse?'finesse':kind,launchAngle,power,true);p.visualBallX=ball.x-p.x;p.visualBallY=ball.y-p.y;recordAction(ball,kind==='shot'?'shot':'pass',p,{power,kickKind:kind});
@@ -1202,7 +1202,10 @@ function boundaryEvent(ball,pawns){
  if(ball.x<=-BALL_RADIUS||ball.x>=W+BALL_RADIUS){
   const right=ball.x>=W+BALL_RADIUS,defender=pawns.find(p=>p.side===(right?1:0)),attacker=pawns.find(p=>p.side===(right?0:1));
   if(!defender||!attacker)return null;
-  if(Math.abs(ball.y-H/2)<=3.66-BALL_RADIUS&&ball.z+BALL_RADIUS<=2.44)return {kind:'goal',team:attacker.teamIndex,restart:defender.teamIndex};
+  // QA05: evaluate the whole-ball crossing at the boundary, not the later frame position.
+  const edge=right?W+BALL_RADIUS:-BALL_RADIUS,px=ball.prevX,valid=Number.isFinite(px)&&Number.isFinite(ball.prevY)&&Number.isFinite(ball.prevZ)&&(right?px<edge:px>edge)&&Math.abs(ball.x-px)>1e-8;
+  const f=valid?Math.max(0,Math.min(1,(edge-px)/(ball.x-px))):1,y=valid?ball.prevY+(ball.y-ball.prevY)*f:ball.y,z=valid?ball.prevZ+(ball.z-ball.prevZ)*f:ball.z;
+  if(Math.abs(y-H/2)<=3.66-BALL_RADIUS&&z+BALL_RADIUS<=2.44)return {kind:'goal',team:attacker.teamIndex,restart:defender.teamIndex};
   const corner=ball.lastTouchTeam===defender.teamIndex;
   return {kind:corner?'corner':'goalKick',team:corner?attacker.teamIndex:defender.teamIndex,x:right?(corner?W-1:W-5.5):(corner?1:5.5),y:corner?(ball.y<H/2?1:H-1):H/2};
  }
