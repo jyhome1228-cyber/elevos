@@ -639,6 +639,21 @@ function clubStadiumL28(make,id,c){
  const info=make('div',null,'l28-stadium-info'),name=make('div');name.append(make('strong',c.stadium||'홈 경기장'),make('small',c.city||''));info.append(name,make('strong',Number.isFinite(capacity)&&capacity>0?capacity.toLocaleString('ko-KR')+'석':'수용 인원 미정'));
  section.append(make('h3','홈 경기장'),stage,info,make('small','구단 색상과 수용 규모를 반영한 경기장 미리보기'));return section;
 }
+/* L28-06: timeline based exclusively on authored club records and saved career results. */
+function clubTimelineL28(make,id,c,data){
+ const section=make('section',null,'l21-section l28-history'),list=make('div',null,'l28-timeline'),events=[],seen=new Set();
+ const add=(year,kind,title,copy='',key=title)=>{year=Number(year);if(!Number.isInteger(year)||year<1||seen.has(kind+':'+year+':'+key))return;seen.add(kind+':'+year+':'+key);events.push({year,kind,title,copy})};
+ add(c.founded,'founding','구단 창단',c.city||'');
+ for(const rel of data.rivalries||[])if(rel.clubIds?.includes(id)){const other=rel.clubIds.find(v=>v!==id),name=clubs[other]?.name||data.clubs.find(v=>v.id===other)?.name||'';add(rel.since,'rival',rel.name+' 형성',name+' · '+rel.type,rel.id)}
+ for(const h of c.historicalHonors||[])add(h.season,'honor',h.competition+' 우승','리그 역사',h.competition+':'+h.kind);
+ const historicalCount=events.filter(e=>e.kind==='honor').length;
+ if(manager!==null&&id===manager){const career=clubCareerHistoryL27(careerArchive,seasonAwards,id);career.events.forEach((e,i)=>add(e.year,'career',e.label,'감독 커리어',String(i)))}
+ section.append(make('h3','구단 연혁'));
+ const summary=make('div',null,'l28-history-summary');for(const [label,value] of [['창단',c.founded?c.founded+'년':'—'],['역사상 리그 우승',historicalCount+'회'],['주요 라이벌',(c.rivalryIds||[]).length+'개']]){const item=make('div');item.append(make('small',label),make('strong',value));summary.append(item)}section.append(summary);
+ const filters=make('div',null,'l28-history-filters'),choices=[['all','전체'],['founding','창단'],['honor','우승'],['rival','라이벌']];if(id===manager)choices.push(['career','감독 커리어']);
+ const buttons=[];const paint=kind=>{list.replaceChildren();const rows=events.filter(e=>kind==='all'||kind===e.kind).sort((a,b)=>b.year-a.year||a.title.localeCompare(b.title));let last=null;for(const e of rows){const row=make('article',null,'l28-event'),year=make('span',last===e.year?'':e.year,'l28-event-year'),node=make('div',null,'l28-event-copy');node.append(make('small',({founding:'창단',rival:'라이벌',honor:'우승',career:'감독 커리어'})[e.kind]),make('strong',e.title));if(e.copy)node.append(make('p',e.copy));row.append(year,node);list.append(row);last=e.year}if(!rows.length)list.append(make('p','등록된 연혁이 없습니다.'));buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)))};
+ for(const [kind,label] of choices){const b=make('button',label,'btn sub mini');b.type='button';b.dataset.kind=kind;b.onclick=()=>paint(kind);buttons.push(b);filters.append(b)}section.append(filters,list,make('small','가상 구단 역사와 저장된 감독 커리어 기록을 구분하여 표시합니다.'));paint('all');return section;
+}
 function clubTabsL28(make,body,mark,sections,foot){
  const tabs=make('div',null,'l28-profile-tabs');tabs.setAttribute('aria-label','구단 상세 메뉴');const panels=sections.map(([label,nodes],i)=>{const panel=make('div',null,'l28-profile-panel');panel.hidden=i!==0;panel.append(...nodes);return panel});
  const buttons=sections.map(([label],i)=>{const b=make('button',label,'btn sub mini');b.type='button';b.setAttribute('aria-selected',String(i===0));b.onclick=()=>{panels.forEach((p,j)=>p.hidden=j!==i);buttons.forEach((x,j)=>x.setAttribute('aria-selected',String(i===j)))};tabs.append(b);return b});
@@ -681,6 +696,20 @@ function clubInfoStyleL21(){
  html[data-elevos-theme="dark"] #club-info-l21 .l21-stars{color:#e5c477}
  #club-info-l21 button:focus-visible{outline:2px solid #598bcb;outline-offset:2px}
  .l21-profile-action .l21-club-link{width:100%}
+ #club-info-l21 .l28-history-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ci-line);border-radius:3px}
+ #club-info-l21 .l28-history-summary>div{display:grid;gap:6px;padding:12px;border-right:1px solid var(--ci-line)}
+ #club-info-l21 .l28-history-summary>div:last-child{border-right:0}
+ #club-info-l21 .l28-history-summary strong{font-size:16px;font-variant-numeric:tabular-nums}
+ #club-info-l21 .l28-history-filters{display:flex;flex-wrap:wrap;gap:5px}
+ #club-info-l21 .l28-history-filters button[aria-pressed=true]{background:var(--ci-ink)!important;color:var(--ci-bg)!important}
+ #club-info-l21 .l28-timeline{display:grid;gap:0}
+ #club-info-l21 .l28-event{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;min-width:0}
+ #club-info-l21 .l28-event-year{font-weight:700;font-variant-numeric:tabular-nums;padding-top:12px}
+ #club-info-l21 .l28-event-copy{position:relative;border-left:2px solid var(--ci-line);padding:10px 12px 14px;display:grid;gap:4px}
+ #club-info-l21 .l28-event-copy::before{content:'';position:absolute;width:7px;height:7px;left:-4.5px;top:16px;background:var(--ci-ink);border-radius:50%}
+ #club-info-l21 .l28-event-copy strong{font-size:13px;overflow-wrap:anywhere}
+ #club-info-l21 .l28-event-copy p{font-size:12px}
+
  #club-player-l28{box-sizing:border-box;width:min(780px,calc(100vw - 32px));max-height:85vh;padding:0;border:1px solid #b9c0c8;border-radius:4px;background:#fff;color:#20252b;font-size:13px;overflow:auto}
  html[data-elevos-theme="dark"] #club-player-l28{background:#232932;color:#f0f3f6}
  #club-player-l28::backdrop{background:#10182099}
@@ -756,7 +785,7 @@ async function openClubInfoL21(id){
   if(manager!==null&&id===manager){const earned=make('section',null,'l21-section l26-earned');earned.append(make('h3','내 감독 커리어 우승'),make('p','정규 리그 '+trophyLeagueWins206()+'회'));for(const key of trophyCupKeys215()){const wins=trophyWins206(key);if(wins>0)earned.append(make('small',(CUP_RULES[key]?.name||key)+' · '+wins+'회'))}honors.append(earned,clubCareerSectionL27(make,id))}
   if(rivals.children.length===1)rivals.append(make('p','등록된 주요 라이벌이 없습니다.'));
   const hall=make('button','역대 리그 명예의 전당','btn sub mini');hall.type='button';hall.onclick=()=>openLeagueHallL27(c.league);honors.append(hall);
-  clubTabsL28(make,body,mark,[['구단 정보',[facts,clubBrandSectionL28(make,id),clubStadiumL28(make,id,c)]],['선수단',[clubRosterL28(make,id)]],['역사',[history,honors]],['라이벌',[rivals]]],make('small','일레보스 가상 구단 세계관','l21-foot'));
+  clubTabsL28(make,body,mark,[['구단 정보',[facts,clubBrandSectionL28(make,id),clubStadiumL28(make,id,c)]],['선수단',[clubRosterL28(make,id)]],['역사',[history,clubTimelineL28(make,id,c,data),honors]],['라이벌',[rivals]]],make('small','일레보스 가상 구단 세계관','l21-foot'));
  }catch(e){if(dialog.isConnected)body.textContent='구단 정보를 불러오지 못했습니다. 닫은 후 다시 시도해 주세요.'}
 }
 window.openClubInfoL21=openClubInfoL21;
