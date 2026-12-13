@@ -21,6 +21,26 @@
       "rivalryIds": [
         "rival-001",
         "rival-073"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1990,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2002,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2010,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -40,6 +60,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-001"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1994,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2014,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -60,6 +94,20 @@
       "rivalryIds": [
         "rival-002",
         "rival-074"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1998,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2018,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -79,6 +127,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-003"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2006,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2025,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -98,6 +160,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-004"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2022,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -117,7 +187,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-005"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 6,
@@ -136,7 +207,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-006"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 7,
@@ -155,7 +227,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-004"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 8,
@@ -174,7 +247,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-006"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 9,
@@ -193,7 +267,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-002"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 10,
@@ -212,7 +287,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-005"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 11,
@@ -231,7 +307,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-003"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 12,
@@ -250,6 +327,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-007"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1994,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2014,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -269,7 +360,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-008"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 14,
@@ -289,6 +381,20 @@
       "rivalryIds": [
         "rival-009",
         "rival-073"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1990,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2010,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -308,7 +414,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-010"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 16,
@@ -327,6 +434,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-007"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1998,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -346,6 +461,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-011"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2002,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2018,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -365,7 +494,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-008"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 19,
@@ -384,6 +514,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-012"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2022,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -403,6 +541,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-010"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2006,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -423,7 +569,8 @@
       "rivalryIds": [
         "rival-012",
         "rival-074"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 22,
@@ -442,6 +589,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-011"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2025,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -461,7 +616,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-009"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 24,
@@ -481,6 +637,32 @@
       "rivalryIds": [
         "rival-013",
         "rival-075"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1990,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 1998,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2014,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2025,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -500,7 +682,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-014"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 26,
@@ -519,7 +702,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-015"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 27,
@@ -538,6 +722,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-016"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2006,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2022,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -557,6 +755,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-017"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2002,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -576,7 +782,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-018"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 30,
@@ -596,7 +803,8 @@
       "rivalryIds": [
         "rival-076",
         "rival-017"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 31,
@@ -615,6 +823,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-013"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1994,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2010,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -634,7 +856,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-014"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 33,
@@ -653,7 +876,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-015"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 34,
@@ -672,7 +896,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-018"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 35,
@@ -691,6 +916,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-016"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2018,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -710,7 +943,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-019"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 37,
@@ -729,6 +963,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-020"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2002,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -748,6 +990,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-020"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1998,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2025,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -769,6 +1025,20 @@
         "rival-076",
         "rival-021",
         "rival-075"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1990,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2010,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -788,7 +1058,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-021"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 41,
@@ -807,6 +1078,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-019"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2006,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -826,7 +1105,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-022"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 43,
@@ -845,7 +1125,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-023"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 44,
@@ -864,6 +1145,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-024"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1994,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2018,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -883,6 +1178,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-022"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2022,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -902,6 +1205,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-024"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2014,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -921,7 +1232,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-023"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 48,
@@ -940,6 +1252,26 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-025"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1990,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 1998,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2022,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -960,6 +1292,20 @@
       "rivalryIds": [
         "rival-025",
         "rival-078"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1994,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2010,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -979,6 +1325,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-026"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2025,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -998,7 +1352,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-027"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 52,
@@ -1017,7 +1372,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-028"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 53,
@@ -1037,6 +1393,14 @@
       "rivalryIds": [
         "rival-029",
         "rival-077"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2006,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1056,7 +1420,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-026"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 55,
@@ -1075,6 +1440,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-030"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2002,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2018,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1094,7 +1473,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-029"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 57,
@@ -1113,6 +1493,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-028"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2014,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1132,7 +1520,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-027"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 59,
@@ -1151,7 +1540,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-030"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 60,
@@ -1170,6 +1560,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-031"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1990,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2010,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1189,7 +1593,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-032"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 62,
@@ -1208,6 +1613,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-031"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2002,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1227,6 +1640,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-033"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1998,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1246,7 +1667,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-034"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 65,
@@ -1265,7 +1687,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-035"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 66,
@@ -1285,6 +1708,20 @@
       "rivalryIds": [
         "rival-033",
         "rival-078"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1994,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2018,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1304,6 +1741,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-035"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2014,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1324,6 +1769,20 @@
       "rivalryIds": [
         "rival-036",
         "rival-077"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2006,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2022,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1343,7 +1802,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-032"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 70,
@@ -1362,6 +1822,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-034"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2025,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1381,7 +1849,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-036"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 72,
@@ -1401,6 +1870,26 @@
       "rivalryIds": [
         "rival-037",
         "rival-079"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1990,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2002,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2018,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1420,6 +1909,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-038"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1994,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2014,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1439,7 +1942,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-039"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 75,
@@ -1459,6 +1963,20 @@
       "rivalryIds": [
         "rival-038",
         "rival-080"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1998,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2022,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1478,7 +1996,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-040"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 77,
@@ -1497,6 +2016,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-037"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2006,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1516,7 +2043,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-041"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 79,
@@ -1535,7 +2063,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-039"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 80,
@@ -1554,6 +2083,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-042"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2010,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2025,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1573,7 +2116,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-040"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 82,
@@ -1592,7 +2136,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-042"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 83,
@@ -1611,7 +2156,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-041"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 84,
@@ -1630,6 +2176,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-043"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1990,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1649,6 +2203,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-044"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2006,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1668,7 +2230,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-045"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 87,
@@ -1687,6 +2250,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-043"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2002,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1707,6 +2278,20 @@
       "rivalryIds": [
         "rival-046",
         "rival-079"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1998,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2018,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1726,6 +2311,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-046"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1994,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2010,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1745,7 +2344,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-045"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 91,
@@ -1764,7 +2364,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-047"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 92,
@@ -1783,7 +2384,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-047"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 93,
@@ -1802,6 +2404,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-044"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2022,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1821,6 +2431,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-048"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2014,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1841,6 +2459,14 @@
       "rivalryIds": [
         "rival-048",
         "rival-080"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2025,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1860,7 +2486,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-049"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 97,
@@ -1880,6 +2507,26 @@
       "rivalryIds": [
         "rival-081",
         "rival-050"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1994,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2014,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2025,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1899,6 +2546,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-051"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2006,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1918,7 +2573,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-050"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 100,
@@ -1938,6 +2594,32 @@
       "rivalryIds": [
         "rival-052",
         "rival-081"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1990,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 1998,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2010,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2022,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1957,6 +2639,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-052"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2002,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2018,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -1976,7 +2672,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-053"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 103,
@@ -1995,7 +2692,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-051"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 104,
@@ -2014,7 +2712,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-053"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 105,
@@ -2033,7 +2732,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-049"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 106,
@@ -2052,7 +2752,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-054"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 107,
@@ -2071,7 +2772,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-054"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 108,
@@ -2091,6 +2793,32 @@
       "rivalryIds": [
         "rival-055",
         "rival-082"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1990,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 1998,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2010,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2022,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2110,6 +2838,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-056"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2014,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2129,6 +2865,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-055"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2002,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2148,6 +2892,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-057"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2018,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2168,6 +2920,20 @@
       "rivalryIds": [
         "rival-082",
         "rival-058"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2006,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2025,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2187,6 +2953,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-056"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1994,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2206,7 +2980,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-059"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 115,
@@ -2225,7 +3000,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-060"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 116,
@@ -2244,7 +3020,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-060"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 117,
@@ -2263,7 +3040,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-058"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 118,
@@ -2282,7 +3060,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-059"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 119,
@@ -2301,7 +3080,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-057"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 120,
@@ -2321,6 +3101,32 @@
       "rivalryIds": [
         "rival-061",
         "rival-083"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1990,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 1998,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2014,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2025,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2340,6 +3146,26 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-061"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1994,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2010,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2022,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2359,7 +3185,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-062"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 123,
@@ -2378,7 +3205,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-063"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 124,
@@ -2397,6 +3225,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-064"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2002,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2416,7 +3252,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-065"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 126,
@@ -2435,7 +3272,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-066"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 127,
@@ -2454,7 +3292,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-062"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 128,
@@ -2473,6 +3312,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-063"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2018,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2493,6 +3340,14 @@
       "rivalryIds": [
         "rival-066",
         "rival-083"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2006,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2512,7 +3367,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-065"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 131,
@@ -2531,7 +3387,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-064"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 132,
@@ -2551,6 +3408,26 @@
       "rivalryIds": [
         "rival-067",
         "rival-084"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1990,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2006,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2025,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2570,6 +3447,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-068"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1998,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2018,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2589,7 +3480,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-068"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 135,
@@ -2608,7 +3500,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-069"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 136,
@@ -2627,6 +3520,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-070"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2002,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2647,6 +3548,14 @@
       "rivalryIds": [
         "rival-071",
         "rival-084"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2010,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2666,6 +3575,20 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-067"
+      ],
+      "historicalHonors": [
+        {
+          "season": 1994,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer"
+        },
+        {
+          "season": 2022,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2685,6 +3608,14 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-071"
+      ],
+      "historicalHonors": [
+        {
+          "season": 2014,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer"
+        }
       ]
     },
     {
@@ -2704,7 +3635,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-072"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 141,
@@ -2723,7 +3655,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-070"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 142,
@@ -2742,7 +3675,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-072"
-      ]
+      ],
+      "historicalHonors": []
     },
     {
       "id": 143,
@@ -2761,7 +3695,8 @@
       "venueStatus": "authored",
       "rivalryIds": [
         "rival-069"
-      ]
+      ],
+      "historicalHonors": []
     }
   ],
   "rivalries": [
@@ -3773,5 +4708,6 @@
       "since": 1927,
       "history": "왕실 전통 구단과 산업 노동자 구단의 다른 문화가 전국 대회의 경쟁으로 이어졌다."
     }
-  ]
+  ],
+  "historicalHonorsNote": "Selected fictional league championship seasons only (1990–2025); not a complete historical ledger or earned career rewards."
 }
