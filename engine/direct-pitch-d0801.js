@@ -50,10 +50,26 @@ function drawPitch(ctx,width,height,zoom,focus=null){
  for(const [x,y,t] of stadiumTexture(811,950)){const xx=-5+x*(W+10),yy=3.9+(t*.9);ctx.fillStyle=crowd[Math.floor(y*crowd.length)];ctx.fillRect(xx,-yy,.28,.23);ctx.fillRect(W-xx,H+yy,.28,.23)}
  ctx.fillStyle='#315d40';ctx.fillRect(-3.6,-3.6,W+7.2,H+7.2);
  ctx.fillStyle='#183128';ctx.fillRect(-3.6,-3.6,W+7.2,.48);ctx.fillRect(-3.6,H+3.12,W+7.2,.48);
- ctx.fillStyle='#4d7034';ctx.fillRect(0,0,W,H);
- for(let i=0;i<14;i++){for(let j=0;j<8;j++){ctx.fillStyle=(i+j)%2?'#53783a':'#46692f';ctx.fillRect(i*W/14,j*H/8,W/14+.015,H/8+.015)}}
- for(const [x,y,t] of stadiumTexture(2026,34000)){ctx.fillStyle=t>.5?'#d5e8a52c':'#172c122d';ctx.fillRect(x*W,y*H,.035+t*.10,.035+t*.07)}
- const light=ctx.createRadialGradient(W*.47,H*.42,8,W/2,H/2,75);light.addColorStop(0,'#e1efb719');light.addColorStop(1,'#0c241d22');ctx.fillStyle=light;ctx.fillRect(0,0,W,H);
+ // V01: deterministic multi-scale turf, rendered once into the existing pitch cache.
+ ctx.fillStyle='#536b32';ctx.fillRect(0,0,W,H);
+ ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
+ for(let i=0;i<12;i++)for(let j=0;j<8;j++){
+  const x=i*W/12,y=j*H/8,w=W/12,h=H/8,base=(i+j)%2;
+  ctx.fillStyle=base?'#607a39':'#4c652e';ctx.fillRect(x,y,w+.015,h+.015);
+  const grain=ctx.createLinearGradient(x,y,x+w,y+h);grain.addColorStop(0,'#b8c77513');grain.addColorStop(.52,'#263b1708');grain.addColorStop(1,'#18290e20');ctx.fillStyle=grain;ctx.fillRect(x,y,w,h);
+ }
+ for(const [x,y,t] of stadiumTexture(3171,210)){
+  const px=x*W,py=y*H,r=1.2+t*5,g=ctx.createRadialGradient(px,py,0,px,py,r);
+  g.addColorStop(0,t>.48?'#b5b56a18':'#20350d1b');g.addColorStop(1,'#00000000');ctx.fillStyle=g;ctx.fillRect(px-r,py-r,2*r,2*r);
+ }
+ for(const [x,y,t] of stadiumTexture(2026,92000)){
+  ctx.fillStyle=t>.77?'#e0d99442':t>.48?'#a7ba6236':t>.22?'#233b1640':'#14260e37';
+  ctx.fillRect(x*W,y*H,.025+t*.065,.045+t*.13);
+ }
+ const worn=[[W/2,H/2,5,.12],[11,H/2,3.4,.10],[W-11,H/2,3.4,.10],[2.5,H/2,6,.21],[W-2.5,H/2,6,.21]];
+ for(const [x,y,r,a] of worn){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(165,145,83,'+a+')');g.addColorStop(1,'rgba(165,145,83,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);}
+ const light=ctx.createLinearGradient(0,0,W*.6,H);light.addColorStop(0,'#172a1424');light.addColorStop(.5,'#f5e6aa12');light.addColorStop(1,'#18290e2a');ctx.fillStyle=light;ctx.fillRect(0,0,W,H);
+ ctx.restore();
  // Neutral, original fictional ad boards.
  const ads=['ELEVOS','TRIPLE FROG','MATCHDAY','ELEVOS FOOTBALL'];
  for(let i=0;i<12;i++){const x=i*W/12+.12,w=W/12-.24;for(const y of [-3.1,H+2.05]){ctx.fillStyle=i%2?'#243f58':'#dce4e4';ctx.fillRect(x,y,w,1.05);ctx.fillStyle=i%2?'#edf4fa':'#284457';ctx.font='bold .60px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ads[i%4],x+w/2,y+.54)}}
