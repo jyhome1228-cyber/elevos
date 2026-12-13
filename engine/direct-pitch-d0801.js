@@ -432,7 +432,10 @@ function stepTeams(pawns,ball,selected,dt,clock){
  const loose=!owner&&!target,nearestLoose=ranked.map(team=>loose?team[0]?.p:null);
  const previousPress=shapeState.press||[[],[]];
  const pressed=ranked.map((team,i)=>{if(possession==null||possession===i)return [];const shape=tacticalShape(pawns.find(p=>p.teamIndex===i)||{side:i,baseX:W/2,baseY:H/2},ball,false);const manualNear=selected?.teamIndex===i&&dist(selected,ball)<7;return [...team].sort((a,b)=>(a.d-(previousPress[i][0]===a.p.id?3:0))-(b.d-(previousPress[i][0]===b.p.id?3:0))||a.p.id-b.p.id).slice(0,Math.max(0,Math.min(2,shape.pressCount)-(manualNear?1:0))).map(x=>x.p)});shapeState.press=pressed.map(t=>t.map(p=>p.id));
- const runners=ranked.map((team,i)=>team.filter(({p})=>tacticalRole(p)==='attack'&&p!==owner&&p.teamIndex===possession).slice(0,2).map(x=>x.p));
+ // IG05: retain forward-run assignments and choose one ball-side overlapping fullback.
+ const priorRuns=shapeState.runs||[[],[]],reference=owner||target;
+ const runners=ranked.map((team,i)=>{if(i!==possession||!reference)return [];const dir=reference.side===0?1:-1;return team.filter(({p,d})=>tacticalRole(p)==='attack'&&p!==owner&&d<46&&(p.x-reference.x)*dir>-19).sort((a,b)=>(a.d-(priorRuns[i].includes(a.p.id)?7:0))-(b.d-(priorRuns[i].includes(b.p.id)?7:0))||a.p.id-b.p.id).slice(0,2).map(x=>x.p)});shapeState.runs=runners.map(t=>t.map(p=>p.id));
+ const overlap=ranked.map((team,i)=>{if(i!==possession||!reference||Math.abs(reference.y-H/2)<9)return null;const dir=reference.side===0?1:-1;if((reference.x-W/2)*dir<-8)return null;return team.filter(({p,d})=>p!==owner&&/^(LB|RB|LWB|RWB)$/.test(p.position)&&(p.baseY-H/2)*(reference.y-H/2)>0&&d<38).sort((a,b)=>a.d-b.d||a.p.id-b.p.id)[0]?.p||null});
  const priorSupport=shapeState.support||[[],[]];
  const support=ranked.map((team,i)=>team.filter(({p})=>tacticalRole(p)==='midfield'&&p!==owner).sort((a,b)=>(a.d-(priorSupport[i].includes(a.p.id)?5:0))-(b.d-(priorSupport[i].includes(b.p.id)?5:0))||a.p.id-b.p.id).slice(0,2).map(x=>x.p));shapeState.support=support.map(team=>team.map(p=>p.id));
  const opponents=[pawns.filter(p=>p.teamIndex===1&&!p.sentOff),pawns.filter(p=>p.teamIndex===0&&!p.sentOff)];
@@ -465,8 +468,9 @@ function stepTeams(pawns,ball,selected,dt,clock){
    tx=dir*Math.min(dir*p.x+12,Math.max(dir*ball.x,limit));ty=clamp((partner?.y??ball.y)+(p.baseY<H/2?-9:9),4,H-4);
   }else if(attack&&role==='defense'){
    const depth=dir*(ball.x-W/2),fullback=/^(LB|RB|LWB|RWB)$/.test(p.position),flank=p.baseY<H/2?-1:1;
-   if(fullback&&depth>0&&(ball.y-H/2)*flank>8){tx+=dir*Math.min(10,depth*.32);ty=H/2+flank*(H/2-7);}
-   const ownGoal=dir>0?0:W;tx=ownGoal+dir*clamp((tx-ownGoal)*dir,8,Math.max(8,(ball.x-ownGoal)*dir-19));
+   const ownGoal=dir>0?0:W;
+   if(fullback&&overlap[p.teamIndex]===p&&reference){const line=lines[p.teamIndex][p.side],limit=Math.max(dir*W/2,dir*reference.x,Number.isFinite(line)?line:dir*reference.x)-1.8;tx=dir*Math.min(dir*reference.x+7,Math.max(dir*reference.x-5,limit));ty=H/2+flank*(H/2-5);}
+   else{tx=ownGoal+dir*clamp((tx-ownGoal)*dir,8,Math.max(8,(ball.x-ownGoal)*dir-19));}
   }else if(attack&&role!=='defense'){
    tx+=dir*(role==='attack'?4:2);
    if(wide)ty=H/2+(p.baseY-H/2)*(.85+tactics.width*.5)+(p.baseY<H/2?-3:3);
@@ -478,7 +482,9 @@ function stepTeams(pawns,ball,selected,dt,clock){
     if(role==='attack'&&runners[p.teamIndex].includes(p)&&near<42&&progress>-16){
      const run=dir*owner.x+14+10*tactics.tempo;
      const limit=Math.max(dir*W/2,dir*owner.x,Number.isFinite(line)?line:dir*owner.x)-1.5;
-     tx=dir*Math.min(Math.max(dir*tx,run),Math.max(dir*owner.x,limit));ty=clamp(ty*(wide?.85:.65)+(owner.y+(p.baseY<H/2?-12:12))*(wide?.15:.35),5,H-5);
+     tx=dir*Math.min(Math.max(dir*tx,run),Math.max(dir*owner.x,limit));
+     const slot=runners[p.teamIndex].indexOf(p),partner=runners[p.teamIndex][1-slot];const flank=partner?(p.baseY===partner.baseY?(slot===0?-1:1):Math.sign(p.baseY-partner.baseY)):(p.baseY<H/2?-1:1);
+     const lane=clamp(owner.y+flank*(slot===0?9:15),5,H-5);ty=clamp(ty*(wide?.65:.35)+lane*(wide?.35:.65),5,H-5);
     }else if(role==='midfield'&&support[p.teamIndex].includes(p)){
      const slot=support[p.teamIndex].indexOf(p),flank=slot===0?(owner.y>H/2?-1:1):(owner.y>H/2?1:-1);
      const sx=owner.x+dir*(slot===0?5:-7),sy=owner.y+flank*(slot===0?8:11);
@@ -509,7 +515,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
   for(const q of pawns){if(q===p)continue;const dx=p.x-q.x,dy=p.y-q.y;if(Math.abs(dx)>=2.8||Math.abs(dy)>=2.8)continue;const len=Math.hypot(dx,dy);if(len>.001&&len<2.8){const repel=(2.8-len)/2.8*1.5;vx+=dx/len*repel;vy+=dy/len*repel}}
   const norm=Math.max(1,Math.hypot(vx,vy)),speed=(5.8+attributeSkill(p,['sprint'])*4.7)*(.78+.22*clamp(p.fitness,0,100)/100);
   const pressing=!attack&&pressed[p.teamIndex].includes(p),intensity=attack?tactics.tempo:pressing?tactics.pressure:.5;
-  const pursuit=p===target&&!owner?1.25:!attack&&marks.has(p.id)?1.15:attack&&support[p.teamIndex].includes(p)?1.20:pressing&&pressed[p.teamIndex][0]===p?(p.difficulty?1.08+.18*(p.difficulty.level-1)/7:1.26):loose&&nearestLoose[p.teamIndex]===p?1.12:attack&&role==='attack'?(p.own?1.18:1.08+.12*tactics.tempo):1;
+  const pursuit=p===target&&!owner?1.25:attack&&overlap[p.teamIndex]===p?1.28:attack&&runners[p.teamIndex].includes(p)?1.26:!attack&&marks.has(p.id)?1.15:attack&&support[p.teamIndex].includes(p)?1.20:pressing&&pressed[p.teamIndex][0]===p?(p.difficulty?1.08+.18*(p.difficulty.level-1)/7:1.26):loose&&nearestLoose[p.teamIndex]===p?1.12:attack&&role==='attack'?(p.own?1.18:1.08+.12*tactics.tempo):1;
   const transitionBoost=ball.aiTransitionRemaining>0?(!attack&&role!=='attack'?1.23:role==='midfield'||pressing?1.16:1.08):1;
   const targetSpeed=Math.min(speed*(.85+.3*intensity)*pursuit*transitionBoost,Math.max(0,d*5.5));
   if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,15+12*attributeSkill(p,['acceleration'])+(ball.aiTransitionRemaining>0?5:0))){changed=true;p.fitness=clamp(p.fitness-dt*(.035+.11*intensity)*(1.25-.5*attributeSkill(p,['stamina'])),0,100)}
