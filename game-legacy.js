@@ -523,7 +523,7 @@ function rivalryMatchL22(pair){if(!Array.isArray(pair)||pair.length!==2||!pair.e
 function rivalryBannerL22(pair){const r=rivalryMatchL22(pair);return r?'<div class="l22-rival-banner" style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:7px 10px;margin:0 0 8px;border:1px solid #a58a4b;border-radius:3px;background:#f4ead1;color:#604915;font-size:12px"><b>라이벌전 · '+txt(r.name)+'</b><span>'+r.since+'년부터 · '+txt(r.type)+'</span></div>':''}
 window.rivalryMatchL22=rivalryMatchL22;
 function loadClubWorldL21(){
- if(!clubWorldL21Promise)clubWorldL21Promise=fetch('./data/club-world-l17.json?v=l25',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Club data unavailable');return r.json()}).then(d=>{if(d.schemaVersion!==2||!Array.isArray(d.clubs)||d.clubs.length!==144||!Array.isArray(d.rivalries))throw Error('Invalid club data');return d}).catch(e=>{clubWorldL21Promise=null;throw e});
+ if(!clubWorldL21Promise)clubWorldL21Promise=fetch('./data/club-world-l17.json?v=l2705',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Club data unavailable');return r.json()}).then(d=>{if(d.schemaVersion!==2||!Array.isArray(d.clubs)||d.clubs.length!==144||!Array.isArray(d.rivalries))throw Error('Invalid club data');return d}).catch(e=>{clubWorldL21Promise=null;throw e});
  return clubWorldL21Promise;
 }
 function clubInfoButtonL21(id,label='구단 상세 정보'){return Number.isInteger(id)&&id>=0&&id<144?'<button type="button" class="btn sub mini l21-club-link" onclick="openClubInfoL21('+id+')">'+txt(label)+'</button>':''}
@@ -586,9 +586,9 @@ async function openClubInfoL21(id){
   const honors=make('section',null,'l21-section');honors.append(make('h3','구단 우승 역사 (부임 이전)'));
   const historical=Array.isArray(c.historicalHonors)?c.historicalHonors.slice().sort((a,b)=>b.season-a.season):null;
   if(historical===null)honors.append(make('p','우승 역사 데이터를 준비 중입니다.'));
-  else if(!historical.length)honors.append(make('p','선정된 역사 기록 내 우승 없음'));
-  else{honors.append(make('p','선정된 리그 우승 기록 '+historical.length+'회'));for(const h of historical){const row=make('div',null,'l26-honor-row');row.append(make('strong',h.competition+' 우승'),make('small',h.season+'년'));honors.append(row)}}
-  honors.append(make('small','1990~2025년 일부 시즌의 가상 세계관 기록 · 전체 역대 우승 집계 아님'));
+  else if(!historical.length)honors.append(make('p','1990~2025년 리그 우승 기록 없음'));
+  else{honors.append(make('p','역대 리그 우승 기록 '+historical.length+'회'));for(const h of historical){const row=make('div',null,'l26-honor-row');row.append(make('strong',h.competition+' 우승'),make('small',h.season+'년'));honors.append(row)}}
+  honors.append(make('small','1990~2025년 가상 리그 우승 기록 · 현재 기준 리그 소속으로 구성'));
   if(manager!==null&&id===manager){const earned=make('section',null,'l21-section l26-earned');earned.append(make('h3','내 감독 커리어 우승'),make('p','정규 리그 '+trophyLeagueWins206()+'회'));for(const key of trophyCupKeys215()){const wins=trophyWins206(key);if(wins>0)earned.append(make('small',(CUP_RULES[key]?.name||key)+' · '+wins+'회'))}honors.append(earned)}
   if(rivals.children.length===1)rivals.append(make('p','등록된 주요 라이벌이 없습니다.'));
   body.replaceChildren(mark,facts,history,honors,rivals,make('small','일레보스 가상 구단 세계관','l21-foot'));
