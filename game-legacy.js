@@ -542,6 +542,38 @@ async function openLeagueHallL27(initial){
  try{const data=await loadClubWorldL21();if(!dialog.isConnected||!dialog.open)return;const leagues=[...new Set(data.clubs.map(c=>c.league))],select=make('select'),content=make('div');select.setAttribute('aria-label','리그 선택');for(const league of leagues){const o=make('option',league);o.value=league;select.append(o)}select.value=leagues.includes(initial)?initial:leagues[0];const table=(headers,rows)=>{const t=make('table'),head=make('thead'),tr=make('tr'),b=make('tbody');for(const h of headers){const th=make('th',h);th.scope='col';tr.append(th)}head.append(tr);for(const values of rows){const row=make('tr');for(const v of values)row.append(make('td',v));b.append(row)}t.append(head,b);return t};const paint=()=>{const h=leagueHallRowsL27(data,select.value);let rank=0,last=-1;const rows=h.ranking.map((c,i)=>{if(c.wins!==last){rank=i+1;last=c.wins}return [c.wins?rank:'–',c.name,c.wins,c.streak,c.last??'–']});content.replaceChildren(make('h3','최다 우승 순위'),table(['순위','구단','우승','최다 연속','최근 우승'],rows),make('h3','연도별 챔피언'),table(['시즌','구단'],h.years.map(c=>[c.year,c.name])))};select.onchange=paint;body.replaceChildren(select,make('small','1990~2025년 가상 리그 기록 · 감독 커리어 및 컵대회 기록 제외'),content);paint()}catch(e){if(dialog.isConnected)body.textContent='역사 기록을 불러오지 못했습니다. 다시 시도해 주세요.'}
 }
 window.openLeagueHallL27=openLeagueHallL27;
+/* L27-07: derive club history from persisted career records without duplicate writes. */
+function clubCareerHistoryL27(archive,awards,club){
+ const valid=v=>v!==null&&v!==undefined&&v!==''&&Number.isInteger(Number(v))&&Number(v)>=0;
+ const same=v=>valid(v)&&Number(v)===Number(club);
+ const seen=new Map(), events=new Map(), totals={w:0,d:0,l:0,gf:0,ga:0,maxGoals:null};
+ for(const [key,m] of Object.entries(archive?.matches||{})){
+  if(!m||!same(m.club)||m.competition==='friendly'||!valid(m.homeGoals)||!valid(m.awayGoals)||same(m.home)===same(m.away))continue;
+  const id=matchRecordKeyV12(m); if(!seen.has(id)||seen.get(id).partial&&!m.partial)seen.set(id,m);
+ }
+ for(const m of seen.values()){const home=same(m.home),gf=Number(home?m.homeGoals:m.awayGoals),ga=Number(home?m.awayGoals:m.homeGoals);totals.gf+=gf;totals.ga+=ga;totals[gf>ga?'w':gf<ga?'l':'d']++;totals.maxGoals=Math.max(totals.maxGoals??0,gf)}
+ const seasons=new Map();
+ for(const [y,a] of Object.entries(archive?.seasons||{}))if(a&&same(a.club)&&valid(a.season??y))seasons.set(Number(a.season??y),a);
+ for(const a of awards||[])if(a&&valid(a.season)&&(same(a.club)||(a.club==null&&(!seasons.has(Number(a.season))||same(seasons.get(Number(a.season)).club)))))seasons.set(Number(a.season),{...seasons.get(Number(a.season)),...a});
+ for(const [y,a] of seasons){const league=LEAGUES[a.league]?.[1]||'리그';if(a.champion||Number(a.rank)===1)events.set(y+':league',{year:y,label:league+' 우승'});if(a.promoted===true)events.set(y+':up',{year:y,label:league+' · 승격'});if(a.relegated===true)events.set(y+':down',{year:y,label:league+' · 강등'})}
+ const addCup=(y,k,c,hint)=>{if(!valid(y)||!c?.completed||!same(c.champion))return;const a=Number(c.attemptV12??hint??1);if(!Number.isInteger(a)||a<1)return;events.set(y+':'+k+':'+a,{year:Number(y),label:(CUP_RULES[k]?.name||k)+' 우승'})};
+ for(const [key,c] of Object.entries(archive?.cups||{})){const [y,k,a]=key.split(':');addCup(y,k,c,a?.replace(/^a/,''))}
+ for(const [y,a] of Object.entries(archive?.seasons||{}))for(const [k,c] of Object.entries(a?.cups||{}))addCup(y,k,c);
+ for(const k of trophyCupKeys215())addCup(cupState?.season??season,k,cupState?.[k]);
+ const streak=leagueStreakJ06([...seen.values()],club);
+ return {...totals,count:seen.size,streak,events:[...events.values()].sort((a,b)=>b.year-a.year),promoted:[...events.keys()].filter(k=>k.endsWith(':up')).length,relegated:[...events.keys()].filter(k=>k.endsWith(':down')).length};
+}
+function clubCareerSectionL27(make,club){
+ const h=clubCareerHistoryL27(careerArchive,seasonAwards,club),section=make('section',null,'l21-section l26-earned');
+ section.append(make('h3','감독 부임 이후 구단 역사'));
+ const rows=[['통산 경기',h.count+'경기'],['승 · 무 · 패',h.w+'승 '+h.d+'무 '+h.l+'패'],['득점 / 실점',h.gf+' / '+h.ga],['한 경기 최다 득점',h.maxGoals===null?'—':h.maxGoals+'골'],['리그 최다 연승 / 무패',h.streak.bestWins+' / '+h.streak.bestUnbeaten+'경기'],['승격 / 강등',h.promoted+' / '+h.relegated+'회']];
+ for(const [label,value] of rows){const row=make('div',null,'l26-honor-row');row.append(make('strong',label),make('small',value));section.append(row)}
+ section.append(make('small','저장된 공식 경기 스코어 기준 · 승부차기 별도 · 연속 기록은 동일 시즌 리그 기준'));
+ const history=make('details');history.append(make('summary','주요 역사 ('+h.events.length+')'));
+ for(const e of h.events){const row=make('div',null,'l26-honor-row');row.append(make('strong',e.label),make('small',e.year+' 시즌'));history.append(row)}
+ if(!h.events.length)history.append(make('p','아직 완료된 주요 기록이 없습니다.'));
+ section.append(history);return section;
+}
 function clubInfoButtonL21(id,label='구단 상세 정보'){return Number.isInteger(id)&&id>=0&&id<144?'<button type="button" class="btn sub mini l21-club-link" onclick="openClubInfoL21('+id+')">'+txt(label)+'</button>':''}
 function clubInfoStyleL21(){
  if(document.getElementById('club-info-style-l21'))return;
@@ -605,7 +637,7 @@ async function openClubInfoL21(id){
   else if(!historical.length)honors.append(make('p','1990~2025년 리그 우승 기록 없음'));
   else{honors.append(make('p','역대 리그 우승 기록 '+historical.length+'회'));for(const h of historical){const row=make('div',null,'l26-honor-row');row.append(make('strong',h.competition+' 우승'),make('small',h.season+'년'));honors.append(row)}}
   honors.append(make('small','1990~2025년 가상 리그 우승 기록 · 현재 기준 리그 소속으로 구성'));
-  if(manager!==null&&id===manager){const earned=make('section',null,'l21-section l26-earned');earned.append(make('h3','내 감독 커리어 우승'),make('p','정규 리그 '+trophyLeagueWins206()+'회'));for(const key of trophyCupKeys215()){const wins=trophyWins206(key);if(wins>0)earned.append(make('small',(CUP_RULES[key]?.name||key)+' · '+wins+'회'))}honors.append(earned)}
+  if(manager!==null&&id===manager){const earned=make('section',null,'l21-section l26-earned');earned.append(make('h3','내 감독 커리어 우승'),make('p','정규 리그 '+trophyLeagueWins206()+'회'));for(const key of trophyCupKeys215()){const wins=trophyWins206(key);if(wins>0)earned.append(make('small',(CUP_RULES[key]?.name||key)+' · '+wins+'회'))}honors.append(earned,clubCareerSectionL27(make,id))}
   if(rivals.children.length===1)rivals.append(make('p','등록된 주요 라이벌이 없습니다.'));
   const hall=make('button','역대 리그 명예의 전당','btn sub mini');hall.type='button';hall.onclick=()=>openLeagueHallL27(c.league);honors.append(hall);
   body.replaceChildren(mark,facts,history,honors,rivals,make('small','일레보스 가상 구단 세계관','l21-foot'));
