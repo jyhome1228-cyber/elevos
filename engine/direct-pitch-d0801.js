@@ -205,7 +205,8 @@ function renderBudgetQL09(state,frame){
  if(state.time<1.5)return false;
  state.time=0;const old=state.level??0;
  if(state.avg>.026)state.level=Math.min(2,old+1);
- else if(state.avg<.018)state.level=Math.max(0,old-1);
+ else if(state.avg<.018){state.good=(state.good||0)+1;if(state.good>=3){state.level=Math.max(0,old-1);state.good=0;}}
+ if(state.avg>=.018)state.good=0;
  return old!==state.level;
 }
 function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
@@ -1094,7 +1095,7 @@ function stepKeepers(pawns,ball,selected,dt,random=Math.random){
   const threat=incoming&&keeperIntercept(ball,goal);
   const onTarget=threat&&threat.time<1.8&&Math.abs(threat.y-H/2)<5&&threat.z<2.8;
   p.reactionFor=onTarget?(p.reactionFor||0)+dt:0;
-  const ready=p.reactionFor>=clamp((.30-skill*.16)*(p.difficulty?.keeperReactionScale??1),.12,.40);
+  const ready=p.reactionFor>=clamp((.25-skill*.14)*(p.difficulty?.keeperReactionScale??1),.09,.35);
   // IG09: align the keeper with the shooting angle while keeping the goal covered.
   const hostile=owner&&owner.teamIndex!==p.teamIndex;
   let tx=goal+dir*clamp(1.6+depth*.035,1.6,3.8),ty=H/2+clamp((ball.y-H/2)*.16,-3.6,3.6);
@@ -1117,7 +1118,8 @@ function stepKeepers(pawns,ball,selected,dt,random=Math.random){
   const profile=keeperSaveProfile(p,velocity,distance,ball.z||0);
   const diving=onTarget&&ready&&distance>1.15;
   const reactingShot=!owner&&ball.kickKind==='shot'&&incoming;
-  const canReact=p.diveTimer<=0&&(!reactingShot||ready||distance<=.75);
+  const imminent=reactingShot&&onTarget&&threat.time<.18&&distance<1.25;
+  const canReact=p.diveTimer<=0&&(!reactingShot||ready||imminent||distance<=.75);
   if(canReact&&depth>=0&&depth<17&&Math.abs(ball.y-H/2)<20.16&&ball.z<2.2&&!p.saveCooldown&&(!owner||owner.side!==p.side)&&distance<profile.reach+(diving?.65:0)){
    p.saveCooldown=diving?.95:.68;
    if(diving){p.diveTimer=.86;p.diveHeight=ball.z||threat?.z||0;p.diveDirection=(threat?.y??ball.y)>=p.y?1:-1;triggerMotion(p,'dive',p.facing)}
@@ -1481,7 +1483,7 @@ function open(context,options={}){
    if(restarted?.own)selectPlayer(restarted);
    if(prior!==match.phase){if(match.phase==='play'){goalVisual.hidden=true;goalDisplayRemaining=0;}if(match.phase!=='play')manualKeeper=null;if(match.restart?.kind==='goal'){audio?.cue('goal');audio?.crowd(match.events.at(-1)?.team===0?1:.40);}else if(match.phase==='finished')audio?.cue('end');else if(match.phase==='halftime'||match.phase==='restart'&&['freeKick','penalty','offside'].includes(match.restart?.kind))audio?.cue('whistle');else if(match.phase==='restart'&&match.restart?.kind==='goalKick'&&ball.kickKind==='shot')audio?.cue('miss');tackleRequested=false;standingUntil=-Infinity;bufferedKick=null;defensiveKeys.clear();keys.clear();chargeStart.clear();if(match.phase==='setPiece'){accumulator=0;break}if(match.restart?.kind==='goal'){const e=match.events.at(-1),scorer=pawns.find(p=>p.id===e?.playerId);if(scorer&&!e.ownGoal)triggerMotion(scorer,'celebrate',scorer.facing);pushReplayFrame(replayBuffer,replayFrame(pawns,ball,clock));goalTitle.textContent='GOAL!';goalTeam.textContent=context.teams[e.team].name;goalScore.textContent=match.score.join(' : ');const assister=pawns.find(p=>p.id===e.assistId);goalInfo.textContent=(scorer?.name||'득점')+(e.ownGoal?' · 자책골':assister?' · 도움 '+assister.name:'');goalPortrait.replaceChildren();if(scorer){try{const original=typeof players!=='undefined'&&Array.isArray(players)?players.find(p=>p.id===scorer.id):null;if(original&&typeof avatar==='function'){const template=document.createElement('template');template.innerHTML=avatar(original,64);goalPortrait.append(template.content);}else goalPortrait.textContent=String(scorer.number??scorer.position??'');}catch(_){goalPortrait.textContent=String(scorer.number??'');}}goalDisplayRemaining=1.25;goalVisual.hidden=false;replaySkip.hidden=false;manage.disabled=true;toggle.disabled=true;banner.hidden=true;updateScore();if(replayBuffer.length>1){replay={frames:replayBuffer.slice(),elapsed:0,scorerId:scorer?.id,name:goalMomentLabel(match,e)+' · '+(scorer?.name||'득점')};replaySkip.hidden=false;manage.disabled=true;toggle.disabled=true;}accumulator=0;break}else if(match.phase!=='play'){replayBuffer.length=0;replaySampleAt=-Infinity}if(match.phase==='halftime'){const auto=autoFatigueSubstitution(context,match,pawns,ball);if(auto&&selected?.id===auto.out.id)selectPlayer(auto.next);openManagement();break}if(match.phase==='finished')session.finish()}
   }
-  if(steps===8)accumulator=Math.min(accumulator,2*FIXED_STEP);
+  if(steps===8)accumulator=Math.min(accumulator,4*FIXED_STEP);
   const charging=match.phase==='play'&&!replay&&!managementOpen&&selected&&ball.ownerId===selected.id&&chargeStart.size;const queued=match.phase==='play'&&!replay&&!managementOpen&&selected&&bufferedKick?.id===selected.id&&ball.ownerId==null&&ball.targetId===selected.id;const charge=charging?kickCharge(Math.min(...chargeStart.values()),now):queued?(bufferedKick.released?bufferedKick.power:kickCharge(bufferedKick.at,now)):0;
   for(const p of pawns)p.kickGauge=(charging||queued)&&p===selected?{power:charge}:null;
   if(now-lastHUD>=100||match.phase!=='play'){lastHUD=now;updateScore();refreshHUD(Math.round(charge*100));}else{const power=Math.round(charge*100);setText(powerMeter.value,power+'%');if(powerMeter.bar.value!==power)powerMeter.bar.value=power;powerMeter.bar.dataset.high=String(power>90);}
