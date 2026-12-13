@@ -999,7 +999,7 @@ function go(p){
  if(manager===null&&p!=='start'&&p!=='league')return;
  if(p!==page){if(page==='tactics'&&manager!==null&&!simState&&!saveTactics142()){showGameDialog('전술 저장 실패',[['안내','저장 공간을 확인하고 다시 저장해 주세요.']]);return}closeTabHelp36();}
  if(p==='match'&&!simState&&pendingReward?.club!==manager){matchTab='preview'}
- if(p==='cards')cardTab='cards';if(p==='shop')shopTab='packs';if(p==='shopItems')shopTab='items';page=p;
+ if(p==='market'&&page!=='market')tm04Selling=false;if(p==='cards')cardTab='cards';if(p==='shop')shopTab='packs';if(p==='shopItems')shopTab='items';page=p;
  if(manager!==null&&p==='tactics'){tutorialViewedTactics=true;try{if(localStorage.getItem(GUIDE_KEY+'-tactics')!=='1')localStorage.setItem(GUIDE_KEY+'-tactics','1')}catch(e){}}
  if(manager!==null&&p==='squad'){tutorialViewedSquad=true;try{if(localStorage.getItem(GUIDE_KEY+'-squad')!=='1')localStorage.setItem(GUIDE_KEY+'-squad','1')}catch(e){}}
  render();if(p==='growthUpgrade'&&!simState){try{if(localStorage.getItem(saveKey+':growth-help')!=='1')openGrowthGuide()}catch(e){openGrowthGuide()}}
@@ -1229,7 +1229,7 @@ worldCup:['위너스컵','진출 여부와 토너먼트 대진표를 확인하�
 difficulty:['리그 난이도','난이도별 해금 조건과 보상 차이를 확인하세요.','#main .card'],
 cards:['카드 보관함','개봉한 카드를 선택하고 선수단 등록을 누르면 경기에서 사용할 수 있습니다.','.inventory-table'],
 enhance:['선수 강화','강화 대상과 비용, 성공 확률을 확인한 후 강화하세요.','.inventory-table'],
-trade:['트레이드','카드 4장을 골라 교환합니다. 재료 카드는 소모됩니다.','.trade-workbench'],
+trade:['트레이드','카드 5장을 골라 교환합니다. 재료 카드는 소모됩니다.','.trade-workbench'],
 traits:['특성 강화','룰렛 3개가 일치하면 특성을 획득합니다. 보관소에서 포지션에 맞는 선수에게 부여하세요.','.trait-reels'],
 collection:['컬렉션 도감','수집한 선수와 아직 획득하지 않은 선수를 확인하세요.','#main .game-module'],
 hallRed:['RED 명예의 전당','레드 엘리트 선수의 프로필과 보유 여부를 확인하세요.','.hall-grid'],
@@ -1276,7 +1276,7 @@ function contextualGuide(){
  cards:['카드 보관함','개봉한 선수 카드를 선택하고 선수단 등록을 누르면 경기에서 사용할 수 있습니다.','packs','선수팩 개봉'],
  packs:['선수팩 개봉','보유한 팩을 1개, 5개 또는 10개씩 개봉할 수 있습니다. 획득한 선수는 카드 보관함에 저장됩니다.','cards','카드 보관함'],
  enhance:['선수 강화','강화할 선수를 선택하세요. 성공 확률과 비용을 먼저 확인하고 보호권이 필요하면 사용하세요.','items','보유 아이템'],
- trade:['트레이드','사용하지 않는 선수 카드 4장을 선택해 새로운 카드로 교환합니다. 선택한 재료 카드는 소모됩니다.','cards','카드 보관함'],
+ trade:['트레이드','사용하지 않는 선수 카드 5장을 선택해 새로운 카드로 교환합니다. 선택한 재료 카드는 소모됩니다.','cards','카드 보관함'],
  traits:['특성 강화','룰렛의 3개 특성이 일치하면 보관소에 저장됩니다. 해당 포지션의 선수에게 부여할 수 있습니다.','', ''],
  items:['보유 아이템','육성 아이템을 선택하면 효과와 사용 조건을 확인할 수 있습니다.','squad','선수단 확인'],
  capsule:['RED 캡슐','보유 티켓으로 캡슐을 개봉할 수 있습니다. 희귀 선수 외에 일반 보상도 등장합니다.','items','보유 아이템'],
@@ -1844,7 +1844,7 @@ function tradeSeasonRank(p){if(p.lnSpecial)return 128;return p.ballonSpecial?130
 function tradeGuaranteed(chosen){if(chosen.length!==5)return 0;const ranks=chosen.map(tradeSeasonRank);if(Math.min(...ranks)<110)return 0;return ranks.slice().sort((a,b)=>a-b)[1]}
 function tradeBaseRank(chosen,tier){return tradeGuaranteed(chosen)||tier}
 function tradeNextRanks(chosen,tier){const ranks=[50,60,70,80,90,100,110,120,123,125,130];return ranks.filter(n=>n>tradeBaseRank(chosen,tier)).slice(0,2)}
-function tradeRankLabel(n){return n===123?'THE PIONEERS':n===125?'ONE MOMENT':n===130?'BALLON D’OR':n===120?'LEGEND ELITE':n===110?'RED ELITE':PACK_INFO[n]?.name||''}
+function tradeRankLabel(n){return n===128?'LOST NATIONS':n===123?'THE PIONEERS':n===125?'ONE MOMENT':n===130?'BALLON D’OR':n===120?'LEGEND ELITE':n===110?'RED ELITE':PACK_INFO[n]?.name||''}
 function tradeOutcomeLabel(chosen,tier){return tradeRankLabel(tradeBaseRank(chosen,tier))}
 function tradeSeasonOdds(chosen,tier){const next=tradeNextRanks(chosen,tier);return next.length?next.map((n,i)=>tradeRankLabel(n)+' '+(i===0?'1%':'0.5%')).join(' · '):'최상위 시즌 유지'}
 function tradeSeasonRoll(chosen,tier,random=Math.random){const next=tradeNextRanks(chosen,tier),r=random();return next.length>1&&r<.005?next[1]:next.length&&r<(next.length>1 ? .015 : .01)?next[0]:tradeBaseRank(chosen,tier)}
@@ -2284,7 +2284,7 @@ function tm05Bid(id){
 }
 function tm05Claim(id){
  if(manager===null||simState)return;
- const s=tm05State(),b=s.tm05Bids.find(x=>x.id===id);if(!b||Date.now()<b.end)return;
+ const s=tm05State(),b=s.tm05Bids.find(x=>x.id===id);if(!b||(manager===b.club&&Date.now()<b.end))return;
  const p=players.find(x=>x.id===id),eligible=!!(p&&manager===b.club&&p.club===b.source&&p.club!==manager&&myPlayers().length+pendingTransfers.length<squadCapacity()&&!squadDuplicate(p)&&!pendingTransfers.some(x=>x.id===id));
  const balance=walletGBP,logs=economyLog.slice(),oldBids=s.tm05Bids.slice(),old=p?{...p}:null,offers=s.offers.slice(),jerseys=players.map(q=>[q,q.jerseyNumber,q.jerseyAutoVersion]);
  s.tm05Bids=s.tm05Bids.filter(x=>x!==b);
@@ -2303,7 +2303,7 @@ function tm05BidList(){
  const total=bids.reduce((n,b)=>n+Number(b.cost||0),0),pages=Math.max(1,Math.ceil(history.length/10));tm06Page=Math.min(tm06Page,pages-1);
  const money=n=>Number(n)===0?'—':(n>0?'+':'−')+formatGBP(Math.abs(n));
  const filters=[['all','전체'],['bid','입찰 중'],['won','낙찰'],['refund','환불'],['sale','판매'],['purchase','즉시 구매']];
- const activeRows=bids.map(b=>'<tr><td>'+txt(b.name)+'</td><td>'+formatGBP(b.cost)+'</td><td><span data-tm05-end="'+b.end+'">'+(Date.now()>=b.end?'종료':tm05Remaining(b.end))+'</span></td><td><span data-tm06-status="'+b.end+'">'+(Date.now()>=b.end?'수령 가능':'입찰 중')+'</span></td><td><button class="btn mini" data-tm05-claim="'+b.end+'" '+(simState||Date.now()<b.end?'disabled':'')+' onclick="tm05Claim('+b.id+')">결과 확인</button></td></tr>').join('');
+ const activeRows=bids.map(b=>'<tr><td>'+txt(b.name)+'</td><td>'+formatGBP(b.cost)+'</td><td><span data-tm05-end="'+b.end+'">'+(Date.now()>=b.end?'종료':tm05Remaining(b.end))+'</span></td><td><span data-tm06-status="'+(b.club===manager?b.end:0)+'">'+(b.club!==manager||Date.now()>=b.end?'수령 가능':'입찰 중')+'</span></td><td><button class="btn mini" data-tm05-claim="'+(b.club===manager?b.end:0)+'" '+(simState||(b.club===manager&&Date.now()<b.end)?'disabled':'')+' onclick="tm05Claim('+b.id+')">결과 확인</button></td></tr>').join('');
  const historyRows=history.slice(tm06Page*10,tm06Page*10+10).map(e=>'<tr><td>'+txt(e.detail||'—')+'</td><td>'+txt(e.type)+'</td><td>'+money(e.amount)+'</td><td>'+txt(Number.isFinite(e.time)?new Date(e.time).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'—')+'</td><td>완료</td></tr>').join('');
  return '<details open class="tm06-ledger"><summary>내 입찰 · 거래 내역</summary><div class="transfer-toolbar"><b>진행 중인 입찰 '+bids.length+' / 20</b><span>입찰 예치금 '+formatGBP(total)+'</span><span>보유 자금 '+formatGBP(walletGBP)+'</span></div><div class="tm02-tabs">'+filters.map(([v,n])=>'<button '+(tm06Filter===v?'class="active" aria-pressed="true"':'aria-pressed="false"')+' onclick="tm06Set(\''+v+'\')">'+n+'</button>').join('')+'</div>'+(showBids?'<div class="tm02-table" style="min-height:0"><table><thead><tr><th>선수</th><th>입찰 금액</th><th>남은 시간</th><th>상태</th><th>처리</th></tr></thead><tbody>'+activeRows+'</tbody></table>'+(!bids.length?'<div class="tm02-empty">진행 중인 입찰이 없습니다.</div>':'')+'</div>':'')+(tm06Filter!=='bid'?'<div class="tm02-table" style="min-height:0"><table><thead><tr><th>선수 / 수량</th><th>거래 유형</th><th>재화 변동</th><th>거래 시간</th><th>상태</th></tr></thead><tbody>'+historyRows+'</tbody></table>'+(!history.length?'<div class="tm02-empty">완료된 거래가 없습니다.</div>':'')+'</div><div class="tm02-pager"><button class="btn mini" '+(!tm06Page?'disabled':'')+' onclick="tm06Move(-1)">이전</button><span>'+(tm06Page+1)+' / '+pages+'</span><button class="btn mini" '+(tm06Page>=pages-1?'disabled':'')+' onclick="tm06Move(1)">다음</button><small>최근 경제 기록 기준 '+history.length+'건</small></div>':'')+'</details>'
 }
@@ -2348,7 +2348,7 @@ function tm03Apply(){
  tm03Sort=document.getElementById('tm03-sort')?.value||'grade';
  tm03Affordable=!!document.getElementById('tm03-affordable')?.checked;tm02Page=0;render()
 }
-function tm03Reset(){tm03MinStat=tm03MaxStat=tm03MinPrice=tm03MaxPrice=marketSearch='';marketGradeFilter=marketPosition='ALL';tm03Sort='grade';tm03Affordable=false;tm02Page=0;render()}
+function tm03Reset(){tm07Role='ALL';tm03MinStat=tm03MaxStat=tm03MinPrice=tm03MaxPrice=marketSearch='';marketGradeFilter=marketPosition='ALL';tm03Sort='grade';tm03Affordable=false;tm02Page=0;render()}
 window.tm03Apply=tm03Apply;window.tm03Reset=tm03Reset;
 function tm02Move(delta){tm02Page=Math.max(0,tm02Page+delta);render()}
 window.tm02Move=tm02Move;
@@ -2359,7 +2359,7 @@ Object.assign(window,{tm07SetRole,tm07Focus});
 function tm07Score(p,role){if(!p||(role==='GK')!==(p.pos==='GK'))return 0;return overall(p)*positionFit(p,role)}
 function tm07Analyze(all){
  const slots=FORMATIONS[formation]||FORMATIONS['433'],ids=currentLineup(),roster=myPlayers(),eligible=all.filter(p=>!p.marketRare&&!squadDuplicate(p));
- const roles=slots.map((slot,i)=>{const p=roster.find(q=>q.id===ids[i]),base=p?tm07Score(p,slot.r):0;return {role:slot.r,p,base}}).sort((a,b)=>a.base-b.base);
+ const roles=slots.map((slot,i)=>{const p=roster.find(q=>q.id===ids[i]),base=p&&!playerUnavailable(p)?tm07Score(p,slot.r):0;return {role:slot.r,p,base}}).sort((a,b)=>a.base-b.base);
  const unique=[...new Map(roles.slice().reverse().map(x=>[x.role,x])).values()].sort((a,b)=>a.base-b.base);
  return unique.map(x=>{const options=eligible.filter(p=>tm07Score(p,x.role)>x.base&&positionFit(p,x.role)>=.9).map(p=>({p,score:tm07Score(p,x.role),fee:transferFeeGBP(p)})).sort((a,b)=>Number(b.fee<=walletGBP)-Number(a.fee<=walletGBP)||b.score-a.score||a.fee-b.fee);return {...x,best:options[0]}})}
 function tm07Panel(needs){
@@ -2481,7 +2481,7 @@ function guidedSteps47(){return [
 [7,'market','.transfer-toolbar','이적시장','이름, 등급, 포지션으로 검색합니다. 일반 선수는 영입 즉시 합류합니다.'],
 [8,'squad','.client-roster-table','선수 육성','경기로 얻은 경험치와 능력치 포인트로 선수를 성장시킵니다.'],
 [8,'enhance','.inventory-table','선수 강화','강화 대상과 비용 및 성공률을 확인합니다. 실패 시 보호권을 활용할 수 있습니다.'],
-[9,'trade','#main .game-module h2','트레이드','사용하지 않는 선수 카드 4장을 소모해 다른 선수 카드로 교환합니다.'],
+[9,'trade','#main .game-module h2','트레이드','사용하지 않는 선수 카드 5장을 소모해 다른 선수 카드로 교환합니다.'],
 [9,'traits','.trait-reels','특성 강화','세 슬롯이 일치하면 특성을 획득하고 보관소에서 선수에게 부여할 수 있습니다.'],
 [10,'items','.owned-grid .owned-tile','아이템 사용','경험치 포션, 치료권 등을 사용합니다. 개인용은 적용할 선수를 선택합니다.'],
 [10,'shop','#main .module-title','상점','선수팩과 육성 아이템의 가격을 확인할 수 있습니다.'],
