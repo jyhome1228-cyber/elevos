@@ -25,11 +25,11 @@ function cameraTarget(mode,ball,selected,match,pawns=[]){
  if(mode==='ball')return {x:clamp(bx+(ball.vx||0)*.16,0,W),y:clamp(by+(ball.vy||0)*.12,0,H),zoom:1.65};
  const goalDistance=Math.min(bx,W-bx),goalEvent=match?.restart?.kind==='goal';
  const proximity=clamp((28-goalDistance)/12,0,1)*clamp((27-Math.abs(by-H/2))/8,0,1),pace=clamp((Math.hypot(ball.vx||0,ball.vy||0)-16)/12,0,1);
- const zoom=goalEvent?1.45:1.16+.10*proximity-.08*pace*(1-proximity);
- return {x:clamp(bx+direction*(7-4*proximity)+(ball.vx||0)*.12,0,W),y:clamp(H/2+(by-H/2)*.72+(ball.vy||0)*.08,0,H),zoom};
+ const zoom=goalEvent?1.48:1.30+.10*proximity-.07*pace*(1-proximity);
+ return {x:clamp(bx+direction*(7-4*proximity)+(ball.vx||0)*.12,0,W),y:clamp(H/2+(by-H/2)*.80+(ball.vy||0)*.10,0,H),zoom};
 }
 function updateCameraMode(view,mode,ball,selected,match,pawns,dt){
- const target=cameraTarget(mode,ball,selected,match,pawns),step=Math.max(0,Math.min(.1,Number(dt)||0)),pan=1-Math.exp(-6*step),zoom=1-Math.exp(-2.5*step);
+ const target=cameraTarget(mode,ball,selected,match,pawns),step=Math.max(0,Math.min(.1,Number(dt)||0)),pan=1-Math.exp(-(mode==='broadcast'?4.5:6)*step),zoom=1-Math.exp(-2.5*step);
  const dx=target.x-view.x,dy=target.y-view.y,d=Math.hypot(dx,dy),move=d?Math.min(pan,48*step/d):0;
  view.x+=dx*move;view.y+=dy*move;view.zoom+=Math.max(-.8*step,Math.min(.8*step,(target.zoom-view.zoom)*zoom));view.mode=mode;
  return view;
@@ -99,18 +99,25 @@ function drawPitch(ctx,width,height,zoom,focus=null){
 }
 const pitchCache=new WeakMap(),labelCache=new WeakMap();
 /* IG12: visual-only oblique projection. Simulation and radar remain in pitch metres. */
+/* IG17: perspective ground projection, independent of world physics. */
 function broadcastProjection(width,height,zoom,focus){
- const s=Math.min(width/(W+2*M),height/((H+2*M)*.70))*zoom;
- const halfX=width/(2*s),halfY=height/(2*s*.70),axis=(value,half,length)=>half>=length/2+M?length/2:Math.max(half-M,Math.min(length+M-half,value));
- const cx=axis(focus?.x??W/2,halfX,W),cy=axis(focus?.y??H/2,halfY,H);
- const depth=y=>1+(y-H/2)*.006;
- return {s,depth,point:(x,y)=>({x:width/2+(x-cx)*s*depth(y),y:height/2+(y-cy)*s*.70})};
+ const tilt=.64,perspective=.0038;
+ const s=Math.min(width/((W+2*M)*1.15),height/((H+2*M)*tilt))*zoom;
+ const depth=y=>1/(1+(H/2-y)*perspective);
+ const groundY=y=>(y-H/2)*tilt*depth(y);
+ const halfY=height/(2*s),near=groundY(H+M),far=groundY(-M);
+ const axis=(v,lo,hi)=>lo>hi?(lo+hi)/2:Math.max(lo,Math.min(hi,v));
+ const gy=axis(groundY(focus?.y??H/2),far+halfY,near-halfY);
+ const cy=H/2+gy/(tilt+gy*perspective);
+ const halfX=width/(2*s*depth(cy));
+ const cx=axis(focus?.x??W/2,halfX-M,W+M-halfX);
+ return {s,depth,point:(x,y)=>({x:width/2+(x-cx)*s*depth(y),y:height/2+(groundY(y)-gy)*s})};
 }
 function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
  const pr=broadcastProjection(width,height,zoom,focus);
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#142c24';ctx.fillRect(0,0,width,height);
  // Horizontal strips retain cached grass, lines and stadium art while adding depth.
- const layer=cache.layer,base=cache.base,step=5;
+ const layer=cache.layer,base=cache.base,step=4;
  for(let sy=0;sy<layer.height;sy+=step){
   const sh=Math.min(step,layer.height-sy),wy=(sy-base.y)/base.scale,wy2=(sy+sh-base.y)/base.scale;
   const l=pr.point(-base.x/base.scale,(wy+wy2)/2),rr=pr.point((layer.width-base.x)/base.scale,(wy+wy2)/2);
