@@ -93,7 +93,7 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
  const pr=broadcastProjection(width,height,zoom,focus);
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#142c24';ctx.fillRect(0,0,width,height);
  // Horizontal strips retain cached grass, lines and stadium art while adding depth.
- const layer=cache.layer,base=cache.base,step=3;
+ const layer=cache.layer,base=cache.base,step=5;
  for(let sy=0;sy<layer.height;sy+=step){
   const sh=Math.min(step,layer.height-sy),wy=(sy-base.y)/base.scale,wy2=(sy+sh-base.y)/base.scale;
   const l=pr.point(-base.x/base.scale,(wy+wy2)/2),rr=pr.point((layer.width-base.x)/base.scale,(wy+wy2)/2);
@@ -108,16 +108,36 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   if(pos.x<-70||pos.x>width+70||pos.y<-70||pos.y>height+70)continue;
   ctx.save();ctx.translate(pos.x,pos.y);ctx.scale(scale,scale);
   if(actor.ball){oval(.15,.1,.42,.21,'#0005');oval(0,-.35-(p.z||0)*.72,.36,.36,'#fff');oval(.05,-.35-(p.z||0)*.72,.12,.12,'#23303a');ctx.restore();continue;}
-  const k=clubPitchKitL11(p),pose=motionPose(p,clock),skin=['#c99470','#996442','#e0b08c','#76503b'][Math.abs(Number(p.id)||0)%4],f=p.facing||0,side=Math.cos(f),stride=pose.stride*.48;
-  oval(.30,.10,1.05,.39,'#0004');
+  const k=clubPitchKitL11(p),pose=motionPose(p,clock),skin=['#c99470','#996442','#e0b08c','#76503b'][Math.abs(Number(p.id)||0)%4];
+  const f=pose.angle??p.facing??0,side=Math.cos(f),front=Math.sin(f),profile=.58+.42*Math.abs(front),state=pose.state;
+  const progress=Math.max(0,Math.min(1,1-(p.visualTime||0)/(MOTION_DURATION[state]||1))),envelope=Math.sin(progress*Math.PI);
+  const skill=state==='stepover'||state==='feint'||state==='cut',slide=state==='slide',dive=pose.dive||0;
+  const lean=side*(pose.state==='sprint'?.16:pose.state==='run'?.10:.035)+side*(skill?envelope*.20:0);
+  oval(.22,.10,1.02+slide*.25+dive*.28,.36,'#0003');oval(.10,.05,.72,.26,'#0004');
   if(p.selected){ctx.strokeStyle='#ffe36b';ctx.lineWidth=.14;ctx.beginPath();ctx.ellipse(0,0,1.0,.43,0,0,Math.PI*2);ctx.stroke();}
-  ctx.translate(0,-pose.bob);
-  if(pose.dive||pose.tackle){ctx.rotate(side*(pose.dive*.95+pose.tackle*.48));}
-  for(const n of [-1,1]){const x=n*.27,foot=x+stride*n+side*pose.kick*.65*(n===1?1:0);line(x,-1.0,foot,-.44,.33,k.shorts);line(foot,-.44,foot+side*.13,-.08,.22,k.socks);oval(foot+side*.17,-.06,.23,.11,'#15212b');line(n*.48,-2.05,n*.68+pose.arm*n*.25,-1.37,.24,skin);}
-  const jersey=ctx.createLinearGradient(-.6,0,.6,0);jersey.addColorStop(0,k.dark);jersey.addColorStop(.5,k.shirt);jersey.addColorStop(1,k.light);ctx.fillStyle=jersey;ctx.beginPath();ctx.moveTo(-.56,-2.15);ctx.lineTo(.56,-2.15);ctx.lineTo(.38,-1.05);ctx.lineTo(-.38,-1.05);ctx.closePath();ctx.fill();line(-.26,-2.12,.26,-2.12,.10,k.trim);
-  oval(0,-2.39,.35,.39,skin);oval(-side*.06,-2.58,.35,.24,'#392c26');
-  ctx.font='bold .54px Arial';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(String(p.number??''),0,-1.55);
-  if(p.selected){ctx.fillStyle='#ffe36b';ctx.beginPath();ctx.moveTo(0,-2.95);ctx.lineTo(-.3,-3.35);ctx.lineTo(.3,-3.35);ctx.closePath();ctx.fill();}
+  ctx.save();ctx.translate(0,-pose.bob-(state==='header'?envelope*.12:0));
+  const fall=slide?side*pose.tackle*.76:dive?(p.diveDirection||1)*dive*1.20:side*pose.tackle*.18;
+  ctx.rotate(lean+fall);if(slide)ctx.translate(0,envelope*.32);if(dive)ctx.translate(0,dive*.22);
+  const legs=[-1,1].sort((a,b)=>a*front-b*front);
+  for(const n of legs){
+   const hip=n*.24*profile,cycle=pose.stride*n,step=skill?Math.sin(progress*Math.PI*2+n*Math.PI*.5)*envelope*.38:0;
+   const swing=cycle*.62+step+(n===1?side*pose.kick*.85+side*pose.tackle*.42:0);
+   const lift=Math.max(0,pose.lift*n)*.20+(n===1?pose.kick*.22:0)+(skill?Math.abs(step)*.25:0);
+   const knee=hip+swing*.54,foot=hip+swing;
+   line(hip,-1.08,knee,-.62-lift*.35,.37,k.dark);line(hip,-1.08,knee,-.62-lift*.35,.29,k.shorts);
+   line(knee,-.62-lift*.35,foot,-.13-lift,.23,skin);line(knee+(foot-knee)*.25,-.50-lift*.5,foot,-.13-lift,.25,k.socks);
+   oval(foot+side*.14,-.10-lift,.24,.12,'#13212b');line(foot-side*.02,-.13-lift,foot+side*.22,-.13-lift,.05,k.trim);
+  }
+  for(const n of legs){const shoulder=n*.51*profile,reach=pose.celebrate*.55+dive*.5,armSwing=pose.arm*n*.40,elbow=shoulder+n*(.17+reach*.25)+armSwing*side;const hand=elbow+n*.12+armSwing*side*.45,ey=-1.77-reach*.48,hy=-1.40-reach*1.2;line(shoulder,-2.07,elbow,ey,.31,k.dark);line(shoulder,-2.07,elbow,ey,.24,k.shirt);line(elbow,ey,hand,hy,.20,p.position==='GK'?k.socks:skin);oval(hand,hy,.13,.14,p.position==='GK'?'#f0f3f5':skin);}
+  const jersey=ctx.createLinearGradient(-.6,0,.6,0);jersey.addColorStop(0,k.dark);jersey.addColorStop(.48,k.shirt);jersey.addColorStop(1,k.light);
+  ctx.fillStyle=k.dark;ctx.beginPath();ctx.moveTo(-.57*profile,-2.15);ctx.quadraticCurveTo(0,-2.27,.57*profile,-2.15);ctx.lineTo(.38*profile,-1.05);ctx.lineTo(-.38*profile,-1.05);ctx.closePath();ctx.fill();
+  ctx.fillStyle=jersey;ctx.beginPath();ctx.moveTo(-.48*profile,-2.10);ctx.lineTo(.48*profile,-2.10);ctx.lineTo(.32*profile,-1.12);ctx.lineTo(-.32*profile,-1.12);ctx.closePath();ctx.fill();
+  line(-.23*profile,-2.11,.23*profile,-2.11,.08,k.trim);line(-.36*profile,-1.13,.36*profile,-1.13,.08,k.dark);
+  oval(0,-2.21,.18,.16,skin);oval(side*.045,-2.45,.32,.37,skin);oval(-side*.06,-2.60,.34,.23,'#392c26');
+  if(front>.15){oval(side*.12,-2.45,.035,.035,'#352a25');oval(-side*.07,-2.45,.035,.035,'#352a25');}
+  ctx.font='bold .50px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=k.trim;if(front<.35)ctx.fillText(String(p.number??''),0,-1.63);else oval(-.18*profile,-1.93,.07,.08,k.trim);
+  ctx.restore();
+  if(p.selected){ctx.fillStyle='#ffe36b';ctx.beginPath();ctx.moveTo(0,-3.02);ctx.lineTo(-.3,-3.40);ctx.lineTo(.3,-3.40);ctx.closePath();ctx.fill();}
   ctx.restore();
  }
  ctx.setTransform(1,0,0,1,0,0);ctx.font='600 '+Math.round(Math.max(11,Math.min(17,pr.s*.8)))+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
