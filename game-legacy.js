@@ -723,7 +723,7 @@ function fixtureAt(li,r){
  return matches.map(([a,b],i)=>({a,b,score:savedGames[i]||null}))
 }
 function fixtureListHTML(li,r){
- return fixtureAt(li,r).map(g=>'<div class="fixture-row '+(g.a===manager||g.b===manager?'is-me':'')+'"><div>'+shield(clubs[g.a])+ '<span style="margin-left:8px">'+txt(clubs[g.a].name)+'</span></div><div class="fixture-score">'+(g.score?g.score[0]+' : '+g.score[1]:'VS')+'</div><div><span style="margin-right:8px">'+txt(clubs[g.b].name)+'</span>'+shield(clubs[g.b])+'</div></div>').join('')
+ return fixtureAt(li,r).map(g=>{const mine=g.a===manager||g.b===manager,upcoming=mine&&li===clubs[manager]?.league&&r===round&&!g.score;return '<div class="fixture-row fixture-row-l13 '+(mine?'is-me ':'')+(upcoming?'next-l13':'')+'"><div class="fixture-team-l13 home">'+shield(clubs[g.a])+'<span>'+txt(clubs[g.a].name)+'</span></div><div class="fixture-score">'+(g.score?g.score[0]+' : '+g.score[1]:'VS')+(upcoming?'<small>다음 경기</small>':'')+'</div><div class="fixture-team-l13 away"><span>'+txt(clubs[g.b].name)+'</span>'+shield(clubs[g.b])+'</div></div>'}).join('')
 }
 function chooseMatchTab(t){if(t==='preview'&&pendingReward?.club===manager&&!autoClaimPendingRewardS06())return;matchTab=t;render()}
 function matchPair(){if(activeCompetition==='friendly')return friendlyPair();return activeCompetition==='league'?(fixtures[own().league]?.[round]||[]).find(g=>g.includes(manager)):cupPair(activeCompetition)}
@@ -830,10 +830,10 @@ function playRound(){
 }
 function viewLeague(){
  const li=selectedLeague,rule=LEAGUE_RULES[li],standings=standing(li),r=Math.max(0,Math.min(21,scheduleRound));
- return '<section class="card league-centre-l13"><div class="row"><div><div class="eyebrow">LEAGUE CENTRE</div><h2 style="margin:7px 0">'+txt(LEAGUES[li][1])+'</h2></div><span class="tag">'+LEAGUES[li][0]+' · '+LEAGUES[li][2]+'부</span></div>'+leaguesChips()+
- '<div class="fixture-control"><button onclick="setScheduleRound('+(r-1)+')" '+(r===0?'disabled':'')+'>이전 라운드</button><strong>'+(r+1)+' / 22 라운드</strong><button onclick="setScheduleRound('+(r+1)+')" '+(r===21?'disabled':'')+'>다음 라운드</button></div><div class="card" style="padding:10px 15px">'+fixtureListHTML(li,r)+'</div>'+
- '<h2 style="margin-top:22px">리그 순위</h2><div class="tablewrap"><table><thead><tr><th>순위</th><th>구단</th><th>경기</th><th>승</th><th>무</th><th>패</th><th>득점</th><th>실점</th><th>득실</th><th>승점</th></tr></thead><tbody>'+
- standings.map((c,i)=>{const p=points[c.id];return '<tr style="'+(c.id===manager?'background:#f4f4f4':'')+'"><td>'+(i+1)+'</td><td>'+shield(c)+' <span style="margin-left:8px">'+txt(c.name)+'</span></td><td>'+p.p+'</td><td>'+p.w+'</td><td>'+p.d+'</td><td>'+p.l+'</td><td>'+p.gf+'</td><td>'+p.ga+'</td><td>'+((p.gf-p.ga)>0?'+':'')+(p.gf-p.ga)+'</td><td><strong>'+(p.w*3+p.d)+'</strong></td></tr>'}).join('')+
+ return '<section class="card league-centre-l13"><div class="row"><div><h2 class="league-title-l13">'+txt(LEAGUES[li][1])+'</h2></div><span class="tag">'+LEAGUES[li][0]+' · '+LEAGUES[li][2]+'부</span></div>'+leaguesChips()+
+ '<div class="fixture-control"><button onclick="setScheduleRound('+(r-1)+')" '+(r===0?'disabled':'')+'>이전 라운드</button><strong>'+(r+1)+' / 22 라운드</strong><button onclick="setScheduleRound('+(r+1)+')" '+(r===21?'disabled':'')+'>다음 라운드</button></div><div class="league-fixtures-l13">'+fixtureListHTML(li,r)+'</div>'+
+ '<h2 class="league-section-title-l13">리그 순위</h2><div class="tablewrap"><table class="league-table-l13"><thead><tr><th>순위</th><th>구단</th><th>경기</th><th>승</th><th>무</th><th>패</th><th>득점</th><th>실점</th><th>득실</th><th>승점</th></tr></thead><tbody>'+
+ standings.map((c,i)=>{const p=points[c.id];return '<tr class="'+(c.id===manager?'mine-l13':'')+'" style="--club-accent:'+clubBrand(c).primary+'"><td>'+(i+1)+'</td><td><span class="league-team-l13">'+shield(c)+'<span>'+txt(c.name)+'</span></span></td><td>'+p.p+'</td><td>'+p.w+'</td><td>'+p.d+'</td><td>'+p.l+'</td><td>'+p.gf+'</td><td>'+p.ga+'</td><td>'+((p.gf-p.ga)>0?'+':'')+(p.gf-p.ga)+'</td><td><strong>'+(p.w*3+p.d)+'</strong></td></tr>'}).join('')+
  '</tbody></table></div><p class="muted small" style="margin-top:15px">'+(rule.promotion?'상위 2팀 승격':rule.relegation?'하위 2팀 강등':'1부 리그 운영 중')+' · 홈/원정 22라운드</p></section>'+leagueLeadersHTML(season,li)
 }
 
@@ -3506,7 +3506,7 @@ function dashboardMatchPreview(home,away){
 function homeLeagueStandings(){
  if(manager===null)return '';
  const entries=standing(own().league);
- return '<section class="card home-standings"><div class="home-heading"><h2>리그 전체 순위</h2><button class="btn sub mini" onclick="go(\'league\')">전체 일정</button></div><table class="home-standing-table"><thead><tr><th>순위</th><th>구단</th><th>경기</th><th>득실</th><th>승점</th></tr></thead><tbody>'+entries.map((c,i)=>{const p=points[c.id];return '<tr class="'+(c.id===manager?'mine':'')+'"><td>'+(i+1)+'</td><td>'+shield(c)+' '+txt(c.name)+'</td><td>'+p.p+'</td><td>'+((p.gf-p.ga)>0?'+':'')+(p.gf-p.ga)+'</td><td>'+(p.w*3+p.d)+'</td></tr>'}).join('')+'</tbody></table></section>';
+ return '<section class="card home-standings"><div class="home-heading"><h2>리그 전체 순위</h2><button class="btn sub mini" onclick="go(\'league\')">전체 일정</button></div><table class="home-standing-table"><thead><tr><th>순위</th><th>구단</th><th>경기</th><th>득실</th><th>승점</th></tr></thead><tbody>'+entries.map((c,i)=>{const p=points[c.id];return '<tr class="'+(c.id===manager?'mine':'')+'"><td>'+(i+1)+'</td><td><span class="league-team-l13">'+shield(c)+'<span>'+txt(c.name)+'</span></span></td><td>'+p.p+'</td><td>'+((p.gf-p.ga)>0?'+':'')+(p.gf-p.ga)+'</td><td>'+(p.w*3+p.d)+'</td></tr>'}).join('')+'</tbody></table></section>';
 }
 
 
