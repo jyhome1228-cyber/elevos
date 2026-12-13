@@ -496,7 +496,7 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
  if(kind==='shot'){tx=p.side===0?W+1:-1;ty=clamp(H/2+(shotOptions?clamp(shotOptions.aim,-1,1)*2.9:(directional?dy/Math.max(1,Math.hypot(dx,dy)):0)*(2.55+clamp(charge||0,0,1)*.55)),0,H)}
  else{
   const passStyle=tacticalProfile(p).passing;
-  const desired=kind==='lob'?20+16*passStyle:kind==='through'?12+12*passStyle:5+5*passStyle+Math.max(0,Math.min(1,charge||0))*9;
+  const desired=kind==='lob'?7+Math.max(0,Math.min(1,charge||0))*(30+12*passStyle):kind==='through'?12+12*passStyle:5+5*passStyle+Math.max(0,Math.min(1,charge||0))*9;
   const candidates=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q.id!==p.id).map(q=>{const x=q.x-p.x,y=q.y-p.y,d=Math.hypot(x,y),align=(x*ax+y*ay)/Math.max(d,.1);return {q,d,align,score:align*(directional?12:5)-Math.abs(d-desired)/(kind==='pass'?8:22)-(q.position==='GK'&&kind==='through'?2:0)}}).filter(q=>q.align>(directional?.25:-.45)&&q.d>1.6&&q.d<65).sort((a,b)=>b.score-a.score||a.q.id-b.q.id);
   target=(preferredTarget&&!preferredTarget.sentOff&&kind!=='shot'&&pawns.includes(preferredTarget)&&preferredTarget.teamId===p.teamId&&preferredTarget.id!==p.id?preferredTarget:null)||candidates[0]?.q||(kind==='pass'&&!directional?pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q.id!==p.id&&q.position!=='GK'&&Math.hypot(q.x-p.x,q.y-p.y)<24).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0]:null)||null;
   if(kind==='cross'&&!preferredTarget){const goal=p.side===0?W:0;target=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q!==p&&q.position!=='GK'&&Math.abs(q.x-goal)<28&&Math.abs(q.y-H/2)<19).sort((a,b)=>Math.abs(a.x-goal)-Math.abs(b.x-goal)||Math.abs(a.y-H/2)-Math.abs(b.y-H/2))[0]||target;if(!target){tx=goal+(p.side===0?-12:12);ty=H/2;}}
@@ -511,16 +511,18 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
  }
  tx=kind==='shot'?tx:clamp(tx,.3,W-.3);ty=clamp(ty,.3,H-.3);
  const x=tx-ball.x,y=ty-ball.y,d=Math.hypot(x,y);if(d<.1)return false;
- const power=clamp(charge||0,0,1),flight=kind==='cross'?clamp(d/23,.8,1.7):kind==='lob'?clamp(d/18,.8,2.2):0;
+ const power=clamp(charge||0,0,1),flight=kind==='cross'?clamp(d/(18+power*12),.55+power*.35,1.5+power*.6):kind==='lob'?clamp(d/(12+power*16),.42+power*.42,1.25+power*1.1):0;
  const groundPace=kind==='pass'?13+power*9+Math.min(d,32)*.26:23+power*12;
  const arrival=flight?flight:clamp(d/groundPace,.20,2.2);
  const friction=flight?.22:kind==='pass'?.88:.62;
- const speed=kind==='shot'?(36+power*25)*(p.effectiveStats?.shotPower!=null ? .78+.44*profile.shot : 1):Math.min(60,Math.max(7,d*friction/(1-Math.exp(-friction*arrival))));
+ const speed=kind==='shot'?(25+power*35)*(p.effectiveStats?.shotPower!=null ? .78+.44*profile.shot : 1):Math.min(60,Math.max(7,d*friction/(1-Math.exp(-friction*arrival))));
+ // GQ03: shot elevation increases with charge; maximum power risks clearing the crossbar.
+ const shotLift=kind==='shot'?(power<.20?.35+power*5:1.35+power*5.8+Math.max(0,power-.82)*18)*(finesse?1.10:1):0;
  const bend=finesse?(ty>=H/2?1:-1)*(p.side===0?1:-1)*(.22+.14*profile.finish):0;
  const launchAngle=Math.atan2(y,x)-bend*.5*Math.min(1.6,d/Math.max(1,speed*.8));
  triggerMotion(p,finesse?'finesse':kind,launchAngle);recordAction(ball,kind==='shot'?'shot':'pass',p);
  if(kind!=='shot'){ball.pendingPass={team:p.teamIndex,playerId:p.id};ball.assistCandidate=null}else ball.pendingPass=null;
- ball.offsideIds=ball.restartKind==='throw'||ball.restartKind==='corner'||ball.restartKind==='goalKick'?[]:offsideCandidates(p,pawns,ball);ball.restartKind=null;ball.lastTouchTeam=p.teamIndex;ball.lastTouchPlayer=p.id;ball.ownerId=null;p.hasBall=false;ball.curve=bend;ball.vx=Math.cos(launchAngle)*speed*(finesse?.86:1);ball.vy=Math.sin(launchAngle)*speed*(finesse?.86:1);ball.touchCooldown=kind==='shot'?.22:kind==='pass'?.055:.12;ball.kickKind=kind;ball.targetId=target?.id??null;ball.z=0;ball.vz=flight?9*flight:0;ball.landingX=target||flight?tx:null;ball.landingY=target||flight?ty:null;
+ ball.offsideIds=ball.restartKind==='throw'||ball.restartKind==='corner'||ball.restartKind==='goalKick'?[]:offsideCandidates(p,pawns,ball);ball.restartKind=null;ball.lastTouchTeam=p.teamIndex;ball.lastTouchPlayer=p.id;ball.ownerId=null;p.hasBall=false;ball.curve=bend;ball.vx=Math.cos(launchAngle)*speed*(finesse?.86:1);ball.vy=Math.sin(launchAngle)*speed*(finesse?.86:1);ball.touchCooldown=kind==='shot'?.22:kind==='pass'?.055:.12;ball.kickKind=kind;ball.targetId=target?.id??null;ball.z=0;ball.vz=kind==='shot'?shotLift:flight?9*flight:0;ball.landingX=target||flight?tx:null;ball.landingY=target||flight?ty:null;
  return true;
 }
 /* D08-06: control selection is independent of career roster and ball ownership. */
@@ -810,7 +812,7 @@ function stepDefense(pawns,ball,selected,dt,manual=false,random=Math.random){
 /* D08-08: goalkeeper positioning, interception and distribution. */
 /* D09-06: predictive goalkeeper reaction, saves and second balls. */
 function keeperIntercept(ball,goalX){
- if(ball.kickKind==='shot'&&ball.curve){let x=ball.x,y=ball.y,vx=ball.vx,vy=ball.vy;const dt=1/60,drag=Math.exp(-ballDrag(ball)*dt),travel=(1-drag)/ballDrag(ball),angle=ball.curve*dt;for(let i=1;i<=180;i++){const ox=x,oy=y,nx=vx*Math.cos(angle)-vy*Math.sin(angle);vy=vx*Math.sin(angle)+vy*Math.cos(angle);vx=nx;x+=vx*travel;y+=vy*travel;vx*=drag;vy*=drag;if((goalX-ox)*(goalX-x)<=0&&x!==ox){const f=(goalX-ox)/(x-ox),time=(i-1+f)*dt;return {time,y:oy+(y-oy)*f,z:Math.max(0,(ball.z||0)+(ball.vz||0)*time-9*time*time)}}}return null;}
+ if(ball.kickKind==='shot'&&(ball.curve||ball.z>0||ball.vz>0)){let x=ball.x,y=ball.y,z=ball.z||0,vz=ball.vz||0,vx=ball.vx,vy=ball.vy;const dt=1/60,angle=(ball.curve||0)*dt,ca=Math.cos(angle),sa=Math.sin(angle);for(let i=1;i<=180;i++){const ox=x,oy=y,oz=z,airborne=z>0||vz>0,friction=airborne?.22:.32,drag=Math.exp(-friction*dt),travel=(1-drag)/friction,nx=vx*ca-vy*sa;vy=vx*sa+vy*ca;vx=nx;x+=vx*travel;y+=vy*travel;vx*=drag;vy*=drag;if(airborne){z=Math.max(0,z+vz*dt-9*dt*dt);vz-=18*dt;if(z===0){const impact=Math.abs(vz);vz=impact>4?Math.min(2.2,impact*.18):0;vx*=.78;vy*=.78;}}if((goalX-ox)*(goalX-x)<=0&&x!==ox){const f=(goalX-ox)/(x-ox);return {time:(i-1+f)*dt,y:oy+(y-oy)*f,z:oz+(z-oz)*f}}}return null;}
  const dx=goalX-ball.x,vx=ball.vx||0;
  if(Math.abs(vx)<.01||dx*vx<=0)return null;
  const friction=ballDrag(ball);
