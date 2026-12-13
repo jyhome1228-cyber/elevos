@@ -773,7 +773,7 @@ function tacticalRole(p){
 }
 const DEFAULT_TACTICS=Object.freeze({mentality:'balanced',width:50,line:50,tempo:50,passing:50,pressure:50});
 function tacticalProfile(p){
- const t=p?.difficulty?{...p.tactics,tempo:p.difficulty.tempo,pressure:p.difficulty.pressure}:p?.tactics||DEFAULT_TACTICS,scale=k=>(Number.isFinite(t[k])?Math.max(0,Math.min(100,t[k])):50)/100;
+ const t=p?.tactics||DEFAULT_TACTICS,d=p?.difficulty,scale=k=>{const v=d&&(k==='tempo'||k==='pressure')?d[k]:t[k];return Number.isFinite(v)?Math.max(0,Math.min(100,v))/100:.5;};
  return {mentality:t.mentality==='attack'?1:t.mentality==='defend'?-1:0,width:scale('width'),line:scale('line'),tempo:scale('tempo'),passing:scale('passing'),pressure:scale('pressure')};
 }
 function tacticalShape(p,ball,attack){
@@ -786,7 +786,7 @@ function tacticalShape(p,ball,attack){
 function planAIAction(owner,pawns,transition=false){
  const dir=owner.side===0?1:-1,goalX=dir>0?W:0,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const tactics=tacticalProfile(owner),opponents=pawns.filter(p=>!p.sentOff&&p.teamIndex!==owner.teamIndex);
- const nearest=point=>opponents.reduce((d,p)=>Math.min(d,dist(p,point)),40);
+ const nearest=point=>Math.sqrt(opponents.reduce((d,p)=>Math.min(d,(p.x-point.x)**2+(p.y-point.y)**2),1600));
  const pressure=nearest(owner),goalDistance=Math.hypot(goalX-owner.x,H/2-owner.y),level=owner.difficulty?.level??4;
  const offside=new Set(offsideCandidates(owner,pawns,owner));
  const laneClear=target=>{
@@ -806,8 +806,8 @@ function planAIAction(owner,pawns,transition=false){
  const crossTarget=wideAttack?pawns.filter(p=>!p.sentOff&&p.teamIndex===owner.teamIndex&&p.id!==owner.id&&p.position!=='GK'&&!offside.has(p.id)&&Math.abs(goalX-p.x)<24&&Math.abs(p.y-H/2)<13&&dist(owner,p)>9&&dist(owner,p)<42).map(p=>({p,space:nearest(p)})).filter(c=>c.space>2.2).sort((a,b)=>b.space-a.space||a.p.id-b.p.id)[0]:null;
  if(crossTarget)return {kind:'cross',target:crossTarget.p,power:Math.min(.85,.35+dist(owner,crossTarget.p)/65)};
  const shotRange=(owner.difficulty?.shotRange??25)+level*.35+finish*3;
- if(goalDistance<shotRange&&Math.abs(owner.y-H/2)<17&&shotLane>(owner.difficulty?.shotLane??1.4)&&(pressure>2.4||goalDistance<12))return {kind:'shot',target:null,power:Math.min(.86,.30+goalDistance/55)};
- if(best&&(pressure<6.2||(transition&&best.progress>5&&best.lane>2)||(best.progress>6&&best.space>3.5&&best.score>5.5))){const through=best.progress>(transition?8:12)&&best.space>4.5;return {kind:through?'through':'pass',target:best.p,power:Math.min(.85,.18+best.d/55)};}
+ if(goalDistance<shotRange&&Math.abs(owner.y-H/2)<17&&shotLane>(owner.difficulty?.shotLane??1.4))return {kind:'shot',target:null,power:Math.min(.86,.30+goalDistance/55)};
+ if(best&&(pressure<5.2||(transition&&best.progress>8&&best.lane>2)||(best.progress>10&&best.space>3.5&&best.score>7.5))){const through=best.progress>(transition?8:12)&&best.space>4.5;return {kind:through?'through':'pass',target:best.p,power:Math.min(.85,.18+best.d/55)};}
  const switchTarget=candidates.find(c=>Math.abs(c.p.y-owner.y)>22&&c.d>24&&c.space>5&&c.progress>=-4);
  if(switchTarget&&(tactics.passing>=.55||pressure<5))return {kind:'lob',target:switchTarget.p,power:Math.min(.95,.4+switchTarget.d/90)};
  return {kind:null,target:null};
@@ -871,7 +871,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
   tx+=Math.sin(phase)*.18;ty+=Math.cos(phase*.8)*.24;
   if(owner===p){
    let ahead=null,aheadDistance=10;for(const q of pawns){if(q.teamIndex===p.teamIndex||(q.x-p.x)*dir<=0||Math.abs(q.y-p.y)>=6)continue;const distance=dist(p,q);if(distance<aheadDistance){ahead=q;aheadDistance=distance}}
-   tx=p.x+dir*10;ty=ahead?p.y+(ahead.y>=p.y?-6:6):H/2+(p.y-H/2)*.7;
+   tx=p.x+dir*(ahead&&aheadDistance<4?5:12);ty=ahead?p.y+(ahead.y>=p.y?-5:5):H/2+(p.y-H/2)*.55;
   }else if(p===target&&!owner){
    const receive=receptionPoint(p,ball);tx=receive.x;ty=receive.y;
   }else if(loose&&nearestLoose[p.teamIndex]===p){const point=intercepts.get(p.id);tx=point?.x??ball.x+(ball.vx||0)*.18;ty=point?.y??ball.y+(ball.vy||0)*.18;
@@ -949,7 +949,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
    else owner.facing=Math.atan2(H/2-owner.y,(owner.side===0?W:0)-owner.x);
    if(kickBall(ball,owner,pawns,action.kind,action.power??.55,new Set(),action.target))changed=true;
    owner.aiCooldown=(owner.difficulty?.decisionDelay??(1.5-.7*tacticalProfile(owner).tempo))*(ball.aiTransitionRemaining>0?.52:.64);
-  }else owner.aiCooldown=owner.difficulty?owner.difficulty.decisionDelay*.25:.24;
+  }else owner.aiCooldown=owner.difficulty?Math.max(.18,owner.difficulty.decisionDelay*.35):.32;
  }
  return changed;
 }
