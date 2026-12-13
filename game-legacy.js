@@ -530,13 +530,21 @@ function clubInfoButtonL21(id,label='구단 상세 정보'){return Number.isInte
 function clubInfoStyleL21(){
  if(document.getElementById('club-info-style-l21'))return;
  const style=document.createElement('style');style.id='club-info-style-l21';style.textContent=`
- #club-info-l21{--ci-bg:#fff;--ci-ink:#20252b;--ci-muted:#53606c;--ci-line:#d8dde3;box-sizing:border-box;width:min(620px,calc(100vw - 32px));max-height:85vh;padding:0;border:1px solid var(--ci-line);border-radius:5px;background:var(--ci-bg);color:var(--ci-ink);font-size:13px;overflow:auto}
+ #club-info-l21{--ci-bg:#fff;--ci-ink:#20252b;--ci-muted:#53606c;--ci-line:#d8dde3;box-sizing:border-box;width:min(760px,calc(100vw - 32px));max-height:85vh;padding:0;border:1px solid var(--ci-line);border-radius:5px;background:var(--ci-bg);color:var(--ci-ink);font-size:13px;overflow:auto}
  html[data-elevos-theme="dark"] #club-info-l21{--ci-bg:#232932;--ci-ink:#f0f3f6;--ci-muted:#c5ced8;--ci-line:#485361}
  html[data-elevos-theme="soft"] #club-info-l21{--ci-bg:#f5f3ef}
  #club-info-l21::backdrop{background:#101820aa}
  #club-info-l21 header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:var(--ci-bg);border-bottom:1px solid var(--ci-line);z-index:1}
  #club-info-l21 h2,#club-info-l21 h3{font-size:15px;color:var(--ci-ink);margin:0}
- #club-info-l21 .l21-body{padding:18px;display:grid;gap:16px}
+ #club-info-l21 .l21-body{padding:18px;display:grid;gap:18px}
+ #club-info-l21 .l21-body>.l21-identity{border-bottom:2px solid var(--ci-line);padding:4px 0 16px}
+ #club-info-l21 .l21-body>.l21-section>h3{font-size:14px;padding:8px 10px;background:color-mix(in srgb,var(--ci-ink) 6%,var(--ci-bg));border-bottom:1px solid var(--ci-line)}
+ #club-info-l21 .l21-facts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+ #club-info-l21 .l21-facts>div:last-child{grid-column:1/-1}
+ #club-info-l21 .l26-honor-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid var(--ci-line)}
+ #club-info-l21 .l26-honor-row strong{font-weight:600;font-size:13px}
+ #club-info-l21 .l26-earned{border:1px solid var(--ci-line);padding:10px;margin-top:4px}
+ @media(max-width:540px){#club-info-l21 .l21-facts{grid-template-columns:1fr}#club-info-l21 .l21-body{padding:12px;gap:14px}#club-info-l21 .l21-rival-head{flex-wrap:wrap}}
  #club-info-l21 .l21-identity,#club-info-l21 .l21-rival-head{display:flex;align-items:center;gap:12px;min-width:0}
  #club-info-l21 .l21-identity>div:last-child,#club-info-l21 .l21-rival-head>div{display:grid;gap:4px;flex:1;min-width:0}
  #club-info-l21 .l21-identity strong{font-size:19px;overflow-wrap:anywhere;color:var(--ci-ink)}
@@ -579,9 +587,10 @@ async function openClubInfoL21(id){
   const historical=Array.isArray(c.historicalHonors)?c.historicalHonors.slice().sort((a,b)=>b.season-a.season):null;
   if(historical===null)honors.append(make('p','우승 역사 데이터를 준비 중입니다.'));
   else if(!historical.length)honors.append(make('p','선정된 역사 기록 내 우승 없음'));
-  else{honors.append(make('p','선정된 리그 우승 기록 '+historical.length+'회'));for(const h of historical)honors.append(make('small',h.season+'년 · '+h.competition+' 우승'))}
+  else{honors.append(make('p','선정된 리그 우승 기록 '+historical.length+'회'));for(const h of historical){const row=make('div',null,'l26-honor-row');row.append(make('strong',h.competition+' 우승'),make('small',h.season+'년'));honors.append(row)}}
   honors.append(make('small','1990~2025년 일부 시즌의 가상 세계관 기록 · 전체 역대 우승 집계 아님'));
-  if(manager!==null&&id===manager){const earned=make('section',null,'l21-section');earned.append(make('h3','내 감독 커리어 우승'),make('p','정규 리그 '+trophyLeagueWins206()+'회'));for(const key of trophyCupKeys215()){const wins=trophyWins206(key);if(wins>0)earned.append(make('small',(CUP_RULES[key]?.name||key)+' · '+wins+'회'))}honors.append(earned)}
+  if(manager!==null&&id===manager){const earned=make('section',null,'l21-section l26-earned');earned.append(make('h3','내 감독 커리어 우승'),make('p','정규 리그 '+trophyLeagueWins206()+'회'));for(const key of trophyCupKeys215()){const wins=trophyWins206(key);if(wins>0)earned.append(make('small',(CUP_RULES[key]?.name||key)+' · '+wins+'회'))}honors.append(earned)}
+  if(rivals.children.length===1)rivals.append(make('p','등록된 주요 라이벌이 없습니다.'));
   body.replaceChildren(mark,facts,history,honors,rivals,make('small','일레보스 가상 구단 세계관','l21-foot'));
  }catch(e){if(dialog.isConnected)body.textContent='구단 정보를 불러오지 못했습니다. 닫은 후 다시 시도해 주세요.'}
 }
