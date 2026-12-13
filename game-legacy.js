@@ -461,7 +461,7 @@ function avatar(p,size=42){if(p.lnSpecial)return lnAvatar186(p.lnFaceIndex,size)
  const col=position%4,row=Math.floor(position/4);
  return '<span class="face-tile" style="width:'+size+'px;height:'+size+'px" title="가상 선수 얼굴">'
  +'<span class="face-fallback">'+svgAvatarFallback(p,size)+'</span>'
- +'<img draggable="false" loading="lazy" decoding="async" alt="" src="'+FACE_SHEETS[sheet]+'" style="position:absolute;width:400%;height:'+rows*100+'%;max-width:none;left:-'+(col*100)+'%;top:-'+(row*100)+'%;object-fit:fill" onerror="this.style.display=\'none\'">'
+ +'<img draggable="false" loading="lazy" decoding="async" alt="" src="'+FACE_SHEETS[sheet]+'" style="position:absolute;width:400%;height:300%;max-width:none;left:-'+(col*100)+'%;top:-'+(row*100)+'%;object-fit:fill" onerror="this.style.display=\'none\'">'
  +'</span>';
 }
 
