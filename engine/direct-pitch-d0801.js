@@ -234,7 +234,7 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   ctx.scale(build,stature);
   const legs=[-1,1].sort((a,b)=>a*front-b*front);
   const joints=legs.map(n=>{const hip=n*(.22+.09*pose.keeperReady)*profile,cycle=pose.stride*n,step=skill?Math.sin(progress*Math.PI*2+n*Math.PI*.5)*envelope*.38:0;
-   const strideGain=.70+.44*Math.max(0,Math.min(1,(Math.hypot(p.motionX||0,p.motionY||0)-2)/6));const gait=cycle*.72*strideGain*(1-pose.plant*.85);const swing=gait+step+(n===1?side*(pose.kick*.95-pose.windup*.48+pose.follow*.26+pose.tackle*.55):side*pose.plant*.15);const lift=Math.max(0,pose.lift*n)*.26*(1-pose.plant*.9)+(n===1?pose.kick*.32+pose.windup*.19+pose.kickHeight:0)+(skill?Math.abs(step)*.25:0);
+   const strideGain=.70+.44*Math.max(0,Math.min(1,(Math.hypot(p.motionX||0,p.motionY||0)-2)/6)),foot=pose.feet[n===-1?0:1];const gait=foot.stride*pose.footBlend*(p.hasBall?.69:1)*.72*strideGain*side*(1-pose.plant*.85);const swing=gait+step+(n===1?side*(pose.kick*.95-pose.windup*.48+pose.follow*.26+pose.tackle*.55):side*pose.plant*.15);const lift=foot.lift*pose.footBlend*.30*(1-pose.plant*.9)+(n===1?pose.kick*.32+pose.windup*.19+pose.kickHeight:0)+(skill?Math.abs(step)*.25:0);
    return {n,hip,knee:hip+swing*.53+(n===1?side*pose.finesse*.18:0),foot:hip+swing+(n===1?front*pose.finesse*.22:0),ky:-.86-lift*.48+.11*pose.keeperReady,fy:-.13-lift,shoulder:n*.43*profile};});
   const arm=j=>{const n=j.n,keeper=p.position==='GK',reach=pose.celebrate*.65+dive*(n===-ds?1.05:.72)+pose.keeperPunch*.60,sw=pose.arm*n*.85*(1-pose.plant*.65)-n*pose.follow*.33,hold=Math.max(pose.keeperHold,pose.keeperCatch),ex=j.shoulder+n*(.15+pose.plant*.16+pose.keeperReady*.12)+sw*side,hx=ex+n*(.07+pose.keeperReady*.11)-n*hold*.40+sw*side*.65,ey=-1.89-reach*.5-Math.abs(sw)*.10,hy=-1.51-reach*1.25-Math.abs(sw)*.22-hold*.36-pose.keeperReady*.23;
    segment(j.shoulder,-2.22,ex,ey,.30,.23,k.shirt);segment(ex,ey,hx,hy,.19,.125,keeper?k.socks:skin);
@@ -358,6 +358,13 @@ function keeperDivePose(progress,height=1){
  const crouch=(1-smooth(t/.10))*smooth(t/.045)+smooth((t-.68)/.12)*(1-smooth((t-.82)/.18));
  return {extend,airborne,ground,crouch,tilt:extend*(height<.7?1.38:1.20)+ground*.16,lift:airborne*(height<.7?.18:.55),drop:ground*.52};
 }
+// PL01: each leg has a longer ground-contact phase and a smooth recovery swing.
+function footCycle(phase){
+ const t=((phase/(Math.PI*2))%1+1)%1,stance=.62;
+ if(t<stance)return {stride:1-2*t/stance,lift:0,contact:true};
+ const u=(t-stance)/(1-stance),s=u*u*(3-2*u);
+ return {stride:-1+2*s,lift:Math.sin(Math.PI*u)**2,contact:false};
+}
 function motionPose(p,clock=0){
  const speed=Math.hypot(p.motionX||0,p.motionY||0),blend=p.visualBlend??(p.moving?Math.min(1,speed/8):0);
  const phase=p.visualPhase??(clock*(7+Math.min(speed,10)*.85)+(p.id||0)*.7);
@@ -366,12 +373,13 @@ function motionPose(p,clock=0){
  const strike=kind?Math.sin(Math.PI*Math.min(1,progress/.86)):0;
  const power=Math.max(0,Math.min(1,p.visualPower??.5)),kickGain=.65+.60*power,highKick=kind==='lob'||kind==='cross';
  const gait=Math.sin(phase),lift=Math.cos(phase),dribbling=!!p.hasBall;
+ const feet=[footCycle(phase),footCycle(phase+Math.PI)];
  const speedMix=Math.max(0,Math.min(1,(speed-3)/6)),strideScale=.70+.34*speedMix;
  const facing=Number.isFinite(p.facing)?p.facing:0,actionAngle=Number.isFinite(p.visualAngle)?p.visualAngle:facing;
  const turn=Math.atan2(Math.sin(actionAngle-facing),Math.cos(actionAngle-facing));
  const kick=['pass','through','lob','shot','finesse','cross','volley'].includes(kind),tackle=kind==='tackle'||kind==='slide',dive=kind==='dive'||(p.diveTimer||0)>0;
  const divePose=dive?keeperDivePose(kind==='dive'?progress:Math.max(0,1-(p.diveTimer||0)/.86),p.diveHeight??1):keeperDivePose(1);
- return {divePose,keeperReady:p.position==='GK'&&!p.hasBall&&!dive&&!kick?Math.max(.15,1-blend*.65):0,keeperHold:p.position==='GK'&&p.hasBall&&!kick?1:0,keeperCatch:kind==='catch'?envelope:0,keeperPunch:kind==='punch'||kind==='parry'?envelope:0,plant:kick?Math.sin(Math.PI*progress)*(.75+.25*power):0,windup:kick?Math.sin(Math.PI*Math.min(1,progress/.34))*kickGain:0,follow:kick?Math.max(0,Math.sin(Math.PI*Math.max(0,(progress-.32)/.68)))*kickGain:0,kickHeight:highKick?(.15+.45*power)*strike:0,finesse:kind==='finesse'?envelope:0,state:kind||(speed<.15?'idle':p.hasBall?'dribble':speed>7?'sprint':speed>3.5?'run':'walk'),stride:gait*blend*(dribbling?.69:strideScale),arm:-gait*blend*(dribbling?.28:.32+.26*speedMix),lift:lift*blend,bob:Math.abs(lift)*blend*.075+(1-blend)*Math.sin(clock*3)*.018+(kind==='header'?envelope*.65:0),kick:kick?strike*kickGain*(kind==='finesse'?.92:kind==='shot'?1.15:kind==='lob'||kind==='cross'?.94:kind==='through'?.78:.60):0,tackle:tackle?envelope*(kind==='slide'?1.5:1):0,celebrate:kind==='celebrate'?envelope:0,dive:dive?divePose.extend:0,angle:kind&&Number.isFinite(p.visualAngle)?facing+turn*envelope+(kind==='feint'||kind==='cut'?envelope*.65:kind==='stepover'?Math.sin(progress*Math.PI*2)*.42:0):null};
+ return {feet,footBlend:blend,divePose,keeperReady:p.position==='GK'&&!p.hasBall&&!dive&&!kick?Math.max(.15,1-blend*.65):0,keeperHold:p.position==='GK'&&p.hasBall&&!kick?1:0,keeperCatch:kind==='catch'?envelope:0,keeperPunch:kind==='punch'||kind==='parry'?envelope:0,plant:kick?Math.sin(Math.PI*progress)*(.75+.25*power):0,windup:kick?Math.sin(Math.PI*Math.min(1,progress/.34))*kickGain:0,follow:kick?Math.max(0,Math.sin(Math.PI*Math.max(0,(progress-.32)/.68)))*kickGain:0,kickHeight:highKick?(.15+.45*power)*strike:0,finesse:kind==='finesse'?envelope:0,state:kind||(speed<.15?'idle':p.hasBall?'dribble':speed>7?'sprint':speed>3.5?'run':'walk'),stride:gait*blend*(dribbling?.69:strideScale),arm:-gait*blend*(dribbling?.28:.32+.26*speedMix),lift:lift*blend,bob:(feet[0].lift+feet[1].lift)*blend*.055+(1-blend)*Math.sin(clock*3)*.018+(kind==='header'?envelope*.65:0),kick:kick?strike*kickGain*(kind==='finesse'?.92:kind==='shot'?1.15:kind==='lob'||kind==='cross'?.94:kind==='through'?.78:.60):0,tackle:tackle?envelope*(kind==='slide'?1.5:1):0,celebrate:kind==='celebrate'?envelope:0,dive:dive?divePose.extend:0,angle:kind&&Number.isFinite(p.visualAngle)?facing+turn*envelope+(kind==='feint'||kind==='cut'?envelope*.65:kind==='stepover'?Math.sin(progress*Math.PI*2)*.42:0):null};
 }
 function drawPlayers(ctx,pawns,clock=0,visible=null){
  const ellipse=(x,y,rx,ry,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()};
@@ -1206,7 +1214,7 @@ function hudSnapshot(match,pawns,ball,selected,charge=0){
 }
 /* D11-05: bounded visual-only replay buffer, sampled at 20 Hz. */
 function replayFrame(pawns,ball,clock){
- const fields=['id','teamIndex','clubKit','own','position','number','name','x','y','facing','sentOff','selected','moving','motionX','motionY','visualPhase','visualBlend','visualTime','visualAction','visualAngle','visualPower','diveTimer','diveDirection','diveHeight','saveFlash','hasBall'];
+ const fields=['id','teamIndex','clubKit','own','position','number','name','x','y','facing','sentOff','selected','moving','motionX','motionY','visualPhase','visualBlend','visualTime','visualAction','visualAngle','visualPower','turnLean','diveTimer','diveDirection','diveHeight','saveFlash','hasBall'];
  return {clock,pawns:pawns.map(p=>Object.fromEntries(fields.map(k=>[k,p[k]]))),ball:{x:ball.x,y:ball.y,z:ball.z,vx:ball.vx,vy:ball.vy,ownerId:ball.ownerId}};
 }
 function pushReplayFrame(buffer,frame,max=61){buffer.push(frame);while(buffer.length>max)buffer.shift();return buffer}
