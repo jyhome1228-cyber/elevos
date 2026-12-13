@@ -5424,4 +5424,20 @@ html body.elevos-d01 #main#main .tm-name>.enhancement-tier{flex-shrink:0}
 html body.elevos-d01 #main#main .r06-enhance .inventory-player{gap:8px!important}
 html body.elevos-d01 #main#main .r06-enhance .inventory-table td{padding-top:5px!important;padding-bottom:5px!important}
 html body.elevos-d01 #main#main .r06-enhance .inventory-table tr.selected>td{background:linear-gradient(#d9ecff,#a9c9ea)!important;color:#173452!important}
+</style><style id="retro-r18-frames">
+/* R18: scoped light-client frame system. Preserve layouts and gameplay surfaces. */
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active){
+ --r18-frame:#9aa6b2;--r18-surface:#f8fafc;--r18-head:linear-gradient(180deg,#fff 0%,#e9eef3 47%,#d2dae2 49%,#c0cad4 100%);--r18-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #fff9,0 2px 4px #283b5018;
+}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main :is(.r12-lobby .r12-panel,.r12-lobby .home-standings,.r13-coach .r13-panel,.r13-coach .manager-road-v18,.r13-coach .coach-career,.r13-coach .coach-reward-road276,.r14-workspace .tm-panel,.r14-workspace .tm-roster-panel,.r14-workspace .tm-reserve,.r15-tactics>section.card,.r05-panel,.r06-enhance .enhance-center-grid>aside,.r07-shop .shop-product,.r07-inventory .inventory-preview,.r08-layout .r08-side,.r08-layout .r08-main){
+ border:1px solid var(--r18-frame)!important;border-radius:5px!important;background:var(--r18-surface)!important;box-shadow:var(--r18-shadow)!important;min-width:0;box-sizing:border-box
+}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main :is(.r12-lobby .home-heading,.r13-coach .r13-panel-head,.r13-coach .manager-road-v18>.row,.r13-coach .coach-reward-road276>.row,.r13-coach .coach-career>h2,.r14-workspace .tm-title,.r06-heading,.r08-layout .r08-heading,.r08-layout .r08-side h3){
+ background:var(--r18-head)!important;color:#263747!important;border-bottom:1px solid #9ba8b5!important;box-shadow:inset 0 1px 0 #fff!important;border-radius:4px 4px 0 0!important;min-height:29px!important;padding:5px 9px!important;box-sizing:border-box;font-size:12px!important;font-weight:700!important;line-height:1.4!important
+}
+html[data-elevos-theme="light"] body.elevos-d01 #main#main :is(.r12-lobby .r12-panel-body,.r13-coach .r13-panel-body,.r14-workspace .tm-growth-body,.r14-workspace .tm-player-body,.r14-workspace .tm-toolbar-body){padding:9px!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main#main :is(.tm-workspace.r14-workspace,.tactics-workspace.r15-tactics,.r06-enhance .enhance-center-grid,.r05-layout,.r08-layout){gap:10px!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main#main .r14-workspace>:is(.tm-left,.tm-center,.tm-right){gap:8px!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main#main :is(.r14-workspace .r14-selection,.d03-team-counts>div){background:linear-gradient(#fff,#e8edf2)!important;border:1px solid #abb6c1!important;border-radius:4px!important;box-shadow:inset 0 1px 0 white,0 1px 2px #25394e12!important}
+html[data-elevos-theme="light"] body.elevos-d01 #main#main .r08-quests{--q-bg:#f5f7f9;--q-head:#d9e0e7;--q-text:#26323e;--q-muted:#536170;--q-line:#a2abb4;--q-alt:#e6eaef}
 </style></body></html>
