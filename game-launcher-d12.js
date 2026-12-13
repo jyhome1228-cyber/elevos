@@ -7,7 +7,8 @@ function launch(anchor,event){
  const url=new URL(anchor.href,root.location.href);
  if(url.origin!==root.location.origin||!/(?:^|\/)game\/(?:index\.html)?$/.test(url.pathname))return;
  url.searchParams.set('window','standalone');
- const width=Math.min(1440,Math.max(320,(root.screen.availWidth||1440)-24)),height=Math.min(950,Math.max(240,(root.screen.availHeight||950)-56));
+ const availableWidth=root.screen.availWidth||root.innerWidth||1440,availableHeight=root.screen.availHeight||root.innerHeight||900;
+ const width=Math.max(320,Math.floor(availableWidth-16)),height=Math.max(240,Math.floor(availableHeight-40));
  const left=(root.screen.availLeft||0)+Math.max(0,Math.round(((root.screen.availWidth||width)-width)/2)),top=(root.screen.availTop||0)+Math.max(0,Math.round(((root.screen.availHeight||height)-height)/2));
  try{
   if(gameWindow&&!gameWindow.closed){
