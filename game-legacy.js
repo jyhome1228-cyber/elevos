@@ -688,11 +688,14 @@ function specialColor(p){if(p.lnSpecial)return '#c3a574';if(p.growthSpecial)retu
 function specialLabel(p){if(p.lnSpecial)return 'LOST NATIONS';if(p.growthSpecial)return 'GROWTH';if(p.pioneersSpecial)return 'THE PIONEERS';if(p.momentSpecial)return 'THE ONE MOMENT ELITE';if(p.ballonSpecial)return 'THE BALLON D’OR ELITE';return p.legendSpecial?'LEGEND ELITE':p.redSpecial?'RED ELITE':PACK_INFO[p.packTier]?.name||'STANDARD'}
 /* Shared atlas crop: 24-face sheets need progressive vertical registration. */
 function avatar(p,size=42){
- if(p.lnSpecial)return lnAvatar186(p.lnFaceIndex,size);
- if(p.pioneersSpecial)return pioneersPortrait(p.pioneersFaceIndex,size);
- if(p.ballonSpecial)return ballonPortrait54(p.ballonFaceIndex,size);
- if(p.momentSpecial)return momentPortrait56(p.momentFaceIndex,size);
- if(p.legendSpecial===true)return legendAvatarFace(p.legendFaceIndex,size);
+ // L26-02: invalid legacy special-card indices must not render blank or another player's face.
+ const validIndex=(i,count)=>i!==null&&i!==undefined&&i!==''&&Number.isInteger(Number(i))&&Number(i)>=0&&Number(i)<count;
+ const fallback=()=>'<span class="face-tile" style="width:'+size+'px;height:'+size+'px"><span class="face-fallback">'+svgAvatarFallback(p,size)+'</span></span>';
+ if(p.lnSpecial)return validIndex(p.lnFaceIndex,LN_ROSTER173.length)?lnAvatar186(Number(p.lnFaceIndex),size)||fallback():fallback();
+ if(p.pioneersSpecial)return validIndex(p.pioneersFaceIndex,PIONEERS_ROSTER.length)?pioneersPortrait(Number(p.pioneersFaceIndex),size)||fallback():fallback();
+ if(p.ballonSpecial)return validIndex(p.ballonFaceIndex,18)?ballonPortrait54(Number(p.ballonFaceIndex),size):fallback();
+ if(p.momentSpecial)return validIndex(p.momentFaceIndex,24)?momentPortrait56(Number(p.momentFaceIndex),size):fallback();
+ if(p.legendSpecial===true)return validIndex(p.legendFaceIndex,24)?legendAvatarFace(Number(p.legendFaceIndex),size):fallback();
  const red=p.redSpecial===true,legend=p.legendSpecial===true,h=Math.imul(p.id+1,2654435761)>>>0;
  const tile=legend?Math.max(0,Math.min(23,Math.trunc(Number(p.legendFaceIndex)||0))):red?redEliteFaceIndex(p):Number.isInteger(p.identityFace)&&p.identityFace>=0&&p.identityFace<FACE_SHEETS.length*12?p.identityFace:h%(FACE_SHEETS.length*12);
  const extra=red&&!legend&&tile>=24,large=legend||extra,rows=large?6:3,sheet=Math.floor(tile/12),slot=legend?tile:extra?tile-24:tile%12,col=slot%4,row=Math.floor(slot/4),src=legend?LEGEND_SHEET:extra?RED_EXTRA_SHEET:(red?RED_ELITE_FACE_SHEETS:FACE_SHEETS)[sheet];
