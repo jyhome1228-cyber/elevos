@@ -881,7 +881,12 @@ function stepTeams(pawns,ball,selected,dt,clock){
  const opponents=[pawns.filter(p=>p.teamIndex===1&&!p.sentOff),pawns.filter(p=>p.teamIndex===0&&!p.sentOff)];
  // IG04: assign each defender a distinct threat, retaining close previous assignments.
  const previousMarks=shapeState.marks||{},marks=new Map();
- for(let i=0;i<2;i++){if(possession==null||possession===i)continue;const defenders=pawns.filter(p=>!p.sentOff&&p.teamIndex===i&&p!==selected&&p.position!=='GK'&&tacticalRole(p)==='defense'&&!pressed[i].includes(p));const used=new Set();const pairs=[];for(const p of defenders){const dir=p.side===0?1:-1;for(const q of opponents[i]){if(q===owner||q.position==='GK'||(q.x-ball.x)*dir>13)continue;const distance=dist(p,q);if(distance>29)continue;const cost=distance+Math.abs(p.baseY-q.y)*.22+Math.max(0,(q.x-ball.x)*dir)*.45-(previousMarks[p.id]===q.id?4:0);pairs.push({p,q,cost})}}pairs.sort((a,b)=>a.cost-b.cost||a.p.id-b.p.id||a.q.id-b.q.id);for(const {p,q} of pairs){if(marks.has(p.id)||used.has(q.id))continue;marks.set(p.id,q);used.add(q.id)}}shapeState.marks=Object.fromEntries([...marks].map(([id,q])=>[id,q.id]));
+ const markKey=possession+':'+(owner?.id??target?.id??'-')+':'+(selected?.id??'-')+':'+pressed.map(t=>t.map(p=>p.id).join(',')).join('/')+':'+pawns.filter(p=>!p.sentOff).map(p=>p.id).join(',');
+ shapeState.markAge=(shapeState.markAge||0)+dt;
+ const refreshMarks=shapeState.markKey!==markKey||shapeState.markAge>=.10;
+ if(!refreshMarks){const byId=new Map(pawns.filter(p=>!p.sentOff).map(p=>[String(p.id),p]));for(const [id,qid] of Object.entries(previousMarks)){const p=byId.get(id),q=byId.get(String(qid));if(p&&q&&p.teamIndex!==q.teamIndex)marks.set(p.id,q);}}
+ else{shapeState.markKey=markKey;shapeState.markAge=0;
+ for(let i=0;i<2;i++){if(possession==null||possession===i)continue;const defenders=pawns.filter(p=>!p.sentOff&&p.teamIndex===i&&p!==selected&&p.position!=='GK'&&tacticalRole(p)==='defense'&&!pressed[i].includes(p));const used=new Set();const pairs=[];for(const p of defenders){const dir=p.side===0?1:-1;for(const q of opponents[i]){if(q===owner||q.position==='GK'||(q.x-ball.x)*dir>13)continue;const distance=dist(p,q);if(distance>29)continue;const cost=distance+Math.abs(p.baseY-q.y)*.22+Math.max(0,(q.x-ball.x)*dir)*.45-(previousMarks[p.id]===q.id?4:0);pairs.push({p,q,cost})}}pairs.sort((a,b)=>a.cost-b.cost||a.p.id-b.p.id||a.q.id-b.q.id);for(const {p,q} of pairs){if(marks.has(p.id)||used.has(q.id))continue;marks.set(p.id,q);used.add(q.id)}}shapeState.marks=Object.fromEntries([...marks].map(([id,q])=>[id,q.id]));}
  const lines=opponents.map(team=>{let high=-Infinity,second=-Infinity,low=Infinity,secondLow=Infinity;for(const p of team){if(p.x>high){second=high;high=p.x}else if(p.x>second)second=p.x;if(p.x<low){secondLow=low;low=p.x}else if(p.x<secondLow)secondLow=p.x}return [second,-secondLow]});
  let changed=false;
  for(const p of pawns){
@@ -926,7 +931,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
     const defenders=opponents[p.teamIndex],line=lines[p.teamIndex][p.side];
     const progress=dir*(p.x-owner.x),near=dist(p,owner);
     if(role==='attack'&&runners[p.teamIndex].includes(p)&&near<42&&progress>-16){
-     const run=dir*owner.x+14+10*tactics.tempo;
+     const run=dir*owner.x+12+12*tactics.tempo;
      const limit=Math.max(dir*W/2,dir*owner.x,Number.isFinite(line)?line:dir*owner.x)-1.5;
      tx=dir*Math.min(Math.max(dir*tx,run),Math.max(dir*owner.x,limit));
      const slot=runners[p.teamIndex].indexOf(p),partner=runners[p.teamIndex][1-slot];const flank=partner?(p.baseY===partner.baseY?(slot===0?-1:1):Math.sign(p.baseY-partner.baseY)):(p.baseY<H/2?-1:1);
@@ -940,7 +945,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
     if(marker)ty+=(marker.y>=p.y?-1:1)*(3+3*tactics.width);
    }
   }else if(!attack&&role==='defense'){
-   const ownGoal=dir>0?0:W,depth=(ball.x-ownGoal)*dir;const hold=depth<18?6:11;if(depth>28)tx+=dir*Math.min(10,(depth-28)*.30);const anchor=(tx-ownGoal)*dir,cover=depth-4;const lineDepth=depth<30?Math.min(anchor,cover):Math.min(anchor,Math.max(cover,22));tx=ownGoal+dir*clamp(lineDepth,hold,W-11);ty=clamp(ty,5,H-5);
+   const ownGoal=dir>0?0:W,depth=(ball.x-ownGoal)*dir;const hold=depth<18?6:11;if(depth>28)tx+=dir*Math.min(10,(depth-28)*.30);const anchor=(tx-ownGoal)*dir,cover=depth-4;const lineDepth=depth<30?Math.min(anchor,cover):Math.max(Math.min(anchor,Math.max(cover,22)),Math.min(depth-13,18+depth*.22));tx=ownGoal+dir*clamp(lineDepth,hold,W-11);ty=clamp(ty,5,H-5);
    const mark=marks.get(p.id);if(mark){const weight=.42+.24*attributeSkill(p,['marking','positioning']);tx=tx*(1-weight)+(mark.x+(mark.motionX||0)*.18-dir*2.1)*weight;ty=ty*(1-weight)+(mark.y+(mark.motionY||0)*.18)*weight;}
   }else if(!attack&&role==='midfield'&&owner){const lanes=opponents[p.teamIndex].filter(q=>q!==owner&&q.position!=='GK'&&Math.abs(q.y-p.baseY)<16&&dist(q,owner)<30).sort((a,b)=>Math.abs(a.y-p.baseY)-Math.abs(b.y-p.baseY));const outlet=lanes[0];if(outlet){tx=tx*.55+(owner.x*.48+outlet.x*.52-dir*1.5)*.45;ty=ty*.55+(owner.y*.48+outlet.y*.52)*.45;}
   }
