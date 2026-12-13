@@ -4600,8 +4600,8 @@ function enhancementTier(p){return enhancementLevel(p)>=8?'gold':enhancementLeve
 function totalStatR26(p){return [...new Set(Object.values(ATTRIBUTE_GROUPS).flat().map(([k])=>k))].reduce((sum,k)=>sum+effectiveStat(p,k),0)}
 function totalStatLabelR26(p){const n=totalStatR26(p);return '<span class="r26-total-stat '+(n>=1500?'r26-stat-red':n>=1400?'r26-stat-yellow':'')+'" title="18개 세부 능력치 합계 (강화 및 팀 효과 포함)">'+n+'</span>'}
 function retroUniformBadgeR16(p){
- const tier=enhancementTier(p),n=enhancementLevel(p),effect=classicTeamEffect(p),label='강화 +'+n+(effect?' · 팀 효과 +'+effect:'');
- return '<span class="retro-uniform-r16 retro-kit-r19 r26-kit '+tier+(effect?' r26-kit-enhanced':' r26-kit-base')+'" aria-label="'+label+'" title="'+label+'" data-team-effect="'+effect+'"><span class="kit-shirt-r19" aria-hidden="true"></span><span class="kit-level-r19" style="background:'+(effect?'#202020':'linear-gradient(#fff2a0,#e3bd35)')+'!important;color:'+(effect?'#fff':'#352b10')+'!important" aria-hidden="true">+'+n+'</span></span>';
+ const tier=enhancementTier(p),n=enhancementLevel(p),effect=classicTeamEffect(p),shown=classicEnhancementBonus(p),label='개인 강화 +'+n+(effect?' · 팀 효과 +'+effect:'')+' · 최종 +'+shown;
+ return '<span class="retro-uniform-r16 retro-kit-r19 r26-kit '+tier+(effect?' r26-kit-enhanced':' r26-kit-base')+'" aria-label="'+label+'" title="'+label+'" data-team-effect="'+effect+'"><span class="kit-shirt-r19" aria-hidden="true"></span><span class="kit-level-r19" aria-hidden="true">+'+shown+'</span></span>';
 }
 function enhancementLabel(p){const effect=classicTeamEffect(p);return '<span class="enhancement-tier '+enhancementTier(p)+'" title="개인 강화 +'+enhancementLevel(p)+' · 팀 효과 +'+effect+'" style="background:'+(effect?'#202020':'#e6c448')+';color:'+(effect?'#fff':'#352b10')+'">+'+enhancementLevel(p)+'</span>'}
 function classicEffectPanel(p){
