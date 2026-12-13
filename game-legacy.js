@@ -614,6 +614,18 @@ function clubBrandSectionL28(make,id){
  }
  section.append(grid,make('small','구단 색상을 바탕으로 구성한 유니폼 미리보기'));return section;
 }
+/* L28-04: stadium illustration derived from existing venue data. */
+function clubStadiumL28(make,id,c){
+ const section=make('section',null,'l21-section l28-stadium'),stage=make('div',null,'l28-stadium-stage'),b=clubBrand(clubs[id]),capacity=Number(c.stadiumCapacity);
+ const color=/^#[0-9a-f]{6}$/i.test(b.primary)?b.primary:'#334155',accent=/^#[0-9a-f]{6}$/i.test(b.secondary)?b.secondary:'#ffffff';
+ const tiers=capacity>=55000?3:capacity>=30000?2:1,round=id%3===0,rx=round?86:24;
+ let stands='',crowd='';for(let i=0;i<tiers;i++){const inset=10+i*10;stands+='<rect x="'+inset+'" y="'+(inset*.72)+'" width="'+(420-2*inset)+'" height="'+(220-inset*1.44)+'" rx="'+Math.max(8,rx-i*7)+'" fill="'+(i%2?accent:color)+'" stroke="#adb6bd" stroke-width="2"/>'}
+ for(let i=0;i<42;i++){const x=65+i*7;for(let j=0;j<tiers;j++){const y=14+j*7;crowd+='<circle cx="'+x+'" cy="'+y+'" r="1.5" fill="'+(i%3?accent:'#b9c1ca')+'"/><circle cx="'+x+'" cy="'+(220-y)+'" r="1.5" fill="'+(i%3?accent:'#b9c1ca')+'"/>'}}
+ const pitch='<rect x="51" y="39" width="318" height="142" rx="3" fill="#528b55"/>'+Array.from({length:8},(_,i)=>'<rect x="'+(51+i*39.75)+'" y="39" width="39.75" height="142" fill="#fff" opacity="'+(i%2?.07:0)+'"/>').join('')+'<g fill="none" stroke="#f4f8ed" stroke-width="1.3"><rect x="60" y="48" width="300" height="124"/><path d="M210 48V172"/><circle cx="210" cy="110" r="19"/><rect x="60" y="75" width="42" height="70"/><rect x="318" y="75" width="42" height="70"/><rect x="60" y="94" width="15" height="32"/><rect x="345" y="94" width="15" height="32"/><path d="M60 100H53V120H60M360 100H367V120H360"/></g>';
+ stage.innerHTML='<svg viewBox="0 0 420 220" role="img" aria-label="홈 경기장 구조 미리보기"><rect width="420" height="220" rx="4" fill="#cdd3d5"/>'+stands+crowd+'<rect x="45" y="33" width="330" height="154" rx="5" fill="#34444a"/>'+pitch+'<rect x="144" y="24" width="132" height="9" rx="2" fill="'+color+'"/><rect x="144" y="187" width="132" height="9" rx="2" fill="'+color+'"/></svg>';
+ const info=make('div',null,'l28-stadium-info'),name=make('div');name.append(make('strong',c.stadium||'홈 경기장'),make('small',c.city||''));info.append(name,make('strong',Number.isFinite(capacity)&&capacity>0?capacity.toLocaleString('ko-KR')+'석':'수용 인원 미정'));
+ section.append(make('h3','홈 경기장'),stage,info,make('small','구단 색상과 수용 규모를 반영한 경기장 미리보기'));return section;
+}
 function clubTabsL28(make,body,mark,sections,foot){
  const tabs=make('div',null,'l28-profile-tabs');tabs.setAttribute('aria-label','구단 상세 메뉴');const panels=sections.map(([label,nodes],i)=>{const panel=make('div',null,'l28-profile-panel');panel.hidden=i!==0;panel.append(...nodes);return panel});
  const buttons=sections.map(([label],i)=>{const b=make('button',label,'btn sub mini');b.type='button';b.setAttribute('aria-selected',String(i===0));b.onclick=()=>{panels.forEach((p,j)=>p.hidden=j!==i);buttons.forEach((x,j)=>x.setAttribute('aria-selected',String(i===j)))};tabs.append(b);return b});
@@ -665,6 +677,10 @@ function clubInfoStyleL21(){
  #club-info-l21 .l28-profile-tabs button[aria-selected=true]{border-bottom-color:var(--ci-ink);font-weight:700;text-decoration:none}
  #club-info-l21 .l28-profile-panel{display:grid;gap:16px;min-width:0}
  #club-info-l21 .l28-profile-panel[hidden]{display:none!important}
+ #club-info-l21 .l28-stadium-stage{background:color-mix(in srgb,var(--ci-ink) 5%,var(--ci-bg));border:1px solid var(--ci-line);padding:12px;border-radius:3px;display:grid;place-items:center}
+ #club-info-l21 .l28-stadium-stage svg{display:block;width:100%;max-width:540px;height:auto}
+ #club-info-l21 .l28-stadium-info{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+ #club-info-l21 .l28-stadium-info>div{display:grid;gap:4px}
  #club-info-l21 .l28-kit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
  #club-info-l21 .l28-kit-tile{display:grid;gap:8px;text-align:center;font-size:12px}
  #club-info-l21 .l28-kit-stage{display:grid;place-items:center;min-height:150px;background:color-mix(in srgb,var(--ci-ink) 5%,var(--ci-bg));border:1px solid var(--ci-line);border-radius:3px;padding:10px}
@@ -708,7 +724,7 @@ async function openClubInfoL21(id){
   if(manager!==null&&id===manager){const earned=make('section',null,'l21-section l26-earned');earned.append(make('h3','내 감독 커리어 우승'),make('p','정규 리그 '+trophyLeagueWins206()+'회'));for(const key of trophyCupKeys215()){const wins=trophyWins206(key);if(wins>0)earned.append(make('small',(CUP_RULES[key]?.name||key)+' · '+wins+'회'))}honors.append(earned,clubCareerSectionL27(make,id))}
   if(rivals.children.length===1)rivals.append(make('p','등록된 주요 라이벌이 없습니다.'));
   const hall=make('button','역대 리그 명예의 전당','btn sub mini');hall.type='button';hall.onclick=()=>openLeagueHallL27(c.league);honors.append(hall);
-  clubTabsL28(make,body,mark,[['구단 정보',[facts,clubBrandSectionL28(make,id)]],['선수단',[clubRosterL28(make,id)]],['역사',[history,honors]],['라이벌',[rivals]]],make('small','일레보스 가상 구단 세계관','l21-foot'));
+  clubTabsL28(make,body,mark,[['구단 정보',[facts,clubBrandSectionL28(make,id),clubStadiumL28(make,id,c)]],['선수단',[clubRosterL28(make,id)]],['역사',[history,honors]],['라이벌',[rivals]]],make('small','일레보스 가상 구단 세계관','l21-foot'));
  }catch(e){if(dialog.isConnected)body.textContent='구단 정보를 불러오지 못했습니다. 닫은 후 다시 시도해 주세요.'}
 }
 window.openClubInfoL21=openClubInfoL21;
