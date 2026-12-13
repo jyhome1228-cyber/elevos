@@ -189,7 +189,7 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   const f=pose.angle??p.facing??0,side=Math.cos(f),front=Math.sin(f),profile=.58+.42*Math.abs(front),state=pose.state;
   const progress=Math.max(0,Math.min(1,1-(p.visualTime||0)/(MOTION_DURATION[state]||1))),envelope=Math.sin(progress*Math.PI);
   const skill=state==='stepover'||state==='feint'||state==='cut',slide=state==='slide',dive=pose.dive||0;
-  const lean=side*(pose.state==='sprint'?.23:pose.state==='run'?.14:pose.state==='walk'?.06:.025)+side*(skill?envelope*.20:0)+side*(pose.follow*.12-pose.windup*.10+pose.finesse*.08);
+  const lean=side*(pose.state==='sprint'?.19:pose.state==='run'?.11:pose.state==='walk'?.05:.025)+side*(skill?envelope*.15:0)+side*(pose.follow*.12-pose.windup*.10+pose.finesse*.08)+(p.turnLean||0)*.13;
   // Ground shadows are drawn in the preceding pass.
   if(p.selected){ctx.strokeStyle='#ffe36b';ctx.lineWidth=.14;ctx.beginPath();ctx.ellipse(0,0,1.0,.43,0,0,Math.PI*2);ctx.stroke();}
   ctx.save();const dp=pose.divePose,ds=p.diveDirection||1;ctx.translate(-ds*(dp.extend*.42+dp.ground*.22),-pose.bob-(state==='header'?envelope*.12:0)-dp.lift+dp.drop);
@@ -391,15 +391,23 @@ function steerPlayer(p,vx,vy,dt,rate=14){
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));dt=clamp(Number(dt)||0,0,.05);if(!dt)return false;
  if(p.slideRemaining>0||p.slideRecovery>0)return false;
  const velocity=Math.hypot(p.motionX||0,p.motionY||0),desired=Math.hypot(vx,vy),turn=velocity>.1&&desired>.1?((p.motionX||0)*vx+(p.motionY||0)*vy)/(velocity*desired):1;
- const blend=1-Math.exp(-rate*(turn<0?1.65:desired<.1?1.25:1)*dt);
- p.motionX=(p.motionX||0)+(vx-(p.motionX||0))*blend;p.motionY=(p.motionY||0)+(vy-(p.motionY||0))*blend;
+ // GQ07: normalized directional steering with a short, bounded change-of-heading arc.
+ const agility=Math.min(1,attributeSkill(p,['acceleration','dribble'])),oldAngle=velocity>.1?Math.atan2(p.motionY,p.motionX):(p.facing||0);
+ const targetAngle=desired>.1?Math.atan2(vy,vx):oldAngle,delta=Math.atan2(Math.sin(targetAngle-oldAngle),Math.cos(targetAngle-oldAngle));
+ const turnRate=(p.skillRemaining>0?28:18+agility*8),angle=oldAngle+delta*(1-Math.exp(-turnRate*dt));
+ const blend=1-Math.exp(-rate*(desired<.1?1.25:1)*dt);
+ const cornerBrake=desired>.1&&velocity>.1?1-Math.min(.24,Math.abs(delta)/Math.PI*.24):1;
+ const nextSpeed=velocity+(desired*cornerBrake-velocity)*blend;
+ if(desired>.1){p.motionX=Math.cos(angle)*nextSpeed;p.motionY=Math.sin(angle)*nextSpeed;}
+ else{p.motionX=(p.motionX||0)*(1-blend);p.motionY=(p.motionY||0)*(1-blend);}
+ p.turnLean=(p.turnLean||0)+(Math.max(-1,Math.min(1,delta/.95))*(desired>.1?Math.min(1,velocity/5):0)-(p.turnLean||0))*(1-Math.exp(-12*dt));
  if(Math.hypot(p.motionX,p.motionY)<.035){p.motionX=0;p.motionY=0}
  const oldX=p.x,oldY=p.y;
  p.x=clamp(p.x+p.motionX*dt,1.5,W-1.5);p.y=clamp(p.y+p.motionY*dt,1.5,H-1.5);
  if((p.x===1.5&&p.motionX<0)||(p.x===W-1.5&&p.motionX>0))p.motionX=0;
  if((p.y===1.5&&p.motionY<0)||(p.y===H-1.5&&p.motionY>0))p.motionY=0;
  p.moving=Math.hypot(p.x-oldX,p.y-oldY)>.0001;
- if(p.moving){const angle=Math.atan2(p.motionY,p.motionX),delta=Math.atan2(Math.sin(angle-p.facing),Math.cos(angle-p.facing));p.facing+=delta*(1-Math.exp(-25*dt))}
+ if(p.moving){const angle=Math.atan2(p.motionY,p.motionX),delta=Math.atan2(Math.sin(angle-p.facing),Math.cos(angle-p.facing));p.facing+=delta*(1-Math.exp(-19*dt))}
  return p.moving;
 }
 function attributeSkill(p,keys){
@@ -423,7 +431,11 @@ function movePlayer(p,keys,dt){
  const length=Math.hypot(dx,dy),sprint=length>0&&keys.has('KeyE')&&p.fitness>5;
  const acceleration=attributeSkill(p,['acceleration']),pace=attributeSkill(p,['sprint']),control=p.hasBall?attributeSkill(p,['firstTouch','dribble']):0;
  const speed=movementSpeed(p,sprint,p.hasBall);
- const moved=steerPlayer(p,length?dx/length*speed:0,length?dy/length*speed:0,dt,length?24+20*acceleration+(p.hasBall?4*control:0):35);
+ const skillActive=p.hasBall&&p.skillRemaining>0&&Number.isFinite(p.skillAngle);
+ const inputAngle=length?Math.atan2(dy,dx):p.skillAngle;
+ const skillAngle=skillActive?p.skillAngle+Math.atan2(Math.sin(inputAngle-p.skillAngle),Math.cos(inputAngle-p.skillAngle))*.35:inputAngle;
+ const moveSpeed=skillActive?speed*(length?.90:.48):length?speed:0;
+ const moved=steerPlayer(p,moveSpeed?Math.cos(skillAngle)*moveSpeed:0,moveSpeed?Math.sin(skillAngle)*moveSpeed:0,dt,length?24+20*acceleration+(p.hasBall?4*control:0):35);
  if(length&&moved)p.fitness=clamp(p.fitness-dt*(sprint?.48:.08)*(1.48-.9*attributeSkill(p,['stamina'])),0,100);
  return moved;
 }
@@ -968,7 +980,7 @@ function applyMatchTactics(pawns,raw){
 function kickoff(pawns,ball,teamIndex,swap=false){
  for(const p of pawns){
   if(swap){p.side=1-p.side;p.baseX=W-p.baseX;p.baseY=H-p.baseY}
-  p.x=p.baseX;p.y=p.baseY;p.facing=p.side===0?0:Math.PI;p.moving=false;p.motionX=0;p.motionY=0;p.heldFor=0;p.saveCooldown=0;p.saveFlash=0;p.diveTimer=0;p.diveHeight=0;p.reactionFor=0;p.tackleCooldown=0;p.feintCooldown=0;p.skillRemaining=0;p.slideRemaining=0;p.slideRecovery=0;p.slideContact=false;p.aiCooldown=0;p.visualAction=null;p.visualTime=0;p.visualBlend=0;p.hasBall=false;
+  p.x=p.baseX;p.y=p.baseY;p.facing=p.side===0?0:Math.PI;p.moving=false;p.motionX=0;p.motionY=0;p.heldFor=0;p.saveCooldown=0;p.saveFlash=0;p.diveTimer=0;p.diveHeight=0;p.reactionFor=0;p.tackleCooldown=0;p.feintCooldown=0;p.skillRemaining=0;p.turnLean=0;p.slideRemaining=0;p.slideRecovery=0;p.slideContact=false;p.aiCooldown=0;p.visualAction=null;p.visualTime=0;p.visualBlend=0;p.hasBall=false;
  }
  const candidates=pawns.filter(p=>!p.sentOff&&p.teamIndex===teamIndex&&p.position!=='GK').sort((a,b)=>Math.hypot(a.x-W/2,a.y-H/2)-Math.hypot(b.x-W/2,b.y-H/2));
  for(const q of pawns)q.oneTwo=null;
