@@ -640,6 +640,30 @@ function clubStadiumL28(make,id,c){
  section.append(make('h3','홈 경기장'),stage,info,make('small','구단 색상과 수용 규모를 반영한 경기장 미리보기'));return section;
 }
 /* L28-06: timeline based exclusively on authored club records and saved career results. */
+/* L29-01: club legends derived only from verified player appearances and goal events. */
+function clubLegendRowsL29(archive,club,roster){
+ const valid=v=>v!=null&&v!==''&&Number.isInteger(Number(v))&&Number(v)>=0;
+ const same=v=>valid(v)&&Number(v)===Number(club),matches=new Map(),rows=new Map(),names=new Map(roster.map(p=>[Number(p.id),p.name]));
+ for(const m of Object.values(archive?.matches||{})){if(!m||!same(m.club)||m.competition==='friendly'||!valid(m.season)||!valid((m.competition||'league')==='league'?m.round:m.stage)||!valid(m.homeGoals)||!valid(m.awayGoals)||same(m.home)===same(m.away))continue;const k=matchRecordKeyV12(m);if(!matches.has(k)||matches.get(k).partial&&!m.partial)matches.set(k,m)}
+ const get=(id,name)=>{if(!valid(id))return null;id=Number(id);if(!rows.has(id))rows.set(id,{id,name:names.get(id)||name||null,apps:0,goals:0,assists:0});const row=rows.get(id);if(!row.name&&name)row.name=name;return row};
+ for(const m of matches.values()){
+  const appeared=new Set();
+  for(const q of m.lineup||[]){const row=get(q?.id,q?.name);if(row)appeared.add(row.id)}
+  for(const q of m.participants||[]){const row=get(typeof q==='object'?q?.id:q,typeof q==='object'?q?.name:null);if(row)appeared.add(row.id)}
+  for(const q of m.substitutions||[]){const row=get(q?.in,q?.inName);if(row)appeared.add(row.id)}
+  for(const id of appeared)rows.get(id).apps++;
+  for(const e of m.events||[]){if(e.type!=='goal'||e.ownGoal||!same(e.team))continue;const scorer=get(e.playerId,e.playerNameV32||e.playerName);if(scorer)scorer.goals++;const assist=get(e.assistId,e.assistName);if(assist&&assist.id!==scorer?.id)assist.assists++}
+ }
+ return [...rows.values()].filter(r=>r.apps||r.goals||r.assists);
+}
+function clubLegendsL29(make,id){
+ const section=make('section',null,'l21-section l29-legends');section.append(make('h3','구단 명예의 전당'));
+ const rows=clubLegendRowsL29(careerArchive,id,players);
+ if(!rows.length){section.append(make('p','아직 확인 가능한 선수 커리어 기록이 없습니다.'),make('small','경기 기록이 쌓이면 구단의 주요 선수들이 등록됩니다. 다른 구단의 과거 선수 기록은 현재 제공되지 않습니다.'));return section}
+ const categories=[['최다 출전','apps'],['최다 득점','goals'],['최다 도움','assists']],grid=make('div',null,'l29-legend-grid');
+ for(const [label,key] of categories){const group=make('section',null,'l29-legend-group');group.append(make('h3',label));const ranked=rows.filter(r=>r[key]>0).sort((a,b)=>b[key]-a[key]||a.id-b.id).slice(0,5);if(!ranked.length)group.append(make('p','기록 없음'));let rank=0,previous=null;ranked.forEach((r,i)=>{if(r[key]!==previous)rank=i+1;previous=r[key];const line=make('div',null,'l29-legend-row'),n=make('span',rank),person=make('div'),p=players.find(p=>Number(p.id)===r.id);if(p){const button=make('button',r.name||'선수 '+r.id,'l21-rival-link');button.type='button';button.onclick=()=>openClubPlayerL28(make,p,button);person.append(button)}else person.append(make('strong',r.name||'선수 기록 #'+r.id));line.append(n,person,make('strong',r[key]+(key==='apps'?'경기':key==='goals'?'골':'회')));group.append(line)});grid.append(group)}
+ section.append(grid,make('small','저장된 선수별 출전 및 득점 이벤트 기준 · 기록이 없는 과거 경기나 선수는 추정하지 않습니다.'));return section;
+}
 function clubTimelineL28(make,id,c,data){
  const section=make('section',null,'l21-section l28-history'),list=make('div',null,'l28-timeline'),events=[],seen=new Set();
  const add=(year,kind,title,copy='',key=title)=>{year=Number(year);if(!Number.isInteger(year)||year<1||seen.has(kind+':'+year+':'+key))return;seen.add(kind+':'+year+':'+key);events.push({year,kind,title,copy})};
@@ -696,6 +720,13 @@ function clubInfoStyleL21(){
  html[data-elevos-theme="dark"] #club-info-l21 .l21-stars{color:#e5c477}
  #club-info-l21 button:focus-visible{outline:2px solid #598bcb;outline-offset:2px}
  .l21-profile-action .l21-club-link{width:100%}
+ #club-info-l21 .l29-legend-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #club-info-l21 .l29-legend-group{border:1px solid var(--ci-line);border-radius:3px;padding:10px;display:grid;gap:6px;align-content:start}
+ #club-info-l21 .l29-legend-group h3{font-size:13px;padding-bottom:6px;border-bottom:1px solid var(--ci-line)}
+ #club-info-l21 .l29-legend-row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:5px;align-items:center;padding:6px 0;border-bottom:1px solid var(--ci-line);font-size:12px}
+ #club-info-l21 .l29-legend-row strong{overflow-wrap:anywhere}
+ @media(max-width:650px){#club-info-l21 .l29-legend-grid{grid-template-columns:1fr}}
+
  #club-info-l21 .l28-history-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ci-line);border-radius:3px}
  #club-info-l21 .l28-history-summary>div{display:grid;gap:6px;padding:12px;border-right:1px solid var(--ci-line)}
  #club-info-l21 .l28-history-summary>div:last-child{border-right:0}
@@ -792,7 +823,7 @@ async function openClubInfoL21(id){
   if(manager!==null&&id===manager){const earned=make('section',null,'l21-section l26-earned');earned.append(make('h3','내 감독 커리어 우승'),make('p','정규 리그 '+trophyLeagueWins206()+'회'));for(const key of trophyCupKeys215()){const wins=trophyWins206(key);if(wins>0)earned.append(make('small',(CUP_RULES[key]?.name||key)+' · '+wins+'회'))}honors.append(earned,clubCareerSectionL27(make,id))}
   if(rivals.children.length===1)rivals.append(make('p','등록된 주요 라이벌이 없습니다.'));
   const hall=make('button','역대 리그 명예의 전당','btn sub mini');hall.type='button';hall.onclick=()=>openLeagueHallL27(c.league);honors.append(hall);
-  clubTabsL28(make,body,mark,[['구단 정보',[facts,clubBrandSectionL28(make,id),clubStadiumL28(make,id,c)]],['선수단',[clubRosterL28(make,id)]],['역사',[history,clubTimelineL28(make,id,c,data),honors]],['라이벌',[rivals]]],make('small','일레보스 가상 구단 세계관','l21-foot'));
+  clubTabsL28(make,body,mark,[['구단 정보',[facts,clubBrandSectionL28(make,id),clubStadiumL28(make,id,c)]],['선수단',[clubRosterL28(make,id)]],['역사',[history,clubTimelineL28(make,id,c,data),honors,clubLegendsL29(make,id)]],['라이벌',[rivals]]],make('small','일레보스 가상 구단 세계관','l21-foot'));
  }catch(e){if(dialog.isConnected)body.textContent='구단 정보를 불러오지 못했습니다. 닫은 후 다시 시도해 주세요.'}
 }
 window.openClubInfoL21=openClubInfoL21;
