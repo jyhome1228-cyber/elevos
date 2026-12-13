@@ -19,20 +19,32 @@ const CAMERA_MODES=Object.freeze(['broadcast','ball','player','full']);
 function cameraTarget(mode,ball,selected,match,pawns=[]){
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),bx=clamp(ball.x,0,W),by=clamp(ball.y,0,H);
  const owner=pawns.find(p=>p.id===ball.ownerId&&!p.sentOff);
- const direction=owner?(owner.side===0?1:-1):Math.sign(ball.vx||0);
+ const direction=owner?(owner.side===0?1:-1):Math.max(-1,Math.min(1,(ball.vx||0)/8));
  if(mode==='full')return {x:W/2,y:H/2,zoom:1};
  if(mode==='player'&&selected&&!selected.sentOff)return {x:clamp(selected.x*.72+bx*.28,0,W),y:clamp(selected.y*.72+by*.28,0,H),zoom:1.8};
  if(mode==='ball')return {x:clamp(bx+(ball.vx||0)*.16,0,W),y:clamp(by+(ball.vy||0)*.12,0,H),zoom:1.65};
  const goalDistance=Math.min(bx,W-bx),goalEvent=match?.restart?.kind==='goal';
  const proximity=clamp((28-goalDistance)/12,0,1)*clamp((27-Math.abs(by-H/2))/8,0,1),pace=clamp((Math.hypot(ball.vx||0,ball.vy||0)-16)/12,0,1);
  const zoom=goalEvent?1.48:1.34+.12*proximity-.06*pace*(1-proximity);
- return {x:clamp(bx+direction*(5-3*proximity)+(ball.vx||0)*.10,0,W),y:clamp(H/2+(by-H/2)*.66+(ball.vy||0)*.08,0,H),zoom};
+ return {x:clamp(bx+direction*(5-3*proximity)+clamp((ball.vx||0)*.16,-7,7),0,W),y:clamp(H/2+(by-H/2)*.78+clamp((ball.vy||0)*.10,-4,4),0,H),zoom};
 }
+// PL08: acceleration-limited camera with predictive framing, no instantaneous direction reversal.
 function updateCameraMode(view,mode,ball,selected,match,pawns,dt){
- const target=cameraTarget(mode,ball,selected,match,pawns),step=Math.max(0,Math.min(.1,Number(dt)||0)),pan=1-Math.exp(-(mode==='broadcast'?4.5:6)*step),zoom=1-Math.exp(-2.5*step);
- const dx=target.x-view.x,dy=target.y-view.y,d=Math.hypot(dx,dy),move=d?Math.min(pan,48*step/d):0;
- view.x+=dx*move;view.y+=dy*move;view.zoom+=Math.max(-.8*step,Math.min(.8*step,(target.zoom-view.zoom)*zoom));view.mode=mode;
- return view;
+ const target=cameraTarget(mode,ball,selected,match,pawns),step=Math.max(0,Math.min(.1,Number(dt)||0));
+ if(!step)return view;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const dx=target.x-view.x,dy=target.y-view.y,d=Math.hypot(dx,dy),rate=mode==='broadcast'?5:6;
+ const speed=Math.min(48,Math.max(0,d-.35)*rate),wx=d?dx/d*speed:0,wy=d?dy/d*speed:0;
+ let vx=view.panVX||0,vy=view.panVY||0;
+ const dvx=wx-vx,dvy=wy-vy,dv=Math.hypot(dvx,dvy),accel=mode==='broadcast'?150:180,blend=Math.min(1,1-Math.exp(-step*12),accel*step/Math.max(.001,dv));
+ vx+=dvx*blend;vy+=dvy*blend;
+ const nextX=clamp(view.x+vx*step,0,W),nextY=clamp(view.y+vy*step,0,H);
+ view.panVX=nextX===0||nextX===W?0:vx;view.panVY=nextY===0||nextY===H?0:vy;
+ view.x=nextX;view.y=nextY;
+ const wantedZoom=clamp((target.zoom-view.zoom)*3,-.75,.75),vz=view.zoomVelocity||0;
+ view.zoomVelocity=vz+clamp((wantedZoom-vz)*(1-Math.exp(-step*8)),-2*step,2*step);
+ view.zoom=clamp(view.zoom+view.zoomVelocity*step,1,1.8);
+ view.mode=mode;return view;
 }
 /* D11-03: deterministic stadium art; cached independently of gameplay. */
 function stadiumTexture(seed=2026,count=1800){
