@@ -31,7 +31,7 @@ function prepare(input){
   const players=t.players.map(readPlayer);
   if(t.bench!=null&&(!Array.isArray(t.bench)||t.bench.length>8))throw Error('Invalid bench');
   const bench=(t.bench||[]).map(readPlayer);
-  return Object.freeze({id:t.id,name:String(t.name),formation:String(t.formation),tactics:normalizeTactics(t.tactics),players:Object.freeze(players),bench:Object.freeze(bench)});
+  return Object.freeze({id:t.id,name:String(t.name),formation:String(t.formation),kit:Object.freeze(Object.fromEntries(['fill','text','edge'].filter(k=>/^#[0-9a-f]{6}$/i.test(t.kit?.[k]||'')).map(k=>[k,t.kit[k]]))),tactics:normalizeTactics(t.tactics),players:Object.freeze(players),bench:Object.freeze(bench)});
  });
  if(!clubs.has(input.manager))throw Error('Manager team missing');
  return Object.freeze({version:1,statScale:scale,mode:'direct',practice:true,manager:input.manager,season:input.season,round:input.round,competition:String(input.competition),difficulty:difficultyProfile(input.difficulty).level,teams:Object.freeze(teams)});
