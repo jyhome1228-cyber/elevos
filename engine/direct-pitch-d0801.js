@@ -790,7 +790,7 @@ function reboundPoint(p,ball){
 function stepTeams(pawns,ball,selected,dt,clock){
  dt=Math.max(0,Math.min(.05,Number(dt)||0));if(!dt)return false;
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
- const owner=pawns.find(p=>p.id===ball.ownerId),target=pawns.find(p=>p.id===ball.targetId);
+ const owner=pawns.find(p=>!p.sentOff&&p.id===ball.ownerId),target=pawns.find(p=>!p.sentOff&&p.id===ball.targetId);
  const possession=owner?.teamIndex??target?.teamIndex??(ball.pendingPass&&ball.kickKind!=='shot'?ball.pendingPass.team:undefined);
  const shapeState=ball.aiShapeState||(ball.aiShapeState={x:ball.x,y:ball.y,teams:[.5,.5]});
  const blend=1-Math.exp(-dt*4.5);shapeState.x+=(ball.x-shapeState.x)*blend;shapeState.y+=(ball.y-shapeState.y)*blend;
@@ -1125,13 +1125,13 @@ function applyMatchTactics(pawns,raw){
 function kickoff(pawns,ball,teamIndex,swap=false){
  for(const p of pawns){
   if(swap){p.side=1-p.side;p.baseX=W-p.baseX;p.baseY=H-p.baseY}
-  p.x=p.baseX;p.y=p.baseY;p.facing=p.side===0?0:Math.PI;p.moving=false;p.motionX=0;p.motionY=0;p.heldFor=0;p.saveCooldown=0;p.saveFlash=0;p.diveTimer=0;p.diveHeight=0;p.reactionFor=0;p.tackleCooldown=0;p.feintCooldown=0;p.skillRemaining=0;p.turnLean=0;p.contactLean=0;p.slideRemaining=0;p.slideRecovery=0;p.slideContact=false;p.aiCooldown=0;p.visualAction=null;p.visualTime=0;p.visualBlend=0;p.hasBall=false;
+  p.x=p.baseX;p.y=p.baseY;p.facing=p.side===0?0:Math.PI;p.moving=false;p.motionX=0;p.motionY=0;p.heldFor=0;p.saveCooldown=0;p.saveFlash=0;p.diveTimer=0;p.diveHeight=0;p.reactionFor=0;p.tackleCooldown=0;p.feintCooldown=0;p.skillRemaining=0;p.turnLean=0;p.contactLean=0;p.slideRemaining=0;p.slideRecovery=0;p.slideContact=false;p.aiCooldown=0;p.visualAction=null;p.visualTime=0;p.visualBlend=0;p.receiveRemaining=0;p.visualContact=false;p.hasBall=false;
  }
  const candidates=pawns.filter(p=>!p.sentOff&&p.teamIndex===teamIndex&&p.position!=='GK').sort((a,b)=>Math.hypot(a.x-W/2,a.y-H/2)-Math.hypot(b.x-W/2,b.y-H/2));
  for(const q of pawns){q.oneTwo=null;q.passSupport=null;}
  const p=candidates[0];if(p){p.x=W/2-(p.side===0?1:-1)*1.45;p.y=H/2}
  if(p)p.hasBall=true;
- Object.assign(ball,createBall(p),{x:W/2,y:H/2,challengeCooldown:1.2,ruleEvent:null,offsideIds:[],restartKind:null,pendingPass:null,assistCandidate:null,aiLastPossession:teamIndex,aiTransitionRemaining:0,aiShapeState:null});
+ Object.assign(ball,createBall(p),{x:W/2,y:H/2,challengeCooldown:1.2,ruleEvent:null,offsideIds:[],restartKind:null,pendingPass:null,assistCandidate:null,aiLastPossession:teamIndex,aiTransitionRemaining:0,aiShapeState:null,reboundRemaining:0,reboundTeam:null,dribbleOwner:null,dribbleTimer:0});
  return p;
 }
 function boundaryEvent(ball,pawns){
@@ -1166,10 +1166,10 @@ function setPieceShot(ball,p,pawns,aim,power,random=Math.random){
 function restartAt(pawns,ball,event){
  const eligible=pawns.filter(p=>!p.sentOff&&p.teamIndex===event.team),preferred=eligible.filter(p=>event.kind==='goalKick'?p.position==='GK':p.position!=='GK'),pool=preferred.length?preferred:eligible;
  const p=pool.sort((a,b)=>Math.hypot(a.x-event.x,a.y-event.y)-Math.hypot(b.x-event.x,b.y-event.y))[0];
- for(const q of pawns){q.hasBall=false;q.oneTwo=null;q.passSupport=null;q.motionX=0;q.motionY=0;q.moving=false;}
+ for(const q of pawns){q.hasBall=false;q.oneTwo=null;q.passSupport=null;q.motionX=0;q.motionY=0;q.moving=false;q.slideRemaining=0;q.slideRecovery=0;q.slideContact=false;q.diveTimer=0;q.saveCooldown=0;q.receiveRemaining=0;q.skillRemaining=0;q.visualAction=null;q.visualTime=0;q.visualContact=false;q.contactLean=0;q.turnLean=0;}
  if(p){p.x=Math.max(1.5,Math.min(W-1.5,event.x));p.y=Math.max(1.5,Math.min(H-1.5,event.y));p.facing=Math.atan2(H/2-p.y,W/2-p.x);p.moving=false;p.motionX=0;p.motionY=0}
  if(p)p.hasBall=true;
- Object.assign(ball,createBall(p),{x:event.x,y:event.y,challengeCooldown:1.2,ruleEvent:null,offsideIds:[],restartKind:event.kind,pendingPass:null,assistCandidate:null,aiLastPossession:event.team,aiTransitionRemaining:0,aiShapeState:null});
+ Object.assign(ball,createBall(p),{x:event.x,y:event.y,challengeCooldown:1.2,ruleEvent:null,offsideIds:[],restartKind:event.kind,pendingPass:null,assistCandidate:null,aiLastPossession:event.team,aiTransitionRemaining:0,aiShapeState:null,reboundRemaining:0,reboundTeam:null,dribbleOwner:null,dribbleTimer:0});
  if(p&&event.kind==='penalty'){p.facing=p.side===0?0:Math.PI;for(const q of pawns){if(q!==p&&q.position!=='GK'&&!q.sentOff){q.x=q.side===p.side?(p.side===0?Math.min(q.x,W-20):Math.max(q.x,20)):(p.side===0?Math.min(q.x,W-20):Math.max(q.x,20));q.motionX=q.motionY=0}}}
 
  return p;
@@ -1196,8 +1196,8 @@ function advanceRules(m,pawns,ball,dt){
   m.phase='restart';m.pause=e.kind==='goal'?1.8:0.8;m.message=({goal:'GOAL!',corner:'코너킥',goalKick:'골킥',throw:'스로인',offside:'오프사이드',freeKick:'파울 · 프리킥',penalty:'파울 · 페널티킥'})[e.kind]+(e.card==='red'?' · 퇴장':e.card==='yellow'?' · 경고':'');m.restart=e;return null;
  }
  m.elapsed=Math.min(m.half*HALF_SECONDS,m.elapsed+dt);
- if(m.half===1&&m.elapsed>=HALF_SECONDS){m.half=2;m.phase='halftime';m.pause=3;m.message='HALF TIME';m.restart={kind:'half'};}
- else if(m.half===2&&m.elapsed>=2*HALF_SECONDS){m.phase='finished';m.message='FULL TIME';}
+ if(m.half===1&&m.elapsed>=HALF_SECONDS-1e-8){m.elapsed=HALF_SECONDS;m.half=2;m.phase='halftime';m.pause=3;m.message='HALF TIME';m.restart={kind:'half'};}
+ else if(m.half===2&&m.elapsed>=2*HALF_SECONDS-1e-8){m.elapsed=2*HALF_SECONDS;m.phase='finished';m.message='FULL TIME';}
  return null;
 }
 /* D08-10: result validation, no persistent career mutation. */
