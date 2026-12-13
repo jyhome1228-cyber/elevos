@@ -548,13 +548,13 @@ function clubCareerHistoryL27(archive,awards,club){
  const same=v=>valid(v)&&Number(v)===Number(club);
  const seen=new Map(), events=new Map(), totals={w:0,d:0,l:0,gf:0,ga:0,maxGoals:null};
  for(const [key,m] of Object.entries(archive?.matches||{})){
-  if(!m||!same(m.club)||m.competition==='friendly'||!valid(m.homeGoals)||!valid(m.awayGoals)||same(m.home)===same(m.away))continue;
+  if(!m||!same(m.club)||m.competition==='friendly'||!valid(m.season)||Number(m.season)<1||!valid((m.competition||'league')==='league'?m.round:m.stage)||!valid(m.home)||!valid(m.away)||!valid(m.homeGoals)||!valid(m.awayGoals)||same(m.home)===same(m.away))continue;
   const id=matchRecordKeyV12(m); if(!seen.has(id)||seen.get(id).partial&&!m.partial)seen.set(id,m);
  }
  for(const m of seen.values()){const home=same(m.home),gf=Number(home?m.homeGoals:m.awayGoals),ga=Number(home?m.awayGoals:m.homeGoals);totals.gf+=gf;totals.ga+=ga;totals[gf>ga?'w':gf<ga?'l':'d']++;totals.maxGoals=Math.max(totals.maxGoals??0,gf)}
  const seasons=new Map();
  for(const [y,a] of Object.entries(archive?.seasons||{}))if(a&&same(a.club)&&valid(a.season??y))seasons.set(Number(a.season??y),a);
- for(const a of awards||[])if(a&&valid(a.season)&&(same(a.club)||(a.club==null&&(!seasons.has(Number(a.season))||same(seasons.get(Number(a.season)).club)))))seasons.set(Number(a.season),{...seasons.get(Number(a.season)),...a});
+ for(const a of awards||[])if(a&&valid(a.season)&&(same(a.club)||(a.club==null&&(archive?.seasons?.[a.season]?.club!=null?same(archive.seasons[a.season].club):Number(manager)===Number(club)))))seasons.set(Number(a.season),{...seasons.get(Number(a.season)),...a});
  for(const [y,a] of seasons){const league=LEAGUES[a.league]?.[1]||'리그';if(a.champion||Number(a.rank)===1)events.set(y+':league',{year:y,label:league+' 우승'});if(a.promoted===true)events.set(y+':up',{year:y,label:league+' · 승격'});if(a.relegated===true)events.set(y+':down',{year:y,label:league+' · 강등'})}
  const addCup=(y,k,c,hint)=>{if(!valid(y)||!c?.completed||!same(c.champion))return;const a=Number(c.attemptV12??hint??1);if(!Number.isInteger(a)||a<1)return;events.set(y+':'+k+':'+a,{year:Number(y),label:(CUP_RULES[k]?.name||k)+' 우승'})};
  for(const [key,c] of Object.entries(archive?.cups||{})){const [y,k,a]=key.split(':');addCup(y,k,c,a?.replace(/^a/,''))}
@@ -598,7 +598,7 @@ function openClubPlayerL28(make,source,trigger){
  card.innerHTML=officialPlayerCard(p);info.append(make('h3',p.name),make('small',clubs[p.club]?.name||''));const facts=make('dl');
  for(const [label,value] of [['포지션',p.pos],['국적',p.nationality],['나이',p.age==null?'—':p.age+'세'],['주발',p.foot],['등번호',p.jerseyNumber],['레벨',p.level],['강화','+'+enhancementLevel(p)],['OVR',overall(p)]]){const row=make('div');row.append(make('dt',label),make('dd',value??'—'));facts.append(row)}
  info.append(facts);hero.append(card,info);body.append(hero);
- const stats=make('div',null,'l28-player-stats');for(const [group,attrs] of Object.entries(ATTRIBUTE_GROUPS)){if(group==='골키퍼'&&p.pos!=='GK')continue;const panel=make('section');panel.append(make('h3',group));for(const [key,label] of attrs){const row=make('div',null,'l28-player-stat'),value=Math.round(effectiveStat(p,key));row.append(make('span',label),make('strong',Number.isFinite(value)?value:'—'));panel.append(row)}stats.append(panel)}
+ const stats=make('div',null,'l28-player-stats');for(const [group,attrs] of Object.entries(ATTRIBUTE_GROUPS)){if(group==='골키퍼'&&p.pos!=='GK')continue;const panel=make('section');panel.append(make('h3',group));for(const [key,label] of attrs){const row=make('div',null,'l28-player-stat'),value=Math.round(effectiveStat(p,key));const score=make('strong',Number.isFinite(value)?value:'—');if(Number.isFinite(value)&&value>=90)score.dataset.statBand=value>=100?'elite':'high';row.append(make('span',label),score);panel.append(row)}stats.append(panel)}
  body.append(make('h3','세부 능력치'),stats,make('small','현재 선수 데이터 기준 · 경기별 상대 보정은 별도 적용될 수 있습니다.'));
  detail.append(header,body);document.body.append(detail);detail.addEventListener('close',()=>{detail.remove();if(trigger.isConnected)trigger.focus({preventScroll:true})},{once:true});detail.showModal();
 }
@@ -751,6 +751,13 @@ function clubInfoStyleL21(){
  #club-info-l21 .l28-kit-crest .crest{display:block;width:100%!important;height:100%!important}
  #club-info-l21 .l28-kit-crest svg{width:100%;height:100%}
  #club-info-l21 .l28-squad-table{width:100%;border-collapse:collapse;font-size:12px}
+ #club-info-l21 .l28-profile-panel .tablewrap{max-width:100%;overflow-x:auto}
+ #club-info-l21 .l28-squad-table{min-width:430px}
+ #club-info-l21 .l28-squad-table td:nth-child(2){overflow-wrap:anywhere}
+ #club-player-l28 .l28-player-stat strong[data-stat-band="high"]{color:#c56b10}
+ #club-player-l28 .l28-player-stat strong[data-stat-band="elite"]{color:#d33232}
+ html[data-elevos-theme="dark"] #club-player-l28 .l28-player-stat strong[data-stat-band="high"]{color:#ffb45c}
+ html[data-elevos-theme="dark"] #club-player-l28 .l28-player-stat strong[data-stat-band="elite"]{color:#ff7777}
  #club-info-l21 .l28-squad-table :is(th,td){padding:7px;border-bottom:1px solid var(--ci-line);text-align:left}
  #club-info-l21 .l28-squad-table button{font:inherit;color:inherit;background:transparent;border:0;text-align:left;cursor:pointer;text-decoration:underline}
  #club-info-l21 .l28-squad-table td small{display:block;font-size:10px}
