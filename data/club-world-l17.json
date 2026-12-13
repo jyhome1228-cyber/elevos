@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "fictional": true,
-  "description": "ELEVOS fictional club canon; stable IDs match game-legacy.js LEAGUES. All venue names, capacities and nicknames are fictional settings, not real-world stadium data.",
+  "description": "ELEVOS fictional club canon; stable IDs match game-legacy.js LEAGUES. All venue names, capacities and nicknames are fictional settings, not real-world stadium data. Rivalries are fictional pre-career canon, not recorded player match results.",
   "clubs": [
     {
       "id": 0,
@@ -17,7 +17,11 @@
       "stadium": "Founders Bridge Park",
       "nickname": "The Bridgebuilders",
       "stadiumCapacity": 62000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-001",
+        "rival-073"
+      ]
     },
     {
       "id": 1,
@@ -33,7 +37,10 @@
       "stadium": "Union Loom Ground",
       "nickname": "The Weavers",
       "stadiumCapacity": 44800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-001"
+      ]
     },
     {
       "id": 2,
@@ -49,7 +56,11 @@
       "stadium": "Crown Quay Stadium",
       "nickname": "The Mariners",
       "stadiumCapacity": 51000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-002",
+        "rival-074"
+      ]
     },
     {
       "id": 3,
@@ -65,7 +76,10 @@
       "stadium": "Eastmere Arena",
       "nickname": "The Citizens",
       "stadiumCapacity": 46500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-003"
+      ]
     },
     {
       "id": 4,
@@ -81,7 +95,10 @@
       "stadium": "Red Hill Ground",
       "nickname": "The Miners",
       "stadiumCapacity": 38200,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-004"
+      ]
     },
     {
       "id": 5,
@@ -97,7 +114,10 @@
       "stadium": "Vale Academy Park",
       "nickname": "The Ash Trees",
       "stadiumCapacity": 27400,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-005"
+      ]
     },
     {
       "id": 6,
@@ -113,7 +133,10 @@
       "stadium": "South Rail Park",
       "nickname": "The Railwaymen",
       "stadiumCapacity": 34200,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-006"
+      ]
     },
     {
       "id": 7,
@@ -129,7 +152,10 @@
       "stadium": "Chalkstone Ground",
       "nickname": "The White Walls",
       "stadiumCapacity": 30500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-004"
+      ]
     },
     {
       "id": 8,
@@ -145,7 +171,10 @@
       "stadium": "Marsh Commons",
       "nickname": "The Herons",
       "stadiumCapacity": 24800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-006"
+      ]
     },
     {
       "id": 9,
@@ -161,7 +190,10 @@
       "stadium": "Dockside Park",
       "nickname": "The Dockers",
       "stadiumCapacity": 29000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-002"
+      ]
     },
     {
       "id": 10,
@@ -177,7 +209,10 @@
       "stadium": "Oak Grove Stadium",
       "nickname": "The Oaks",
       "stadiumCapacity": 23600,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-005"
+      ]
     },
     {
       "id": 11,
@@ -193,7 +228,10 @@
       "stadium": "Old Haven Park",
       "nickname": "The Grey Tide",
       "stadiumCapacity": 35500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-003"
+      ]
     },
     {
       "id": 12,
@@ -209,7 +247,10 @@
       "stadium": "Fernbank Ground",
       "nickname": "The Ferns",
       "stadiumCapacity": 21300,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-007"
+      ]
     },
     {
       "id": 13,
@@ -225,7 +266,10 @@
       "stadium": "Market Meadow",
       "nickname": "The Larks",
       "stadiumCapacity": 12800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-008"
+      ]
     },
     {
       "id": 14,
@@ -241,7 +285,11 @@
       "stadium": "Castle End Park",
       "nickname": "The Keepers",
       "stadiumCapacity": 29500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-009",
+        "rival-073"
+      ]
     },
     {
       "id": 15,
@@ -257,7 +305,10 @@
       "stadium": "Riverside School Ground",
       "nickname": "The River Stones",
       "stadiumCapacity": 17600,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-010"
+      ]
     },
     {
       "id": 16,
@@ -273,7 +324,10 @@
       "stadium": "Thornwood Park",
       "nickname": "The Thorns",
       "stadiumCapacity": 18400,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-007"
+      ]
     },
     {
       "id": 17,
@@ -289,7 +343,10 @@
       "stadium": "Copperworks Arena",
       "nickname": "The Coppers",
       "stadiumCapacity": 26800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-011"
+      ]
     },
     {
       "id": 18,
@@ -305,7 +362,10 @@
       "stadium": "Springfield Ground",
       "nickname": "The Springs",
       "stadiumCapacity": 14200,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-008"
+      ]
     },
     {
       "id": 19,
@@ -321,7 +381,10 @@
       "stadium": "Cliffside Park",
       "nickname": "The Cliffmen",
       "stadiumCapacity": 19000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-012"
+      ]
     },
     {
       "id": 20,
@@ -337,7 +400,10 @@
       "stadium": "Scholar's Meadow",
       "nickname": "The Scholars",
       "stadiumCapacity": 15600,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-010"
+      ]
     },
     {
       "id": 21,
@@ -353,7 +419,11 @@
       "stadium": "Bell Quay Ground",
       "nickname": "The Bellmen",
       "stadiumCapacity": 16500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-012",
+        "rival-074"
+      ]
     },
     {
       "id": 22,
@@ -369,7 +439,10 @@
       "stadium": "Cedar Arch Stadium",
       "nickname": "The Cedars",
       "stadiumCapacity": 17800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-011"
+      ]
     },
     {
       "id": 23,
@@ -385,7 +458,10 @@
       "stadium": "Highland Common",
       "nickname": "The Moorlanders",
       "stadiumCapacity": 15800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-009"
+      ]
     },
     {
       "id": 24,
@@ -401,7 +477,11 @@
       "stadium": "Stadio Valle d'Oro",
       "nickname": "Gli Aurei",
       "stadiumCapacity": 58000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-013",
+        "rival-075"
+      ]
     },
     {
       "id": 25,
@@ -417,7 +497,10 @@
       "stadium": "Stadio del Vento",
       "nickname": "I Venti",
       "stadiumCapacity": 39000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-014"
+      ]
     },
     {
       "id": 26,
@@ -433,7 +516,10 @@
       "stadium": "Stadio dei Pini",
       "nickname": "I Montanari",
       "stadiumCapacity": 32000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-015"
+      ]
     },
     {
       "id": 27,
@@ -449,7 +535,10 @@
       "stadium": "Arena della Costa",
       "nickname": "Le Onde",
       "stadiumCapacity": 42000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-016"
+      ]
     },
     {
       "id": 28,
@@ -465,7 +554,10 @@
       "stadium": "Stadio della Fortezza",
       "nickname": "I Bastioni",
       "stadiumCapacity": 36500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-017"
+      ]
     },
     {
       "id": 29,
@@ -481,7 +573,10 @@
       "stadium": "Campo della Luce",
       "nickname": "I Lucenti",
       "stadiumCapacity": 23000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-018"
+      ]
     },
     {
       "id": 30,
@@ -497,7 +592,11 @@
       "stadium": "Stadio delle Mura Nere",
       "nickname": "I Corvi",
       "stadiumCapacity": 35000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-076",
+        "rival-017"
+      ]
     },
     {
       "id": 31,
@@ -513,7 +612,10 @@
       "stadium": "Arena Civica Aurelia",
       "nickname": "Le Aquile d'Oro",
       "stadiumCapacity": 48000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-013"
+      ]
     },
     {
       "id": 32,
@@ -529,7 +631,10 @@
       "stadium": "Stadio della Pietra",
       "nickname": "I Scalpellini",
       "stadiumCapacity": 27000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-014"
+      ]
     },
     {
       "id": 33,
@@ -545,7 +650,10 @@
       "stadium": "Campo delle Rose",
       "nickname": "Le Rose",
       "stadiumCapacity": 22000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-015"
+      ]
     },
     {
       "id": 34,
@@ -561,7 +669,10 @@
       "stadium": "Stadio delle Acciaierie",
       "nickname": "I Ferrovieri",
       "stadiumCapacity": 32500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-018"
+      ]
     },
     {
       "id": 35,
@@ -577,7 +688,10 @@
       "stadium": "Arena del Cielo",
       "nickname": "Gli Azzurri del Cielo",
       "stadiumCapacity": 38500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-016"
+      ]
     },
     {
       "id": 36,
@@ -593,7 +707,10 @@
       "stadium": "Campo della Marea Verde",
       "nickname": "I Pescatori",
       "stadiumCapacity": 15800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-019"
+      ]
     },
     {
       "id": 37,
@@ -609,7 +726,10 @@
       "stadium": "Stadio del Borgo",
       "nickname": "I Borghigiani",
       "stadiumCapacity": 18400,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-020"
+      ]
     },
     {
       "id": 38,
@@ -625,7 +745,10 @@
       "stadium": "Stadio della Torre",
       "nickname": "I Torrieri",
       "stadiumCapacity": 21000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-020"
+      ]
     },
     {
       "id": 39,
@@ -641,7 +764,12 @@
       "stadium": "Stadio delle Mura Bianche",
       "nickname": "I Castellani",
       "stadiumCapacity": 26500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-076",
+        "rival-021",
+        "rival-075"
+      ]
     },
     {
       "id": 40,
@@ -657,7 +785,10 @@
       "stadium": "Campo della Luna",
       "nickname": "I Lunari",
       "stadiumCapacity": 16000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-021"
+      ]
     },
     {
       "id": 41,
@@ -673,7 +804,10 @@
       "stadium": "Arena del Porto Sole",
       "nickname": "I Gabbiani",
       "stadiumCapacity": 19500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-019"
+      ]
     },
     {
       "id": 42,
@@ -689,7 +823,10 @@
       "stadium": "Campo dell'Estate",
       "nickname": "I Festivi",
       "stadiumCapacity": 13700,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-022"
+      ]
     },
     {
       "id": 43,
@@ -705,7 +842,10 @@
       "stadium": "Stadio dell'Arco",
       "nickname": "Gli Arcieri",
       "stadiumCapacity": 17500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-023"
+      ]
     },
     {
       "id": 44,
@@ -721,7 +861,10 @@
       "stadium": "Stadio dei Tessitori",
       "nickname": "I Tessitori",
       "stadiumCapacity": 19200,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-024"
+      ]
     },
     {
       "id": 45,
@@ -737,7 +880,10 @@
       "stadium": "Arena della Fonte",
       "nickname": "Le Fontane",
       "stadiumCapacity": 15200,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-022"
+      ]
     },
     {
       "id": 46,
@@ -753,7 +899,10 @@
       "stadium": "Campo del Fiume Grigio",
       "nickname": "I Grigi",
       "stadiumCapacity": 16400,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-024"
+      ]
     },
     {
       "id": 47,
@@ -769,7 +918,10 @@
       "stadium": "Stadio dei Due Monti",
       "nickname": "I Lacustri",
       "stadiumCapacity": 18200,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-023"
+      ]
     },
     {
       "id": 48,
@@ -785,7 +937,10 @@
       "stadium": "Stade du Grand Lac",
       "nickname": "Les Rameurs",
       "stadiumCapacity": 54500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-025"
+      ]
     },
     {
       "id": 49,
@@ -801,7 +956,11 @@
       "stadium": "Stade Olympique de Valcerne",
       "nickname": "Les Olympiens",
       "stadiumCapacity": 49000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-025",
+        "rival-078"
+      ]
     },
     {
       "id": 50,
@@ -817,7 +976,10 @@
       "stadium": "Stade des Rails",
       "nickname": "Les Cheminots",
       "stadiumCapacity": 36000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-026"
+      ]
     },
     {
       "id": 51,
@@ -833,7 +995,10 @@
       "stadium": "Parc des Écoles",
       "nickname": "Les Écoliers",
       "stadiumCapacity": 28500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-027"
+      ]
     },
     {
       "id": 52,
@@ -849,7 +1014,10 @@
       "stadium": "Stade du Cloître",
       "nickname": "Les Gardiens",
       "stadiumCapacity": 31000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-028"
+      ]
     },
     {
       "id": 53,
@@ -865,7 +1033,11 @@
       "stadium": "Arena du Littoral",
       "nickname": "Les Azuréens",
       "stadiumCapacity": 42000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-029",
+        "rival-077"
+      ]
     },
     {
       "id": 54,
@@ -881,7 +1053,10 @@
       "stadium": "Stade des Trois Quartiers",
       "nickname": "Les Unis",
       "stadiumCapacity": 34000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-026"
+      ]
     },
     {
       "id": 55,
@@ -897,7 +1072,10 @@
       "stadium": "Grandelle Métropole",
       "nickname": "Les Géants",
       "stadiumCapacity": 46500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-030"
+      ]
     },
     {
       "id": 56,
@@ -913,7 +1091,10 @@
       "stadium": "Stade des Docks Célestes",
       "nickname": "Les Mouettes",
       "stadiumCapacity": 30000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-029"
+      ]
     },
     {
       "id": 57,
@@ -929,7 +1110,10 @@
       "stadium": "Parc des Anciens",
       "nickname": "Les Chênes",
       "stadiumCapacity": 37500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-028"
+      ]
     },
     {
       "id": 58,
@@ -945,7 +1129,10 @@
       "stadium": "Stade des Jeunes",
       "nickname": "Les Espoirs",
       "stadiumCapacity": 24500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-027"
+      ]
     },
     {
       "id": 59,
@@ -961,7 +1148,10 @@
       "stadium": "Parc des Fontaines",
       "nickname": "Les Lunaires",
       "stadiumCapacity": 26000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-030"
+      ]
     },
     {
       "id": 60,
@@ -977,7 +1167,10 @@
       "stadium": "Stade des Artisans",
       "nickname": "Les Artisans",
       "stadiumCapacity": 23500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-031"
+      ]
     },
     {
       "id": 61,
@@ -993,7 +1186,10 @@
       "stadium": "Parc du Marché",
       "nickname": "Les Marchands",
       "stadiumCapacity": 16500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-032"
+      ]
     },
     {
       "id": 62,
@@ -1009,7 +1205,10 @@
       "stadium": "Stade des Carrières",
       "nickname": "Les Rochers",
       "stadiumCapacity": 18400,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-031"
+      ]
     },
     {
       "id": 63,
@@ -1025,7 +1224,10 @@
       "stadium": "Stade des Deux Rives",
       "nickname": "Les Riverains",
       "stadiumCapacity": 21000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-033"
+      ]
     },
     {
       "id": 64,
@@ -1041,7 +1243,10 @@
       "stadium": "Parc des Académies",
       "nickname": "Les Cadets",
       "stadiumCapacity": 15200,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-034"
+      ]
     },
     {
       "id": 65,
@@ -1057,7 +1262,10 @@
       "stadium": "Stade des Bois Fleuris",
       "nickname": "Les Fleuristes",
       "stadiumCapacity": 13800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-035"
+      ]
     },
     {
       "id": 66,
@@ -1073,7 +1281,11 @@
       "stadium": "Stade de la Cour",
       "nickname": "Les Courriers",
       "stadiumCapacity": 22400,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-033",
+        "rival-078"
+      ]
     },
     {
       "id": 67,
@@ -1089,7 +1301,10 @@
       "stadium": "Parc de la Renaissance",
       "nickname": "Les Phénix",
       "stadiumCapacity": 16800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-035"
+      ]
     },
     {
       "id": 68,
@@ -1105,7 +1320,11 @@
       "stadium": "Arena Nouvelle Côte",
       "nickname": "Les Bleus du Sud",
       "stadiumCapacity": 20600,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-036",
+        "rival-077"
+      ]
     },
     {
       "id": 69,
@@ -1121,7 +1340,10 @@
       "stadium": "Stade des Moissons",
       "nickname": "Les Moissonneurs",
       "stadiumCapacity": 13200,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-032"
+      ]
     },
     {
       "id": 70,
@@ -1137,7 +1359,10 @@
       "stadium": "Parc des Professeurs",
       "nickname": "Les Apprentis",
       "stadiumCapacity": 14900,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-034"
+      ]
     },
     {
       "id": 71,
@@ -1153,7 +1378,10 @@
       "stadium": "Stade du Petit Port",
       "nickname": "Les Chalutiers",
       "stadiumCapacity": 17500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-036"
+      ]
     },
     {
       "id": 72,
@@ -1169,7 +1397,11 @@
       "stadium": "Eisenforst Stadion",
       "nickname": "Die Eisenwölfe",
       "stadiumCapacity": 61000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-037",
+        "rival-079"
+      ]
     },
     {
       "id": 73,
@@ -1185,7 +1417,10 @@
       "stadium": "Nordwand Arena",
       "nickname": "Die Felsen",
       "stadiumCapacity": 50500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-038"
+      ]
     },
     {
       "id": 74,
@@ -1201,7 +1436,10 @@
       "stadium": "Grüner Kai Stadion",
       "nickname": "Die Hafenkräne",
       "stadiumCapacity": 39000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-039"
+      ]
     },
     {
       "id": 75,
@@ -1217,7 +1455,11 @@
       "stadium": "Blauheim Sportpark",
       "nickname": "Die Blauen",
       "stadiumCapacity": 47500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-038",
+        "rival-080"
+      ]
     },
     {
       "id": 76,
@@ -1233,7 +1475,10 @@
       "stadium": "Rosenbogen Stadion",
       "nickname": "Die Rosen",
       "stadiumCapacity": 35000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-040"
+      ]
     },
     {
       "id": 77,
@@ -1249,7 +1494,10 @@
       "stadium": "Silbergrube Arena",
       "nickname": "Die Silberminen",
       "stadiumCapacity": 39500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-037"
+      ]
     },
     {
       "id": 78,
@@ -1265,7 +1513,10 @@
       "stadium": "Kirchwald Stadion",
       "nickname": "Die Waldhüter",
       "stadiumCapacity": 27800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-041"
+      ]
     },
     {
       "id": 79,
@@ -1281,7 +1532,10 @@
       "stadium": "Westtal Gleispark",
       "nickname": "Die Talwacht",
       "stadiumCapacity": 32800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-039"
+      ]
     },
     {
       "id": 80,
@@ -1297,7 +1551,10 @@
       "stadium": "Kronfeld Arena",
       "nickname": "Die Kronen",
       "stadiumCapacity": 44000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-042"
+      ]
     },
     {
       "id": 81,
@@ -1313,7 +1570,10 @@
       "stadium": "Gartenstadt Sportpark",
       "nickname": "Die Gärtner",
       "stadiumCapacity": 25000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-040"
+      ]
     },
     {
       "id": 82,
@@ -1329,7 +1589,10 @@
       "stadium": "Falkenwiese Stadion",
       "nickname": "Die Falken",
       "stadiumCapacity": 31800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-042"
+      ]
     },
     {
       "id": 83,
@@ -1345,7 +1608,10 @@
       "stadium": "Hochland Stadion",
       "nickname": "Die Hochländer",
       "stadiumCapacity": 29000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-041"
+      ]
     },
     {
       "id": 84,
@@ -1361,7 +1627,10 @@
       "stadium": "Bergwiese Stadion",
       "nickname": "Die Bergbauern",
       "stadiumCapacity": 20800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-043"
+      ]
     },
     {
       "id": 85,
@@ -1377,7 +1646,10 @@
       "stadium": "Kalte Brücke Arena",
       "nickname": "Die Brückenbauer",
       "stadiumCapacity": 19500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-044"
+      ]
     },
     {
       "id": 86,
@@ -1393,7 +1665,10 @@
       "stadium": "Hinterwald Sportplatz",
       "nickname": "Die Förster",
       "stadiumCapacity": 14800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-045"
+      ]
     },
     {
       "id": 87,
@@ -1409,7 +1684,10 @@
       "stadium": "Grünfels Sportpark",
       "nickname": "Die Bergfüchse",
       "stadiumCapacity": 18300,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-043"
+      ]
     },
     {
       "id": 88,
@@ -1425,7 +1703,11 @@
       "stadium": "Stahlwerk Stadion",
       "nickname": "Die Stahlarbeiter",
       "stadiumCapacity": 23500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-046",
+        "rival-079"
+      ]
     },
     {
       "id": 89,
@@ -1441,7 +1723,10 @@
       "stadium": "Alter Hof Stadion",
       "nickname": "Die Hofleute",
       "stadiumCapacity": 26400,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-046"
+      ]
     },
     {
       "id": 90,
@@ -1457,7 +1742,10 @@
       "stadium": "Birkenhain Arena",
       "nickname": "Die Birken",
       "stadiumCapacity": 17500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-045"
+      ]
     },
     {
       "id": 91,
@@ -1473,7 +1761,10 @@
       "stadium": "Uferstadion Rheindorf",
       "nickname": "Die Schiffer",
       "stadiumCapacity": 21200,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-047"
+      ]
     },
     {
       "id": 92,
@@ -1489,7 +1780,10 @@
       "stadium": "Obertal Sportpark",
       "nickname": "Die Talstürmer",
       "stadiumCapacity": 15000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-047"
+      ]
     },
     {
       "id": 93,
@@ -1505,7 +1799,10 @@
       "stadium": "Sonnenbogen Stadion",
       "nickname": "Die Sonnen",
       "stadiumCapacity": 18700,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-044"
+      ]
     },
     {
       "id": 94,
@@ -1521,7 +1818,10 @@
       "stadium": "Adlersee Akademiepark",
       "nickname": "Die Seeadler",
       "stadiumCapacity": 16300,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-048"
+      ]
     },
     {
       "id": 95,
@@ -1537,7 +1837,11 @@
       "stadium": "Neustadt Arena",
       "nickname": "Die Jungblauen",
       "stadiumCapacity": 19200,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-048",
+        "rival-080"
+      ]
     },
     {
       "id": 96,
@@ -1553,7 +1857,10 @@
       "stadium": "Estadio del Acantilado",
       "nickname": "Los Acantilados",
       "stadiumCapacity": 43000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-049"
+      ]
     },
     {
       "id": 97,
@@ -1569,7 +1876,11 @@
       "stadium": "Estadio Luz de la Sierra",
       "nickname": "Los Luceros",
       "stadiumCapacity": 49000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-081",
+        "rival-050"
+      ]
     },
     {
       "id": 98,
@@ -1585,7 +1896,10 @@
       "stadium": "Estadio del Muelle Dorado",
       "nickname": "Los Dorados",
       "stadiumCapacity": 46500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-051"
+      ]
     },
     {
       "id": 99,
@@ -1601,7 +1915,10 @@
       "stadium": "Campo del Valle Claro",
       "nickname": "Los Canteranos",
       "stadiumCapacity": 29500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-050"
+      ]
     },
     {
       "id": 100,
@@ -1617,7 +1934,11 @@
       "stadium": "Estadio Corona del Sol",
       "nickname": "Los Reales",
       "stadiumCapacity": 72000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-052",
+        "rival-081"
+      ]
     },
     {
       "id": 101,
@@ -1633,7 +1954,10 @@
       "stadium": "Estadio Popular de Verdena",
       "nickname": "Los Obreros",
       "stadiumCapacity": 56000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-052"
+      ]
     },
     {
       "id": 102,
@@ -1649,7 +1973,10 @@
       "stadium": "Estadio de la Roca",
       "nickname": "Los Riscos",
       "stadiumCapacity": 35000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-053"
+      ]
     },
     {
       "id": 103,
@@ -1665,7 +1992,10 @@
       "stadium": "Estadio Unión del Mar",
       "nickname": "Los Marineros Azules",
       "stadiumCapacity": 31000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-051"
+      ]
     },
     {
       "id": 104,
@@ -1681,7 +2011,10 @@
       "stadium": "Estadio del Río Bravo",
       "nickname": "Los Torrentes",
       "stadiumCapacity": 28500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-053"
+      ]
     },
     {
       "id": 105,
@@ -1697,7 +2030,10 @@
       "stadium": "Arena de la Bahía Serena",
       "nickname": "Los Delfines",
       "stadiumCapacity": 34000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-049"
+      ]
     },
     {
       "id": 106,
@@ -1713,7 +2049,10 @@
       "stadium": "Campo del Mercado Viejo",
       "nickname": "Los Mercaderes",
       "stadiumCapacity": 24800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-054"
+      ]
     },
     {
       "id": 107,
@@ -1729,7 +2068,10 @@
       "stadium": "Estadio de las Estrellas",
       "nickname": "Los Estelares",
       "stadiumCapacity": 27000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-054"
+      ]
     },
     {
       "id": 108,
@@ -1745,7 +2087,11 @@
       "stadium": "Estádio da Doca Clara",
       "nickname": "Os Navegantes",
       "stadiumCapacity": 51000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-055",
+        "rival-082"
+      ]
     },
     {
       "id": 109,
@@ -1761,7 +2107,10 @@
       "stadium": "Estádio da Estrela",
       "nickname": "Os Estrelados",
       "stadiumCapacity": 34000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-056"
+      ]
     },
     {
       "id": 110,
@@ -1777,7 +2126,10 @@
       "stadium": "Estádio da Maré Verde",
       "nickname": "Os Marinheiros",
       "stadiumCapacity": 29000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-055"
+      ]
     },
     {
       "id": 111,
@@ -1793,7 +2145,10 @@
       "stadium": "Estádio dos Artesãos",
       "nickname": "Os Artesãos",
       "stadiumCapacity": 32000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-057"
+      ]
     },
     {
       "id": 112,
@@ -1809,7 +2164,11 @@
       "stadium": "Arena da Costa Nova",
       "nickname": "Os Surfistas",
       "stadiumCapacity": 36500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-082",
+        "rival-058"
+      ]
     },
     {
       "id": 113,
@@ -1825,7 +2184,10 @@
       "stadium": "Estádio das Colinas",
       "nickname": "Os Altos",
       "stadiumCapacity": 31000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-056"
+      ]
     },
     {
       "id": 114,
@@ -1841,7 +2203,10 @@
       "stadium": "Campo da Vila",
       "nickname": "Os Serenos",
       "stadiumCapacity": 18200,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-059"
+      ]
     },
     {
       "id": 115,
@@ -1857,7 +2222,10 @@
       "stadium": "Estádio do Rio de Ouro",
       "nickname": "Os Barqueiros",
       "stadiumCapacity": 27000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-060"
+      ]
     },
     {
       "id": 116,
@@ -1873,7 +2241,10 @@
       "stadium": "Parque da Academia Sul",
       "nickname": "Os Monteses",
       "stadiumCapacity": 19500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-060"
+      ]
     },
     {
       "id": 117,
@@ -1889,7 +2260,10 @@
       "stadium": "Arena do Amanhecer",
       "nickname": "Os Alvorenses",
       "stadiumCapacity": 22500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-058"
+      ]
     },
     {
       "id": 118,
@@ -1905,7 +2279,10 @@
       "stadium": "Estádio do Lago Santo",
       "nickname": "Os Guardiões do Lago",
       "stadiumCapacity": 25800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-059"
+      ]
     },
     {
       "id": 119,
@@ -1921,7 +2298,10 @@
       "stadium": "Estádio da União do Norte",
       "nickname": "Os Unidos do Norte",
       "stadiumCapacity": 27500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-057"
+      ]
     },
     {
       "id": 120,
@@ -1937,7 +2317,11 @@
       "stadium": "Noorderkanaal Stadion",
       "nickname": "De Kanaalbouwers",
       "stadiumCapacity": 52000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-061",
+        "rival-083"
+      ]
     },
     {
       "id": 121,
@@ -1953,7 +2337,10 @@
       "stadium": "Rijnkade Arena",
       "nickname": "De Havenmannen",
       "stadiumCapacity": 48500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-061"
+      ]
     },
     {
       "id": 122,
@@ -1969,7 +2356,10 @@
       "stadium": "Zuidmeer Sportpark",
       "nickname": "De Meerkoeten",
       "stadiumCapacity": 31000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-062"
+      ]
     },
     {
       "id": 123,
@@ -1985,7 +2375,10 @@
       "stadium": "Veldstad Arena",
       "nickname": "De Veldlopers",
       "stadiumCapacity": 33000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-063"
+      ]
     },
     {
       "id": 124,
@@ -2001,7 +2394,10 @@
       "stadium": "Scheepswerf Stadion",
       "nickname": "De Scheepsbouwers",
       "stadiumCapacity": 37000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-064"
+      ]
     },
     {
       "id": 125,
@@ -2017,7 +2413,10 @@
       "stadium": "Veenpark",
       "nickname": "De Veenwerkers",
       "stadiumCapacity": 23500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-065"
+      ]
     },
     {
       "id": 126,
@@ -2033,7 +2432,10 @@
       "stadium": "Sluiswachters Stadion",
       "nickname": "De Sluiswachters",
       "stadiumCapacity": 27000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-066"
+      ]
     },
     {
       "id": 127,
@@ -2049,7 +2451,10 @@
       "stadium": "Tulpenpark Stadion",
       "nickname": "De Tulpen",
       "stadiumCapacity": 24500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-062"
+      ]
     },
     {
       "id": 128,
@@ -2065,7 +2470,10 @@
       "stadium": "Groenstad Arena",
       "nickname": "De Groenen",
       "stadiumCapacity": 32000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-063"
+      ]
     },
     {
       "id": 129,
@@ -2081,7 +2489,11 @@
       "stadium": "Dijkwerk Stadion",
       "nickname": "De Dijkbouwers",
       "stadiumCapacity": 28500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-066",
+        "rival-083"
+      ]
     },
     {
       "id": 130,
@@ -2097,7 +2509,10 @@
       "stadium": "Heuvelpark",
       "nickname": "De Heuvels",
       "stadiumCapacity": 19800,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-065"
+      ]
     },
     {
       "id": 131,
@@ -2113,7 +2528,10 @@
       "stadium": "Duinrand Stadion",
       "nickname": "De Duinlopers",
       "stadiumCapacity": 22000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-064"
+      ]
     },
     {
       "id": 132,
@@ -2129,7 +2547,11 @@
       "stadium": "Stade de la Couronne Bravelle",
       "nickname": "Les Couronnés",
       "stadiumCapacity": 49500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-067",
+        "rival-084"
+      ]
     },
     {
       "id": 133,
@@ -2145,7 +2567,10 @@
       "stadium": "Handelspark Arena",
       "nickname": "De Handelaars",
       "stadiumCapacity": 42000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-068"
+      ]
     },
     {
       "id": 134,
@@ -2161,7 +2586,10 @@
       "stadium": "Noordkaai Stadion",
       "nickname": "De Noordzeilers",
       "stadiumCapacity": 32000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-068"
+      ]
     },
     {
       "id": 135,
@@ -2177,7 +2605,10 @@
       "stadium": "Stade des Écoliers",
       "nickname": "Les Marennais",
       "stadiumCapacity": 23500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-069"
+      ]
     },
     {
       "id": 136,
@@ -2193,7 +2624,10 @@
       "stadium": "Hoogtepark Stadion",
       "nickname": "De Torens",
       "stadiumCapacity": 36000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-070"
+      ]
     },
     {
       "id": 137,
@@ -2209,7 +2643,11 @@
       "stadium": "Stade des Mineurs Wallons",
       "nickname": "Les Mineurs",
       "stadiumCapacity": 35000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-071",
+        "rival-084"
+      ]
     },
     {
       "id": 138,
@@ -2225,7 +2663,10 @@
       "stadium": "Stade Royal des Anciens",
       "nickname": "Les Anciens",
       "stadiumCapacity": 38500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-067"
+      ]
     },
     {
       "id": 139,
@@ -2241,7 +2682,10 @@
       "stadium": "Arena de la Nouvelle Ville",
       "nickname": "Les Citadins",
       "stadiumCapacity": 34000,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-071"
+      ]
     },
     {
       "id": 140,
@@ -2257,7 +2701,10 @@
       "stadium": "Stade des Berges",
       "nickname": "Les Bateliers",
       "stadiumCapacity": 24500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-072"
+      ]
     },
     {
       "id": 141,
@@ -2273,7 +2720,10 @@
       "stadium": "Oostveld Stadion",
       "nickname": "De Akkermannen",
       "stadiumCapacity": 26500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-070"
+      ]
     },
     {
       "id": 142,
@@ -2289,7 +2739,10 @@
       "stadium": "Stade des Collines Unies",
       "nickname": "Les Montagnards",
       "stadiumCapacity": 20500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-072"
+      ]
     },
     {
       "id": 143,
@@ -2305,7 +2758,1020 @@
       "stadium": "Zilverstroom Park",
       "nickname": "De Zilverreigers",
       "stadiumCapacity": 19500,
-      "venueStatus": "authored"
+      "venueStatus": "authored",
+      "rivalryIds": [
+        "rival-069"
+      ]
+    }
+  ],
+  "rivalries": [
+    {
+      "id": "rival-001",
+      "clubIds": [
+        0,
+        1
+      ],
+      "name": "Crown Derby",
+      "type": "전통",
+      "intensity": 5,
+      "since": 1912,
+      "history": "두 노동자 구단의 초기 지역 대회 우승 경쟁이 왕관 더비의 전통으로 이어졌다."
+    },
+    {
+      "id": "rival-002",
+      "clubIds": [
+        2,
+        9
+      ],
+      "name": "Docklands Derby",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1926,
+      "history": "두 항구의 선원과 부두 노동자들이 매년 열던 친선대회에서 경쟁이 시작됐다."
+    },
+    {
+      "id": "rival-003",
+      "clubIds": [
+        3,
+        11
+      ],
+      "name": "East and Grey Derby",
+      "type": "신흥",
+      "intensity": 4,
+      "since": 1964,
+      "history": "동부 신도시의 성장과 해안 전통 구단의 재건이 맞물려 지역 대표 자리를 다투게 됐다."
+    },
+    {
+      "id": "rival-004",
+      "clubIds": [
+        4,
+        7
+      ],
+      "name": "Stone and Coal Derby",
+      "type": "전통",
+      "intensity": 4,
+      "since": 1918,
+      "history": "광산과 채석장 노동자들의 산업지대 축구 대회가 오랜 경쟁의 기원이 됐다."
+    },
+    {
+      "id": "rival-005",
+      "clubIds": [
+        5,
+        10
+      ],
+      "name": "Academy Derby",
+      "type": "육성",
+      "intensity": 3,
+      "since": 1954,
+      "history": "두 구단의 유소년 팀이 지역 학교 대회 결승에서 반복적으로 맞붙었다."
+    },
+    {
+      "id": "rival-006",
+      "clubIds": [
+        6,
+        8
+      ],
+      "name": "Southern Counties Derby",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1941,
+      "history": "남부 철도 도시와 습지 공동체가 공동 지역 리그에서 경쟁했다."
+    },
+    {
+      "id": "rival-007",
+      "clubIds": [
+        12,
+        16
+      ],
+      "name": "Fern and Thorn Derby",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1922,
+      "history": "인접한 숲 지역의 두 구단이 공동 체육대회에서 경쟁하기 시작했다."
+    },
+    {
+      "id": "rival-008",
+      "clubIds": [
+        13,
+        18
+      ],
+      "name": "Market and Spring Derby",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1949,
+      "history": "장터와 온천 마을의 연례 축제가 축구 대항전으로 발전했다."
+    },
+    {
+      "id": "rival-009",
+      "clubIds": [
+        14,
+        23
+      ],
+      "name": "Highland Castle Derby",
+      "type": "전통",
+      "intensity": 4,
+      "since": 1911,
+      "history": "고성과 고원 마을의 초기 아마추어 대회 경쟁에서 비롯됐다."
+    },
+    {
+      "id": "rival-010",
+      "clubIds": [
+        15,
+        20
+      ],
+      "name": "Valley Schools Derby",
+      "type": "육성",
+      "intensity": 3,
+      "since": 1938,
+      "history": "강변과 계곡 학교의 선수 육성 방식이 오랫동안 비교됐다."
+    },
+    {
+      "id": "rival-011",
+      "clubIds": [
+        17,
+        22
+      ],
+      "name": "New Town Derby",
+      "type": "신흥",
+      "intensity": 3,
+      "since": 1978,
+      "history": "두 신도시가 지역 후원과 신인 영입을 놓고 경쟁했다."
+    },
+    {
+      "id": "rival-012",
+      "clubIds": [
+        19,
+        21
+      ],
+      "name": "Cliff and Bell Derby",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1958,
+      "history": "동부 해안의 어촌과 복구 항만이 지역 컵에서 맞붙으며 경쟁이 형성됐다."
+    },
+    {
+      "id": "rival-013",
+      "clubIds": [
+        24,
+        31
+      ],
+      "name": "Derby dell'Oro",
+      "type": "우승 경쟁",
+      "intensity": 5,
+      "since": 1928,
+      "history": "금빛 계곡과 아우렐리아의 전통 강호가 전국 대회에서 명성을 다퉜다."
+    },
+    {
+      "id": "rival-014",
+      "clubIds": [
+        25,
+        32
+      ],
+      "name": "Derby dei Porti",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1932,
+      "history": "선박 수리 항구와 석재 수출 항구의 교류 대회에서 시작됐다."
+    },
+    {
+      "id": "rival-015",
+      "clubIds": [
+        26,
+        33
+      ],
+      "name": "Derby delle Scuole",
+      "type": "육성",
+      "intensity": 3,
+      "since": 1960,
+      "history": "산악 학교와 전후 육성 기관의 선수들이 청소년 결승에서 경쟁했다."
+    },
+    {
+      "id": "rival-016",
+      "clubIds": [
+        27,
+        35
+      ],
+      "name": "Derby del Nuovo Cielo",
+      "type": "신흥",
+      "intensity": 4,
+      "since": 1982,
+      "history": "해안 도시 강호와 현대식 신도시 구단이 공격 축구의 주도권을 겨뤘다."
+    },
+    {
+      "id": "rival-017",
+      "clubIds": [
+        28,
+        30
+      ],
+      "name": "Derby delle Mura",
+      "type": "전통",
+      "intensity": 4,
+      "since": 1920,
+      "history": "강변 요새와 검은 성곽의 대표팀이 수비 축구의 명성을 다퉜다."
+    },
+    {
+      "id": "rival-018",
+      "clubIds": [
+        29,
+        34
+      ],
+      "name": "Derby della Luce e del Ferro",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1940,
+      "history": "청년 체육회와 제철소 팀이 지역 친선 리그에서 만나 경쟁했다."
+    },
+    {
+      "id": "rival-019",
+      "clubIds": [
+        36,
+        41
+      ],
+      "name": "Derby delle Maree",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1962,
+      "history": "어촌 구단과 항만 구단의 해안 대항전에서 비롯됐다."
+    },
+    {
+      "id": "rival-020",
+      "clubIds": [
+        37,
+        38
+      ],
+      "name": "Derby del Borgo e della Torre",
+      "type": "전통",
+      "intensity": 3,
+      "since": 1930,
+      "history": "옛 시가지와 탑 주변 장인들이 개최한 체육축제에서 출발했다."
+    },
+    {
+      "id": "rival-021",
+      "clubIds": [
+        39,
+        40
+      ],
+      "name": "Derby dei Castelli",
+      "type": "전통",
+      "intensity": 4,
+      "since": 1942,
+      "history": "흰 성곽과 달빛 요새의 지역 방어 전통이 축구 경쟁으로 이어졌다."
+    },
+    {
+      "id": "rival-022",
+      "clubIds": [
+        42,
+        45
+      ],
+      "name": "Derby delle Feste",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1971,
+      "history": "여름 축제와 샘터 신도시의 주민 대회가 경쟁의 계기가 됐다."
+    },
+    {
+      "id": "rival-023",
+      "clubIds": [
+        43,
+        47
+      ],
+      "name": "Derby dei Monti",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1958,
+      "history": "산악 학교와 호수 마을이 공동 체육대회에서 경쟁했다."
+    },
+    {
+      "id": "rival-024",
+      "clubIds": [
+        44,
+        46
+      ],
+      "name": "Derby delle Officine",
+      "type": "전통",
+      "intensity": 4,
+      "since": 1924,
+      "history": "직물과 철도 작업장 팀들의 노동자 리그에서 경쟁이 시작됐다."
+    },
+    {
+      "id": "rival-025",
+      "clubIds": [
+        48,
+        49
+      ],
+      "name": "Classique des Champions",
+      "type": "우승 경쟁",
+      "intensity": 5,
+      "since": 1924,
+      "history": "호숫가 명문과 도시 체육 명문이 전국 대회 우승을 놓고 경쟁했다."
+    },
+    {
+      "id": "rival-026",
+      "clubIds": [
+        50,
+        54
+      ],
+      "name": "Derby des Rives Unies",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1931,
+      "history": "철도 도시와 세 지역 연합 구단이 교통권 대표 대회에서 맞붙었다."
+    },
+    {
+      "id": "rival-027",
+      "clubIds": [
+        51,
+        58
+      ],
+      "name": "Derby des Académies",
+      "type": "육성",
+      "intensity": 3,
+      "since": 1959,
+      "history": "두 학교 기반 구단이 청소년 선수 육성 성과를 겨루었다."
+    },
+    {
+      "id": "rival-028",
+      "clubIds": [
+        52,
+        57
+      ],
+      "name": "Derby des Anciens",
+      "type": "전통",
+      "intensity": 4,
+      "since": 1920,
+      "history": "수도원 인근 구단과 오래된 시민 체육회의 초기 대회에서 시작됐다."
+    },
+    {
+      "id": "rival-029",
+      "clubIds": [
+        53,
+        56
+      ],
+      "name": "Derby du Littoral",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1948,
+      "history": "푸른 해안과 항만 구단이 해안 지역 대회에서 경쟁했다."
+    },
+    {
+      "id": "rival-030",
+      "clubIds": [
+        55,
+        59
+      ],
+      "name": "Derby des Jardins et de la Ville",
+      "type": "신흥",
+      "intensity": 3,
+      "since": 1970,
+      "history": "성장하는 도시 강호와 정원 마을 시민 구단이 지역 팬의 관심을 놓고 경쟁했다."
+    },
+    {
+      "id": "rival-031",
+      "clubIds": [
+        60,
+        62
+      ],
+      "name": "Derby de la Pierre",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1940,
+      "history": "장인 마을과 채석장 마을의 지역 대항전에서 비롯됐다."
+    },
+    {
+      "id": "rival-032",
+      "clubIds": [
+        61,
+        69
+      ],
+      "name": "Derby des Marchés",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1936,
+      "history": "시장 상인과 농경지 주민의 수확기 축구대회가 기원이 됐다."
+    },
+    {
+      "id": "rival-033",
+      "clubIds": [
+        63,
+        66
+      ],
+      "name": "Derby des Deux Rives",
+      "type": "전통",
+      "intensity": 4,
+      "since": 1924,
+      "history": "강 양쪽의 연합 구단과 종합체육회 팀이 강변 대회에서 경쟁했다."
+    },
+    {
+      "id": "rival-034",
+      "clubIds": [
+        64,
+        70
+      ],
+      "name": "Derby des Écoles",
+      "type": "육성",
+      "intensity": 3,
+      "since": 1965,
+      "history": "방과 후 스포츠 사업과 교사 체육회의 육성 팀들이 정기적으로 맞붙었다."
+    },
+    {
+      "id": "rival-035",
+      "clubIds": [
+        65,
+        67
+      ],
+      "name": "Derby de la Renaissance",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1956,
+      "history": "목재 마을과 전후 복구 마을이 공동 운동장 대회에서 경쟁했다."
+    },
+    {
+      "id": "rival-036",
+      "clubIds": [
+        68,
+        71
+      ],
+      "name": "Derby de la Nouvelle Côte",
+      "type": "신흥",
+      "intensity": 4,
+      "since": 1980,
+      "history": "해안 신도시와 오래된 어항 구단이 해안 지역의 대표 자리를 다퉜다."
+    },
+    {
+      "id": "rival-037",
+      "clubIds": [
+        72,
+        77
+      ],
+      "name": "Eisenerz-Derby",
+      "type": "전통",
+      "intensity": 5,
+      "since": 1916,
+      "history": "제철과 은광 노동자들의 산업 리그 경쟁에서 비롯됐다."
+    },
+    {
+      "id": "rival-038",
+      "clubIds": [
+        73,
+        75
+      ],
+      "name": "Adler-Klassiker",
+      "type": "우승 경쟁",
+      "intensity": 5,
+      "since": 1926,
+      "history": "두 오래된 체육회 구단이 전국 규모 대회에서 우승을 다퉜다."
+    },
+    {
+      "id": "rival-039",
+      "clubIds": [
+        74,
+        79
+      ],
+      "name": "Hafenbahn-Derby",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1934,
+      "history": "항만 운송팀과 철도 작업장 팀이 운송 산업 대항전에서 경쟁했다."
+    },
+    {
+      "id": "rival-040",
+      "clubIds": [
+        76,
+        81
+      ],
+      "name": "Gartenstadt-Derby",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1943,
+      "history": "장미 정원 도시와 동부 정원 도시가 학교 대회에서 맞붙었다."
+    },
+    {
+      "id": "rival-041",
+      "clubIds": [
+        78,
+        83
+      ],
+      "name": "Wald und Höhen-Derby",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1938,
+      "history": "숲 마을과 고지대 마을의 공동 체육회 대회에서 시작됐다."
+    },
+    {
+      "id": "rival-042",
+      "clubIds": [
+        80,
+        82
+      ],
+      "name": "Kronen und Falken-Duell",
+      "type": "신흥",
+      "intensity": 4,
+      "since": 1972,
+      "history": "산업 신도시와 회원 중심 시민 구단이 서로 다른 운영 방식으로 경쟁했다."
+    },
+    {
+      "id": "rival-043",
+      "clubIds": [
+        84,
+        87
+      ],
+      "name": "Bergfels-Derby",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1924,
+      "history": "농촌 산기슭과 암벽 지역의 체육회가 산악 대회에서 맞붙었다."
+    },
+    {
+      "id": "rival-044",
+      "clubIds": [
+        85,
+        93
+      ],
+      "name": "Brücken-Derby",
+      "type": "전통",
+      "intensity": 4,
+      "since": 1927,
+      "history": "두 교량 마을이 공동 교통권 축구 대회에서 경쟁했다."
+    },
+    {
+      "id": "rival-045",
+      "clubIds": [
+        86,
+        90
+      ],
+      "name": "Waldhain-Derby",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1942,
+      "history": "숲 마을과 자작나무 지역 연합 팀의 주민 대회에서 비롯됐다."
+    },
+    {
+      "id": "rival-046",
+      "clubIds": [
+        88,
+        89
+      ],
+      "name": "Werk und Hof-Derby",
+      "type": "신흥",
+      "intensity": 4,
+      "since": 1965,
+      "history": "전후 제철 공장 구단과 오래된 농장 연합이 지역 리그에서 경쟁했다."
+    },
+    {
+      "id": "rival-047",
+      "clubIds": [
+        91,
+        92
+      ],
+      "name": "Fluss und Tal-Derby",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1955,
+      "history": "강변 운송팀과 계곡 주민 팀이 공동 체육대회에서 만났다."
+    },
+    {
+      "id": "rival-048",
+      "clubIds": [
+        94,
+        95
+      ],
+      "name": "Zukunfts-Duell",
+      "type": "육성",
+      "intensity": 3,
+      "since": 1991,
+      "history": "스포츠 학교와 신도시 축구 교실이 젊은 선수의 성장을 놓고 경쟁했다."
+    },
+    {
+      "id": "rival-049",
+      "clubIds": [
+        96,
+        105
+      ],
+      "name": "Derbi de las Costas",
+      "type": "신흥",
+      "intensity": 4,
+      "since": 1975,
+      "history": "전통 어업 해안과 신흥 관광 해안이 지역 대표 구단을 놓고 다퉜다."
+    },
+    {
+      "id": "rival-050",
+      "clubIds": [
+        97,
+        99
+      ],
+      "name": "Derbi de la Cantera",
+      "type": "육성",
+      "intensity": 4,
+      "since": 1949,
+      "history": "산악 학생 팀과 계곡 학교 팀이 청소년 대회에서 경쟁했다."
+    },
+    {
+      "id": "rival-051",
+      "clubIds": [
+        98,
+        103
+      ],
+      "name": "Derbi de los Puertos",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1959,
+      "history": "무역항과 어촌 연합의 해양 체육대회에서 경쟁이 시작됐다."
+    },
+    {
+      "id": "rival-052",
+      "clubIds": [
+        100,
+        101
+      ],
+      "name": "El Duelo de la Corona",
+      "type": "전통",
+      "intensity": 5,
+      "since": 1932,
+      "history": "왕실 후원 전통의 명문과 노동자 시민 구단의 서로 다른 정체성이 경쟁의 중심이 됐다."
+    },
+    {
+      "id": "rival-053",
+      "clubIds": [
+        102,
+        104
+      ],
+      "name": "Derbi de la Roca y el Río",
+      "type": "전통",
+      "intensity": 3,
+      "since": 1939,
+      "history": "채석 노동자와 수운 노동자들의 지역 산업 대회에서 비롯됐다."
+    },
+    {
+      "id": "rival-054",
+      "clubIds": [
+        106,
+        107
+      ],
+      "name": "Derbi de la Villa y la Estrella",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1966,
+      "history": "시장 상인 구단과 체육학교 구단이 지역 대회에서 경쟁했다."
+    },
+    {
+      "id": "rival-055",
+      "clubIds": [
+        108,
+        110
+      ],
+      "name": "Clássico dos Navegantes",
+      "type": "지역",
+      "intensity": 5,
+      "since": 1935,
+      "history": "무역항과 선박 정비 항구의 해양 대항전이 전통으로 자리잡았다."
+    },
+    {
+      "id": "rival-056",
+      "clubIds": [
+        109,
+        113
+      ],
+      "name": "Derbi das Colinas",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1928,
+      "history": "계곡 학교와 언덕 마을의 공동 축구대회에서 시작됐다."
+    },
+    {
+      "id": "rival-057",
+      "clubIds": [
+        111,
+        119
+      ],
+      "name": "Derbi dos Unidos",
+      "type": "전통",
+      "intensity": 4,
+      "since": 1924,
+      "history": "장인 체육회와 북부 마을 연합이 지역 대회에서 대표 자리를 다퉜다."
+    },
+    {
+      "id": "rival-058",
+      "clubIds": [
+        112,
+        117
+      ],
+      "name": "Duelo da Nova Geração",
+      "type": "신흥",
+      "intensity": 3,
+      "since": 1980,
+      "history": "두 신도시 구단이 현대식 훈련과 공격 축구를 앞세워 경쟁했다."
+    },
+    {
+      "id": "rival-059",
+      "clubIds": [
+        114,
+        118
+      ],
+      "name": "Derbi da Vila e do Lago",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1950,
+      "history": "주민 체육축제와 호수 마을의 전통 대회가 경쟁의 기원이 됐다."
+    },
+    {
+      "id": "rival-060",
+      "clubIds": [
+        115,
+        116
+      ],
+      "name": "Derbi do Rio e da Serra",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1958,
+      "history": "강변 운송 구단과 남부 산악 육성 구단이 지역 컵에서 경쟁했다."
+    },
+    {
+      "id": "rival-061",
+      "clubIds": [
+        120,
+        121
+      ],
+      "name": "Kanaal-Klassieker",
+      "type": "우승 경쟁",
+      "intensity": 5,
+      "since": 1925,
+      "history": "운하 상인 명문과 항만 명문이 전국 대회에서 우위를 다퉜다."
+    },
+    {
+      "id": "rival-062",
+      "clubIds": [
+        122,
+        127
+      ],
+      "name": "Jeugd-Derby",
+      "type": "육성",
+      "intensity": 3,
+      "since": 1960,
+      "history": "호수 학교와 튤립 농가 축구 교실의 유소년 대회에서 경쟁이 시작됐다."
+    },
+    {
+      "id": "rival-063",
+      "clubIds": [
+        123,
+        128
+      ],
+      "name": "Groene Stad-Derby",
+      "type": "신흥",
+      "intensity": 4,
+      "since": 1984,
+      "history": "농경지 신도시와 녹색 계획도시가 공간 활용 축구로 경쟁했다."
+    },
+    {
+      "id": "rival-064",
+      "clubIds": [
+        124,
+        131
+      ],
+      "name": "Kust en Werf-Derby",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1925,
+      "history": "조선소와 해안 어업 마을의 친선대항전에서 유래했다."
+    },
+    {
+      "id": "rival-065",
+      "clubIds": [
+        125,
+        130
+      ],
+      "name": "Veenland-Derby",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1950,
+      "history": "이탄지와 언덕 마을의 공동 체육대회에서 경쟁이 시작됐다."
+    },
+    {
+      "id": "rival-066",
+      "clubIds": [
+        126,
+        129
+      ],
+      "name": "Waterwerken-Derby",
+      "type": "전통",
+      "intensity": 4,
+      "since": 1930,
+      "history": "수문 관리 노동자와 제방 건설 노동자의 산업 대회가 기원이 됐다."
+    },
+    {
+      "id": "rival-067",
+      "clubIds": [
+        132,
+        138
+      ],
+      "name": "Classique des Couronnes",
+      "type": "전통",
+      "intensity": 5,
+      "since": 1920,
+      "history": "두 전통 왕실 명칭 구단이 초기 전국 대회에서 명성을 경쟁했다."
+    },
+    {
+      "id": "rival-068",
+      "clubIds": [
+        133,
+        134
+      ],
+      "name": "Havenhandels-Derby",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1932,
+      "history": "무역 도시 상인 팀과 북부 항만 노동자 팀의 교류 대회에서 비롯됐다."
+    },
+    {
+      "id": "rival-069",
+      "clubIds": [
+        135,
+        143
+      ],
+      "name": "Derby des Jeunes Rives",
+      "type": "육성",
+      "intensity": 3,
+      "since": 1958,
+      "history": "학교 중심 구단과 전후 유소년 지원 구단이 청소년 대회에서 경쟁했다."
+    },
+    {
+      "id": "rival-070",
+      "clubIds": [
+        136,
+        141
+      ],
+      "name": "Vlaamse Velden-Derby",
+      "type": "지역",
+      "intensity": 4,
+      "since": 1934,
+      "history": "고지대 장인 구단과 동부 농촌 연맹이 지역 체육대회에서 맞붙었다."
+    },
+    {
+      "id": "rival-071",
+      "clubIds": [
+        137,
+        139
+      ],
+      "name": "Derby de l'Industrie Nouvelle",
+      "type": "신흥",
+      "intensity": 4,
+      "since": 1974,
+      "history": "광산 산업 구단과 현대 신도시 구단의 지역 대표 경쟁에서 시작됐다."
+    },
+    {
+      "id": "rival-072",
+      "clubIds": [
+        140,
+        142
+      ],
+      "name": "Derby des Berges et Collines",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1963,
+      "history": "강변 상인 팀과 언덕 마을 연합이 공동 대회에서 경쟁했다."
+    },
+    {
+      "id": "rival-073",
+      "clubIds": [
+        0,
+        14
+      ],
+      "name": "Founders' Cup Rivalry",
+      "type": "전통",
+      "intensity": 4,
+      "since": 1905,
+      "history": "잉글랜드의 두 초기 창단 구단이 리그가 달라져도 컵대회에서 경쟁을 이어갔다."
+    },
+    {
+      "id": "rival-074",
+      "clubIds": [
+        2,
+        21
+      ],
+      "name": "Harbour Heritage Derby",
+      "type": "지역",
+      "intensity": 3,
+      "since": 1961,
+      "history": "오래된 무역항과 전후 복구 항만이 해안 컵에서 경쟁했다."
+    },
+    {
+      "id": "rival-075",
+      "clubIds": [
+        24,
+        39
+      ],
+      "name": "Derby della Tradizione",
+      "type": "전통",
+      "intensity": 4,
+      "since": 1917,
+      "history": "두 오래된 구단의 초기 지역 대회 경쟁이 승강 이후에도 이어졌다."
+    },
+    {
+      "id": "rival-076",
+      "clubIds": [
+        30,
+        39
+      ],
+      "name": "Derby Bianco e Nero",
+      "type": "전통",
+      "intensity": 5,
+      "since": 1910,
+      "history": "검은 성곽과 흰 성곽의 상징을 내세운 구단들이 성곽 지역 대회에서 경쟁했다."
+    },
+    {
+      "id": "rival-077",
+      "clubIds": [
+        53,
+        68
+      ],
+      "name": "Derby des Deux Azurs",
+      "type": "신흥",
+      "intensity": 4,
+      "since": 1985,
+      "history": "전통 해안 강호와 신도시 해안 구단이 지역 대표 자리를 경쟁했다."
+    },
+    {
+      "id": "rival-078",
+      "clubIds": [
+        49,
+        66
+      ],
+      "name": "Duel Olympique",
+      "type": "전통",
+      "intensity": 4,
+      "since": 1925,
+      "history": "두 종합체육회 출신 구단이 축구와 지역 체육의 명성을 겨뤘다."
+    },
+    {
+      "id": "rival-079",
+      "clubIds": [
+        72,
+        88
+      ],
+      "name": "Stahl-Klassiker",
+      "type": "신흥",
+      "intensity": 4,
+      "since": 1964,
+      "history": "오래된 제철 명문과 전후 제철소 구단이 산업 축구의 전통을 다퉜다."
+    },
+    {
+      "id": "rival-080",
+      "clubIds": [
+        75,
+        95
+      ],
+      "name": "Blau-Derby",
+      "type": "신흥",
+      "intensity": 3,
+      "since": 1990,
+      "history": "전통 도시 구단과 신도시 구단이 푸른색 정체성을 두고 경쟁했다."
+    },
+    {
+      "id": "rival-081",
+      "clubIds": [
+        97,
+        100
+      ],
+      "name": "Clásico del Sol",
+      "type": "우승 경쟁",
+      "intensity": 5,
+      "since": 1940,
+      "history": "왕실 후원 명문과 기술 축구 명문이 국내 대회에서 우승을 겨뤘다."
+    },
+    {
+      "id": "rival-082",
+      "clubIds": [
+        108,
+        112
+      ],
+      "name": "Clássico da Costa",
+      "type": "신흥",
+      "intensity": 4,
+      "since": 1964,
+      "history": "전통 항구 명문과 신흥 해안 강호가 공격 축구의 우위를 다퉜다."
+    },
+    {
+      "id": "rival-083",
+      "clubIds": [
+        120,
+        129
+      ],
+      "name": "Derby van de Waterbouw",
+      "type": "전통",
+      "intensity": 4,
+      "since": 1918,
+      "history": "운하 도시와 제방 건설 마을의 수리 산업 대회에서 경쟁이 시작됐다."
+    },
+    {
+      "id": "rival-084",
+      "clubIds": [
+        132,
+        137
+      ],
+      "name": "Derby Royal et Ouvrier",
+      "type": "전통",
+      "intensity": 4,
+      "since": 1927,
+      "history": "왕실 전통 구단과 산업 노동자 구단의 다른 문화가 전국 대회의 경쟁으로 이어졌다."
     }
   ]
 }
