@@ -47,7 +47,8 @@ function drawPitch(ctx,width,height,zoom,focus=null){
  ctx.fillStyle='#202c35';ctx.fillRect(-M,-M,W+2*M,H+2*M);
  ctx.fillStyle='#39454d';ctx.fillRect(-M,-5.9,W+2*M,2.1);ctx.fillRect(-M,H+3.8,W+2*M,2.1);
  const crowd=['#83939c','#617079','#d8d9d4','#536d85','#b2766e','#a5b5b9'];
- for(const [x,y,t] of stadiumTexture(811,950)){const xx=-5+x*(W+10),yy=3.9+(t*.9);ctx.fillStyle=crowd[Math.floor(y*crowd.length)];ctx.fillRect(xx,-yy,.28,.23);ctx.fillRect(W-xx,H+yy,.28,.23)}
+ for(let row=0;row<4;row++){const yy=4.05+row*.46;ctx.fillStyle=row%2?'#27343b':'#465158';ctx.fillRect(-M,-yy-.12,W+2*M,.32);ctx.fillRect(-M,H+yy-.12,W+2*M,.32);}
+ for(const [x,y,t] of stadiumTexture(811,2400)){const xx=-5+x*(W+10),yy=4.05+Math.floor(t*4)*.46;ctx.fillStyle=crowd[Math.floor(y*crowd.length)];ctx.fillRect(xx,-yy,.19,.24);ctx.fillRect(W-xx,H+yy,.19,.24);ctx.fillStyle='#d5b99a88';ctx.fillRect(xx+.045,-yy-.08,.09,.09);ctx.fillRect(W-xx+.045,H+yy-.08,.09,.09)}
  ctx.fillStyle='#315d40';ctx.fillRect(-3.6,-3.6,W+7.2,H+7.2);
  ctx.fillStyle='#183128';ctx.fillRect(-3.6,-3.6,W+7.2,.48);ctx.fillRect(-3.6,H+3.12,W+7.2,.48);
  // V01: deterministic multi-scale turf, rendered once into the existing pitch cache.
@@ -72,7 +73,7 @@ function drawPitch(ctx,width,height,zoom,focus=null){
  ctx.restore();
  // Neutral, original fictional ad boards.
  const ads=['ELEVOS','TRIPLE FROG','MATCHDAY','ELEVOS FOOTBALL'];
- for(let i=0;i<12;i++){const x=i*W/12+.12,w=W/12-.24;for(const y of [-3.1,H+2.05]){ctx.fillStyle=i%2?'#243f58':'#dce4e4';ctx.fillRect(x,y,w,1.05);ctx.fillStyle=i%2?'#edf4fa':'#284457';ctx.font='bold .60px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ads[i%4],x+w/2,y+.54)}}
+ for(let i=0;i<12;i++){const x=i*W/12+.12,w=W/12-.24;for(const y of [-3.1,H+2.05]){ctx.fillStyle=i%2?'#243f58':'#dce4e4';ctx.fillRect(x-.04,y-.08,w+.08,1.21);ctx.fillRect(x,y,w,1.05);ctx.fillStyle='#ffffff35';ctx.fillRect(x,y,w,.07);ctx.fillStyle='#10192055';ctx.fillRect(x,y+.94,w,.11);ctx.fillStyle=i%2?'#edf4fa':'#284457';ctx.font='bold .60px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ads[i%4],x+w/2,y+.54)}}
  ctx.strokeStyle='#f1f6e9';ctx.lineWidth=.15;ctx.strokeRect(0,0,W,H);
  ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();
  const circle=(x,y,r)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()};
@@ -126,6 +127,21 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
  }
  const oval=(x,y,rx,ry,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()};
  const line=(x,y,a,b,w,color)=>{ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()};
+ // IG18: project real goal frame height separately from the cached ground net.
+ const goalPoint=(x,y,z)=>{const q=pr.point(x,y);return {x:q.x,y:q.y-z*pr.s*pr.depth(y)*.78}};
+ const goalLine=(a,b,w,color)=>{ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()};
+ for(const x of [0,W]){
+  const back=x===0?-2.2:W+2.2,lo=(H-7.32)/2,hi=lo+7.32,z=2.44;
+  const p=(xx,yy,zz)=>goalPoint(xx,yy,zz),unit=pr.s*pr.depth(H/2);
+  const corners=[p(x,lo,z),p(x,hi,z),p(back,hi,z*.82),p(back,lo,z*.82)];
+  if(Math.max(...corners.map(q=>q.x))<-50||Math.min(...corners.map(q=>q.x))>width+50)continue;
+  ctx.fillStyle='#dce8e018';ctx.beginPath();corners.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();ctx.fill();
+  for(let i=0;i<=14;i++){const y=lo+(hi-lo)*i/14;goalLine(p(x,y,z),p(back,y,z*.82),Math.max(.45,unit*.035),'#e6efdf87');goalLine(p(back,y,z*.82),p(back,y,0),Math.max(.45,unit*.035),'#e6efdf87');}
+  for(let i=1;i<5;i++){const t=i/5,xx=x+(back-x)*t;goalLine(p(xx,lo,z*(1-.18*t)),p(xx,hi,z*(1-.18*t)),Math.max(.45,unit*.035),'#e6efdf78');goalLine(p(back,lo,z*.82*t),p(back,hi,z*.82*t),Math.max(.45,unit*.035),'#e6efdf78');}
+  for(const y of [lo,hi]){for(let i=1;i<5;i++){const t=i/5;goalLine(p(x+(back-x)*t,y,0),p(x+(back-x)*t,y,z*(1-.18*t)),Math.max(.45,unit*.035),'#e6efdf66');}goalLine(p(x,y,z),p(back,y,z*.82),unit*.075,'#d6ddd5');goalLine(p(back,y,0),p(back,y,z*.82),unit*.065,'#b8c5bd');}
+  for(const [a,b] of [[p(x,lo,0),p(x,lo,z)],[p(x,hi,0),p(x,hi,z)],[p(x,lo,z),p(x,hi,z)]]){goalLine(a,b,unit*.15,'#526457');goalLine(a,b,unit*.105,'#f5f7ef');}
+ }
+ for(const [x,y] of [[0,0],[W,0],[W,H],[0,H]]){const base=goalPoint(x,y,0),tip=goalPoint(x,y,1.5),u=pr.s*pr.depth(y);goalLine(base,tip,Math.max(.65,u*.055),'#e8ece0');ctx.fillStyle='#e5bd39';ctx.beginPath();ctx.moveTo(tip.x,tip.y);ctx.lineTo(tip.x+u*.43,tip.y+u*.12);ctx.lineTo(tip.x,tip.y+u*.29);ctx.closePath();ctx.fill();}
  // V03: cast all shadows onto the ground before drawing any upright actors.
  const actors=pawns.filter(p=>!p.sentOff).map(p=>({y:p.y,p}));if(ball)actors.push({y:ball.y,ball});actors.sort((a,b)=>a.y-b.y);
  for(const actor of actors){
