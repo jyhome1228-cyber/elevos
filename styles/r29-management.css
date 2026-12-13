@@ -1,0 +1,35 @@
+/* retro-r29-07-competitions */
+
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main :is(.league-centre-l13,.league-leaders,.cup-landing-v3,.cup-progress-v2){background:#fff!important;color:#171717!important;border-color:#c8cdd2!important;box-shadow:none!important}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .league-centre-l13 thead th{background:#e8ebee!important;color:#171717!important;border-color:#c8cdd2!important}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .league-centre-l13 tbody tr:not(.mine):nth-child(even) td{background:#f5f6f7!important}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .league-centre-l13 tbody tr.mine td{background:#286ba5!important;color:#fff!important}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .league-centre-l13 .fixture-row.is-me{background:#eaf2f9!important}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .league-centre-l13 .chip:not(.on){background:#f5f6f7!important;color:#171717!important;border-color:#c8cdd2!important}
+html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .league-centre-l13 .chip.on{background:#286ba5!important;color:#fff!important;border-color:#245887!important}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .league-centre-l13 .tablewrap{max-width:100%;overscroll-behavior-x:contain}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .league-centre-l13 :is(th,td,.fixture-score){font-variant-numeric:tabular-nums}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .league-centre-l13 .fixture-row>*{min-width:0}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .league-centre-l13 .fixture-control{flex-wrap:wrap}
+html[data-elevos-theme="light"] body .cup-tree-modal .cup-tree-game{background:#f5f6f7!important;color:#171717!important;border-color:#c8cdd2!important}
+html[data-elevos-theme="light"] body .cup-tree-modal .cup-tree-game.mine{border-color:#286ba5!important}
+html[data-elevos-theme="light"] body .cup-tree-modal .cup-tree-game small{color:#50565d!important}
+html[data-elevos-theme] body .cup-tree-modal .cup-tree{overscroll-behavior-x:contain}
+
+/* retro-r29-08-dialogs */
+
+html[data-elevos-theme="light"] body #elevos-game-dialog>.game-dialog-content:is(.economy-confirm,.elevos-notice,.shop-receipt,.material-modal):not(.reward-notice58):not(.shop-quantity200){background:#fff!important;color:#171717!important;border-color:#c8cdd2!important;box-shadow:none!important}
+html[data-elevos-theme="light"] body #elevos-game-dialog>.game-dialog-content:is(.economy-confirm,.elevos-notice,.shop-receipt,.material-modal):not(.reward-notice58):not(.shop-quantity200) :is(h2,h3,.economy-dialog-title strong){color:#171717!important;font-size:15px!important;line-height:1.4}
+html[data-elevos-theme="light"] body #elevos-game-dialog>.game-dialog-content:is(.economy-confirm,.elevos-notice,.shop-receipt,.material-modal):not(.reward-notice58):not(.shop-quantity200) :is(.economy-dialog-title,.economy-dialog-actions,.receipt-actions-m23){border-color:#c8cdd2!important}
+html[data-elevos-theme="light"] body #elevos-game-dialog>.game-dialog-content:is(.economy-confirm,.elevos-notice,.shop-receipt,.material-modal):not(.reward-notice58):not(.shop-quantity200) :is(.economy-dialog-actions,.receipt-actions-m23)>.btn.sub:not(:disabled){background:#f5f6f7!important;color:#171717!important;border-color:#c8cdd2!important}
+html[data-elevos-theme="light"] body #elevos-game-dialog>.game-dialog-content:is(.economy-confirm,.elevos-notice,.shop-receipt,.material-modal):not(.reward-notice58):not(.shop-quantity200) :is(.economy-dialog-actions,.receipt-actions-m23)>.btn.cta-primary:not(:disabled){background:#286ba5!important;color:#fff!important;border-color:#245887!important}
+html[data-elevos-theme="light"] body #elevos-game-dialog>.game-dialog-content:is(.economy-confirm,.elevos-notice,.shop-receipt,.material-modal):not(.reward-notice58):not(.shop-quantity200) .cost-row>strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+html[data-elevos-theme="light"] body #elevos-game-dialog>.game-dialog-content:is(.economy-confirm,.elevos-notice,.shop-receipt,.material-modal):not(.reward-notice58):not(.shop-quantity200) .notice-close-x{background:#f5f6f7!important;color:#171717!important;border-color:#c8cdd2!important}
+
+/* retro-r29-09-common-type */
+
+/* Scope typography to management text, not card artwork or icon glyphs. */
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main :is(.r12-lobby,.r13-coach,.r05-layout,.r06-enhance,.r07-shop,.r07-inventory,.r08-quests,.league-centre-l13){font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;line-height:1.4;letter-spacing:-.02em}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main :is(.r05-tabs,.r07-tabs,.r08-tabs,.r13-tabs) .btn{font-family:inherit!important;min-height:32px!important;line-height:1.35!important;box-sizing:border-box}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main :is(.r05-price,.r06-estimate,.r13-datum,.r08-row,.fixture-score){font-variant-numeric:tabular-nums}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main :is(.r05-panel>h3,.r06-heading,.r13-panel-head,.r08-heading,.r12-lobby .home-heading h2){font-size:13px!important;line-height:1.4!important}
