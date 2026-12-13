@@ -1029,7 +1029,7 @@ function stepDefense(pawns,ball,selected,dt,manual=false,random=Math.random){
  if(!carrier||carrier.position==='GK'||ball.challengeCooldown||ball.z>.4)return false;
  const dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
  const eligible=p=>p&&!p.sentOff&&p.teamIndex!==carrier.teamIndex&&p.position!=='GK'&&!p.tackleCooldown;
- const activeSlide=selected&&selected.slideRemaining>0&&!selected.slideContact&&selected.teamIndex!==carrier.teamIndex;
+ const activeSlide=selected&&!selected.sentOff&&selected.position!=='GK'&&selected.slideRemaining>0&&!selected.slideContact&&selected.teamIndex!==carrier.teamIndex;
  const sliding=manual==='slide'||!!activeSlide,standing=!sliding&&manual==='stand';
  if(activeSlide){if(dist(selected,ball)>1.65+actionProfile(selected).tackle*.35&&dist(selected,carrier)>1.95)return false;manual='slide';}
  let rival=activeSlide?selected:manual&&eligible(selected)?selected:null;
@@ -1041,7 +1041,7 @@ function stepDefense(pawns,ball,selected,dt,manual=false,random=Math.random){
   const angle=Math.atan2(ball.y-rival.y,ball.x-rival.x);
   if(!activeSlide)triggerMotion(rival,sliding?'slide':'tackle',angle);
   if(sliding&&dist(rival,ball)<1.65+actionProfile(rival).tackle*.35)rival.slideContact=true;
-  const distance=dist(rival,ball),body=dist(rival,carrier);
+  const distance=dist(rival,ball),body=dist(rival,carrier),skill=Math.min(1,actionProfile(rival).tackle);
   const rear=(rival.x-carrier.x)*Math.cos(carrier.facing)+(rival.y-carrier.y)*Math.sin(carrier.facing)<-.5;
   if(!standing&&body<(sliding?2.15:2.5)&&distance>(sliding?1.85:1.7)&&(rear||distance>2.25)){
    const goal=carrier.side===0?W:0,penalty=Math.abs(carrier.x-goal)<16.5&&Math.abs(carrier.y-H/2)<20.16;
@@ -1049,7 +1049,9 @@ function stepDefense(pawns,ball,selected,dt,manual=false,random=Math.random){
    ball.ruleEvent={kind:penalty?'penalty':'freeKick',team:carrier.teamIndex,x:penalty?goal+(carrier.side===0?-11:11):carrier.x,y:penalty?H/2:carrier.y,offender:rival.id,card:rear&&(sliding||speed>7)?'red':rear||sliding||speed>4?'yellow':null};
    return false;
   }
-  if(distance>(sliding?3.05:standing?4.05:2.75)+actionProfile(rival).tackle*(standing?.95:.85)&&!(standing&&body<=2.8&&distance<=5.2))return false;
+  // QA04: a tackle may start outside contact range, but possession only changes at actual reach.
+  const reach=sliding?1.65+.35*skill:standing?1.65+.50*skill:1.45+.40*skill;
+  if(distance>reach){if(standing)rival.tackleCooldown=.045;return false;}
  }else{
   let nearest=1.75;for(const p of pawns){if(!eligible(p)||p===selected)continue;const distance=dist(p,ball),reach=1.35+actionProfile(p).tackle*.40;if(distance>=reach||dist(p,carrier)>=2.9)continue;if(distance<nearest||(distance===nearest&&rival&&p.id<rival.id)){nearest=distance;rival=p}}
   if(!rival)return false;
@@ -1061,7 +1063,7 @@ function stepDefense(pawns,ball,selected,dt,manual=false,random=Math.random){
   const cleanContact=standing&&dist(rival,carrier)<=2.8&&distance<=2.1&&!rearTackle(rival,carrier);const cleanSlide=sliding&&distance<=1.65&&!rearTackle(rival,carrier);const success=cleanContact?Math.max(chance,.97):cleanSlide?Math.max(chance,.92):chance;
   if(random()>=success){ball.challengeCooldown=standing?.12:.25;return false}
  }
- if(sliding){rival.slideRemaining=0;rival.slideRecovery=.18;rival.slideContact=true;}recordAction(ball,'tackle',rival);rival.facing=Math.atan2(ball.y-rival.y,ball.x-rival.x);rival.hasBall=true;carrier.hasBall=false;rival.oneTwo=null;carrier.oneTwo=null;ball.pendingPass=null;ball.assistCandidate=null;ball.offsideIds=[];ball.restartKind=null;Object.assign(ball,{lastTouchTeam:rival.teamIndex,lastTouchPlayer:rival.id,ownerId:rival.id,x:rival.x+Math.cos(rival.facing||0)*1.15,y:rival.y+Math.sin(rival.facing||0)*1.15,vx:0,vy:0,z:0,vz:0,targetId:null,kickKind:null,landingX:null,landingY:null,touchCooldown:0,challengeCooldown:.45});
+ if(sliding){rival.slideRemaining=0;rival.slideRecovery=.18;rival.slideContact=true;}rival.receiveRemaining=.18;recordAction(ball,'tackle',rival);rival.facing=Math.atan2(ball.y-rival.y,ball.x-rival.x);rival.hasBall=true;carrier.hasBall=false;rival.oneTwo=null;carrier.oneTwo=null;ball.pendingPass=null;ball.assistCandidate=null;ball.offsideIds=[];ball.restartKind=null;Object.assign(ball,{lastTouchTeam:rival.teamIndex,lastTouchPlayer:rival.id,ownerId:rival.id,vx:(ball.vx||0)*.25,vy:(ball.vy||0)*.25,z:0,vz:0,targetId:null,kickKind:null,landingX:null,landingY:null,touchCooldown:0,challengeCooldown:.45,dribbleOwner:null,dribbleTimer:0,reboundRemaining:0});
  return true;
 }
 /* D08-08: goalkeeper positioning, interception and distribution. */
