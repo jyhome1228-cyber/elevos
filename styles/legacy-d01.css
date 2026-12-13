@@ -26,7 +26,7 @@ body.elevos-d01 .d02-details>*{min-width:0;max-width:100%}
 /* D03: team management workspace, only in v2 development UI. */
 body.elevos-d01 .d03-team-header{display:grid;gap:10px;margin:0 0 12px;min-width:0}
 body.elevos-d01 .d03-team-header nav{display:flex;flex-wrap:wrap;gap:6px}
-body.elevos-d01 .d03-team-header nav .btn{flex:1 1 120px;min-height:40px;font-size:13px!important;border-radius:3px!important}
+body.elevos-d01 .d03-team-header nav .btn{flex:1 1 120px;font-size:13px!important}
 body.elevos-d01 .d03-team-header nav [aria-current="page"]{outline:2px solid currentColor;outline-offset:-3px;font-weight:800}
 body.elevos-d01 .d03-team-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 body.elevos-d01 .d03-team-counts>div{border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);padding:10px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center;font-size:13px}
@@ -427,7 +427,7 @@ body.elevos-d01 #main .s0405-match .d06-readiness>div{padding:10px 12px;gap:4px}
 body.elevos-d01 #main .s0406-result .match-result-hero{padding:16px!important}
 body.elevos-d01 #main .s0607-reward-receipt{padding:10px 12px;margin:10px 0;border:1px solid currentColor;border-color:rgba(128,140,155,.35);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 html[data-elevos-theme="light"] body.elevos-d01 #main .s0607-reward-receipt{background:#f4f7fa;color:#294969;border-color:#d7dee6}
-html[data-elevos-theme="light"] body.elevos-d01 #main :is(.s0406-result,.market-v2,.enhance-center,.d03-team-content) :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),select){background:#fff;color:#24364c;border-color:#b7c3d0}
+html[data-elevos-theme="light"] body.elevos-d01 #main :is(.s0406-result,.market-v2,.enhance-center) :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),select){background:#fff;color:#24364c;border-color:#b7c3d0}
 body.elevos-d01 #main :is(.s0405-match,.s0406-result,.market-v2,.enhance-center,.d03-team-content) :is(button,input,select,summary):focus-visible{outline:2px solid #527fba;outline-offset:2px}
 @media(max-width:680px){body.elevos-d01 #main .s0405-match .d06-readiness>div{padding:8px 6px}body.elevos-d01 #main .s0406-result .match-result-hero{padding:10px!important}}
 
