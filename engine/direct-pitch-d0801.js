@@ -103,7 +103,7 @@ function draw(ctx,width,height,zoom,pawns=[],ball=null,focus=null,clock=0){
 function createPlayers(context){
  return context.teams.flatMap((team,side)=>team.players.map(p=>{
   const depth=4+(100-p.y)/100*(W/2-8),width=4+p.x/100*(H-8);
-  return {id:p.id,teamId:team.id,teamIndex:side,side,own:team.id===context.manager,name:p.name,number:p.number,position:p.position,ovr:p.ovr,fitness:p.fitness,enhancement:p.enhancement,positionFit:p.positionFit,statScale:p.statScale===99?99:200,effectiveStats:p.effectiveStats,tactics:team.tactics,difficulty:team.id===context.manager?null:root.ElevosDirectD07.difficultyProfile(context.competition==='league'?context.difficulty:4),x:side===0?depth:W-depth,y:side===0?width:H-width,baseX:side===0?depth:W-depth,baseY:side===0?width:H-width,facing:side===0?0:Math.PI};
+  return {id:p.id,teamId:team.id,teamIndex:side,clubKit:team.kit,side,own:team.id===context.manager,name:p.name,number:p.number,position:p.position,ovr:p.ovr,fitness:p.fitness,enhancement:p.enhancement,positionFit:p.positionFit,statScale:p.statScale===99?99:200,effectiveStats:p.effectiveStats,tactics:team.tactics,difficulty:team.id===context.manager?null:root.ElevosDirectD07.difficultyProfile(context.competition==='league'?context.difficulty:4),x:side===0?depth:W-depth,y:side===0?width:H-width,baseX:side===0?depth:W-depth,baseY:side===0?width:H-width,facing:side===0?0:Math.PI};
  }));
 }
 /* D11-01: layered, original top-view footballer silhouettes. */
@@ -113,9 +113,16 @@ const KITS=Object.freeze([
  Object.freeze({shirt:'#e3b541',light:'#ffda76',dark:'#99721b',shorts:'#343b46',socks:'#e9ba45',trim:'#fff3c7'}),
  Object.freeze({shirt:'#72b98e',light:'#a6e5b9',dark:'#36694c',shorts:'#293b34',socks:'#93d9a5',trim:'#e6faec'})
 ]);
+/* L11: club kit palette is visual only; goalkeepers retain dedicated colors. */
+function clubPitchKitL11(p){
+ const keeper=p.position==='GK',base=KITS[(p.teamIndex===1?1:0)+(keeper?2:0)],fill=p.clubKit?.fill;
+ if(keeper||!/^#[0-9a-f]{6}$/i.test(fill||''))return base;
+ const mix=(amount,target)=>'#'+[1,3,5].map(i=>Math.round(parseInt(fill.slice(i,i+2),16)*(1-amount)+target*amount).toString(16).padStart(2,'0')).join('');
+ return {shirt:fill,light:mix(.26,255),dark:mix(.32,0),shorts:mix(.55,0),socks:fill,trim:p.clubKit.edge||p.clubKit.text||'#ffffff'};
+}
 function playerVisual(p){
  const keeper=p.position==='GK',index=(p.teamIndex===1?1:0)+(keeper?2:0);
- return {kit:KITS[index],keeper,number:p.number==null?'–':String(p.number).slice(0,3),selected:!!p.selected};
+ return {kit:clubPitchKitL11(p),keeper,number:p.number==null?'–':String(p.number).slice(0,3),selected:!!p.selected};
 }
 /* D11-02: animation state is visual only; the ball and collision rules remain authoritative. */
 const MOTION_DURATION=Object.freeze({pass:.28,through:.32,lob:.42,shot:.44,feint:.32,header:.38,volley:.42,cross:.42,tackle:.38,slide:.52,dive:.42,celebrate:1.3});
@@ -149,7 +156,7 @@ function drawPlayers(ctx,pawns,clock=0,visible=null){
  const limb=(x1,y1,x2,y2,width,color)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
  for(const p of pawns.slice().sort((a,b)=>a.y-b.y||a.id-b.id)){
   if(p.sentOff||(visible&&(p.x<visible.left||p.x>visible.right||p.y<visible.top||p.y>visible.bottom)))continue;
-  const keeper=p.position==='GK',k=KITS[(p.teamIndex===1?1:0)+(keeper?2:0)],number=p.number==null?'–':String(p.number).slice(0,3);
+  const keeper=p.position==='GK',k=clubPitchKitL11(p),number=p.number==null?'–':String(p.number).slice(0,3);
   const pose=motionPose(p,clock),stride=pose.stride;
   const skin=['#c99470','#996442','#e0b08c','#76503b'][Math.abs(Number(p.id)||0)%4];
   ctx.save();ctx.translate(p.x,p.y);
