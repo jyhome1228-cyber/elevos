@@ -197,11 +197,22 @@ function pitchTintQL09(hex,t){
 }
 // QL08: adaptive shadow detail based on projected size, not simulation state.
 function shadowDetailQL08(scale,selected=false){return selected||scale>=12?2:scale>=6?1:0;}
+// QL09: adaptive render budget; never alters fixed-step simulation.
+function renderBudgetQL09(state,frame){
+ if(!(frame>0&&frame<.25))return false;
+ state.avg=(state.avg||1/60)*.94+frame*.06;
+ state.time=(state.time||0)+frame;
+ if(state.time<1.5)return false;
+ state.time=0;const old=state.level??0;
+ if(state.avg>.026)state.level=Math.min(2,old+1);
+ else if(state.avg<.018)state.level=Math.max(0,old-1);
+ return old!==state.level;
+}
 function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
  const pr=broadcastProjection(width,height,zoom,focus);
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#142c24';ctx.fillRect(0,0,width,height);
  // Horizontal strips retain cached grass, lines and stadium art while adding depth.
- const layer=cache.layer,base=cache.base,step=8;
+ const quality=focus?.renderLevel??0,layer=cache.layer,base=cache.base,step=[8,12,16][quality]||8;
  for(let sy=0;sy<layer.height;sy+=step){
   const sh=Math.min(step,layer.height-sy),wy=(sy-base.y)/base.scale,wy2=(sy+sh-base.y)/base.scale;
   const l=pr.point(-base.x/base.scale,(wy+wy2)/2),rr=pr.point((layer.width-base.x)/base.scale,(wy+wy2)/2);
@@ -235,7 +246,7 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   if(actor.ball){drawBallShadowIG19(ctx,p);}
   else{
    const pose=poseFor(p),f=pose.angle??p.facing??0,side=Math.cos(f),heightFactor=1-Math.min(.6,(pose.dive||0)*.4+(pose.tackle||0)*.23),dx=-2.35*heightFactor,dy=-1.24*heightFactor;
-   const detail=shadowDetailQL08(actor.scale,p.selected);ctx.globalAlpha=.36;ctx.lineCap='round';
+   const detail=p.selected?2:Math.max(0,shadowDetailQL08(actor.scale)-quality);ctx.globalAlpha=.36;ctx.lineCap='round';
    const stroke=(x,y,a,b,w)=>line(x,y,a,b,w,'#111d0d');
    if(detail===2){for(const n of [-1,1]){const foot=n*.19+pose.stride*n*.34;stroke(foot,0,dx*.46+n*.15,dy*.46,.22);}stroke(dx*.45,dy*.45,dx*.83,dy*.83,.62);for(const n of [-1,1])stroke(dx*.78+n*.22,dy*.78,dx*.56+n*.46+side*pose.arm*n*.2,dy*.56+n*.12,.17);oval(dx,dy,.24,.19,'#111d0d');}
    else if(detail===1){stroke(0,0,dx*.82,dy*.82,.42);oval(dx,dy,.24,.19,'#111d0d');}
@@ -261,7 +272,7 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   ctx.rotate(lean+fall);if(slide){ctx.translate(0,sp.drop);ctx.scale(1,1-sp.ground*.22);}if(state==='dive')ctx.scale(1+.06*dp.extend,1-.12*dp.crouch);if(pose.keeperReady)ctx.scale(1+.10*pose.keeperReady,1-pose.keeperSet.crouch*.65);
   // IG16: articulated pseudo-3D body, screen-space height and directional foreshortening.
   const tint=pitchTintQL09;
-  const segment=(x,y,a,b,w0,w1,color)=>{const d=Math.hypot(a-x,b-y)||1,nx=-(b-y)/d,ny=(a-x)/d;const g=ctx.createLinearGradient(x+nx*w0/2,y+ny*w0/2,x-nx*w0/2,y-ny*w0/2);g.addColorStop(0,tint(color,.22));g.addColorStop(.43,color);g.addColorStop(1,tint(color,-.38));ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x+nx*w0/2,y+ny*w0/2);ctx.lineTo(a+nx*w1/2,b+ny*w1/2);ctx.quadraticCurveTo(a,b+.025,a-nx*w1/2,b-ny*w1/2);ctx.lineTo(x-nx*w0/2,y-ny*w0/2);ctx.closePath();ctx.fill()};
+  const segment=(x,y,a,b,w0,w1,color)=>{const d=Math.hypot(a-x,b-y)||1,nx=-(b-y)/d,ny=(a-x)/d;if(quality>=1&&!p.selected&&actor.scale<12){ctx.fillStyle=color;}else{const g=ctx.createLinearGradient(x+nx*w0/2,y+ny*w0/2,x-nx*w0/2,y-ny*w0/2);g.addColorStop(0,tint(color,.22));g.addColorStop(.43,color);g.addColorStop(1,tint(color,-.38));ctx.fillStyle=g;}ctx.beginPath();ctx.moveTo(x+nx*w0/2,y+ny*w0/2);ctx.lineTo(a+nx*w1/2,b+ny*w1/2);ctx.quadraticCurveTo(a,b+.025,a-nx*w1/2,b-ny*w1/2);ctx.lineTo(x-nx*w0/2,y-ny*w0/2);ctx.closePath();ctx.fill()};
   // V02: taller athletic proportions, with subtle position-dependent body builds.
   const body=playerBodyQL01(p);
   ctx.scale(body.build,body.stature);
@@ -1433,10 +1444,12 @@ function open(context,options={}){
  };
  manage.onclick=()=>{if(!exitPrompt.hidden)return;managementOpen?closeManagement():openManagement()};
  const updateScore=()=>{const v=hudSnapshot(match,pawns,ball,selected);setText(score,v.score);setText(time,v.half+' · '+v.time);setText(homeRed,v.reds[0]?'퇴장 '+v.reds[0]:'');setText(awayRed,v.reds[1]?'퇴장 '+v.reds[1]:'');let message=v.message;if(match.restart?.kind==='goal'){const e=match.events[match.events.length-1],scorer=pawns.find(p=>p.id===e?.playerId);const assist=pawns.find(p=>p.id===e?.assistId);message=goalMomentLabel(match,e)+' · '+match.score.join(' : ')+(scorer?' · '+scorer.name:'')+(e?.ownGoal?' (자책골)':assist?' · 도움 '+assist.name:'')}setText(banner,message);banner.hidden=!message;banner.dataset.kind=match.restart?.kind||match.phase};
+ const renderBudget={level:0,avg:1/60,time:0};
  const tick=now=>{
   if(closed)return;
   if(document.hidden||managementOpen){last=0;accumulator=0;raf=root.requestAnimationFrame(tick);return}
   const frame=last?Math.max(0,Math.min(.15,(now-last)/1000)):0;last=now;
+  if(match.phase==='play'&&!replay&&introRemaining<=0&&renderBudgetQL09(renderBudget,frame)){view.renderLevel=renderBudget.level;resize();}
   if(introRemaining>0){
    introRemaining=Math.max(0,introRemaining-frame);accumulator=0;
    const ctx=canvas.getContext('2d');view.zoom=1.05+(1-introRemaining/introDuration)*.45;
@@ -1472,12 +1485,12 @@ function open(context,options={}){
   const charging=match.phase==='play'&&!replay&&!managementOpen&&selected&&ball.ownerId===selected.id&&chargeStart.size;const queued=match.phase==='play'&&!replay&&!managementOpen&&selected&&bufferedKick?.id===selected.id&&ball.ownerId==null&&ball.targetId===selected.id;const charge=charging?kickCharge(Math.min(...chargeStart.values()),now):queued?(bufferedKick.released?bufferedKick.power:kickCharge(bufferedKick.at,now)):0;
   for(const p of pawns)p.kickGauge=(charging||queued)&&p===selected?{power:charge}:null;
   if(now-lastHUD>=100||match.phase!=='play'){lastHUD=now;updateScore();refreshHUD(Math.round(charge*100));}else{const power=Math.round(charge*100);setText(powerMeter.value,power+'%');if(powerMeter.bar.value!==power)powerMeter.bar.value=power;powerMeter.bar.dataset.high=String(power>90);}
-  if(now-lastRadar>=125){lastRadar=now;const radarCtx=radar.getContext('2d');if(radarCtx)drawRadar(radarCtx,pawns,ball,radar.width,radar.height);if(match.phase==='play')audio?.crowd(crowdLevelL27(ball,match,pawns,rivalry));}
+  if(now-lastRadar>=(renderBudget.level===2?200:125)){lastRadar=now;const radarCtx=radar.getContext('2d');if(radarCtx)drawRadar(radarCtx,pawns,ball,radar.width,radar.height);if(match.phase==='play')audio?.crowd(crowdLevelL27(ball,match,pawns,rivalry));}
   updateCameraMode(view,cameraMode,ball,selected,match,pawns,frame);
   const ctx=canvas.getContext('2d');if(ctx)draw(ctx,canvas.width,canvas.height,view.zoom,pawns,ball,view,clock);
   if(match.phase!=='finished')raf=root.requestAnimationFrame(tick);else if(outroRemaining>0){outroRemaining=Math.max(0,outroRemaining-frame);audio?.crowd(0);manage.disabled=true;toggle.disabled=true;setText(banner,'FULL TIME · '+(match.score[context.teams.findIndex(t=>t.id===context.manager)]>match.score[1-context.teams.findIndex(t=>t.id===context.manager)]?'승리':match.score[0]===match.score[1]?'무승부':'패배')+' · '+match.score.join(' : '));banner.hidden=false;banner.dataset.kind='finished';raf=root.requestAnimationFrame(tick)}else{try{renderPracticeResult(stage,practiceResult(context,match,session,pawns),options.onSettlement,state=>{settlementState=state;exit.disabled=state==='saving'},()=>{if(confirmExit())dialog.close()});audio?.crowd(0);exit.textContent='경기 준비로 돌아가기';toggle.disabled=true;manage.disabled=true;observer?.disconnect()}catch(e){audio?.crowd(0);toggle.disabled=true;manage.disabled=true;observer?.disconnect();banner.textContent='결과 검증 실패 · 경기 기록 미반영';banner.hidden=false;settlementState='failed'}}
  };
- const resize=()=>{if(closed||!canvas.isConnected)return;const rect=stage.getBoundingClientRect(),dpr=Math.min(2,root.devicePixelRatio||1,Math.sqrt(2200000/Math.max(1,rect.width*rect.height)));if(rect.width<1||rect.height<1)return;const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;const ctx=canvas.getContext('2d');if(ctx){const snap=replay&&goalDisplayRemaining<=0?sampleReplay(replay.frames,replay.elapsed*.72):null;draw(ctx,canvas.width,canvas.height,view.zoom,snap?.pawns||pawns,snap?.ball||ball,view,snap?.clock??clock)}};
+ const resize=()=>{if(closed||!canvas.isConnected)return;const rect=stage.getBoundingClientRect(),dpr=Math.min(2,root.devicePixelRatio||1,Math.sqrt(([2200000,1450000,900000][renderBudget.level]||2200000)/Math.max(1,rect.width*rect.height)));if(rect.width<1||rect.height<1)return;const w=Math.round(rect.width*dpr),h=Math.round(rect.height*dpr);if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;const ctx=canvas.getContext('2d');if(ctx){const snap=replay&&goalDisplayRemaining<=0?sampleReplay(replay.frames,replay.elapsed*.72):null;draw(ctx,canvas.width,canvas.height,view.zoom,snap?.pawns||pawns,snap?.ball||ball,view,snap?.clock??clock)}};
  const syncFullscreen=()=>{const expanded=document.fullscreenElement===dialog;fullscreen.textContent=expanded?'전체 화면 종료':'전체 화면';fullscreen.setAttribute('aria-pressed',String(expanded));clearKeys();resize()};
  fullscreen.onclick=async()=>{try{if(document.fullscreenElement===dialog)await document.exitFullscreen();else await dialog.requestFullscreen()}catch(e){fullscreen.textContent='전체 화면 전환 불가';fullscreen.title='브라우저가 전체 화면 전환을 허용하지 않습니다.'}finally{fullscreen.blur()}};
  const cleanup=()=>{if(closed)return;closed=true;document.removeEventListener('fullscreenchange',syncFullscreen);if(document.fullscreenElement===dialog)document.exitFullscreen?.().catch(()=>{});audio?.close();observer?.disconnect();root.cancelAnimationFrame(raf);root.removeEventListener('resize',resize);root.removeEventListener('keydown',keydown,true);root.removeEventListener('keyup',keyup,true);root.removeEventListener('blur',clearKeys);document.removeEventListener('visibilitychange',clearKeys);keys.clear();chargeStart.clear();replayBuffer.length=0;replay=null;pitchCache.delete(canvas);session.cancel();dialog.remove();active=null;options.onClose?.()};
