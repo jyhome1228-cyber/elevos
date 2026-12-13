@@ -3735,8 +3735,9 @@ function classicTeamStatusEN04(p){
  const live=simState?.club===manager,ids=live?(simState.activeLineup||lineups[manager+':'+formation]||[]):(lineups[manager+':'+formation]||[]);
  const out=new Set(live?(simState.dismissedIds||[]):[]),byId=new Map(players.filter(q=>q.club===manager).map(q=>[q.id,q]));
  const valid=id=>{const q=byId.get(id);return !!q&&!out.has(id)&&!playerUnavailable(q)&&!isBTeam213(q)&&enhancementLevel(q)>=grade};
- const starters=[...new Set(ids)].filter(valid),bench=[...new Set(squadBenchIds||[])].filter(id=>!ids.includes(id)&&valid(id)).slice(0,8);
- const complete=ids.length===11&&starters.length===11,member=ids.includes(p.id)||bench.includes(p.id);
+ const used=new Set(live?(simState.substitutions||[]).flatMap(x=>[x.out,x.in]):[]),benchIds=live&&Array.isArray(simState.matchBench)?simState.matchBench:squadBenchIds||[];
+ const starters=[...new Set(ids)].filter(valid),bench=[...new Set(benchIds)].filter(id=>!ids.includes(id)&&!used.has(id)&&valid(id)).slice(0,8);
+ const complete=ids.length===11&&starters.length===11,member=valid(p.id)&&(ids.includes(p.id)||bench.includes(p.id));
  return {grade,start:starters.length,bench:bench.length,effect:complete&&member?(bench.length>=5?2:1):0};
 }
 function classicTeamEffect(p){return classicTeamStatusEN04(p).effect}
@@ -4414,7 +4415,7 @@ function closeEnhancementResult(){document.getElementById('enhancement-animation
 window.dismissGameDialog=dismissGameDialog;window.closeEnhancementResult=closeEnhancementResult;
 let materialEnhancement=null;
 function materialBonus(){return 0}
-function classicMaterialEligible(p,q){return !!p&&!!q&&!q.locked&&!q.rewardKind&&q.id!==p.id&&String(q.name).trim().toLowerCase()===String(p.name).trim().toLowerCase()&&specialLabel(q)===specialLabel(p)}
+function classicMaterialEligible(p,q){return !!p&&!!q&&!q.locked&&!q.rewardKind&&q.id!==p.id&&collectionKey(q)===collectionKey(p)&&collectionTier(q)===collectionTier(p)}
 function openMaterialEnhancement(p,source){
  if(simState||enhancementBusy||p.locked||enhancementLevel(p)>=10)return;
  materialEnhancement={id:p.id,source,level:enhancementLevel(p),ids:[],protect:false};
@@ -4456,11 +4457,12 @@ function confirmMaterialEnhancement(){
  if(!q||walletGBP<cost)return;
  economyConfirm('선수 강화를 진행하시겠습니까?',[['강화','+'+m.level+' → +'+target],['재료 카드','1장'],['비용',formatGBP(cost)],['실패 시','+'+Math.max(1,m.level-1)]],()=>{
  if(simState||enhancementBusy||materialEnhancement!==m||materialTarget()!==p||p.locked||enhancementLevel(p)!==m.level||walletGBP<cost||!coachCards.includes(q)||!classicMaterialEligible(p,q))return;
- const before=overall(p),oldWallet=walletGBP,oldCards=coachCards.slice(),oldRecycle=recycleIds.slice(),oldLevel=p.enhancementLevel;
+ const before=overall(p),oldWallet=walletGBP,oldCards=coachCards.slice(),oldRecycle=recycleIds.slice(),oldLevel=p.enhancementLevel,oldMissions=JSON.parse(JSON.stringify(missionData())),oldLog=economyLog.slice();
  enhancementBusy=true;walletGBP-=cost;coachCards=coachCards.filter(x=>x!==q);recycleIds=recycleIds.filter(id=>id!==q.id);
  const outcome=enhancementOutcome(m.level,chance,false);p.enhancementLevel=outcome.level;
- if(!save(true)){walletGBP=oldWallet;coachCards=oldCards;recycleIds=oldRecycle;p.enhancementLevel=oldLevel;enhancementBusy=false;showGameDialog('강화 저장 실패',[['안내','강화 전 상태로 복원했습니다.']]);return}
- missionAdd('enhance',1);if(outcome.success)missionAdd('enhanceWin',1);materialEnhancement=null;logEconomy('강화',-cost,p.name);save();render();showAdvancedEnhancement(p,{before,level:m.level,target,cost,chance,success:outcome.success,use:false,reset:false,materials:[q]});
+ missionAdd('enhance',1);if(outcome.success)missionAdd('enhanceWin',1);logEconomy('강화',-cost,p.name);
+ if(!save(true)){walletGBP=oldWallet;coachCards=oldCards;recycleIds=oldRecycle;p.enhancementLevel=oldLevel;missionData.state=oldMissions;economyLog=oldLog;enhancementBusy=false;showGameDialog('강화 저장 실패',[['안내','강화 전 상태로 복원했습니다.']]);return}
+ materialEnhancement=null;render();showAdvancedEnhancement(p,{before,level:m.level,target,cost,chance,success:outcome.success,use:false,reset:false,materials:[q]});
  },'강화','재료 카드는 성공·실패와 관계없이 소모됩니다.')
 }
 
