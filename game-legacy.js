@@ -2019,7 +2019,7 @@ function viewMissions(){
  const bonus='<div class="r08-bonus"><div><strong>전체 완료 보상</strong><small>'+txt(questBonus194(k).map(([key,n])=>missionRewardLabel(key,n)).join(' + '))+'</small></div><button class="btn mini" '+(simState||done!==spec.length||s.claimed[-1]?'disabled':'')+' onclick="claimMission(\''+k+'\',-1)">'+(s.claimed[-1]?'수령 완료':'보상 받기')+'</button></div>';
  return '<section class="card mission-center r08-quests">'+menuHero220('QUESTS','미션','',[['수령 가능',allReady+'개']])+tabs+'<div class="r08-layout">'+filters+'<section class="r08-main"><div class="r08-heading"><strong>'+labels[k]+'</strong><span>달성 '+achieved+' / '+spec.length+' · 수령 '+done+' / '+spec.length+'</span></div>'+list+bonus+'<div class="r08-footer"><span>전체 수령 '+done+' / '+spec.length+'</span><button class="btn" '+(simState||!allReady?'disabled':'')+' onclick="claimAllQuests205()">전체 보상 받기 ('+allReady+')</button></div></section></div></section>';
 }
-function update2BoostChance(base){if(!coachItems.boost)return base;coachItems.boost--;missionAdd('item',1);return Math.min(.95,base+.05)}
+function update2BoostChance(base){return base}
 var UPDATE2_TARGET_ITEMS=['xp100','xp500','xp1000','medical','medical5','medical10','medicalSeason','skillReset','positionTrain','starToken','redStarToken','boost'];
 function update2Eligible(p,k){if(medicalKeysM27().includes(k))return medicalEligibleM27(p,k);if(p.locked)return false;if(k.startsWith('xp'))return p.level<PLAYER_LEVEL_MAX_S03;if(k==='starToken'||k==='redStarToken')return starTokenFor168(p)===k;if(k==='skillReset')return ensurePlayerSkills(p).length>0;if(k==='positionTrain')return (p.trainedPositions||[]).length<3;return false}
 function medicalKeysM27(){return ['medical','medical5','medical10','medicalSeason']}
@@ -4381,7 +4381,7 @@ const ENHANCE_CHANCE={2:.95,3:.90,4:.80,5:.70,6:.60,7:.50,8:.40,9:.30,10:.15};
 let enhancementBusy=false;
 function resolveEnhancementLevel(current,success,protectedLevel=false,reset=false){return success?Math.min(10,current+1):Math.max(1,current-1)}
 function enhancementResetRate(target,protect=false,chance=ENHANCE_CHANCE[target]){return 0}
-function enhancementOutcome(current,chance,protect=false,random=Math.random){const roll=random(),success=roll<chance,reset=!success&&roll>=1-enhancementResetRate(current+1,protect,chance);return {success,reset,level:resolveEnhancementLevel(current,success,protect,reset)}}
+function enhancementOutcome(current,chance,protect=false,random=Math.random){const success=current<10&&random()<chance;return {success,reset:false,level:current>=10?10:resolveEnhancementLevel(current,success)}}
 function enhancementRiskHTML(target){return target>=2&&target<=10?'<div class="enhance-reset-warning"><strong>실패 시 +'+(target-1)+' → +'+Math.max(1,target-2)+'</strong></div>':''}
 function classicResetAdvancedEnhancement(){
  if(manager===null||simState)return;
