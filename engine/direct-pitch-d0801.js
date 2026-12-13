@@ -380,7 +380,7 @@ function tacticalProfile(p){
 }
 function tacticalShape(p,ball,attack){
  const t=tacticalProfile(p),dir=p.side===0?1:-1,role=tacticalRole(p);
- const shift=Math.max(-19,Math.min(19,(ball.x-W/2)*(attack?.40:.24)));
+ const shift=Math.max(-24,Math.min(24,(ball.x-W/2)*(attack?.52:.39)));
  const advance=(attack?(role==='attack'?9:role==='midfield'?8:5):(role==='defense'?2:0));
  const depth=(t.line-.5)*(role==='defense'?16:role==='midfield'?8:3)+t.mentality*(attack?5:3);
  return {x:Math.max(9,Math.min(W-9,p.baseX+shift+dir*(advance+depth))),y:H/2+(p.baseY-H/2)*(.75+t.width*.5)+Math.max(-8,Math.min(8,(ball.y-H/2)*(attack?.15:.24))),pressCount:p.difficulty?.pressCount??(t.pressure<.3?1:t.pressure>.7?3:2)};
@@ -418,7 +418,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
  const owner=pawns.find(p=>p.id===ball.ownerId),target=pawns.find(p=>p.id===ball.targetId);
  const possession=owner?.teamIndex??target?.teamIndex??(ball.pendingPass&&ball.kickKind!=='shot'?ball.pendingPass.team:undefined);
  const shapeState=ball.aiShapeState||(ball.aiShapeState={x:ball.x,y:ball.y,teams:[.5,.5]});
- const blend=1-Math.exp(-dt*3.5);shapeState.x+=(ball.x-shapeState.x)*blend;shapeState.y+=(ball.y-shapeState.y)*blend;
+ const blend=1-Math.exp(-dt*4.5);shapeState.x+=(ball.x-shapeState.x)*blend;shapeState.y+=(ball.y-shapeState.y)*blend;
  for(let i=0;i<2;i++){const desired=possession==null?.5:possession===i?1:0;shapeState.teams[i]+=(desired-shapeState.teams[i])*blend;}
  const transition=possession!=null&&ball.aiLastPossession!=null&&ball.aiLastPossession!==possession;if(transition)ball.aiTransitionRemaining=1.1;ball.aiTransitionRemaining=Math.max(0,(ball.aiTransitionRemaining||0)-dt);if(possession!=null)ball.aiLastPossession=possession;
  const ranked=[[],[]];for(const p of pawns){if(p.position==='GK'||p===selected||p===target)continue;ranked[p.teamIndex]?.push({p,d:dist(p,ball)});}for(const team of ranked)team.sort((a,b)=>a.d-b.d||a.p.id-b.p.id);
@@ -437,7 +437,8 @@ function stepTeams(pawns,ball,selected,dt,clock){
   const dir=p.side===0?1:-1,attack=possession===p.teamIndex,role=tacticalRole(p),phase=(clock||0)*.65+p.id*.73;
   const tactics=tacticalProfile(p),shapeBall={x:shapeState.x,y:shapeState.y},attackingShape=tacticalShape(p,shapeBall,true),defendingShape=tacticalShape(p,shapeBall,false),mix=shapeState.teams[p.teamIndex]??.5,shape={x:defendingShape.x+(attackingShape.x-defendingShape.x)*mix,y:defendingShape.y+(attackingShape.y-defendingShape.y)*mix},wide=Math.abs(p.baseY-H/2)>15;
   let tx=shape.x,ty=shape.y;
-  tx+=Math.sin(phase)*.65;ty+=Math.cos(phase*.8)*.85;
+  // IG03: small positional adjustments, not independent wandering.
+  tx+=Math.sin(phase)*.18;ty+=Math.cos(phase*.8)*.24;
   if(owner===p){
    let ahead=null,aheadDistance=10;for(const q of pawns){if(q.teamIndex===p.teamIndex||(q.x-p.x)*dir<=0||Math.abs(q.y-p.y)>=6)continue;const distance=dist(p,q);if(distance<aheadDistance){ahead=q;aheadDistance=distance}}
    tx=p.x+dir*10;ty=ahead?p.y+(ahead.y>=p.y?-6:6):H/2+(p.y-H/2)*.7;
@@ -469,7 +470,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
      tx=dir*Math.min(Math.max(dir*tx,run),Math.max(dir*owner.x,limit));ty=clamp(ty*(wide?.85:.65)+(owner.y+(p.baseY<H/2?-12:12))*(wide?.15:.35),5,H-5);
     }else if(role==='midfield'&&support[p.teamIndex].includes(p)){
      const slot=support[p.teamIndex].indexOf(p),flank=slot===0?(owner.y>H/2?-1:1):(owner.y>H/2?1:-1);
-     const sx=owner.x+dir*(slot===0?5:-9),sy=owner.y+flank*(slot===0?11:15);
+     const sx=owner.x+dir*(slot===0?5:-7),sy=owner.y+flank*(slot===0?8:11);
      tx=tx*.25+sx*.75;ty=clamp(ty*.22+sy*.78,5,H-5);
     }else if(role==='midfield'&&near<38){tx=tx*.65+(owner.x-dir*10)*.35;ty=clamp(ty*.85+(owner.y+(p.baseY<H/2?-15:15))*.15,5,H-5);}
     let marker=null,markerDistance=8;for(const q of defenders){const distance=dist(q,p);if(distance<markerDistance){marker=q;markerDistance=distance}}
@@ -482,8 +483,14 @@ function stepTeams(pawns,ball,selected,dt,clock){
   }
   if(!attack&&role==='attack'&&p!==target&&!pressed[p.teamIndex].includes(p)&&!(loose&&nearestLoose[p.teamIndex]===p)){tx-=dir*(5+3*(1-tactics.pressure));ty=ty*.80+(H/2+(p.baseY-H/2)*.75)*.20;}
   if(p!==owner&&p!==target&&!pressed[p.teamIndex].includes(p)&&!(loose&&nearestLoose[p.teamIndex]===p)){
-   let spreadX=0,spreadY=0;for(const q of pawns){if(q===p||q.sentOff||q.teamIndex!==p.teamIndex||q.position==='GK')continue;const dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);if(d>.01&&d<6){const w=(6-d)*.30;spreadX+=dx/d*w;spreadY+=dy/d*w;}}
+   let spreadX=0,spreadY=0;for(const q of pawns){if(q===p||q.sentOff||q.teamIndex!==p.teamIndex||q.position==='GK')continue;const dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);if(d>.01&&d<8){const w=(8-d)*.48;spreadX+=dx/d*w;spreadY+=dy/d*w;}}
    tx+=clamp(spreadX,-3,3);ty+=clamp(spreadY,-4,4);
+  }
+  // Preserve connected lines around the possession point without overriding press or receiving runs.
+  if(p!==owner&&p!==target&&!pressed[p.teamIndex].includes(p)&&!(loose&&nearestLoose[p.teamIndex]===p)&&!p.oneTwo){
+   const ref=owner||target;
+   if(ref&&attack&&role==='midfield'){const progress=(tx-ref.x)*dir;tx=ref.x+dir*clamp(progress,-24,20);}
+   if(ref&&!attack&&role==='midfield'){const progress=(tx-ref.x)*dir;tx=ref.x+dir*clamp(progress,-32,8);}
   }
   tx=clamp(tx,2,W-2);ty=clamp(ty,2,H-2);
   let vx=tx-p.x,vy=ty-p.y,d=Math.hypot(vx,vy);
