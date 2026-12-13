@@ -883,3 +883,6 @@ html body .btn:focus-visible,html body .match-tabs button:focus-visible{outline:
 .crest.crest-identity.crest-small{width:28px!important;height:35px!important;}
 .fixture-row .crest.crest-identity{width:32px;height:40px;}
 .tablewrap .crest.crest-identity{width:28px;height:35px;}
+
+/* PS02 — compact player search */
+.ps02-search-bar{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:6px 8px;border:1px solid var(--border,#aeb6ac);background:var(--card,#edf0eb);font-size:11px;min-width:0}.ps02-search-bar label{font-weight:600;white-space:nowrap}.ps02-search-bar input[type=search]{box-sizing:border-box;flex:1 1 100px;min-width:80px;max-width:100%;height:28px;padding:3px 7px;border:1px solid var(--border,#aeb6ac);border-radius:2px;font:inherit}.ps02-search-bar button.btn{height:28px;min-height:28px;padding:3px 9px;border-radius:2px;font-size:11px;white-space:nowrap}.ps02-search-bar small{margin-left:auto;font-size:10px;white-space:nowrap}.ps02-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}.ps02-filter-row select,.ps02-market-search select,.ps02-market-search input:not([type=checkbox]){min-width:0;max-width:100%;font-size:11px}.ps02-search-bar input:focus-visible,.ps02-search-bar button:focus-visible{outline:2px solid #648b50;outline-offset:1px}
