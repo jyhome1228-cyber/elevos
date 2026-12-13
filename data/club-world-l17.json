@@ -30,16 +30,72 @@
           "era": "preCareer"
         },
         {
+          "season": 1991,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1996,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1997,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2002,
           "competition": "Crown Division",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 2004,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2005,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2007,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2010,
           "competition": "Crown Division",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2011,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2015,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -69,10 +125,31 @@
           "era": "preCareer"
         },
         {
+          "season": 1999,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2014,
           "competition": "Crown Division",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2016,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2021,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -103,10 +180,45 @@
           "era": "preCareer"
         },
         {
+          "season": 2001,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2008,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2013,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2018,
           "competition": "Crown Division",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2020,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2024,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -130,10 +242,31 @@
       ],
       "historicalHonors": [
         {
+          "season": 1992,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2006,
           "competition": "Crown Division",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2009,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2023,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         },
         {
           "season": 2025,
@@ -163,6 +296,13 @@
       ],
       "historicalHonors": [
         {
+          "season": 1995,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2022,
           "competition": "Crown Division",
           "kind": "league",
@@ -188,7 +328,15 @@
       "rivalryIds": [
         "rival-005"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2000,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 6,
@@ -248,7 +396,15 @@
       "rivalryIds": [
         "rival-006"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2017,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 9,
@@ -308,7 +464,36 @@
       "rivalryIds": [
         "rival-003"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 1993,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2003,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2012,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2019,
+          "competition": "Crown Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 12,
@@ -330,16 +515,44 @@
       ],
       "historicalHonors": [
         {
+          "season": 1991,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1993,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1994,
           "competition": "Crown Championship",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 1999,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2014,
           "competition": "Crown Championship",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2020,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -390,10 +603,38 @@
           "era": "preCareer"
         },
         {
+          "season": 2007,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2010,
           "competition": "Crown Championship",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2012,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2013,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2021,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -437,10 +678,24 @@
       ],
       "historicalHonors": [
         {
+          "season": 1992,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1998,
           "competition": "Crown Championship",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2011,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -464,16 +719,65 @@
       ],
       "historicalHonors": [
         {
+          "season": 1997,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2000,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2002,
           "competition": "Crown Championship",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 2003,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2009,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2015,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2018,
           "competition": "Crown Championship",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2019,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2023,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -495,7 +799,15 @@
       "rivalryIds": [
         "rival-008"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2016,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 19,
@@ -516,6 +828,27 @@
         "rival-012"
       ],
       "historicalHonors": [
+        {
+          "season": 1996,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2004,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2005,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
         {
           "season": 2022,
           "competition": "Crown Championship",
@@ -544,10 +877,24 @@
       ],
       "historicalHonors": [
         {
+          "season": 2001,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2006,
           "competition": "Crown Championship",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2008,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -592,6 +939,20 @@
       ],
       "historicalHonors": [
         {
+          "season": 1995,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2017,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2025,
           "competition": "Crown Championship",
           "kind": "league",
@@ -617,7 +978,15 @@
       "rivalryIds": [
         "rival-009"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2024,
+          "competition": "Crown Championship",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 24,
@@ -646,16 +1015,65 @@
           "era": "preCareer"
         },
         {
+          "season": 1991,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1996,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1998,
           "competition": "Prima Divisione",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 2003,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2011,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2014,
           "competition": "Prima Divisione",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2016,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2019,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2021,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         },
         {
           "season": 2025,
@@ -725,16 +1143,65 @@
       ],
       "historicalHonors": [
         {
+          "season": 1993,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1999,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2001,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2006,
           "competition": "Prima Divisione",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 2007,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2012,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2017,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2022,
           "competition": "Prima Divisione",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2023,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -758,10 +1225,31 @@
       ],
       "historicalHonors": [
         {
+          "season": 1997,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2000,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2002,
           "competition": "Prima Divisione",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2020,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -804,7 +1292,15 @@
         "rival-076",
         "rival-017"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2005,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 31,
@@ -826,16 +1322,44 @@
       ],
       "historicalHonors": [
         {
+          "season": 1992,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1994,
           "competition": "Prima Divisione",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 1995,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2010,
           "competition": "Prima Divisione",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2013,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2024,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -857,7 +1381,15 @@
       "rivalryIds": [
         "rival-014"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2008,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 33,
@@ -919,6 +1451,27 @@
       ],
       "historicalHonors": [
         {
+          "season": 2004,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2009,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2015,
+          "competition": "Prima Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2018,
           "competition": "Prima Divisione",
           "kind": "league",
@@ -944,7 +1497,15 @@
       "rivalryIds": [
         "rival-019"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2012,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 37,
@@ -970,6 +1531,27 @@
           "competition": "Seconda Divisione",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2005,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2008,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2024,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -993,10 +1575,59 @@
       ],
       "historicalHonors": [
         {
+          "season": 1995,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1998,
           "competition": "Seconda Divisione",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 1999,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2001,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2003,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2004,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2009,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2019,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         },
         {
           "season": 2025,
@@ -1034,10 +1665,52 @@
           "era": "preCareer"
         },
         {
+          "season": 1991,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1993,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2010,
           "competition": "Seconda Divisione",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2011,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2013,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2015,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2020,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -1126,7 +1799,15 @@
       "rivalryIds": [
         "rival-023"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2000,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 44,
@@ -1148,16 +1829,51 @@
       ],
       "historicalHonors": [
         {
+          "season": 1992,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1994,
           "competition": "Seconda Divisione",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 1996,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1997,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2007,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2018,
           "competition": "Seconda Divisione",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2023,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -1180,6 +1896,13 @@
         "rival-022"
       ],
       "historicalHonors": [
+        {
+          "season": 2017,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
         {
           "season": 2022,
           "competition": "Seconda Divisione",
@@ -1212,6 +1935,20 @@
           "competition": "Seconda Divisione",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2016,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2021,
+          "competition": "Seconda Divisione",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -1261,16 +1998,58 @@
           "era": "preCareer"
         },
         {
+          "season": 1993,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1998,
           "competition": "Élite Division",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 1999,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2004,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2016,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2019,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2022,
           "competition": "Élite Division",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2024,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -1295,16 +2074,58 @@
       ],
       "historicalHonors": [
         {
+          "season": 1991,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1992,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1994,
           "competition": "Élite Division",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 1996,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2003,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2007,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2010,
           "competition": "Élite Division",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2011,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -1327,6 +2148,20 @@
         "rival-026"
       ],
       "historicalHonors": [
+        {
+          "season": 2005,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2021,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
         {
           "season": 2025,
           "competition": "Élite Division",
@@ -1400,6 +2235,13 @@
           "competition": "Élite Division",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2013,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -1443,16 +2285,72 @@
       ],
       "historicalHonors": [
         {
+          "season": 1997,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2000,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2001,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2002,
           "competition": "Élite Division",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 2009,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2012,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2017,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2018,
           "competition": "Élite Division",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2020,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2023,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -1496,10 +2394,24 @@
       ],
       "historicalHonors": [
         {
+          "season": 1995,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2014,
           "competition": "Élite Division",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2015,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -1521,7 +2433,15 @@
       "rivalryIds": [
         "rival-027"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2008,
+          "competition": "Élite Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 59,
@@ -1569,10 +2489,52 @@
           "era": "preCareer"
         },
         {
+          "season": 1991,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1995,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1999,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2005,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2010,
           "competition": "Division Nationale",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2016,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2020,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -1643,10 +2605,31 @@
       ],
       "historicalHonors": [
         {
+          "season": 1997,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1998,
           "competition": "Division Nationale",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2012,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2019,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -1668,7 +2651,22 @@
       "rivalryIds": [
         "rival-034"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2011,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2017,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 65,
@@ -1711,10 +2709,31 @@
       ],
       "historicalHonors": [
         {
+          "season": 1993,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1994,
           "competition": "Division Nationale",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2000,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2003,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         },
         {
           "season": 2018,
@@ -1744,10 +2763,38 @@
       ],
       "historicalHonors": [
         {
+          "season": 1992,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1996,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2008,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2014,
           "competition": "Division Nationale",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2023,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -1772,10 +2819,45 @@
       ],
       "historicalHonors": [
         {
+          "season": 2004,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2006,
           "competition": "Division Nationale",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2007,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2009,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2013,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2021,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         },
         {
           "season": 2022,
@@ -1824,6 +2906,27 @@
         "rival-034"
       ],
       "historicalHonors": [
+        {
+          "season": 2001,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2015,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2024,
+          "competition": "Division Nationale",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
         {
           "season": 2025,
           "competition": "Division Nationale",
@@ -1879,16 +2982,72 @@
           "era": "preCareer"
         },
         {
+          "season": 1993,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1995,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1996,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1999,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2002,
           "competition": "Adler Liga",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 2016,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2018,
           "competition": "Adler Liga",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2019,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2021,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2024,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -1912,16 +3071,44 @@
       ],
       "historicalHonors": [
         {
+          "season": 1991,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1992,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1994,
           "competition": "Adler Liga",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 2009,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2014,
           "competition": "Adler Liga",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2017,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -1966,16 +3153,51 @@
       ],
       "historicalHonors": [
         {
+          "season": 1997,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1998,
           "competition": "Adler Liga",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 2001,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2005,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2007,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2022,
           "competition": "Adler Liga",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2023,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -1997,7 +3219,22 @@
       "rivalryIds": [
         "rival-040"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2011,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2012,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 77,
@@ -2018,6 +3255,13 @@
         "rival-037"
       ],
       "historicalHonors": [
+        {
+          "season": 2003,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
         {
           "season": 2006,
           "competition": "Adler Liga",
@@ -2086,10 +3330,52 @@
       ],
       "historicalHonors": [
         {
+          "season": 2000,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2004,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2008,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2010,
           "competition": "Adler Liga",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2013,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2015,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2020,
+          "competition": "Adler Liga",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         },
         {
           "season": 2025,
@@ -2183,6 +3469,13 @@
           "competition": "Adler Liga Zwei",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2020,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -2210,6 +3503,34 @@
           "competition": "Adler Liga Zwei",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2007,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2009,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2012,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2015,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -2231,7 +3552,15 @@
       "rivalryIds": [
         "rival-045"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2019,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 87,
@@ -2253,10 +3582,31 @@
       ],
       "historicalHonors": [
         {
+          "season": 2001,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2002,
           "competition": "Adler Liga Zwei",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2005,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2024,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -2281,16 +3631,44 @@
       ],
       "historicalHonors": [
         {
+          "season": 1996,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1998,
           "competition": "Adler Liga Zwei",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 2003,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2008,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2018,
           "competition": "Adler Liga Zwei",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2021,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -2314,10 +3692,24 @@
       ],
       "historicalHonors": [
         {
+          "season": 1992,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1994,
           "competition": "Adler Liga Zwei",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 1995,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         },
         {
           "season": 2010,
@@ -2407,10 +3799,45 @@
       ],
       "historicalHonors": [
         {
+          "season": 1991,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1993,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1999,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2004,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2022,
           "competition": "Adler Liga Zwei",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2023,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -2434,10 +3861,52 @@
       ],
       "historicalHonors": [
         {
+          "season": 1997,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2000,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2011,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2013,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2014,
           "competition": "Adler Liga Zwei",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2016,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2017,
+          "competition": "Adler Liga Zwei",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -2487,7 +3956,22 @@
       "rivalryIds": [
         "rival-049"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2000,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2012,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 97,
@@ -2510,10 +3994,45 @@
       ],
       "historicalHonors": [
         {
+          "season": 1991,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1994,
           "competition": "División Sol",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 1995,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2007,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2008,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2013,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         },
         {
           "season": 2014,
@@ -2549,10 +4068,24 @@
       ],
       "historicalHonors": [
         {
+          "season": 2005,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2006,
           "competition": "División Sol",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2016,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -2603,16 +4136,79 @@
           "era": "preCareer"
         },
         {
+          "season": 1993,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1998,
           "competition": "División Sol",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 1999,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2003,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2004,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2010,
           "competition": "División Sol",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2011,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2015,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2017,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2019,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2021,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         },
         {
           "season": 2022,
@@ -2642,16 +4238,51 @@
       ],
       "historicalHonors": [
         {
+          "season": 1992,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1997,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2001,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2002,
           "competition": "División Sol",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 2009,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2018,
           "competition": "División Sol",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2020,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -2713,7 +4344,15 @@
       "rivalryIds": [
         "rival-053"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 1996,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 105,
@@ -2753,7 +4392,22 @@
       "rivalryIds": [
         "rival-054"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2023,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2024,
+          "competition": "División Sol",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 107,
@@ -2802,10 +4456,45 @@
           "era": "preCareer"
         },
         {
+          "season": 1991,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1995,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1998,
           "competition": "Liga Atlântica",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2000,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2007,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2008,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         },
         {
           "season": 2010,
@@ -2818,6 +4507,13 @@
           "competition": "Liga Atlântica",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2023,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -2840,6 +4536,20 @@
         "rival-056"
       ],
       "historicalHonors": [
+        {
+          "season": 1993,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2009,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
         {
           "season": 2014,
           "competition": "Liga Atlântica",
@@ -2868,10 +4578,45 @@
       ],
       "historicalHonors": [
         {
+          "season": 1992,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1999,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2002,
           "competition": "Liga Atlântica",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2004,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2013,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2020,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -2894,6 +4639,27 @@
         "rival-057"
       ],
       "historicalHonors": [
+        {
+          "season": 1996,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2015,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2017,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
         {
           "season": 2018,
           "competition": "Liga Atlântica",
@@ -2923,10 +4689,66 @@
       ],
       "historicalHonors": [
         {
+          "season": 2001,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2003,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2005,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2006,
           "competition": "Liga Atlântica",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2012,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2016,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2019,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2021,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2024,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         },
         {
           "season": 2025,
@@ -2960,6 +4782,13 @@
           "competition": "Liga Atlântica",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 1997,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -3001,7 +4830,15 @@
       "rivalryIds": [
         "rival-060"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2011,
+          "competition": "Liga Atlântica",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 116,
@@ -3110,16 +4947,93 @@
           "era": "preCareer"
         },
         {
+          "season": 1991,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1993,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1995,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1997,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1998,
           "competition": "Oranje Divisie",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 1999,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2000,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2008,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2013,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2014,
           "competition": "Oranje Divisie",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2019,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2020,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2024,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         },
         {
           "season": 2025,
@@ -3149,16 +5063,58 @@
       ],
       "historicalHonors": [
         {
+          "season": 1992,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1994,
           "competition": "Oranje Divisie",
           "kind": "league",
           "era": "preCareer"
         },
         {
+          "season": 2003,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2009,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2010,
           "competition": "Oranje Divisie",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2015,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2016,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2021,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         },
         {
           "season": 2022,
@@ -3186,7 +5142,15 @@
       "rivalryIds": [
         "rival-062"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2012,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 123,
@@ -3227,6 +5191,13 @@
         "rival-064"
       ],
       "historicalHonors": [
+        {
+          "season": 2001,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
         {
           "season": 2002,
           "competition": "Oranje Divisie",
@@ -3315,6 +5286,20 @@
       ],
       "historicalHonors": [
         {
+          "season": 1996,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2004,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2018,
           "competition": "Oranje Divisie",
           "kind": "league",
@@ -3343,10 +5328,31 @@
       ],
       "historicalHonors": [
         {
+          "season": 2005,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2006,
           "competition": "Oranje Divisie",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2011,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2023,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -3368,7 +5374,15 @@
       "rivalryIds": [
         "rival-065"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2007,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 131,
@@ -3388,7 +5402,15 @@
       "rivalryIds": [
         "rival-064"
       ],
-      "historicalHonors": []
+      "historicalHonors": [
+        {
+          "season": 2017,
+          "competition": "Oranje Divisie",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        }
+      ]
     },
     {
       "id": 132,
@@ -3417,10 +5439,45 @@
           "era": "preCareer"
         },
         {
+          "season": 1992,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2003,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2006,
           "competition": "Royal Division",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2019,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2021,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2024,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         },
         {
           "season": 2025,
@@ -3450,10 +5507,52 @@
       ],
       "historicalHonors": [
         {
+          "season": 1991,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1993,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 1998,
           "competition": "Royal Division",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 1999,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2005,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2009,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2017,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         },
         {
           "season": 2018,
@@ -3527,6 +5626,13 @@
           "competition": "Royal Division",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2012,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -3551,10 +5657,38 @@
       ],
       "historicalHonors": [
         {
+          "season": 1997,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2000,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2001,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2010,
           "competition": "Royal Division",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2011,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -3584,10 +5718,45 @@
           "era": "preCareer"
         },
         {
+          "season": 1995,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 1996,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2016,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2020,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2022,
           "competition": "Royal Division",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2023,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -3611,10 +5780,45 @@
       ],
       "historicalHonors": [
         {
+          "season": 2004,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2007,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2008,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
+          "season": 2013,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
+        },
+        {
           "season": 2014,
           "competition": "Royal Division",
           "kind": "league",
           "era": "preCareer"
+        },
+        {
+          "season": 2015,
+          "competition": "Royal Division",
+          "kind": "league",
+          "era": "preCareer",
+          "origin": "generatedL27"
         }
       ]
     },
@@ -4709,5 +6913,5 @@
       "history": "왕실 전통 구단과 산업 노동자 구단의 다른 문화가 전국 대회의 경쟁으로 이어졌다."
     }
   ],
-  "historicalHonorsNote": "Selected fictional league championship seasons only (1990–2025); not a complete historical ledger or earned career rewards."
+  "historicalHonorsNote": "Fictional complete league championship ledger for 1990–2025, using original league assignments as a simplified historical model. Original selected records retained; added seasons generated for worldbuilding only, not earned career rewards."
 }
