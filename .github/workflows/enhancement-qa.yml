@@ -1,0 +1,21 @@
+name: Enhancement QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'game-legacy.js'
+      - 'tests/enhancement-en10.cjs'
+      - '.github/workflows/enhancement-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  enhancement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check game-legacy.js
+      - run: node tests/enhancement-en10.cjs
