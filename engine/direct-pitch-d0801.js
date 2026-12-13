@@ -510,12 +510,13 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
   ty+=Math.cos(angle)*error;if(kind!=='shot')tx-=Math.sin(angle)*error;
  }
  tx=kind==='shot'?tx:clamp(tx,.3,W-.3);ty=clamp(ty,.3,H-.3);
+ if(kind==='lob'&&!target){const range=8+clamp(charge||0,0,1)*42;tx=clamp(ball.x+ax*range,.3,W-.3);ty=clamp(ball.y+ay*range,.3,H-.3);}
  const x=tx-ball.x,y=ty-ball.y,d=Math.hypot(x,y);if(d<.1)return false;
- const power=clamp(charge||0,0,1),flight=kind==='cross'?clamp(d/(18+power*12),.55+power*.35,1.5+power*.6):kind==='lob'?clamp(d/(12+power*16),.42+power*.42,1.25+power*1.1):0;
+ const power=clamp(charge||0,0,1),flight=kind==='cross'?(.7+power*.8+Math.min(d,45)*.009):kind==='lob'?(.55+power*1.15+Math.min(d,55)*.007):0;
  const groundPace=kind==='pass'?13+power*9+Math.min(d,32)*.26:23+power*12;
  const arrival=flight?flight:clamp(d/groundPace,.20,2.2);
  const friction=flight?.22:kind==='pass'?.88:.62;
- const speed=kind==='shot'?(25+power*35)*(p.effectiveStats?.shotPower!=null ? .78+.44*profile.shot : 1):Math.min(60,Math.max(7,d*friction/(1-Math.exp(-friction*arrival))));
+ const speed=kind==='shot'?(25+power*35)*(p.effectiveStats?.shotPower!=null ? .78+.44*profile.shot : 1):flight?clamp(d*friction/(1-Math.exp(-friction*arrival)),4,60):Math.min(60,Math.max(7,d*friction/(1-Math.exp(-friction*arrival))));
  // GQ03: shot elevation increases with charge; maximum power risks clearing the crossbar.
  const shotLift=kind==='shot'?(power<.20?.35+power*5:1.35+power*5.8+Math.max(0,power-.82)*18)*(finesse?1.10:1):0;
  const bend=finesse?(ty>=H/2?1:-1)*(p.side===0?1:-1)*(.22+.14*profile.finish):0;
