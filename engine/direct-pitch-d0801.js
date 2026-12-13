@@ -637,25 +637,29 @@ function stepKeepers(pawns,ball,selected,dt,random=Math.random){
   const threat=incoming&&keeperIntercept(ball,goal);
   const onTarget=threat&&threat.time<1.8&&Math.abs(threat.y-H/2)<5&&threat.z<2.8;
   p.reactionFor=onTarget?(p.reactionFor||0)+dt:0;
-  const ready=p.reactionFor>=clamp((.35-skill*.17)*(p.difficulty?.keeperReactionScale??1),.15,.45);
+  const ready=p.reactionFor>=clamp((.30-skill*.16)*(p.difficulty?.keeperReactionScale??1),.12,.40);
+  // IG09: align the keeper with the shooting angle while keeping the goal covered.
+  const hostile=owner&&owner.teamIndex!==p.teamIndex;
   let tx=goal+dir*clamp(1.6+depth*.035,1.6,3.8),ty=H/2+clamp((ball.y-H/2)*.16,-3.6,3.6);
+  if(hostile&&depth>0&&depth<32){const central=1-Math.min(1,Math.abs(ball.y-H/2)/24);tx=goal+dir*clamp(2.2+central*2.2-depth*.035,1.7,4.4);ty=H/2+clamp((ball.y-H/2)*Math.min(.48,Math.abs(tx-goal)/Math.max(3,depth)),-3.8,3.8);}
   if(onTarget&&ready){const intercept=keeperIntercept(ball,tx);if(intercept)ty=clamp(intercept.y,H/2-4.8,H/2+4.8)}
+  if(!owner&&!incoming&&depth>0&&depth<8&&Math.abs(ball.y-H/2)<8&&Math.hypot(ball.vx||0,ball.vy||0)<6){const rival=pawns.filter(q=>!q.sentOff&&q.teamIndex!==p.teamIndex).reduce((d,q)=>Math.min(d,Math.hypot(q.x-ball.x,q.y-ball.y)),Infinity);if(Math.hypot(p.x-ball.x,p.y-ball.y)<rival+1){tx=goal+dir*clamp(depth,1.2,7);ty=clamp(ball.y,H/2-6,H/2+6);}}
   if(depth>0&&depth<10&&(!owner||owner.side!==p.side)&&Math.abs(ball.y-H/2)<9&&!incoming){tx=goal+dir*clamp(depth*(owner&&owner.side!==p.side ? .55 : .65),1.6,6);ty=clamp(ball.y,H/2-5.5,H/2+5.5)}
   if(p!==selected){
    const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy),speed=(3.2+skill*2.6)*(.65+.35*clamp(p.fitness/100,0,1));
-   const limit=p.diveTimer>0?0:Math.min(speed,d*3.5);
+   const limit=p.diveTimer>0?0:Math.min(speed*(onTarget&&ready?1.18:1),d*4.5);
    if(steerPlayer(p,d?dx/d*limit:0,d?dy/d*limit:0,dt, p.diveTimer>0?24:13+skill*4))changed=true;
   }
   const sx=(ball.vx||0)*dt,sy=(ball.vy||0)*dt,len=sx*sx+sy*sy;
   const t=len?clamp(((p.x-ball.x)*sx+(p.y-ball.y)*sy)/len,0,1):0;
   const distance=Math.hypot(p.x-ball.x-sx*t,p.y-ball.y-sy*t),velocity=Math.hypot(ball.vx||0,ball.vy||0);
   const profile=keeperSaveProfile(p,velocity,distance,ball.z||0);
-  const diving=onTarget&&ready&&distance>1.25;
+  const diving=onTarget&&ready&&distance>1.15;
   const reactingShot=!owner&&ball.kickKind==='shot'&&incoming;
   const canReact=!reactingShot||ready||distance<=.75;
   if(canReact&&depth>=0&&depth<17&&Math.abs(ball.y-H/2)<20.16&&ball.z<2.2&&!p.saveCooldown&&(!owner||owner.side!==p.side)&&distance<profile.reach+(diving?.65:0)){
    p.saveCooldown=diving?.95:.68;
-   if(diving){p.diveTimer=.38;p.diveDirection=ball.y>=p.y?1:-1;triggerMotion(p,'dive',p.facing)}
+   if(diving){p.diveTimer=.38;p.diveDirection=(threat?.y??ball.y)>=p.y?1:-1;triggerMotion(p,'dive',p.facing)}
    if(random()<profile.chance){
     if(ball.kickKind==='shot'&&ball.lastTouchTeam!==p.teamIndex)recordAction(ball,'save',p);ball.pendingPass=null;ball.assistCandidate=null;const caught=(velocity<5&&distance<1.1&&(ball.z||0)<.8)||random()<profile.catchChance*(diving?.72:1);
     if(owner)owner.hasBall=false;p.motionX=0;p.motionY=0;p.moving=false;p.reactionFor=0;p.heldFor=0;p.hasBall=caught;
@@ -663,11 +667,11 @@ function stepKeepers(pawns,ball,selected,dt,random=Math.random){
      p.facing=dir===1?0:Math.PI;
      Object.assign(ball,{x:p.x+dir*.8,y:p.y,vx:0,vy:0,z:0,vz:0,ownerId:p.id,targetId:null,kickKind:null,landingX:null,landingY:null,touchCooldown:.2,challengeCooldown:1.4});
     }else{
-     const lateral=ball.y>=p.y?1:-1,high=(ball.z||0)>.85,clean=clamp(.22+profile.handling*.42-distance*.07,0,.85),punch=high||random()<clean;
-     const forward=punch?5+velocity*.22:2+velocity*.09,sideways=punch?5+velocity*.18:1.4+velocity*.08;
+     const lateral=ball.y>=H/2?1:-1,high=(ball.z||0)>.85,clean=clamp(.22+profile.handling*.42-distance*.07,0,.85),punch=high||random()<clean;
+     const forward=punch?5+velocity*.22:2+velocity*.09,sideways=punch?6+velocity*.20:2+velocity*.10;
      Object.assign(ball,{ownerId:null,x:clamp(p.x+dir*.9,.25,W-.25),y:clamp(p.y+lateral*.65,.25,H-.25),vx:dir*forward,vy:lateral*sideways,z:punch?.45:.12,vz:punch?3.4:.7,targetId:null,kickKind:null,landingX:null,landingY:null,touchCooldown:.08,challengeCooldown:.15});
     }
-    ball.offsideIds=[];ball.restartKind=null;ball.lastTouchTeam=p.teamIndex;ball.lastTouchPlayer=p.id;p.saveFlash=.45;changed=true;
+    ball.curve=0;ball.offsideIds=[];ball.restartKind=null;ball.lastTouchTeam=p.teamIndex;ball.lastTouchPlayer=p.id;p.saveFlash=.45;changed=true;
    }
   }
  }
