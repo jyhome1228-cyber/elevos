@@ -180,8 +180,8 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   // Ground shadows are drawn in the preceding pass.
   if(p.selected){ctx.strokeStyle='#ffe36b';ctx.lineWidth=.14;ctx.beginPath();ctx.ellipse(0,0,1.0,.43,0,0,Math.PI*2);ctx.stroke();}
   ctx.save();ctx.translate(0,-pose.bob-(state==='header'?envelope*.12:0));
-  const fall=slide?side*pose.tackle*.76:dive?(p.diveDirection||1)*dive*1.20:side*pose.tackle*.18;
-  ctx.rotate(lean+fall);if(slide)ctx.translate(0,envelope*.32);if(dive)ctx.translate(0,dive*.22);
+  const fall=slide?side*pose.tackle*.76:dive?(p.diveDirection||1)*dive*1.35:side*pose.tackle*.18;
+  ctx.rotate(lean+fall);if(slide)ctx.translate(0,envelope*.32);if(dive)ctx.translate(0,dive*.32);if(pose.keeperReady)ctx.scale(1+.10*pose.keeperReady,1-.085*pose.keeperReady);
   // IG16: articulated pseudo-3D body, screen-space height and directional foreshortening.
   const tint=(hex,t)=>{if(!/^#[0-9a-f]{6}$/i.test(hex))return hex;return '#'+[1,3,5].map(i=>{const v=parseInt(hex.slice(i,i+2),16);return Math.round(t>0?v+(255-v)*t:v*(1+t)).toString(16).padStart(2,'0')}).join('')};
   const segment=(x,y,a,b,w0,w1,color)=>{const d=Math.hypot(a-x,b-y)||1,nx=-(b-y)/d,ny=(a-x)/d;const g=ctx.createLinearGradient(x+nx*w0/2,y+ny*w0/2,x-nx*w0/2,y-ny*w0/2);g.addColorStop(0,tint(color,.22));g.addColorStop(.43,color);g.addColorStop(1,tint(color,-.38));ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x+nx*w0/2,y+ny*w0/2);ctx.lineTo(a+nx*w1/2,b+ny*w1/2);ctx.quadraticCurveTo(a,b+.025,a-nx*w1/2,b-ny*w1/2);ctx.lineTo(x-nx*w0/2,y-ny*w0/2);ctx.closePath();ctx.fill()};
@@ -190,11 +190,12 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   const stature=.97+((Math.abs(Number(p.id)||0)%7)/6)*.06;
   ctx.scale(build,stature);
   const legs=[-1,1].sort((a,b)=>a*front-b*front);
-  const joints=legs.map(n=>{const hip=n*.22*profile,cycle=pose.stride*n,step=skill?Math.sin(progress*Math.PI*2+n*Math.PI*.5)*envelope*.38:0;
+  const joints=legs.map(n=>{const hip=n*(.22+.09*pose.keeperReady)*profile,cycle=pose.stride*n,step=skill?Math.sin(progress*Math.PI*2+n*Math.PI*.5)*envelope*.38:0;
    const strideGain=state==='sprint'?1.14:state==='walk'?.70:1;const gait=cycle*.72*strideGain*(1-pose.plant*.85);const swing=gait+step+(n===1?side*(pose.kick*.95-pose.windup*.48+pose.follow*.26+pose.tackle*.55):side*pose.plant*.15);const lift=Math.max(0,pose.lift*n)*.26*(1-pose.plant*.9)+(n===1?pose.kick*.32+pose.windup*.19:0)+(skill?Math.abs(step)*.25:0);
-   return {n,hip,knee:hip+swing*.53+(n===1?side*pose.finesse*.18:0),foot:hip+swing+(n===1?front*pose.finesse*.22:0),ky:-.86-lift*.48,fy:-.13-lift,shoulder:n*.43*profile};});
-  const arm=j=>{const n=j.n,reach=pose.celebrate*.65+dive*.5,sw=pose.arm*n*.85*(1-pose.plant*.65)-n*pose.follow*.33,ex=j.shoulder+n*(.15+pose.plant*.16)+sw*side,hx=ex+n*.07+sw*side*.65,ey=-1.89-reach*.5-Math.abs(sw)*.10,hy=-1.51-reach*1.25-Math.abs(sw)*.22;
-   segment(j.shoulder,-2.22,ex,ey,.30,.23,k.shirt);segment(ex,ey,hx,hy,.19,.125,p.position==='GK'?k.socks:skin);oval(hx,hy,.095,.13,p.position==='GK'?'#edf2f5':skin);};
+   return {n,hip,knee:hip+swing*.53+(n===1?side*pose.finesse*.18:0),foot:hip+swing+(n===1?front*pose.finesse*.22:0),ky:-.86-lift*.48+.11*pose.keeperReady,fy:-.13-lift,shoulder:n*.43*profile};});
+  const arm=j=>{const n=j.n,keeper=p.position==='GK',reach=pose.celebrate*.65+dive*.65+pose.keeperPunch*.60,sw=pose.arm*n*.85*(1-pose.plant*.65)-n*pose.follow*.33,hold=Math.max(pose.keeperHold,pose.keeperCatch),ex=j.shoulder+n*(.15+pose.plant*.16+pose.keeperReady*.12)+sw*side,hx=ex+n*(.07+pose.keeperReady*.11)-n*hold*.40+sw*side*.65,ey=-1.89-reach*.5-Math.abs(sw)*.10,hy=-1.51-reach*1.25-Math.abs(sw)*.22-hold*.36-pose.keeperReady*.23;
+   segment(j.shoulder,-2.22,ex,ey,.30,.23,k.shirt);segment(ex,ey,hx,hy,.19,.125,keeper?k.socks:skin);
+   if(keeper){oval(hx,hy,.145,.17,'#18232b');oval(hx-.015,hy-.025,.12,.135,'#f1f3ec');line(hx-.10,hy+.085,hx+.10,hy+.085,.07,k.trim);line(hx-.055,hy-.065,hx+.055,hy-.065,.025,'#9ba9a4');}else oval(hx,hy,.095,.13,skin);};
   ctx.save();ctx.translate(0,-.22);arm(joints[0]);ctx.restore();
   for(const j of joints){const {hip,knee,foot,ky,fy}=j;
    segment(hip,-1.49,knee,ky,.32,.245,k.shorts);oval(knee,ky,.105,.11,skin);
@@ -276,7 +277,7 @@ function playerVisual(p){
  return {kit:clubPitchKitL11(p),keeper,number:p.number==null?'–':String(p.number).slice(0,3),selected:!!p.selected};
 }
 /* D11-02: animation state is visual only; the ball and collision rules remain authoritative. */
-const MOTION_DURATION=Object.freeze({pass:.28,through:.32,lob:.42,shot:.44,finesse:.48,feint:.36,stepover:.44,cut:.30,header:.38,volley:.42,cross:.42,tackle:.38,slide:.52,dive:.42,celebrate:1.3});
+const MOTION_DURATION=Object.freeze({pass:.28,through:.32,lob:.42,shot:.44,finesse:.48,feint:.36,stepover:.44,cut:.30,header:.38,volley:.42,cross:.42,tackle:.38,slide:.52,dive:.62,catch:.44,punch:.38,parry:.36,celebrate:1.3});
 function triggerMotion(p,kind,angle=p.facing){
  if(!MOTION_DURATION[kind])return false;
  p.visualAction=kind;p.visualTime=MOTION_DURATION[kind];p.visualAngle=Number.isFinite(angle)?angle:0;return true;
@@ -300,7 +301,7 @@ function motionPose(p,clock=0){
  const facing=Number.isFinite(p.facing)?p.facing:0,actionAngle=Number.isFinite(p.visualAngle)?p.visualAngle:facing;
  const turn=Math.atan2(Math.sin(actionAngle-facing),Math.cos(actionAngle-facing));
  const kick=['pass','through','lob','shot','finesse','cross','volley'].includes(kind),tackle=kind==='tackle'||kind==='slide',dive=kind==='dive'||(p.diveTimer||0)>0;
- return {plant:kick?Math.sin(Math.PI*progress):0,windup:kick?Math.sin(Math.PI*Math.min(1,progress/.34)):0,follow:kick?Math.max(0,Math.sin(Math.PI*Math.max(0,(progress-.32)/.68))):0,finesse:kind==='finesse'?envelope:0,state:kind||(speed<.15?'idle':p.hasBall?'dribble':speed>7?'sprint':speed>3.5?'run':'walk'),stride:gait*blend*(dribbling?.69:speed>9?1.04:.82),arm:-gait*blend*(dribbling?.28:speed>9?.58:.40),lift:lift*blend,bob:Math.abs(lift)*blend*.11+(1-blend)*Math.sin(clock*3)*.018+(kind==='header'?envelope*.65:0),kick:kick?strike*(kind==='finesse'?.92:kind==='shot'?1.15:kind==='lob'||kind==='cross'?.94:kind==='through'?.78:.60):0,tackle:tackle?envelope*(kind==='slide'?1.5:1):0,celebrate:kind==='celebrate'?envelope:0,dive:dive?Math.max(envelope,Math.min(1,(p.diveTimer||0)/.25)):0,angle:kind&&Number.isFinite(p.visualAngle)?facing+turn*envelope+(kind==='feint'||kind==='cut'?envelope*.65:kind==='stepover'?Math.sin(progress*Math.PI*2)*.42:0):null};
+ return {keeperReady:p.position==='GK'&&!p.hasBall&&!dive&&!kick?Math.max(.15,1-blend*.65):0,keeperHold:p.position==='GK'&&p.hasBall&&!kick?1:0,keeperCatch:kind==='catch'?envelope:0,keeperPunch:kind==='punch'||kind==='parry'?envelope:0,plant:kick?Math.sin(Math.PI*progress):0,windup:kick?Math.sin(Math.PI*Math.min(1,progress/.34)):0,follow:kick?Math.max(0,Math.sin(Math.PI*Math.max(0,(progress-.32)/.68))):0,finesse:kind==='finesse'?envelope:0,state:kind||(speed<.15?'idle':p.hasBall?'dribble':speed>7?'sprint':speed>3.5?'run':'walk'),stride:gait*blend*(dribbling?.69:speed>9?1.04:.82),arm:-gait*blend*(dribbling?.28:speed>9?.58:.40),lift:lift*blend,bob:Math.abs(lift)*blend*.11+(1-blend)*Math.sin(clock*3)*.018+(kind==='header'?envelope*.65:0),kick:kick?strike*(kind==='finesse'?.92:kind==='shot'?1.15:kind==='lob'||kind==='cross'?.94:kind==='through'?.78:.60):0,tackle:tackle?envelope*(kind==='slide'?1.5:1):0,celebrate:kind==='celebrate'?envelope:0,dive:dive?Math.max(envelope,Math.min(1,(p.diveTimer||0)/.25)):0,angle:kind&&Number.isFinite(p.visualAngle)?facing+turn*envelope+(kind==='feint'||kind==='cut'?envelope*.65:kind==='stepover'?Math.sin(progress*Math.PI*2)*.42:0):null};
 }
 function drawPlayers(ctx,pawns,clock=0,visible=null){
  const ellipse=(x,y,rx,ry,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()};
@@ -836,10 +837,12 @@ function stepKeepers(pawns,ball,selected,dt,random=Math.random){
     if(ball.kickKind==='shot'&&ball.lastTouchTeam!==p.teamIndex)recordAction(ball,'save',p);ball.pendingPass=null;ball.assistCandidate=null;const caught=(velocity<5&&distance<1.1&&(ball.z||0)<.8)||random()<profile.catchChance*(diving?.72:1);
     if(owner)owner.hasBall=false;p.motionX=0;p.motionY=0;p.moving=false;p.reactionFor=0;p.heldFor=0;p.hasBall=caught;
     if(caught){
+     if(!diving)triggerMotion(p,'catch',p.facing);
      p.facing=dir===1?0:Math.PI;
      Object.assign(ball,{x:p.x+dir*.8,y:p.y,vx:0,vy:0,z:0,vz:0,ownerId:p.id,targetId:null,kickKind:null,landingX:null,landingY:null,touchCooldown:.2,challengeCooldown:1.4});
     }else{
      const lateral=ball.y>=H/2?1:-1,high=(ball.z||0)>.85,clean=clamp(.22+profile.handling*.42-distance*.07,0,.85),punch=high||random()<clean;
+     if(!diving)triggerMotion(p,punch?'punch':'parry',p.facing);
      const forward=punch?5+velocity*.22:2+velocity*.09,sideways=punch?6+velocity*.20:2+velocity*.10;
      Object.assign(ball,{ownerId:null,x:clamp(p.x+dir*.9,.25,W-.25),y:clamp(p.y+lateral*.65,.25,H-.25),vx:dir*forward,vy:lateral*sideways,z:punch?.45:.12,vz:punch?3.4:.7,targetId:null,kickKind:null,landingX:null,landingY:null,touchCooldown:.08,challengeCooldown:.15});
     }
