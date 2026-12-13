@@ -148,7 +148,7 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   const p=actor.p||actor.ball,q=pr.point(p.x,p.y);
   if(q.x<-100||q.x>width+100||q.y<-100||q.y>height+100)continue;
   ctx.save();ctx.translate(q.x,q.y);ctx.scale(pr.s*pr.depth(p.y),pr.s*pr.depth(p.y));
-  if(actor.ball){const h=Math.max(0,p.z||0);oval(-h*.75,-h*.38,.36+h*.045,.17+h*.025,'rgba(16,25,12,'+Math.max(.13,.52-h*.045)+')');}
+  if(actor.ball){drawBallShadowIG19(ctx,p);}
   else{
    const pose=motionPose(p,clock),f=pose.angle??p.facing??0,side=Math.cos(f),heightFactor=1-Math.min(.6,(pose.dive||0)*.4+(pose.tackle||0)*.23),dx=-2.35*heightFactor,dy=-1.24*heightFactor;
    ctx.globalAlpha=.44;ctx.lineCap='round';
@@ -165,7 +165,7 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   const p=actor.p||actor.ball,pos=pr.point(p.x,p.y),scale=pr.s*pr.depth(p.y);
   if(pos.x<-70||pos.x>width+70||pos.y<-70||pos.y>height+70)continue;
   ctx.save();ctx.translate(pos.x,pos.y);ctx.scale(scale,scale);
-  if(actor.ball){const y=-.35-(p.z||0)*.72,g=ctx.createRadialGradient(.11,y-.12,.02,0,y,.38);g.addColorStop(0,'#ffffff');g.addColorStop(.68,'#e9e9df');g.addColorStop(1,'#89958a');oval(0,y,.36,.36,g);oval(.05,y,.12,.12,'#23303a');ctx.restore();continue;}
+  if(actor.ball){drawBallSurfaceIG19(ctx,p,-.35-Math.max(0,p.z||0)*.72);ctx.restore();continue;}
   const k=clubPitchKitL11(p),pose=motionPose(p,clock),skin=['#c99470','#996442','#e0b08c','#76503b'][Math.abs(Number(p.id)||0)%4];
   const f=pose.angle??p.facing??0,side=Math.cos(f),front=Math.sin(f),profile=.58+.42*Math.abs(front),state=pose.state;
   const progress=Math.max(0,Math.min(1,1-(p.visualTime||0)/(MOTION_DURATION[state]||1))),envelope=Math.sin(progress*Math.PI);
@@ -425,13 +425,34 @@ function stepBall(ball,pawns,dt,keys,live=false){
  if(ball.y<.25||ball.y>H-.25){ball.y=clamp(ball.y,.25,H-.25);ball.vy=0}}
  return oldOwner!==ball.ownerId||Math.hypot(ball.x-oldX,ball.y-oldY)>.001||Math.abs(ball.z-oldZ)>.001;
 }
+/* IG19: procedural spherical panel texture; purely visual, no ball state writes. */
+function drawBallSurfaceIG19(ctx,b,y=0){
+ const radius=.36, tau=Math.PI*2;
+ const vx=Number(b.vx)||0,vy=Number(b.vy)||0,speed=Math.hypot(vx,vy);
+ const phase=((Number(b.x)||0)*2.7+(Number(b.y)||0)*1.9+(Number(b.z)||0)*.75)%tau;
+ const heading=speed>.2?Math.atan2(vy,vx):0;
+ ctx.save();ctx.translate(0,y);
+ const shade=ctx.createRadialGradient(-.11,-.14,.015,0,0,radius);
+ shade.addColorStop(0,'#fff');shade.addColorStop(.55,'#f4f3e9');shade.addColorStop(.84,'#c6cfc4');shade.addColorStop(1,'#65736a');
+ ctx.fillStyle=shade;ctx.beginPath();ctx.arc(0,0,radius,0,tau);ctx.fill();ctx.clip();
+ ctx.rotate(heading);
+ const project=(lat,lon)=>{const a=lon+phase,cl=Math.cos(lat);return {x:radius*cl*Math.sin(a),y:radius*Math.sin(lat),z:cl*Math.cos(a)}};
+ const pentagon=(lat,lon,size)=>{const center=project(lat,lon);if(center.z<.20)return;ctx.beginPath();for(let k=0;k<5;k++){const t=k*tau/5-Math.PI/2,q=project(lat+Math.sin(t)*size,lon+Math.cos(t)*size/Math.max(.45,Math.cos(lat)));if(k)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);}ctx.closePath();ctx.fillStyle='#273139';ctx.fill();ctx.strokeStyle='#46504d';ctx.lineWidth=.012;ctx.stroke();};
+ for(let i=0;i<5;i++)pentagon(0,i*tau/5,.28);
+ for(let i=0;i<3;i++){pentagon(.88,i*tau/3+.4,.25);pentagon(-.88,i*tau/3+1.4,.25);}
+ ctx.strokeStyle='#54625b70';ctx.lineWidth=.012;
+ for(const lat of [-.48,.48]){ctx.beginPath();for(let i=0;i<=20;i++){const q=project(lat,-Math.PI/2-phase+i*Math.PI/20);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);}ctx.stroke();}
+ ctx.rotate(-heading);const gloss=ctx.createRadialGradient(-.13,-.14,0,-.13,-.14,.22);gloss.addColorStop(0,'#ffffff70');gloss.addColorStop(1,'#ffffff00');ctx.fillStyle=gloss;ctx.fillRect(-radius,-radius,radius*2,radius*2);ctx.restore();
+}
+function drawBallShadowIG19(ctx,b){
+ const h=Math.max(0,Number(b.z)||0),spread=Math.min(.95,h*.085);
+ ctx.save();ctx.translate(-h*.75,-h*.38);ctx.scale(.43+spread,.20+spread*.48);
+ const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(12,22,10,'+Math.max(.15,.58-h*.035)+')');g.addColorStop(.68,'rgba(12,22,10,.19)');g.addColorStop(1,'rgba(12,22,10,0)');
+ ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,1,0,Math.PI*2);ctx.fill();ctx.restore();
+}
 function drawBall(ctx,b){
  if(!b)return;
- ctx.save();ctx.translate(b.x,b.y);
- const height=Math.max(0,b.z||0),spread=Math.min(1.1,height*.13);
- ctx.fillStyle='rgba(0,0,0,'+Math.max(.12,.42-height*.045)+')';ctx.beginPath();ctx.ellipse(.22,.35,.48+spread,.28+spread*.5,0,0,Math.PI*2);ctx.fill();
- ctx.translate(0,-height*.6);ctx.fillStyle='#fff';ctx.strokeStyle='#17212c';ctx.lineWidth=.12;ctx.beginPath();ctx.arc(0,0,.36,0,Math.PI*2);ctx.fill();ctx.stroke();
- ctx.fillStyle='#26313a';ctx.beginPath();ctx.arc(-.06,-.05,.12,0,Math.PI*2);ctx.fill();ctx.restore();
+ ctx.save();ctx.translate(b.x,b.y);drawBallShadowIG19(ctx,b);drawBallSurfaceIG19(ctx,b,-Math.max(0,b.z||0)*.6);ctx.restore();
 }
 /* D08-05: directional kicks and assisted passing. */
 function offsideCandidates(p,pawns,ball){
