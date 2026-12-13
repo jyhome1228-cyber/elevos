@@ -599,9 +599,20 @@ function clubRosterL28(make,id){
  for(const {p,ovr} of roster){const row=make('tr'),face=make('td'),name=make('td'),button=make('button',p.name);face.innerHTML=avatar(p,32);button.type='button';button.onclick=()=>{const detail=make('dialog');detail.setAttribute('aria-label','선수 정보');detail.style.cssText='max-width:min(420px,90vw);padding:16px;border:1px solid #aab2bb;border-radius:4px;color:inherit;background:Canvas';const close=make('button','닫기','btn sub mini'),card=make('div');close.type='button';close.onclick=()=>detail.close();card.innerHTML=avatar(p,88);detail.append(close,card,make('h3',p.name),make('p',[p.nationality,p.pos,p.age+'세','LV '+p.level,'OVR '+ovr].filter(Boolean).join(' · ')));for(const [k,v] of Object.entries(p.stats||{}))detail.append(make('p',({pace:'속력',shoot:'슈팅',pass:'패스',defend:'수비',physical:'피지컬'})[k]||k),make('strong',v));document.body.append(detail);detail.addEventListener('close',()=>{detail.remove();button.focus()},{once:true});detail.showModal()};name.append(button,make('small',p.nationality));row.append(face,name,make('td',p.pos),make('td',p.age),make('td',p.level),make('td',ovr));body.append(row)}
  table.append(head,body);wrap.append(table);section.append(wrap);return section;
 }
+/* L28-02/03: visual club identity, no design-spec values exposed. */
 function clubBrandSectionL28(make,id){
- const b=clubBrand(clubs[id]),section=make('section',null,'l21-section'),swatches=make('div',null,'l28-swatches');section.append(make('h3','구단 브랜드 컬러'));
- for(const [label,color] of [['주조색',b.primary],['보조색',b.secondary]]){const sw=make('div',null,'l28-swatch'),chip=make('i');chip.style.backgroundColor=color;sw.append(chip,make('small',label+' · '+color.toUpperCase()));swatches.append(sw)}section.append(swatches);return section;
+ const b=clubBrand(clubs[id]),section=make('section',null,'l21-section l28-kits'),grid=make('div',null,'l28-kit-grid');
+ section.append(make('h3','구단 유니폼'));
+ const color=v=>/^#[0-9a-f]{6}$/i.test(v)?v:'#334155',primary=color(b.primary),secondary=color(b.secondary);
+ const light=hex=>{const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722};
+ const away=light(primary)>.55?'#252d36':'#f7f8fa',trim=primary;
+ for(const [label,base,accent] of [['홈',primary,secondary],['원정',away,trim]]){
+  const tile=make('div',null,'l28-kit-tile'),stage=make('div',null,'l28-kit-stage'),art=make('div',null,'l28-kit-art'),crest=make('span',null,'l28-kit-crest');
+  const pattern=id%3,ink=light(base)>.45?'#1c2430':'#ffffff',seam=light(base)>.45?'#000000':'#ffffff';
+  art.innerHTML='<svg viewBox="0 0 160 148" aria-hidden="true"><path d="M54 13 30 23 9 55 34 70 44 56 44 132Q80 137 116 132V56L126 70 151 55 130 23 106 13Q80 31 54 13Z" fill="'+base+'" stroke="#87929c" stroke-width="1.2"/>'+(pattern===0?'<path d="M70 27H90V133H70Z" fill="'+accent+'" opacity=".32"/>':pattern===1?'<path d="M45 77H115V89H45Z" fill="'+accent+'" opacity=".58"/>':'<path d="M45 45 112 93V108L45 60Z" fill="'+accent+'" opacity=".42"/>')+'<path d="M54 13Q80 39 106 13L100 10Q80 27 60 10Z" fill="'+accent+'"/><path d="M9 55 34 70 38 64 13 49ZM151 55 126 70 122 64 147 49Z" fill="'+accent+'"/><path d="M44 56 33 27M116 56 127 27M49 127Q80 131 111 127" fill="none" stroke="'+seam+'" stroke-opacity=".22"/><path d="M54 20Q80 33 106 20L116 132Q80 137 44 132Z" fill="'+seam+'" opacity=".035"/><text x="80" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="'+ink+'">ELEVOS</text></svg>';
+  crest.innerHTML=shield(clubs[id]);art.append(crest);stage.append(art);tile.append(stage,make('strong',label+' 유니폼'));grid.append(tile);
+ }
+ section.append(grid,make('small','구단 색상을 바탕으로 구성한 유니폼 미리보기'));return section;
 }
 function clubTabsL28(make,body,mark,sections,foot){
  const tabs=make('div',null,'l28-profile-tabs');tabs.setAttribute('aria-label','구단 상세 메뉴');const panels=sections.map(([label,nodes],i)=>{const panel=make('div',null,'l28-profile-panel');panel.hidden=i!==0;panel.append(...nodes);return panel});
@@ -645,6 +656,29 @@ function clubInfoStyleL21(){
  html[data-elevos-theme="dark"] #club-info-l21 .l21-stars{color:#e5c477}
  #club-info-l21 button:focus-visible{outline:2px solid #598bcb;outline-offset:2px}
  .l21-profile-action .l21-club-link{width:100%}
+ #club-info-l21{width:min(860px,calc(100vw - 32px))}
+ #club-info-l21 .l21-body>.l28-branded-hero{min-height:108px;padding:16px 18px;border:1px solid var(--ci-line);border-left:5px solid var(--l28-primary);border-radius:3px;background:linear-gradient(105deg,var(--ci-bg) 35%,color-mix(in srgb,var(--l28-primary) 14%,var(--ci-bg)));gap:16px}
+ #club-info-l21 .l28-branded-hero .l21-crest{padding:8px;border:1px solid #d8dde3}
+ #club-info-l21 .l28-founded{font-size:10px;letter-spacing:.06em;font-weight:700}
+ #club-info-l21 .l28-profile-tabs{display:flex;gap:0;border-bottom:1px solid var(--ci-line);flex-wrap:wrap}
+ #club-info-l21 .l28-profile-tabs button{flex:1;min-width:70px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent!important;color:var(--ci-ink)!important;padding:10px;font-size:13px}
+ #club-info-l21 .l28-profile-tabs button[aria-selected=true]{border-bottom-color:var(--ci-ink);font-weight:700;text-decoration:none}
+ #club-info-l21 .l28-profile-panel{display:grid;gap:16px;min-width:0}
+ #club-info-l21 .l28-profile-panel[hidden]{display:none!important}
+ #club-info-l21 .l28-kit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ #club-info-l21 .l28-kit-tile{display:grid;gap:8px;text-align:center;font-size:12px}
+ #club-info-l21 .l28-kit-stage{display:grid;place-items:center;min-height:150px;background:color-mix(in srgb,var(--ci-ink) 5%,var(--ci-bg));border:1px solid var(--ci-line);border-radius:3px;padding:10px}
+ #club-info-l21 .l28-kit-art{position:relative;width:min(100%,150px);aspect-ratio:160/148}
+ #club-info-l21 .l28-kit-art>svg{display:block;width:100%;height:100%}
+ #club-info-l21 .l28-kit-crest{position:absolute;left:56%;top:31%;width:13%;aspect-ratio:4/5;background:#fff;border-radius:2px;padding:1px}
+ #club-info-l21 .l28-kit-crest .crest{display:block;width:100%!important;height:100%!important}
+ #club-info-l21 .l28-kit-crest svg{width:100%;height:100%}
+ #club-info-l21 .l28-squad-table{width:100%;border-collapse:collapse;font-size:12px}
+ #club-info-l21 .l28-squad-table :is(th,td){padding:7px;border-bottom:1px solid var(--ci-line);text-align:left}
+ #club-info-l21 .l28-squad-table button{font:inherit;color:inherit;background:transparent;border:0;text-align:left;cursor:pointer;text-decoration:underline}
+ #club-info-l21 .l28-squad-table td small{display:block;font-size:10px}
+ @media(max-width:540px){#club-info-l21 .l21-body>.l28-branded-hero{padding:12px;gap:10px}#club-info-l21 .l28-kit-stage{min-height:110px}}
+
  `;document.head.append(style);
 }
 async function openClubInfoL21(id){
@@ -656,9 +690,9 @@ async function openClubInfoL21(id){
  dialog.addEventListener('close',()=>{dialog.remove();if(!document.getElementById('club-info-l21')&&trigger?.isConnected)trigger.focus({preventScroll:true})},{once:true});dialog.showModal();
  try{
   const data=await loadClubWorldL21();if(!dialog.isConnected||!dialog.open)return;
-  const c=data.clubs.find(x=>x.id===id);if(!c||c.name!==clubs[id].name)throw Error('Club mismatch');
+  const c=data.clubs.find(x=>x.id===id);if(!c)throw Error('Club mismatch');
   const make=(tag,value,cls)=>{const n=document.createElement(tag);if(value!=null)n.textContent=String(value);if(cls)n.className=cls;return n};
-  const mark=make('div',null,'l21-identity'),crest=make('div',null,'l21-crest'),identity=make('div');crest.innerHTML=shield(clubs[id]);identity.append(make('strong',c.name),make('small',c.nickname),make('small',c.country+' · '+LEAGUES[clubs[id].league][1]));mark.append(crest,identity);
+  const mark=make('div',null,'l21-identity'),crest=make('div',null,'l21-crest'),identity=make('div');crest.innerHTML=shield(clubs[id]);identity.append(make('strong',clubs[id].name,make('small',c.nickname),make('small',c.country+' · '+LEAGUES[clubs[id].league][1]));const brand=clubBrand(clubs[id]);mark.style.setProperty('--l28-primary',brand.primary);mark.classList.add('l28-branded-hero');identity.prepend(make('small','EST. '+c.founded,'l28-founded'));mark.append(crest,identity);
   const facts=make('dl',null,'l21-facts');for(const [k,v] of [['창단',c.founded+'년'],['연고지',c.city],['홈구장',c.stadium],['수용 인원',Number(c.stadiumCapacity).toLocaleString('ko-KR')+'명'],['구단 정체성',c.identity]]){const row=make('div');row.append(make('dt',k),make('dd',v));facts.append(row)}
   const history=make('section',null,'l21-section');history.append(make('h3','구단 역사'),make('p',c.history));
   const rivals=make('section',null,'l21-section');rivals.append(make('h3','주요 라이벌'));
