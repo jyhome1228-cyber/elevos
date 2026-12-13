@@ -572,7 +572,7 @@ function receptionPoint(p,ball){
   const z=ball.z||0,vz=ball.vz||0,t=Math.max(0,(vz+Math.sqrt(Math.max(0,vz*vz+36*(z-.9))))/18),travel=(1-Math.exp(-.22*t))/.22;
   return {x:Math.max(1.5,Math.min(W-1.5,ball.x+ball.vx*travel)),y:Math.max(1.5,Math.min(H-1.5,ball.y+ball.vy*travel))};
  }
- if(ball.kickKind==='through'&&Number.isFinite(ball.landingX)&&((ball.landingX-ball.x)*ball.vx+(ball.landingY-ball.y)*ball.vy)>0)return {x:ball.landingX,y:ball.landingY};
+ if(ball.kickKind==='through'&&Number.isFinite(ball.landingX)&&((ball.landingX-ball.x)*ball.vx+(ball.landingY-ball.y)*ball.vy)>0&&Math.hypot(ball.landingX-p.x,ball.landingY-p.y)<pace*.65)return {x:ball.landingX,y:ball.landingY};
  if(speed<.5)return {x:ball.x,y:ball.y};
  let best={x:ball.x,y:ball.y};
  for(let t=.08;t<=1.201;t+=.08){
@@ -627,7 +627,7 @@ function stepBall(ball,pawns,dt,keys,live=false){
   ball.x+=ball.vx*travel;ball.y+=ball.vy*travel;ball.vx*=drag;ball.vy*=drag;
   if(airborne){ball.z=Math.max(0,ball.z+ball.vz*dt-9*dt*dt);ball.vz-=18*dt;if(ball.z===0){const impact=Math.abs(ball.vz);ball.vz=impact>4?Math.min(2.2,impact*.18):0;ball.vx*=.78;ball.vy*=.78;if(ball.targetId==null){ball.landingX=null;ball.landingY=null}}}
   const rollingSpeed=Math.hypot(ball.vx,ball.vy);
-  if(!airborne&&ball.targetId!=null){const receiver=pawns.find(p=>p.id===ball.targetId&&!p.sentOff);const lx=ball.landingX,ly=ball.landingY;const passed=Number.isFinite(lx)&&Number.isFinite(ly)&&((ball.x-lx)*ball.vx+(ball.y-ly)*ball.vy)>0&&Math.hypot(ball.x-lx,ball.y-ly)>4; if(!receiver||passed||rollingSpeed<.65){ball.targetId=null;ball.landingX=null;ball.landingY=null;ball.kickKind=null;}}
+  if(!airborne&&ball.targetId!=null){const receiver=pawns.find(p=>p.id===ball.targetId&&!p.sentOff);const lx=ball.landingX,ly=ball.landingY;const passed=Number.isFinite(lx)&&Number.isFinite(ly)&&((ball.x-lx)*ball.vx+(ball.y-ly)*ball.vy)>0&&Math.hypot(ball.x-lx,ball.y-ly)>4; if(!receiver||(passed&&Math.hypot(receiver.x-ball.x,receiver.y-ball.y)>12)||rollingSpeed<.35){ball.targetId=null;ball.landingX=null;ball.landingY=null;}else if(passed){ball.landingX=null;ball.landingY=null;}}
   if(!airborne&&rollingSpeed<.35){ball.vx=0;ball.vy=0;ball.kickKind=null;ball.targetId=null;ball.landingX=null;ball.landingY=null;}
   if(!ball.touchCooldown&&ball.z<.6&&(!live||(ball.x>-BALL_RADIUS&&ball.x<W+BALL_RADIUS&&ball.y>-BALL_RADIUS&&ball.y<H+BALL_RADIUS))){
    let nearest=null,distance=Infinity;
@@ -691,7 +691,7 @@ function kickBall(ball,p,pawns,kind,charge,keys,preferredTarget=null,random=Math
   const candidates=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q.id!==p.id).map(q=>{const x=q.x-p.x,y=q.y-p.y,d=Math.hypot(x,y),align=(x*ax+y*ay)/Math.max(d,.1);return {q,d,align,score:align*(directional?12:5)-Math.abs(d-desired)/(kind==='pass'?8:22)-(q.position==='GK'&&kind==='through'?2:0)}}).filter(q=>q.align>(directional?.25:-.45)&&q.d>1.6&&q.d<65).sort((a,b)=>b.score-a.score||a.q.id-b.q.id);
   target=(preferredTarget&&!preferredTarget.sentOff&&kind!=='shot'&&pawns.includes(preferredTarget)&&preferredTarget.teamId===p.teamId&&preferredTarget.id!==p.id?preferredTarget:null)||candidates[0]?.q||(kind==='pass'&&!directional?pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q.id!==p.id&&q.position!=='GK'&&Math.hypot(q.x-p.x,q.y-p.y)<24).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0]:null)||null;
   if(kind==='cross'&&!preferredTarget){const goal=p.side===0?W:0;target=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q!==p&&q.position!=='GK'&&Math.abs(q.x-goal)<28&&Math.abs(q.y-H/2)<19).sort((a,b)=>Math.abs(a.x-goal)-Math.abs(b.x-goal)||Math.abs(a.y-H/2)-Math.abs(b.y-H/2))[0]||target;if(!target){tx=goal+(p.side===0?-12:12);ty=H/2;}}
-  if(target){const lead=kind==='pass'?Math.min(.42,Math.hypot(target.x-p.x,target.y-p.y)/45):Math.min(.65,Math.hypot(target.x-p.x,target.y-p.y)/38);tx=target.x+(target.motionX||0)*lead;ty=target.y+(target.motionY||0)*lead;}
+  if(target){const lead=kind==='pass'?Math.min(.58,Math.hypot(target.x-p.x,target.y-p.y)/38):Math.min(.85,Math.hypot(target.x-p.x,target.y-p.y)/32);tx=target.x+(target.motionX||0)*lead;ty=target.y+(target.motionY||0)*lead;}
   if(kind==='through'){
    const power=Math.max(0,Math.min(1,charge||0)),dir=attackDir,enemies=pawns.filter(q=>!q.sentOff&&q.teamIndex!==p.teamIndex);
    const options=pawns.filter(q=>!q.sentOff&&q.teamId===p.teamId&&q.id!==p.id&&q.position!=='GK').flatMap(q=>{
