@@ -357,6 +357,7 @@ body.elevos-d01 #main .s0406-result .d06-readiness{margin:12px 0}
 body.elevos-d01 #main .s0406-result .match-continue{display:flex;gap:8px;flex-wrap:wrap}
 body.elevos-d01 #main .s0406-result .match-continue .btn{flex:1 1 140px}
 body.elevos-d01 #main :is(.tg-row,.player-stat-row) .growth-buttons-m30 .btn{min-height:32px;min-width:34px}
+@media(max-width:600px){body.elevos-d01 #main :is(.tg-row,.player-stat-row) .growth-buttons-m30 .btn{min-width:36px;min-height:36px}}
 body.elevos-d01 #main :is(.s0406-result,.market-v2,.enhance-center,.client-player-profile,.pack-inventory) :is(button,summary,input,select):focus-visible{outline:2px solid #527fba;outline-offset:2px}
 html[data-elevos-theme="light"] body.elevos-d01 #main :is(.s0409-player-extra,.s0410-pack-guide,.s0406-result>details,.market-v2>details){background:#fff;color:#24364c;border-color:#d7dee6;box-shadow:none}
 @media(max-width:680px){body.elevos-d01 #main .s0406-result .match-continue .btn{flex-basis:100%}body.elevos-d01 #main :is(.s0409-player-extra,.s0410-pack-guide){padding:6px 8px}}
@@ -443,7 +444,7 @@ body.elevos-d01 #main :is(.market-v2,.enhance-center) .inventory-toolbar{gap:8px
 body.elevos-d01 #main :is(.market-v2,.enhance-center) .inventory-toolbar input{min-width:0;max-width:100%}
 body.elevos-d01 #main :is(.client-market-table,.client-roster-table,.inventory-table) th{font-weight:650;white-space:nowrap}
 html[data-elevos-theme="light"] body.elevos-d01 #main :is(.d12-lobby,.d02-lobby) .card{background:#fff;color:#24364c;border-color:#d7dee6}
-html[data-elevos-theme="light"] body.elevos-d01 #main :is(.client-market-table,.client-roster-table,.inventory-table) th{background:#eef2f6;color:#334155}
+html[data-elevos-theme="light"] body.elevos-d01 #main :is(.client-roster-table,.inventory-table) th{background:#eef2f6;color:#334155}
 body.elevos-d01 .d0801-preview .d09-player-hud{gap:10px}
 body.elevos-d01 .d0801-preview .d11-match-settings :is(button,select){min-height:34px;font-size:12px}
 @media(max-width:680px){body.elevos-d01 #nav.sidebar .nav{flex:0 0 auto!important;min-width:90px!important}body.elevos-d01 #main :is(.d12-lobby,.d02-lobby) .card{padding:12px!important}}
