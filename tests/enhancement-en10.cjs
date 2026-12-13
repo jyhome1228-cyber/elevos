@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('node:vm'), path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../game-legacy.js'),'utf8');
 new vm.Script(source,{filename:'game-legacy.js'});
-const names=['enhancementLevel','resolveEnhancementLevel','enhancementOutcome','classicTeamStatusEN04','classicTeamEffect','classicEnhancementBonus','effectiveStat','classicMaterialEligible','update2BoostChance','retiredEnhancementItemEN05'];
+const names=['enhancementLevel','resolveEnhancementLevel','enhancementOutcome','classicTeamStatusEN04','classicTeamEffect','classicEnhancementBonus','effectiveStat','classicMaterialEligible','update2BoostChance','retiredEnhancementItemEN05','classicResetAdvancedEnhancement','normalizeGiftEN06'];
 function extract(name){
  const start=source.indexOf('function '+name+'(');assert.ok(start>=0,name);
  const rest=source.slice(start),next=rest.slice(1).search(/\n(?:function |const |let |window\.|Object\.assign)/);
@@ -26,4 +26,11 @@ check('lower grade starter',()=>{ctx.players[1].enhancementLevel=9;assert.equal(
 check('unavailable starter',()=>{ctx.players[1].unavailable=true;assert.equal(ctx.classicTeamEffect(first),0);ctx.players[1].unavailable=false});
 check('live substitution',()=>{ctx.simState={club:1,activeLineup:[12,...ctx.lineups['1:433'].slice(1)],matchBench:[12,13,14,15,16,1],substitutions:[{out:1,in:12}]};assert.equal(ctx.classicTeamEffect(ctx.players[11]),1);assert.equal(ctx.classicTeamEffect(first),0);ctx.simState=null});
 check('retired items',()=>{assert.equal(ctx.update2BoostChance(.3),.3);for(const k of ['protect','boost','starToken','redStarToken','universalStar195'])assert.equal(ctx.retiredEnhancementItemEN05(k),true);assert.equal(ctx.retiredEnhancementItemEN05('xp'),false)});
-console.log(count+' EN10 cases passed');
+ctx.ITEM_INFO={protect:{price:450},boost:{price:350},starToken:{price:1800},redStarToken:{price:6500}};
+ctx.myPlayers=()=>ctx.players;ctx.youthVault=[];ctx.coachCards=[];ctx.walletGBP=100;ctx.coachItems={protect:2,boost:1,starToken:1,universalStar195:1,xp:3};ctx.players=[{id:1,enhancementLevel:11,stars:3,level:20,xp:500,skills:['base','extra'],starRoadSkillsV4:['extra']}];
+ctx.save=()=>true;
+check('legacy account migration and refund',()=>{ctx.classicResetAdvancedEnhancement();assert.equal(ctx.players[0].enhancementLevel,10);assert.equal(ctx.players[0].level,20);assert.equal(ctx.players[0].xp,500);assert.equal(ctx.players[0].skills.join(','),'base');assert.equal(ctx.walletGBP,21150);assert.equal(ctx.coachItems.xp,3);assert.equal(ctx.coachItems.protect,0)});
+check('migration idempotency',()=>{const before=JSON.stringify([ctx.players,ctx.coachItems,ctx.walletGBP]);ctx.classicResetAdvancedEnhancement();assert.equal(JSON.stringify([ctx.players,ctx.coachItems,ctx.walletGBP]),before)});
+check('migration save failure rollback',()=>{ctx.players[0].enhancementLevel=11;ctx.coachItems.boost=2;ctx.save=()=>false;const before=JSON.stringify([ctx.players,ctx.coachItems,ctx.walletGBP]);ctx.classicResetAdvancedEnhancement();assert.equal(JSON.stringify([ctx.players,ctx.coachItems,ctx.walletGBP]),before)});
+check('pending gift conversion idempotency',()=>{const gift={money:100,items:{protect:2,xp:3}};const converted=ctx.normalizeGiftEN06(gift);assert.equal(converted.money,1000);assert.equal(converted.items.xp,3);assert.equal(gift.items.protect,2);assert.equal(JSON.stringify(ctx.normalizeGiftEN06(converted)),JSON.stringify(converted))});
+console.log(count+' EN10/EN11 cases passed');
