@@ -39,16 +39,24 @@ function stadiumTexture(seed=2026,count=1800){
  let state=seed>>>0;const next=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
  return Array.from({length:count},()=>[next(),next(),next()]);
 }
-function drawPitch(ctx,width,height,zoom,focus=null){
+/* L27-02: home venue crowd palette and density, visual only. */
+const VENUE_CAPACITY_L27=Object.freeze([62000,44800,51000,46500,38200,27400,34200,30500,24800,29000,23600,35500,21300,12800,29500,17600,18400,26800,14200,19000,15600,16500,17800,15800,58000,39000,32000,42000,36500,23000,35000,48000,27000,22000,32500,38500,15800,18400,21000,26500,16000,19500,13700,17500,19200,15200,16400,18200,54500,49000,36000,28500,31000,42000,34000,46500,30000,37500,24500,26000,23500,16500,18400,21000,15200,13800,22400,16800,20600,13200,14900,17500,61000,50500,39000,47500,35000,39500,27800,32800,44000,25000,31800,29000,20800,19500,14800,18300,23500,26400,17500,21200,15000,18700,16300,19200,43000,49000,46500,29500,72000,56000,35000,31000,28500,34000,24800,27000,51000,34000,29000,32000,36500,31000,18200,27000,19500,22500,25800,27500,52000,48500,31000,33000,37000,23500,27000,24500,32000,28500,19800,22000,49500,42000,32000,23500,36000,35000,38500,34000,24500,26500,20500,19500]);
+function stadiumProfileL27(pawns=[]){
+ const home=pawns.find(p=>p.teamIndex===0),away=pawns.find(p=>p.teamIndex===1);
+ const color=(p,fallback)=>/^#[0-9a-f]{6}$/i.test(p?.clubKit?.fill||'')?p.clubKit.fill:fallback;
+ const capacity=VENUE_CAPACITY_L27[home?.teamId]||35000;
+ return {home:color(home,'#536d85'),away:color(away,'#b2766e'),capacity,seed:811+(home?.teamId||0)*31,density:Math.round(1450+Math.min(1,capacity/75000)*1250)};
+}
+function drawPitch(ctx,width,height,zoom,focus=null,venue=stadiumProfileL27()){
  const c=camera(width,height,zoom,focus);
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#142c24';ctx.fillRect(0,0,width,height);
  ctx.translate(c.x,c.y);ctx.scale(c.scale,c.scale);
  // Narrow top-view stadium perimeter, within the existing six-metre camera margin.
  ctx.fillStyle='#202c35';ctx.fillRect(-M,-M,W+2*M,H+2*M);
  ctx.fillStyle='#39454d';ctx.fillRect(-M,-5.9,W+2*M,2.1);ctx.fillRect(-M,H+3.8,W+2*M,2.1);
- const crowd=['#83939c','#617079','#d8d9d4','#536d85','#b2766e','#a5b5b9'];
+ const crowd=['#83939c','#617079','#d8d9d4','#a5b5b9'];
  for(let row=0;row<4;row++){const yy=4.05+row*.46;ctx.fillStyle=row%2?'#27343b':'#465158';ctx.fillRect(-M,-yy-.12,W+2*M,.32);ctx.fillRect(-M,H+yy-.12,W+2*M,.32);}
- for(const [x,y,t] of stadiumTexture(811,2400)){const xx=-5+x*(W+10),yy=4.05+Math.floor(t*4)*.46;ctx.fillStyle=crowd[Math.floor(y*crowd.length)];ctx.fillRect(xx,-yy,.19,.24);ctx.fillRect(W-xx,H+yy,.19,.24);ctx.fillStyle='#d5b99a88';ctx.fillRect(xx+.045,-yy-.08,.09,.09);ctx.fillRect(W-xx+.045,H+yy-.08,.09,.09)}
+ for(const [x,y,t] of stadiumTexture(venue.seed,venue.density)){const xx=-5+x*(W+10),yy=4.05+Math.floor(t*4)*.46;const supporter=(position)=>position>W*.78&&position<W*.96?venue.away:venue.home;ctx.fillStyle=y<.68?supporter(xx):crowd[Math.min(3,Math.floor((y-.68)/.32*4))];ctx.fillRect(xx,-yy,.19,.24);ctx.fillStyle=y<.68?supporter(W-xx):crowd[Math.min(3,Math.floor((y-.68)/.32*4))];ctx.fillRect(W-xx,H+yy,.19,.24);ctx.fillStyle='#d5b99a88';ctx.fillRect(xx+.045,-yy-.08,.09,.09);ctx.fillRect(W-xx+.045,H+yy-.08,.09,.09)}
  ctx.fillStyle='#315d40';ctx.fillRect(-3.6,-3.6,W+7.2,H+7.2);
  ctx.fillStyle='#183128';ctx.fillRect(-3.6,-3.6,W+7.2,.48);ctx.fillRect(-3.6,H+3.12,W+7.2,.48);
  // V01: deterministic multi-scale turf, rendered once into the existing pitch cache.
@@ -245,11 +253,11 @@ function draw(ctx,width,height,zoom,pawns=[],ball=null,focus=null,clock=0){
  // Cache the entire pitch at a fixed resolution; camera moves never rebuild it.
  if(canvas&&typeof document!=='undefined'&&!cache){
   const layer=document.createElement('canvas');layer.width=1755;layer.height=1200;
-  const bg=layer.getContext('2d');if(bg){drawPitch(bg,layer.width,layer.height,1);cache={layer,base:camera(layer.width,layer.height,1)};pitchCache.set(canvas,cache)}
+  const bg=layer.getContext('2d');if(bg){drawPitch(bg,layer.width,layer.height,1,null,stadiumProfileL27(pawns));cache={layer,base:camera(layer.width,layer.height,1)};pitchCache.set(canvas,cache)}
  }
  if(cache&&focus?.mode==='broadcast'){drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache);return;}
  const c=camera(width,height,zoom,focus);
- if(cache){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#142c24';ctx.fillRect(0,0,width,height);const ratio=c.scale/cache.base.scale;ctx.drawImage(cache.layer,c.x-cache.base.x*ratio,c.y-cache.base.y*ratio,cache.layer.width*ratio,cache.layer.height*ratio);ctx.translate(c.x,c.y);ctx.scale(c.scale,c.scale)}else drawPitch(ctx,width,height,zoom,focus);
+ if(cache){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#142c24';ctx.fillRect(0,0,width,height);const ratio=c.scale/cache.base.scale;ctx.drawImage(cache.layer,c.x-cache.base.x*ratio,c.y-cache.base.y*ratio,cache.layer.width*ratio,cache.layer.height*ratio);ctx.translate(c.x,c.y);ctx.scale(c.scale,c.scale)}else drawPitch(ctx,width,height,zoom,focus,stadiumProfileL27(pawns));
  const visible={left:-c.x/c.scale-4,right:(width-c.x)/c.scale+4,top:-c.y/c.scale-4,bottom:(height-c.y)/c.scale+4};
  drawPlayers(ctx,pawns,clock,visible);drawBall(ctx,ball);
  // G08: identify only the controlled player and ball carrier to avoid clutter.
