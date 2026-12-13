@@ -219,7 +219,7 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   const f=pose.angle??p.facing??0,side=Math.cos(f),front=Math.sin(f),profile=.58+.42*Math.abs(front),state=pose.state;
   const progress=Math.max(0,Math.min(1,1-(p.visualTime||0)/(MOTION_DURATION[state]||1))),envelope=Math.sin(progress*Math.PI);
   const skill=state==='stepover'||state==='feint'||state==='cut',slide=state==='slide',dive=pose.dive||0;
-  const lean=side*(.025+.165*Math.max(0,Math.min(1,Math.hypot(p.motionX||0,p.motionY||0)/9)))+side*(skill?envelope*.15:0)+side*(pose.follow*.12-pose.windup*.10+pose.finesse*.08)+(p.turnLean||0)*.13;
+  const lean=side*(.025+.165*Math.max(0,Math.min(1,Math.hypot(p.motionX||0,p.motionY||0)/9)))+side*(skill?envelope*.15:0)+side*(pose.follow*.12-pose.windup*.10+pose.finesse*.08)+(p.turnLean||0)*.13+(p.contactLean||0)*.10;
   // Ground shadows are drawn in the preceding pass.
   if(p.selected){ctx.strokeStyle='#ffe36b';ctx.lineWidth=.14;ctx.beginPath();ctx.ellipse(0,0,1.0,.43,0,0,Math.PI*2);ctx.stroke();}
   ctx.save();const dp=pose.divePose,ds=p.diveDirection||1;ctx.translate(-ds*(dp.extend*.42+dp.ground*.22),-pose.bob-(state==='header'?envelope*.12:0)-dp.lift+dp.drop);
@@ -899,22 +899,30 @@ function stepTeams(pawns,ball,selected,dt,clock){
  return changed;
 }
 /* D09-04: bounded body separation and deliberate defensive challenge. */
+// PL04: compliant body contact, bounded correction per player and no rebound impulse.
 function resolveContacts(pawns,dt){
- if(!(dt>0))return false;
+ dt=Math.max(0,Math.min(.05,Number(dt)||0));if(!dt)return false;
  let changed=false;
- const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),corrections=new Map();
+ for(const p of pawns){p.contactLean=(p.contactLean||0)*Math.exp(-dt*10);corrections.set(p,{x:0,y:0});}
  for(let i=0;i<pawns.length;i++)for(let j=i+1;j<pawns.length;j++){
-  const a=pawns[i],b=pawns[j];if(a.sentOff||b.sentOff)continue;let dx=b.x-a.x,dy=b.y-a.y;if(Math.abs(dx)>=2.15||Math.abs(dy)>=2.15)continue;let d=Math.hypot(dx,dy);
-  if(d>=2.15)continue;
-  if(d<.0001){dx=a.id<b.id?1:-1;dy=0;d=1; }
-  const actual=Math.hypot(b.x-a.x,b.y-a.y),push=Math.min(.68,(2.15-actual)/2),nx=dx/d,ny=dy/d;
-  const weightA=.7+attributeSkill(a,['strength'])*.6,weightB=.7+attributeSkill(b,['strength'])*.6,shareA=2*weightB/(weightA+weightB),shareB=2*weightA/(weightA+weightB);
-  a.x=clamp(a.x-nx*push*shareA,1.5,W-1.5);a.y=clamp(a.y-ny*push*shareA,1.5,H-1.5);
-  b.x=clamp(b.x+nx*push*shareB,1.5,W-1.5);b.y=clamp(b.y+ny*push*shareB,1.5,H-1.5);
+  const a=pawns[i],b=pawns[j];if(a.sentOff||b.sentOff)continue;
+  const allied=a.teamIndex===b.teamIndex,radius=allied?1.50:1.72;
+  let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=radius)continue;
+  const overlap=radius-d;if(d<.0001){dx=a.id<b.id?1:-1;dy=0;d=1;}
+  const nx=dx/d,ny=dy/d,weight=p=>.65+Math.min(1.15,attributeSkill(p,['strength']))*.95;
+  const wa=weight(a),wb=weight(b),sa=wb/(wa+wb),sb=wa/(wa+wb);
+  const push=Math.min(overlap*(1-Math.exp(-dt*12)),dt*4.5);
+  const ca=corrections.get(a),cb=corrections.get(b);ca.x-=nx*push*sa;ca.y-=ny*push*sa;cb.x+=nx*push*sb;cb.y+=ny*push*sb;
   const closing=((a.motionX||0)-(b.motionX||0))*nx+((a.motionY||0)-(b.motionY||0))*ny;
-  if(closing>0){const impulse=closing*.78,partA=weightB/(weightA+weightB),partB=weightA/(weightA+weightB);a.motionX=(a.motionX||0)-nx*impulse*partA;a.motionY=(a.motionY||0)-ny*impulse*partA;b.motionX=(b.motionX||0)+nx*impulse*partB;b.motionY=(b.motionY||0)+ny*impulse*partB}
+  if(closing>0){
+   const impulse=Math.min(closing,closing*(1-Math.exp(-dt*(allied?9:16))));
+   a.motionX=(a.motionX||0)-nx*impulse*sa;a.motionY=(a.motionY||0)-ny*impulse*sa;b.motionX=(b.motionX||0)+nx*impulse*sb;b.motionY=(b.motionY||0)+ny*impulse*sb;
+   if(!allied){a.contactLean=clamp(a.contactLean-nx*impulse*sa*.18,-1,1);b.contactLean=clamp(b.contactLean+nx*impulse*sb*.18,-1,1);}
+  }
   changed=true;
  }
+ for(const [p,q] of corrections){const d=Math.hypot(q.x,q.y),factor=d?Math.min(1,dt*4.5/d):0;p.x=clamp(p.x+q.x*factor,1.5,W-1.5);p.y=clamp(p.y+q.y*factor,1.5,H-1.5);}
  return changed;
 }
 function rearTackle(rival,carrier){return (rival.x-carrier.x)*Math.cos(carrier.facing||0)+(rival.y-carrier.y)*Math.sin(carrier.facing||0)<-.5;}
@@ -1099,7 +1107,7 @@ function applyMatchTactics(pawns,raw){
 function kickoff(pawns,ball,teamIndex,swap=false){
  for(const p of pawns){
   if(swap){p.side=1-p.side;p.baseX=W-p.baseX;p.baseY=H-p.baseY}
-  p.x=p.baseX;p.y=p.baseY;p.facing=p.side===0?0:Math.PI;p.moving=false;p.motionX=0;p.motionY=0;p.heldFor=0;p.saveCooldown=0;p.saveFlash=0;p.diveTimer=0;p.diveHeight=0;p.reactionFor=0;p.tackleCooldown=0;p.feintCooldown=0;p.skillRemaining=0;p.turnLean=0;p.slideRemaining=0;p.slideRecovery=0;p.slideContact=false;p.aiCooldown=0;p.visualAction=null;p.visualTime=0;p.visualBlend=0;p.hasBall=false;
+  p.x=p.baseX;p.y=p.baseY;p.facing=p.side===0?0:Math.PI;p.moving=false;p.motionX=0;p.motionY=0;p.heldFor=0;p.saveCooldown=0;p.saveFlash=0;p.diveTimer=0;p.diveHeight=0;p.reactionFor=0;p.tackleCooldown=0;p.feintCooldown=0;p.skillRemaining=0;p.turnLean=0;p.contactLean=0;p.slideRemaining=0;p.slideRecovery=0;p.slideContact=false;p.aiCooldown=0;p.visualAction=null;p.visualTime=0;p.visualBlend=0;p.hasBall=false;
  }
  const candidates=pawns.filter(p=>!p.sentOff&&p.teamIndex===teamIndex&&p.position!=='GK').sort((a,b)=>Math.hypot(a.x-W/2,a.y-H/2)-Math.hypot(b.x-W/2,b.y-H/2));
  for(const q of pawns){q.oneTwo=null;q.passSupport=null;}
@@ -1246,7 +1254,7 @@ function hudSnapshot(match,pawns,ball,selected,charge=0){
 }
 /* D11-05: bounded visual-only replay buffer, sampled at 20 Hz. */
 function replayFrame(pawns,ball,clock){
- const fields=['id','teamIndex','clubKit','own','position','number','name','x','y','facing','sentOff','selected','moving','motionX','motionY','visualPhase','visualBlend','visualTime','visualAction','visualAngle','visualPower','turnLean','diveTimer','diveDirection','diveHeight','saveFlash','hasBall'];
+ const fields=['id','teamIndex','clubKit','own','position','number','name','x','y','facing','sentOff','selected','moving','motionX','motionY','visualPhase','visualBlend','visualTime','visualAction','visualAngle','visualPower','turnLean','contactLean','diveTimer','diveDirection','diveHeight','saveFlash','hasBall'];
  return {clock,pawns:pawns.map(p=>Object.fromEntries(fields.map(k=>[k,p[k]]))),ball:{x:ball.x,y:ball.y,z:ball.z,vx:ball.vx,vy:ball.vy,ownerId:ball.ownerId}};
 }
 function pushReplayFrame(buffer,frame,max=61){buffer.push(frame);while(buffer.length>max)buffer.shift();return buffer}
