@@ -3948,15 +3948,19 @@ function stat99ConvertS03(value){const n=Math.max(0,Math.min(200,Number(value)||
 function balanceBaseStat1211(p,k){const d=detailed(p),convert=v=>p.statSchemaS02===99?Math.max(1,Math.min(99,Number(v)||0)):stat99ConvertS03(v),keys=OVR_KEYS[p.pos]||OVR_KEYS.CM,mean=keys.reduce((n,key)=>n+convert(d[key]),0)/keys.length,band=p.ballonSpecial?[86,91,3]:p.lnSpecial?[85,89,2]:p.momentSpecial?[84,88,2]:p.pioneersSpecial?[83,87,2]:p.legendSpecial?[80,85,1]:p.redSpecial?[76,80,0]:p.growthSpecial?[78,84,0]:[60,77,1],target=Math.max(band[0],Math.min(band[1],mean+band[2])),value=convert(d[k])+target-mean;return Math.max(1,Math.min(94,Math.round(value)))}
 function trainedStatD11(p,k){const base=balanceBaseStat1211(p,k),added=Math.max(0,Math.floor(Number(p.stat99GrowthS03?.[k])||0));return Math.max(1,Math.min(99,Math.round(base+added)))}
 function classicTeamStatusEN04(p){
- const grade=enhancementLevel(p),empty={grade,start:0,bench:0,effect:0};
+ const empty={grade:1,start:0,bench:0,effect:0};
  if(!p||manager===null||p.club!==manager||!players.includes(p))return empty;
  const live=simState?.club===manager,ids=live?(simState.activeLineup||lineups[manager+':'+formation]||[]):(lineups[manager+':'+formation]||[]);
  const out=new Set(live?(simState.dismissedIds||[]):[]),byId=new Map(players.filter(q=>q.club===manager).map(q=>[q.id,q]));
- const valid=id=>{const q=byId.get(id);return !!q&&!out.has(id)&&!playerUnavailable(q)&&!isBTeam213(q)&&enhancementLevel(q)>=grade};
+ const valid=id=>{const q=byId.get(id);return !!q&&!out.has(id)&&!playerUnavailable(q)&&!isBTeam213(q)};
+ const starters=[...new Set(ids)].filter(valid);
  const used=new Set(live?(simState.substitutions||[]).flatMap(x=>[x.out,x.in]):[]),benchIds=live&&Array.isArray(simState.matchBench)?simState.matchBench:squadBenchIds||[];
- const starters=[...new Set(ids)].filter(valid),bench=[...new Set(benchIds)].filter(id=>!ids.includes(id)&&!used.has(id)&&valid(id)).slice(0,8);
- const complete=ids.length===11&&starters.length===11,member=valid(p.id)&&(ids.includes(p.id)||bench.includes(p.id));
- return {grade,start:starters.length,bench:bench.length,effect:complete&&member?(bench.length>=5?2:1):0};
+ const bench=[...new Set(benchIds)].filter(id=>!ids.includes(id)&&!used.has(id)&&valid(id)).slice(0,8);
+ const grade=starters.length?Math.min(...starters.map(id=>enhancementLevel(byId.get(id)))):1;
+ const qualified=bench.filter(id=>enhancementLevel(byId.get(id))>=grade);
+ const complete=ids.length===11&&starters.length===11;
+ const member=valid(p.id)&&(starters.includes(p.id)||qualified.includes(p.id));
+ return {grade,start:starters.length,bench:qualified.length,effect:complete&&member?(qualified.length>=5?2:1):0};
 }
 function classicTeamEffect(p){return classicTeamStatusEN04(p).effect}
 function classicTeamStripEN04(p){
