@@ -2168,15 +2168,7 @@ html body[data-page="cards"] #main .inventory-preview{overscroll-behavior-y:cont
 }
 @media(max-width:1000px) and (min-width:761px){html body #main .trade-v3{grid-template-columns:minmax(0,1fr) minmax(280px,.85fr)!important}html body #main .trade-v3 .trade-card-grid{grid-template-columns:repeat(auto-fill,minmax(min(120px,100%),1fr))!important}html body #main .trade-v3 .trade-slot .official-player-card{width:min(115px,100%)!important}html body #main .trade-v3 .trade-slot:has(.trade-plus){min-height:182px!important}}
 @media(max-width:760px){html body #main .trade-v3{height:auto!important;overflow:visible!important}html body #main .trade-v3>.trade-inventory238{overflow:visible!important}html body #main .trade-v3 .trade-card-grid{height:48dvh;max-height:none!important;overflow:auto!important;overscroll-behavior-y:contain}html body #main .trade-v3 .trade-fixed-v4{overflow:visible!important}html body #main .trade-v3 .recycle-selection{overflow:visible!important}}
-</style><style id="elevos-theme-tokens241">/* Phase 1: semantic foreground/background pairs. Inert until components explicitly adopt them. Preserve existing dark UI. */
-:root, :root[data-elevos-theme="dark"]{--theme-canvas:#101318;--theme-surface:#191f28;--theme-raised:#263343;--theme-text:#e5edf5;--theme-muted:#aab9ca;--theme-line:#536478;--theme-accent:#e5c17b;--theme-button:#36495e;--theme-button-text:#ffffff;--theme-disabled:#303944;--theme-disabled-text:#aab9ca;--theme-danger:#ffb4b4;--theme-success:#a2e2bd;--theme-focus:#a5c8ea}
-:root[data-elevos-theme="soft"]{--theme-canvas:#29313c;--theme-surface:#353f4c;--theme-raised:#475b70;--theme-text:#f0f3f8;--theme-muted:#d5deea;--theme-line:#899bad;--theme-accent:#ffe0a1;--theme-button:#506780;--theme-button-text:#ffffff;--theme-disabled:#404c5b;--theme-disabled-text:#c5d0dd;--theme-danger:#ffd0d0;--theme-success:#b7f4cf;--theme-focus:#c6e0ff}
-:root[data-elevos-theme="light"]{--theme-canvas:#edf0f4;--theme-surface:#ffffff;--theme-raised:#dce4ed;--theme-text:#253244;--theme-muted:#526379;--theme-line:#77899e;--theme-accent:#78551c;--theme-button:#354f6b;--theme-button-text:#ffffff;--theme-disabled:#e4e9ef;--theme-disabled-text:#536478;--theme-danger:#a12634;--theme-success:#18603b;--theme-focus:#245f9e}
-</style><style id="theme-settings242">:root,:root[data-elevos-theme="dark"]{--theme-label-red:#ff899a;--theme-label-legend:#d3a6ef;--theme-label-moment:#82dfba;--theme-label-ballon:#e8c47c;--theme-label-pioneers:#d5d0c4;--theme-label-ln:#c9ad78;--theme-label-standard:#aeb6c1;--theme-label-select:#88b59b;--theme-label-premium:#8aafd9;--theme-label-gold:#f3d65c;--theme-label-master:#f4a04e;--theme-label-elite:#e8a6e9;--theme-label-fw:#ff9297;--theme-label-mf:#9acbff;--theme-label-df:#b6e88f;--theme-label-gk:#f2d27e;--theme-label-all:#b9c6d7;--theme-label-normal:#b9c6d7;--theme-label-rare:#9acbff;--theme-label-skill-elite:#efce8c;--theme-label-growth:#9acbff;--theme-label-starroad:#efce8c;--theme-label-immortal:#f0e2c9;--theme-label-thelist:#d4b1ff;--theme-label-bronze:#e7b28c;--theme-label-silver:#d0e2f4;--theme-label-enhance-gold:#f3d58b}
-:root[data-elevos-theme="soft"]{--theme-label-red:#ffd0d6;--theme-label-legend:#e9c9ff;--theme-label-moment:#a9f1d0;--theme-label-ballon:#ffe0a1;--theme-label-pioneers:#eee9df;--theme-label-ln:#efd5a2;--theme-label-standard:#d5deea;--theme-label-select:#b9e6c9;--theme-label-premium:#b4d8ff;--theme-label-gold:#ffe893;--theme-label-master:#ffd1a3;--theme-label-elite:#f5c9f7;--theme-label-fw:#ffc1c4;--theme-label-mf:#bedfff;--theme-label-df:#d0f4ae;--theme-label-gk:#ffe39d;--theme-label-all:#d5deea;--theme-label-normal:#d5deea;--theme-label-rare:#bedfff;--theme-label-skill-elite:#ffe0a1;--theme-label-growth:#bedfff;--theme-label-starroad:#ffe0a1;--theme-label-immortal:#f8eedb;--theme-label-thelist:#e9c9ff;--theme-label-bronze:#f5c8a6;--theme-label-silver:#e1edfa;--theme-label-enhance-gold:#ffe0a1}
-:root[data-elevos-theme="light"]{--theme-label-red:#a8233b;--theme-label-legend:#783ca3;--theme-label-moment:#176344;--theme-label-ballon:#78551c;--theme-label-pioneers:#625b4d;--theme-label-ln:#73572b;--theme-label-standard:#526379;--theme-label-select:#286345;--theme-label-premium:#315b89;--theme-label-gold:#77580c;--theme-label-master:#934517;--theme-label-elite:#863779;--theme-label-fw:#aa293b;--theme-label-mf:#235b95;--theme-label-df:#37631f;--theme-label-gk:#79580d;--theme-label-all:#526379;--theme-label-normal:#526379;--theme-label-rare:#235b95;--theme-label-skill-elite:#78551c;--theme-label-growth:#235b95;--theme-label-starroad:#78551c;--theme-label-immortal:#665438;--theme-label-thelist:#71439b;--theme-label-bronze:#864620;--theme-label-silver:#465f79;--theme-label-enhance-gold:#78551c}
-.theme-setting242{display:grid;gap:7px;padding:10px;border-top:1px solid #465361;color:#e5edf5;text-align:left}.theme-setting242 label{font-size:12px;font-weight:700}.theme-setting242 select{width:100%;min-height:34px;background:#263343!important;color:#e5edf5!important;border:1px solid #536478;border-radius:4px;padding:5px}.theme-setting242 small{font-size:11px;line-height:1.5;color:#c3cddb!important;white-space:normal}.theme-setting242 #theme-preview242{--p-bg:#191f28;--p-text:#e5edf5;--p-muted:#aab9ca;--p-red:#ff899a;--p-moment:#82dfba;--p-gold:#e8c47c;--p-btn:#36495e;display:grid;gap:5px;padding:10px;background:var(--p-bg);color:var(--p-text);border:1px solid #77899e;border-radius:4px;font-size:12px}.theme-setting242 #theme-preview242[data-choice="soft"]{--p-bg:#353f4c;--p-text:#f0f3f8;--p-muted:#d5deea;--p-red:#ffd0d6;--p-moment:#a9f1d0;--p-gold:#ffe0a1;--p-btn:#506780}.theme-setting242 #theme-preview242[data-choice="light"]{--p-bg:#ffffff;--p-text:#253244;--p-muted:#526379;--p-red:#a8233b;--p-moment:#176344;--p-gold:#78551c;--p-btn:#354f6b}.theme-setting242 #theme-preview242>span{color:var(--p-muted)}.theme-preview-labels242{display:flex;flex-wrap:wrap;gap:6px;font-size:10px}.theme-preview-labels242 b:nth-child(1){color:var(--p-red)}.theme-preview-labels242 b:nth-child(2){color:var(--p-moment)}.theme-preview-labels242 b:nth-child(3){color:var(--p-gold)}.theme-preview-button242{background:var(--p-btn);color:#fff;text-align:center;padding:6px;border-radius:3px}
-</style><script id="theme-controller242" src="./theme-controller.js?v=k25-1"></script><style id="soft-dark243">
+</style><link rel="stylesheet" id="r30-theme-tokens-external" href="./styles/r30-theme-tokens.css?v=r3003f"><script id="theme-controller242" src="./theme-controller.js?v=k25-1"></script><style id="soft-dark243">
 /* Opt-in shell theme. Keep artwork, pitch and cinematic surfaces untouched. */
 html[data-elevos-theme="soft"]{--eg-bg:var(--theme-canvas);--eg-panel:var(--theme-surface);--eg-card:var(--theme-raised);--eg-line:var(--theme-line);--eg-text:var(--theme-text);--eg-muted:var(--theme-muted);--client-bg:var(--theme-canvas);--client-panel:var(--theme-surface);--client-line:var(--theme-line);--client-text:var(--theme-text);--client-muted:var(--theme-muted);background:var(--theme-canvas)!important;color:var(--theme-text)!important;color-scheme:dark}
 html[data-elevos-theme="soft"] body{background:var(--theme-canvas)!important;color:var(--theme-text)!important}
@@ -2387,72 +2379,7 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"]) body #elevos-gam
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"]) body #elevos-game-dialog .shop-quantity200 .btn:disabled{background:var(--theme-disabled)!important;color:var(--theme-disabled-text)!important;border-color:var(--theme-line)!important;opacity:1!important}
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"]) body #elevos-game-dialog .shop-quantity200 :is(button,input):focus-visible,html:is([data-elevos-theme="light"],[data-elevos-theme="soft"]) body #main :is(.shop-product,.inventory-clean .owned-tile,.mission-center,.pack-inventory-foot) .btn:focus-visible{outline:2px solid var(--theme-focus)!important;outline-offset:2px}
 html[data-elevos-theme="light"] body #main .pack-tier-slot .btn:focus-visible{outline:2px solid #c6e0ff!important;outline-offset:2px}
-</style><style id="theme-responsive249">
-/* Phase 9: preserve desktop density and artwork; let narrow or short workspaces scroll naturally. */
-html body #main :is(.inventory-toolbar,.trade-grid-head,.trade-pagination,.pack-inventory-head,.pack-inventory-foot,.quest-head205,.quest-summary204,.formation-actions103){min-width:0;flex-wrap:wrap}
-html body #main :is(.inventory-toolbar,.trade-grid-head) :is(input,select){max-width:100%;box-sizing:border-box}
-html body #main :is(.shop-product,.mission-row,.pack-tier-slot,.owned-tile) >div{min-width:0}
-html body #main :is(.shop-product>div>h3,.shop-product>div>p,.mission-row>div>strong,.mission-row>div>small,.owned-tile>h3,.owned-tile>p,.pack-tier-slot>small){overflow-wrap:anywhere;word-break:keep-all;line-height:1.5}
-html body #main .pack-tier-head{gap:5px;flex-wrap:wrap}
-html body #main .pack-tier-head b{white-space:nowrap}
-html body #main .pack-batch-pair .btn{white-space:normal;line-height:1.3}
-html body #main .trade-v3 .trade-card-grid{overscroll-behavior-y:auto!important}
-html body[data-page="cards"] #main .inventory-table,html body[data-page="cards"] #main .inventory-workspace .inventory-preview{overscroll-behavior-y:auto!important}
-html body #main .sim-layout-triple .sim-commentary{overscroll-behavior-y:auto}
-html body #main .sim-score-side>div{min-width:0}
-html body #main .sim-score-side strong{overflow-wrap:anywhere;word-break:keep-all}
-@media(min-width:1001px) and (max-width:1350px){
-html body #main .pack-tier-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-html body #main .shop-products{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(min-width:761px) and (max-width:1000px){
-html body #main .trade-v3{grid-template-columns:minmax(0,1.15fr) minmax(260px,1fr)!important;gap:10px!important}
-html body #main .mission-columns{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:1000px){
-html body #main .sim-layout.sim-layout-triple{grid-template-columns:minmax(0,1fr)!important}
-html body #main .sim-layout-triple>.sim-panel{grid-row:1;min-width:0}
-html body #main .sim-layout-triple>aside{grid-column:1/-1}
-html body #main .sim-layout-triple .sim-panel{padding:10px}
-}
-@media(max-width:850px), (max-height:700px){
-html body[data-page="cards"] #main .inventory-workspace{height:auto!important;max-height:none!important;overflow:visible!important;align-items:start}
-html body[data-page="cards"] #main .inventory-workspace>div{overflow:visible!important;min-width:0}
-html body[data-page="cards"] #main .inventory-workspace .inventory-preview{max-height:none!important;overflow:visible!important}
-html body[data-page="cards"] #main .inventory-workspace .inventory-table{flex:none!important;min-height:0!important;max-height:clamp(240px,55dvh,520px)!important;overflow:auto!important}
-}
-@media(max-width:760px){
-html body #main .trade-v3{display:flex!important;flex-direction:column;position:relative!important;top:auto!important;height:auto!important}
-html body #main .trade-v3>:is(.trade-inventory238,.trade-fixed-v4){width:100%;min-width:0;box-sizing:border-box}
-html body #main .trade-v3 .recycle-selection{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-html body #main .pack-tier-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-html body #main .mission-columns{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:650px){
-html body[data-page="cards"] #main .inventory-workspace{grid-template-columns:minmax(0,1fr)!important}
-html body #main .pack-tier-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-html body #main .shop-products{grid-template-columns:minmax(0,1fr)}
-html body #main .quest-summary204{align-items:flex-start}
-}
-/* Preserve special graphics; focus only on neutral interactive surfaces. */
-html:is([data-elevos-theme="soft"],[data-elevos-theme="light"]) body #main :is(.inventory-toolbar,.trade-grid-head,.quest-tabs194,.pack-inventory-foot,.formation-actions103) :is(button,input,select):focus-visible{outline:2px solid var(--theme-focus)!important;outline-offset:2px}
-</style><style id="theme-final250">
-/* Final audit: fix foreground/background mismatches without changing game state. */
-html[data-elevos-theme="light"] body >header #client-coach>button{background:transparent!important;color:var(--theme-text)!important;border-right-color:var(--theme-line)!important}
-html[data-elevos-theme="light"] body >header #client-coach .hud-manager-copy-v22 b{color:var(--theme-text)!important}
-html[data-elevos-theme="light"] body >header #client-coach .hud-manager-copy-v22 small{color:var(--theme-muted)!important}
-html[data-elevos-theme="light"] body >header .header-right #header-logout:not([hidden]){background:var(--theme-surface)!important;color:var(--theme-text)!important;border-color:var(--theme-line)!important}
-html[data-elevos-theme="light"] body >header .header-right #header-logout:not([hidden]):hover{background:var(--theme-button)!important;color:var(--theme-button-text)!important}
-html[data-elevos-theme="light"] body .theme-setting242 select,html[data-elevos-theme="light"] body #main :is(.inventory-toolbar,.trade-grid-head) :is(input,select),html[data-elevos-theme="light"] body #elevos-game-dialog :is(.coupon-panel150,.shop-quantity200) input{color-scheme:light}
-html[data-elevos-theme="light"] body .game-dialog>.shop-receipt:not(.reward-notice58) .receipt-details{background:var(--theme-raised)!important;color:var(--theme-text)!important;border-color:var(--theme-line)!important}
-html[data-elevos-theme="light"] body .game-dialog>.shop-receipt:not(.reward-notice58) .receipt-details :is(span,strong){color:var(--theme-text)!important}
-html[data-elevos-theme="light"] body #main .cup-flow-v3{background:var(--theme-surface)!important;border:1px solid var(--theme-line);border-radius:4px;padding:12px 4px!important}
-html[data-elevos-theme="light"] body #main .cup-flow-v3 span.current i,html[data-elevos-theme="light"] body #main .cup-flow-v3 span.done i,html[data-elevos-theme="light"] body #main .cup-flow-v3 span.done:after{background:var(--theme-accent)!important}
-html[data-elevos-theme="light"] body #main .cup-flow-v3 span.failed i{background:var(--theme-danger)!important}
-html[data-elevos-theme="light"] body #main .inventory-table tbody tr:not([style]) .inventory-player small:not([style]){color:var(--theme-muted)!important}
-html[data-elevos-theme="light"] body #main .inventory-table tbody tr:not([style]) .inventory-player .duplicate-label{background:var(--theme-raised)!important;color:var(--theme-text)!important;border-color:var(--theme-line)!important}
-html[data-elevos-theme="light"] body #main .tactics-workspace :is(.tactics-starter-row,.bench-person):not(.season-premium-row):not(.rare-row147):not(.immortal-row227):not(.the-list-row202):not([style]) :is(.starter-name small,.starter-ovr small,.starter-fit small,.bench-info small){color:var(--theme-muted)!important}
-</style><style id="theme-light-repair251">
+</style><link rel="stylesheet" id="r30-theme-responsive-external" href="./styles/r30-theme-responsive.css?v=r3003f"><style id="theme-light-repair251">
 /* Screenshot QA: pair foreground and background on ordinary surfaces only. */
 html body .theme-setting242 .theme-beta-warning251{position:relative;margin:5px 0 2px;padding:10px;background:#f0dfb8;color:#392a15!important;border:1px solid #ad8e52;border-radius:5px;font-size:11px;line-height:1.6;white-space:normal}
 .theme-beta-warning251::before{content:"";position:absolute;top:-5px;left:16px;width:8px;height:8px;transform:rotate(45deg);background:#f0dfb8;border-top:1px solid #ad8e52;border-left:1px solid #ad8e52}
@@ -4094,60 +4021,7 @@ html[data-elevos-theme="light"] body.elevos-d01 #main#main :is(.squad-list-modul
 @media(max-width:900px){body.elevos-d01 #main#main .enhance-center-grid{min-width:0;grid-template-columns:minmax(0,1fr)}}
 </style>
 
-<style id="ui01-shell-1211">
-/* Compact rectangular game shell: override legacy angled tab decoration. */
-html body.elevos-d01:not(.entry-locked):not(.onboarding-active)>header{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:58px!important;height:auto!important;padding-block:8px!important;gap:16px!important}
-html body.elevos-d01>header .elevos-home-logo{width:154px!important;min-width:100px!important;max-width:154px!important;padding:0!important;flex:0 1 154px!important}
-html body.elevos-d01>header .elevos-wordmark{width:100%!important;height:auto!important;max-height:26px!important}
-html body.elevos-d01>header .header-right{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;gap:8px!important;min-width:0!important}
-html body.elevos-d01>header .client-coach{min-width:0!important;max-width:160px!important;font-size:12px!important;padding:0 8px!important}
-html body.elevos-d01>header .client-coach :is(img,svg){max-height:34px!important;max-width:34px!important}
-html body.elevos-d01>header .wallet-header{min-width:0!important;width:auto!important;padding:4px 10px!important;border-radius:0!important;border:0!important;border-left:1px solid currentColor!important;box-shadow:none!important;background:transparent!important}
-html body.elevos-d01>header .wallet-header .wallet-caption{font-size:11px!important;line-height:1.3!important}
-html body.elevos-d01>header .wallet-header strong{font-size:16px!important;line-height:1.4!important;white-space:nowrap!important}
-html body.elevos-d01>header .header-right>button,html body.elevos-d01>header .hud-settings-v1>summary,html body.elevos-d01>header #header-logout{min-height:30px!important;height:auto!important;font-size:12px!important;padding:5px 8px!important;border-radius:3px!important;box-shadow:none!important}
-html body.elevos-d01 #sticky-game-nav52{display:flex!important;flex-direction:column!important;gap:0!important;padding:0!important;margin:0 0 12px!important;min-width:0!important}
-html body.elevos-d01 #nav.sidebar:not([hidden]){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;width:100%!important;gap:0!important;min-height:0!important;padding:0!important;margin:0!important;background:#243951!important;border:0!important}
-html body.elevos-d01 #nav.sidebar .nav{clip-path:none!important;transform:none!important;border:0!important;border-radius:0!important;background:#243951!important;color:#edf1f5!important;min-height:42px!important;height:42px!important;padding:8px 4px!important;font-size:13px!important;line-height:1.4!important;box-shadow:none!important;position:relative!important;overflow:hidden!important}
-html body.elevos-d01 #nav.sidebar .nav:before,html body.elevos-d01 #nav.sidebar .nav:after{content:none!important;display:none!important}
-html body.elevos-d01 #nav.sidebar .nav:hover{background:#354f6b!important}
-html body.elevos-d01 #nav.sidebar .nav:is(.active,[aria-current="page"]){background:#45617e!important;color:#fff!important;box-shadow:inset 0 -3px #afc5df!important}
-html body.elevos-d01 #d01-utilities:not([hidden]){display:flex!important;gap:6px!important;justify-content:flex-end!important;margin:0 0 6px!important;padding:0!important;order:-1}
-html body.elevos-d01 #d01-utilities .btn{min-height:28px!important;padding:4px 10px!important;font-size:12px!important;border-radius:2px!important;box-shadow:none!important}
-html body.elevos-d01 #primary-subnav:not([hidden]){padding:6px 0!important;margin:0!important;min-height:36px!important;gap:6px!important;background:transparent!important;border:0!important}
-html body.elevos-d01 #primary-subnav .subnav-group-v31{gap:6px!important;flex-wrap:wrap!important}
-html body.elevos-d01 #d01-full-menu-toggle{align-self:flex-end!important;font-size:11px!important;padding:3px 0!important;order:3}
-html body.elevos-d01 #main#main{margin-top:0!important}
-@media(max-width:1000px){html body.elevos-d01>header .elevos-home-logo{max-width:120px!important}html body.elevos-d01>header .header-right{gap:5px!important}html body.elevos-d01>header .wallet-header strong{font-size:14px!important}}
-</style>
-
-<style id="ui02-common-1211">
-html body.elevos-d01 #main#main .ui02-page-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;min-height:40px;padding:8px 0 12px;margin:0 0 10px;border-bottom:1px solid var(--theme-line,#a7b5c3);box-sizing:border-box}
-html body.elevos-d01 #main#main .ui02-page-title h2{font-size:17px!important;line-height:1.4!important;margin:0!important;font-style:normal!important;font-weight:700!important;letter-spacing:-.03em}
-html body.elevos-d01 #main#main .ui02-title-stats{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;font-size:12px}
-html body.elevos-d01 #main#main .ui02-title-stats span{display:flex;align-items:center;gap:6px}
-html body.elevos-d01 #main#main .ui02-title-stats small{font-size:12px}
-html body.elevos-d01 #main#main .ui02-title-stats b{font-size:14px;font-variant-numeric:tabular-nums}
-html body.elevos-d01 #main#main .ui02-finance-strip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#362f24;color:#f5d9a3;border:1px solid #806b47;padding:7px 10px;margin:0 0 12px;border-radius:3px;font-size:12px}
-html[data-elevos-theme="light"] body.elevos-d01 #main#main .ui02-finance-strip{background:#fff6e7;color:#704b20;border-color:#dbc29c}
-html body.elevos-d01 #main#main .ui02-finance-strip button{min-height:28px!important;font-size:12px!important;padding:4px 9px!important}
-html body.elevos-d01 #main#main .ui02-formation-fold{margin:0 0 8px;min-width:0}
-html body.elevos-d01 #main#main .ui02-formation-fold>summary{cursor:pointer;font-size:12px;line-height:1.4;padding:7px 0;font-weight:600}
-html body.elevos-d01 #main#main .ui02-formation-fold:not([open])>.s0404-formation{display:none!important}
-html body.elevos-d01 #main#main .player-screen{margin-top:0!important;gap:12px!important;min-width:0}
-html body.elevos-d01 #main#main .player-screen>.game-module,html body.elevos-d01 #main#main .player-screen>.card{min-width:0;box-shadow:none!important;border-radius:3px!important}
-html body.elevos-d01 #main#main .squad-module-body>.squad-summary{gap:8px;flex-wrap:wrap;font-size:12px}
-html body.elevos-d01 #main#main .ui02-page-title+*{margin-top:0}
-</style>
-<style id="ui03-theme-settings">
-html body .theme-beta-warning251{display:none!important}
-html body .theme-options-l18{gap:6px}
-html body .theme-option-l18{min-height:44px;box-shadow:none}
-html[data-elevos-theme="light"] body .hud-settings-panel-v1{background:#fff!important;color:#202832!important;border-color:#d7dde5!important}
-html[data-elevos-theme="light"] body .theme-option-l18{background:#fff!important;color:#202832!important;border-color:#d7dde5!important}
-html[data-elevos-theme="light"] body .theme-option-l18[aria-pressed="true"]{background:#edf3fa!important;border-color:#52769e!important}
-html[data-elevos-theme="light"] body .theme-copy-l18 small,html[data-elevos-theme="light"] body #theme-note242{color:#4b5969!important}
-</style><style id="ui04-roster">
+<link rel="stylesheet" id="r30-common-shell-external" href="./styles/r30-common-shell.css?v=r3003f"><style id="ui04-roster">
 html body.elevos-d01 #main .client-roster-table{overflow:auto;min-width:0;border-radius:3px}
 html body.elevos-d01 #main .client-roster-table table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
 html body.elevos-d01 #main .client-roster-table th{font-size:11px;font-weight:600;white-space:nowrap;padding:8px 6px!important}
@@ -5971,21 +5845,7 @@ html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboardi
 html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-radar-chart svg{width:100%!important;max-width:200px!important;height:auto!important}
 @media(max-width:1100px){html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .r14-analysis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
-<style id="retro-r28-08-shell">
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active)>header .header-right{gap:6px!important;align-items:center!important;min-width:0}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active)>header :is(.wallet-caption,.wallet-header strong){white-space:nowrap;line-height:1.2!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active)>header .wallet-caption{font-size:10px!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active)>header .wallet-header strong{font-size:16px!important;font-variant-numeric:tabular-nums}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active)>header :is(.header-right>button:not([hidden]),.hud-settings-v1>summary){min-height:28px!important;box-sizing:border-box;font-size:11px!important;line-height:1.2!important;padding:5px 9px!important;white-space:nowrap}
-html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active)>header .wallet-header strong{color:#315b87!important}
-html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active)>header .hud-settings-v1>summary{background:linear-gradient(#fff,#cbd3db)!important;color:#26323e!important;border:1px solid #929eaa!important;border-radius:2px!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) .client-page-heading #season{font-size:11px!important;line-height:1.2!important;padding:4px 8px!important;white-space:nowrap;font-variant-numeric:tabular-nums}
-html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active) .client-page-heading #season{background:#e2e8ee!important;color:#34485b!important;border:1px solid #a5b2bf!important;border-radius:2px!important}
-html[data-elevos-theme] body.elevos-d01 #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav{font-size:12px!important;line-height:1.2!important;letter-spacing:-.02em!important}
-html[data-elevos-theme] body.elevos-d01 #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 :is(#primary-subnav button.subnav-tile-v31,.subnav-page-tools265 .btn,#d01-utilities .btn){min-height:28px!important;height:28px!important;box-sizing:border-box;font-size:11px!important;line-height:1.2!important;padding:3px 8px!important}
-html[data-elevos-theme] body.elevos-d01 #sticky-game-nav52 :is(button,.nav):focus-visible,html[data-elevos-theme] body.elevos-d01>header :is(button,summary):focus-visible{outline:2px solid #397fc0!important;outline-offset:-2px}
-@media(max-width:1000px){html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active)>header .header-right{flex-wrap:wrap;justify-content:flex-end}html[data-elevos-theme] body.elevos-d01 #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav{font-size:11px!important}}
-</style>
+<link rel="stylesheet" id="r30-shell-refinement-external" href="./styles/r30-shell-refinement.css?v=r3003f">
 <style id="retro-r28-09-layout">
 html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace{gap:6px!important;min-width:0!important;align-items:start!important;box-sizing:border-box}
 html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace>:is(.tm-left,.tm-center,.tm-right){gap:6px!important;min-width:0!important;align-self:start!important}
@@ -6036,21 +5896,7 @@ html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboardi
 @media(max-height:650px){html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav{height:40px!important;min-height:40px!important;flex-direction:row!important;font-size:12px!important}html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav::before{width:24px!important;height:24px!important;background-size:22px 22px!important}}
 </style>
 
-<style id="retro-r28-16b-tablet">
-/* Tablet workspace: keep scrolling local and preserve the existing column layout. */
-@media (min-width:600px) and (max-width:1259px){
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-roster-scroll{overscroll-behavior-x:contain;touch-action:pan-x pan-y}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace>.tm-right>*{min-width:0!important;max-width:100%;box-sizing:border-box}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52>#nav.sidebar:not([hidden]){overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:thin}
-}
-@media (min-width:821px) and (max-width:1259px){
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace>.tm-right{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto;align-items:start!important}
-}
-@media (min-width:600px) and (max-width:820px){
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace>.tm-right{width:100%;min-width:0!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-roster-scroll{width:100%;box-sizing:border-box}
-}
-</style>
+<link rel="stylesheet" id="r30-tablet-external" href="./styles/r30-tablet.css?v=r3003f">
 
 <style id="ui-03-05-growth-club">
 html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace .tm-growth.r04-growth .tm-growth-simple{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
@@ -6236,59 +6082,11 @@ html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboardi
 
 <link rel="stylesheet" id="r30-shop-quests-external" href="./styles/r30-shop-quests.css?v=r3003e">
 
-<style id="qa-04-responsive-management">
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main,html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active)>.wrapper{padding-bottom:calc(var(--retro-dock-height,124px) + 16px)!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main :is(.tm-left,.tm-center,.tm-right,.r12-lobby,.r13-workspace,.r05-layout,.r06-enhance,.r07-inventory,.r08-layout){min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace>:is(.tm-left,.tm-center,.tm-right){min-width:0!important;max-width:100%!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace .tm-roster-scroll{max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace .tm-roster-table{min-width:400px!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar{min-width:0!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52>#primary-subnav:not([hidden]){min-width:0!important;max-width:100%!important;overflow-x:auto!important}
-@media(min-width:1260px){
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace{grid-template-columns:minmax(250px,29fr) minmax(465px,45fr) minmax(225px,26fr)!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace>.tm-left{grid-area:1/1/2/2!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace>.tm-center{grid-area:1/2/2/3!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace>.tm-right{grid-area:1/3/2/4!important;display:flex!important;flex-direction:column!important;align-items:stretch!important}
-}
-@media(min-width:821px) and (max-width:1259px){
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace{grid-template-columns:minmax(245px,32fr) minmax(0,68fr)!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace>.tm-left{grid-area:1/1/2/2!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace>.tm-center{grid-area:1/2/2/3!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace>.tm-right{grid-area:2/1/3/3!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important}
-}
-@media(max-width:820px){
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace{grid-template-columns:minmax(0,1fr)!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace>.tm-center{grid-area:1/1/2/2!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace>.tm-left{grid-area:2/1/3/2!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace>.tm-right{grid-area:3/1/4/2!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r13-workspace{grid-template-columns:minmax(0,1fr)!important}
-}
-@media(max-width:1000px){
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active)>header .header-right{min-width:0!important;flex-wrap:wrap!important;gap:5px!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main :is(.transfer-toolbar,.inventory-toolbar,.squad-filterbar){flex-wrap:wrap!important;max-width:100%!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main :is(.transfer-toolbar,.inventory-toolbar,.squad-filterbar) :is(input,select,.game-select-trigger){min-width:0!important;max-width:100%!important}
-}
-@media(max-height:650px){
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52{max-height:38dvh!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active)>.wrapper{padding-bottom:calc(var(--retro-dock-height,100px) + 12px)!important}
-}
-</style>
+<link rel="stylesheet" id="r30-responsive-management-external" href="./styles/r30-responsive-management.css?v=r3003f">
 
 <link rel="stylesheet" id="retro-r29-management-external" href="./styles/r29-management.css?v=r3003a">
 
-<style id="bug-02-ui-11-single-toggle-text-navigation">
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace .tm-growth.r04-growth .r04-group>summary>span:before,html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace .tm-growth.r04-growth .r04-group>summary>.r04-group-name:after{content:none!important;display:none!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace .tm-growth.r04-growth .r04-group>summary>.r04-toggle:after{content:"+"!important;display:block!important;width:auto!important;height:auto!important;font:700 13px/1 Arial,sans-serif!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace .tm-growth.r04-growth .r04-group[open]>summary>.r04-toggle:after{content:"−"!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .tm-workspace.r14-workspace .tm-growth.r04-growth .r04-group>summary>.r04-toggle{display:grid!important;place-items:center!important;width:16px!important;height:16px!important;overflow:hidden!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar{gap:0!important;padding:0!important;border:0!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav{height:42px!important;min-height:42px!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:0!important;box-sizing:border-box!important;padding:6px 8px!important;font-size:13px!important;font-weight:700!important;line-height:1.25!important;border-radius:0!important;border:0!important;border-top:2px solid transparent!important;box-shadow:none!important;text-shadow:none!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav::before,html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav::after{content:none!important;display:none!important}
-html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav{background:#fff!important;color:#262d36!important;border-right:1px solid #e3e6e9!important}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav:is(.active,[aria-current="page"]){background:#286ba5!important;color:#fff!important;border-top-color:#1d527f!important}
-@media(max-height:650px){html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav{height:36px!important;min-height:36px!important;font-size:12px!important}}
-</style>
+<link rel="stylesheet" id="r30-navigation-external" href="./styles/r30-navigation.css?v=r3003f">
 <style id="ui-12-lobby-white-layout">
 html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby{gap:12px!important;align-items:start!important;letter-spacing:-.03em}
 html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby>:is(.d02-left,.d02-center,.d02-right){gap:12px!important;min-width:0!important}
