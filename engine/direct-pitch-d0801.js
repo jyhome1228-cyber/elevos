@@ -99,6 +99,18 @@ function drawPitch(ctx,width,height,zoom,focus=null){
  for(const [x,y] of [[0,0],[W,0],[W,H],[0,H]]){ctx.fillStyle='#f2c95b';ctx.fillRect(x-.12,y-.12,.24,.24)}
 }
 const pitchCache=new WeakMap(),labelCache=new WeakMap();
+// GQ01: keep the entire ball silhouette clear of player nameplates.
+function safeNameplate(x,y,w,h,width,height,ball,headY,selected){
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ if(w>width-4||h>height-4)return null;
+ const left=clamp(x-w/2,2,width-w-2);
+ const candidates=[{x:left,y:y-h/2},{x:left,y:headY-h},{x:x+w*.08+12,y:y-h/2},{x:x-w-w*.08-12,y:y-h/2}];
+ for(const q of candidates){const rx=clamp(q.x,2,width-w-2),ry=q.y;if(ry<2||ry+h>height-2)continue;
+  if(ball){const nx=clamp(ball.x,rx,rx+w),ny=clamp(ball.y,ry,ry+h);if(Math.hypot(nx-ball.x,ny-ball.y)<=ball.r+4)continue;}
+  return {x:rx,y:ry};
+ }
+ return null;
+}
 /* IG12: visual-only oblique projection. Simulation and radar remain in pitch metres. */
 /* IG17: perspective ground projection, independent of world physics. */
 function broadcastProjection(width,height,zoom,focus){
@@ -221,7 +233,11 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   ctx.restore();
  }
  ctx.setTransform(1,0,0,1,0,0);ctx.font='600 '+Math.round(Math.max(10,Math.min(14,pr.s*.72)))+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
- for(const p of pawns){if(p.sentOff||(!p.selected&&p.id!==ball?.ownerId)||!p.name)continue;const q=pr.point(p.x,p.y),y=q.y+11;if(q.x<0||q.x>width||y<0||y>height)continue;const label=String(p.name).slice(0,25),w=ctx.measureText(label).width+10,x=Math.max(w/2,Math.min(width-w/2,q.x));ctx.fillStyle=p.selected?'#101b28c9':'#101b2899';ctx.fillRect(x-w/2,y-7,w,14);ctx.fillStyle=p.selected?'#ffe36b':'#fff';ctx.fillText(label,x,y);}
+ const bp=ball?pr.point(ball.x,ball.y):null,bs=ball?pr.s*pr.depth(ball.y):0,ballScreen=bp?{x:bp.x,y:bp.y-(.35+Math.max(0,ball.z||0)*.72)*bs,r:.36*bs}:null;
+ for(const p of pawns){if(p.sentOff||(!p.selected&&p.id!==ball?.ownerId)||!p.name)continue;const q=pr.point(p.x,p.y),ps=pr.s*pr.depth(p.y);if(q.x<0||q.x>width||q.y<0||q.y>height)continue;const label=String(p.name).slice(0,25),w=ctx.measureText(label).width+8,h=14;
+ const box=safeNameplate(q.x,q.y+11,w,h,width,height,ballScreen,q.y-3.7*ps,p.selected);if(!box)continue;
+ ctx.fillStyle=p.selected?'#101b28b8':'#101b2888';ctx.fillRect(box.x,box.y,w,h);ctx.fillStyle=p.selected?'#ffe36b':'#fff';ctx.fillText(label,box.x+w/2,box.y+h/2);}
+
 }
 function draw(ctx,width,height,zoom,pawns=[],ball=null,focus=null,clock=0){
  const canvas=ctx.canvas;let cache=canvas&&pitchCache.get(canvas);
@@ -237,7 +253,9 @@ function draw(ctx,width,height,zoom,pawns=[],ball=null,focus=null,clock=0){
  drawPlayers(ctx,pawns,clock,visible);drawBall(ctx,ball);
  // G08: identify only the controlled player and ball carrier to avoid clutter.
  ctx.setTransform(1,0,0,1,0,0);const size=Math.round(Math.max(11,Math.min(19,c.scale*.88)));ctx.font='600 '+size+'px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
- for(const p of pawns.filter(p=>!p.sentOff&&(p.selected||p.id===ball?.ownerId))){if(!p.name)continue;const x=c.x+p.x*c.scale,y=c.y+p.y*c.scale+Math.max(18,c.scale*2.0);if(y<0||y>height||x<0||x>width)continue;const label=String(p.name).slice(0,25);let cached=labelCache.get(p);if(!cached||cached.label!==label||cached.size!==size){cached={label,size,width:ctx.measureText(label).width};labelCache.set(p,cached)}const w=cached.width+size*.9;const lx=Math.max(w/2,Math.min(width-w/2,x));ctx.fillStyle='#101b28d9';ctx.fillRect(lx-w/2,y-size*.7,w,size*1.4);ctx.fillStyle=p.selected?'#ffe36b':'#fff';ctx.fillText(label,lx,y);}
+ const ballScreen=ball?{x:c.x+ball.x*c.scale,y:c.y+(ball.y-Math.max(0,ball.z||0)*.6)*c.scale,r:.36*c.scale}:null;
+ for(const p of pawns.filter(p=>!p.sentOff&&(p.selected||p.id===ball?.ownerId))){if(!p.name)continue;const x=c.x+p.x*c.scale,py=c.y+p.y*c.scale,y=py+Math.max(18,c.scale*2);if(py<0||py>height||x<0||x>width)continue;const label=String(p.name).slice(0,25);let cached=labelCache.get(p);if(!cached||cached.label!==label||cached.size!==size){cached={label,size,width:ctx.measureText(label).width};labelCache.set(p,cached)}const w=cached.width+size*.9,h=size*1.4,box=safeNameplate(x,y,w,h,width,height,ballScreen,py-c.scale*2.9,p.selected);if(!box)continue;ctx.fillStyle=p.selected?'#101b28b8':'#101b2888';ctx.fillRect(box.x,box.y,w,h);ctx.fillStyle=p.selected?'#ffe36b':'#fff';ctx.fillText(label,box.x+w/2,box.y+h/2);}
+
 
 }
 /* D08-02: convert vertical formation coordinates into opposing kickoff halves.
