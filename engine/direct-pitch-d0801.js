@@ -180,6 +180,12 @@ function playerBodyQL01(p){
  const base=p.position==='GK'?1.07:/^(CB|CDM)$/.test(p.position)?1.04:/^(LW|RW|LM|RM)$/.test(p.position)?.94:1;
  return {build:base*(.96+.08*strength),stature:.97+(seed%7)/6*.06,head:.96+(seed%3)*.018,boot:seed%5===0?'#e8e6de':seed%5===1?'#c6ad36':'#222831'};
 }
+// QL02: continuous directional projection of local forward/lateral limb coordinates.
+function directionalBodyQL02(angle){
+ const side=Math.cos(angle),front=Math.sin(angle),width=.48+.52*Math.abs(front);
+ return {side,front,width,depth:.34,order:side>=0?[-1,1]:[1,-1],
+ project:(lateral,forward)=>({x:-front*lateral+side*forward,y:.34*(side*lateral+front*forward)})};
+}
 function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
  const pr=broadcastProjection(width,height,zoom,focus);
  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#142c24';ctx.fillRect(0,0,width,height);
@@ -234,7 +240,7 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   ctx.save();ctx.translate(pos.x,pos.y);ctx.scale(scale,scale);
   if(actor.ball){drawBallSurfaceIG19(ctx,p,-.35-Math.max(0,p.z||0)*.72);ctx.restore();continue;}
   const k=clubPitchKitL11(p),pose=motionPose(p,clock),skin=['#c99470','#996442','#e0b08c','#76503b'][Math.abs(Number(p.id)||0)%4];
-  const f=pose.angle??p.facing??0,side=Math.cos(f),front=Math.sin(f),profile=.58+.42*Math.abs(front),state=pose.state;
+  const f=pose.angle??p.facing??0,dirPose=directionalBodyQL02(f),{side,front}=dirPose,profile=dirPose.width,state=pose.state;
   const progress=Math.max(0,Math.min(1,1-(p.visualTime||0)/(MOTION_DURATION[state]||1))),envelope=Math.sin(progress*Math.PI);
   const skill=state==='stepover'||state==='feint'||state==='cut',slide=state==='slide',dive=pose.dive||0;
   const lean=side*(.025+.165*Math.max(0,Math.min(1,Math.hypot(p.motionX||0,p.motionY||0)/9)))+side*(skill?envelope*.15:0)+side*(pose.follow*.12-pose.windup*.10+pose.finesse*.08)+(p.turnLean||0)*.13+(p.contactLean||0)*.10;
@@ -249,11 +255,11 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   // V02: taller athletic proportions, with subtle position-dependent body builds.
   const body=playerBodyQL01(p);
   ctx.scale(body.build,body.stature);
-  const legs=[-1,1].sort((a,b)=>a*front-b*front);
-  const joints=legs.map(n=>{const hip=n*(.22+.09*pose.keeperReady)*profile,cycle=pose.stride*n,step=skill?Math.sin(progress*Math.PI*2+n*Math.PI*.5)*envelope*.38:0;
-   const strideGain=.70+.44*Math.max(0,Math.min(1,(Math.hypot(p.motionX||0,p.motionY||0)-2)/6)),foot=pose.feet[n===-1?0:1];const gait=foot.stride*pose.footBlend*(p.hasBall?.69:1)*.72*strideGain*side*(1-pose.plant*.85);const swing=gait+step+(n===1?side*(pose.kick*.95-pose.windup*.48+pose.follow*.26+pose.tackle*.55):side*pose.plant*.15);const lift=foot.lift*pose.footBlend*.30*(1-pose.plant*.9)+(n===1?pose.kick*.32+pose.windup*.19+pose.kickHeight:0)+(skill?Math.abs(step)*.25:0);
-   return {n,hip,knee:hip+swing*.53+(n===1?side*pose.finesse*.18:0),foot:hip+swing+(n===1?front*pose.finesse*.22:0),ky:-.86-lift*.48+.11*pose.keeperReady,fy:-.13-lift,shoulder:n*.43*profile};});
-  const arm=j=>{const n=j.n,keeper=p.position==='GK',reach=pose.celebrate*.65+dive*(n===-ds?1.05:.72)+pose.keeperPunch*.60,sw=pose.arm*n*.85*(1-pose.plant*.65)-n*pose.follow*.33,hold=Math.max(pose.keeperHold,pose.keeperCatch),ex=j.shoulder+n*(.15+pose.plant*.16+pose.keeperReady*.12)+sw*side,hx=ex+n*(.07+pose.keeperReady*.11)-n*hold*.40+sw*side*.65,ey=-1.89-reach*.5-Math.abs(sw)*.10,hy=-1.51-reach*1.25-Math.abs(sw)*.22-hold*.36-pose.keeperReady*.23;
+  const legs=dirPose.order;
+  const joints=legs.map(n=>{const lateral=n*(.22+.09*pose.keeperReady),hip=dirPose.project(lateral,0).x,step=skill?Math.sin(progress*Math.PI*2+n*Math.PI*.5)*envelope*.38:0;
+   const strideGain=.70+.44*Math.max(0,Math.min(1,(Math.hypot(p.motionX||0,p.motionY||0)-2)/6)),foot=pose.feet[n===-1?0:1];const gait=foot.stride*pose.footBlend*(p.hasBall?.69:1)*.72*strideGain*(1-pose.plant*.85);const swing=gait+step+(n===1?pose.kick*.95-pose.windup*.48+pose.follow*.26+pose.tackle*.55:pose.plant*.15);const lift=foot.lift*pose.footBlend*.30*(1-pose.plant*.9)+(n===1?pose.kick*.32+pose.windup*.19+pose.kickHeight:0)+(skill?Math.abs(step)*.25:0);
+   const knee=dirPose.project(lateral,swing*.53),toe=dirPose.project(lateral,swing),shoulder=dirPose.project(n*.43,0);return {n,hip,knee:knee.x+(n===1?side*pose.finesse*.18:0),foot:toe.x+(n===1?front*pose.finesse*.22:0),ky:-.86-lift*.48+.11*pose.keeperReady+knee.y,fy:-.13-lift+toe.y,shoulder:shoulder.x};});
+  const arm=j=>{const n=j.n,keeper=p.position==='GK',reach=pose.celebrate*.65+dive*(n===-ds?1.05:.72)+pose.keeperPunch*.60,sw=pose.arm*n*.85*(1-pose.plant*.65)-n*pose.follow*.33,hold=Math.max(pose.keeperHold,pose.keeperCatch),ex=j.shoulder-front*n*(.15+pose.plant*.16+pose.keeperReady*.12)+sw*side,hx=ex-front*n*(.07+pose.keeperReady*.11)+front*n*hold*.40+sw*side*.65,ey=-1.89-reach*.5-Math.abs(sw)*.10+front*sw*.22,hy=-1.51-reach*1.25-Math.abs(sw)*.22-hold*.36-pose.keeperReady*.23+front*sw*.36;
    const upperX=j.shoulder+(ex-j.shoulder)*.63,upperY=-2.22+(ey+2.22)*.63;
    segment(j.shoulder,-2.22,upperX,upperY,.29,.22,k.shirt);
    if(!keeper){segment(upperX,upperY,ex,ey,.18,.15,skin);oval(ex,ey,.079,.085,skin);}else segment(upperX,upperY,ex,ey,.22,.19,k.shirt);
@@ -279,7 +285,7 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
   const head=ctx.createRadialGradient(-.09,-2.63,.02,0,-2.55,.34);head.addColorStop(0,tint(skin,.24));head.addColorStop(.65,skin);head.addColorStop(1,tint(skin,-.35));
   oval(side*.035,-2.55,.198*body.head,.250*body.head,head);oval(-side*.045,-2.70,.202*body.head,.119*body.head,['#30251f','#221c19','#62452e','#211b18'][Math.abs(Number(p.id)||0)%4]);
   if(Math.abs(side)>.45)oval(side*.203,-2.54,.047,.055,skin);
-  if(front>.12){oval(side*.09,-2.58,.025,.025,'#352a25');if(Math.abs(side)<.65)oval(-.085,-2.58,.025,.025,'#352a25');}
+  if(front>.12){ctx.save();ctx.globalAlpha=Math.min(1,(front-.12)*2);oval(side*.09,-2.58,.025,.025,'#352a25');if(Math.abs(side)<.85)oval(-.085*profile,-2.58,.025,.025,'#352a25');ctx.restore();}
   ctx.font='bold .46px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=k.trim;if(front<-.15)ctx.fillText(String(p.number??''),0,-1.80);else if(front>.15)oval(-.16*profile,-2.04,.065,.07,k.trim);
   ctx.restore();ctx.restore();
   if(p.selected){ctx.fillStyle='#ffe36b';ctx.beginPath();ctx.moveTo(0,-3.23);ctx.lineTo(-.21,-3.49);ctx.lineTo(.21,-3.49);ctx.closePath();ctx.fill();}
