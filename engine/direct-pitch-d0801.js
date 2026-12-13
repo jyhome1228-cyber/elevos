@@ -25,8 +25,8 @@ function cameraTarget(mode,ball,selected,match,pawns=[]){
  if(mode==='ball')return {x:clamp(bx+(ball.vx||0)*.16,0,W),y:clamp(by+(ball.vy||0)*.12,0,H),zoom:1.65};
  const goalDistance=Math.min(bx,W-bx),goalEvent=match?.restart?.kind==='goal';
  const proximity=clamp((28-goalDistance)/12,0,1)*clamp((27-Math.abs(by-H/2))/8,0,1),pace=clamp((Math.hypot(ball.vx||0,ball.vy||0)-16)/12,0,1);
- const zoom=goalEvent?1.48:1.30+.10*proximity-.07*pace*(1-proximity);
- return {x:clamp(bx+direction*(7-4*proximity)+(ball.vx||0)*.12,0,W),y:clamp(H/2+(by-H/2)*.80+(ball.vy||0)*.10,0,H),zoom};
+ const zoom=goalEvent?1.48:1.34+.12*proximity-.06*pace*(1-proximity);
+ return {x:clamp(bx+direction*(5-3*proximity)+(ball.vx||0)*.10,0,W),y:clamp(H/2+(by-H/2)*.66+(ball.vy||0)*.08,0,H),zoom};
 }
 function updateCameraMode(view,mode,ball,selected,match,pawns,dt){
  const target=cameraTarget(mode,ball,selected,match,pawns),step=Math.max(0,Math.min(.1,Number(dt)||0)),pan=1-Math.exp(-(mode==='broadcast'?4.5:6)*step),zoom=1-Math.exp(-2.5*step);
@@ -102,15 +102,18 @@ const pitchCache=new WeakMap(),labelCache=new WeakMap();
 /* IG12: visual-only oblique projection. Simulation and radar remain in pitch metres. */
 /* IG17: perspective ground projection, independent of world physics. */
 function broadcastProjection(width,height,zoom,focus){
- const tilt=.64,perspective=.0038;
- const s=Math.min(width/((W+2*M)*1.15),height/((H+2*M)*tilt))*zoom;
+ // V04: lower camera angle and constrain horizontal framing at the narrowest visible strip.
+ const tilt=.61,perspective=.0042;
  const depth=y=>1/(1+(H/2-y)*perspective);
  const groundY=y=>(y-H/2)*tilt*depth(y);
- const halfY=height/(2*s),near=groundY(H+M),far=groundY(-M);
+ const near=groundY(H+M),far=groundY(-M),span=near-far;
+ const fit=Math.min(width/((W+2*M)*1.15),height/span);
+ const cover=Math.max(width/((W+2*M)*depth(-M)),height/span);
+ const s=Math.max(fit*zoom,Math.min(cover,fit*1.85));
  const axis=(v,lo,hi)=>lo>hi?(lo+hi)/2:Math.max(lo,Math.min(hi,v));
- const gy=axis(groundY(focus?.y??H/2),far+halfY,near-halfY);
- const cy=H/2+gy/(tilt+gy*perspective);
- const halfX=width/(2*s*depth(cy));
+ const halfY=height/(2*s),gy=axis(groundY(focus?.y??H/2),far+halfY,near-halfY);
+ const topGround=Math.max(far,gy-halfY),topY=H/2+topGround/(tilt+topGround*perspective);
+ const halfX=width/(2*s*depth(topY));
  const cx=axis(focus?.x??W/2,halfX-M,W+M-halfX);
  return {s,depth,point:(x,y)=>({x:width/2+(x-cx)*s*depth(y),y:height/2+(groundY(y)-gy)*s})};
 }
