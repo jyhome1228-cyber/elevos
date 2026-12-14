@@ -1,0 +1,19 @@
+/* R58: classic match player-row selection feedback */
+html body.elevos-d01 #main#main .r31-match-preparation .r58-selectable{cursor:pointer;transition:filter 120ms ease,box-shadow 120ms ease!important;outline-offset:-2px}
+html body.elevos-d01 #main#main .r31-match-preparation .r58-selectable:hover td{filter:brightness(.97)}
+html body.elevos-d01 #main#main .r31-match-preparation .r58-selectable:active td{filter:brightness(.88)}
+html body.elevos-d01 #main#main .r31-match-preparation .r58-selectable[aria-selected="true"] td{background:#e6edf4!important;color:#242b33!important;box-shadow:inset 0 1px #c4d2df,inset 0 -1px #c4d2df!important}
+html body.elevos-d01 #main#main .r31-match-preparation .r58-selectable[aria-selected="true"] td:first-child{box-shadow:inset 3px 0 #b64040,inset 0 1px #c4d2df,inset 0 -1px #c4d2df!important}
+html body.elevos-d01 #main#main .r31-match-preparation .r58-selectable:focus-visible{outline:2px solid #b13d3d!important}
+html body.elevos-d01 #main#main .r58-player-inspector{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 14px;margin:0;padding:8px 10px;border-top:1px solid #bec7d0;background:linear-gradient(#fff,#f0f2f4);color:#2c3238;font-size:11px;animation:r58-enter 160ms ease-out both}
+html body.elevos-d01 #main#main .r58-player-inspector strong{display:block;font-size:12px;line-height:1.5}
+html body.elevos-d01 #main#main .r58-player-inspector small{display:block;color:#667079}
+html body.elevos-d01 #main#main .r58-player-inspector .r58-numbers{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+html body.elevos-d01 #main#main .r58-player-inspector .r58-numbers span{display:grid;gap:1px;text-align:right}
+html body.elevos-d01 #main#main .r58-player-inspector .r58-numbers b{font-size:15px;line-height:1.2;color:#2b3339}
+html body.elevos-d01 #main#main .r58-player-inspector .r58-numbers small{font-size:9px}
+html[data-elevos-theme="dark"] body.elevos-d01 #main#main .r31-match-preparation .r58-selectable[aria-selected="true"] td{background:#344459!important;color:#edf0f4!important}
+html[data-elevos-theme="dark"] body.elevos-d01 #main#main .r58-player-inspector{background:#29333f;color:#eee;border-color:#56606b}
+html[data-elevos-theme="dark"] body.elevos-d01 #main#main .r58-player-inspector .r58-numbers b{color:#fff}
+@keyframes r58-enter{from{opacity:.6;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){html body.elevos-d01 #main#main .r58-player-inspector{animation:none}html body.elevos-d01 #main#main .r58-selectable{transition:none!important}}
