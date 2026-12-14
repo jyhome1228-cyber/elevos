@@ -107,3 +107,41 @@ html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main 
 html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-opponent-column{display:grid;gap:8px;min-width:0;align-content:start}
 html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-bench-title+.r31-lineup-scroll{max-height:166px;overflow-y:auto}
 html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-bench-title+.r31-lineup-scroll thead{position:sticky;top:0;z-index:2}
+
+
+/* R43: match preparation uses the same stat tiers and shared R38 palette as the squad. */
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-pos-col{width:47px}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-kit-col{width:66px}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-cond-col{width:47px}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-stat-col{width:56px}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-fit-col{width:48px}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-player[data-stat-tier="base"] td{background:linear-gradient(var(--r38-row-base-top,#fff),var(--r38-row-base-bottom,#f2f1e9))!important;border-bottom-color:var(--r38-row-base-line,#d4d3c7)!important}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-player[data-stat-tier="mid"] td{background:linear-gradient(var(--r38-row-mid-top,#fff2b5),var(--r38-row-mid-bottom,#f0da87))!important;border-bottom-color:var(--r38-row-mid-line,#c6b36e)!important}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-player[data-stat-tier="high"] td{background:linear-gradient(var(--r38-row-high-top,#f6cea3),var(--r38-row-high-bottom,#edb480))!important;border-bottom-color:var(--r38-row-high-line,#c8976f)!important}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-player td{box-shadow:inset 0 1px var(--r38-row-highlight,#ffffff70);font-variant-numeric:tabular-nums}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-player td:first-child{font-size:11px!important;padding-left:5px!important;border-left:4px solid #4d91c2!important}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-player.gk td:first-child{border-left-color:#e0b737!important}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-player.df td:first-child{border-left-color:#82ab56!important}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-player.fw td:first-child{border-left-color:#d86048!important}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-player td:first-child:before{content:none!important}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-name>span:first-child{font-size:12px!important}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table td.r31-match-stat{font:700 16px/1.2 Arial,sans-serif!important;letter-spacing:0!important;white-space:nowrap;text-align:right!important;padding-right:7px!important}
+html:root:not([data-elevos-theme="dark"]) body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table td.r31-match-stat{color:#171717!important}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-kit{--r38-kit-width:48px;--r38-badge-width:30px;--r38-badge-height:16px;--r38-badge-font:12px;padding-block:1px!important}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-condition{width:15px;height:15px;border:0;border-radius:2px;color:#fff;background:#839080}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-condition.up{background:#cf5c3c}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-condition.down{background:#4380b6}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-fitness{display:inline-flex;vertical-align:middle;width:34px;height:8px;padding:1px;background:#c5cebc;border:1px solid #8e9d82}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-fitness i{background:#79a83b}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-fitness.tired i{background:#c29a35}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-fitness.low i{background:#c9543e}
+html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-bench-title+.r31-lineup-scroll{max-height:180px}
+@media(max-width:850px){
+  html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table{min-width:350px!important}
+  html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-pos-col{width:43px}
+  html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-kit-col{width:54px}
+  html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-cond-col{width:41px}
+  html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-stat-col{width:52px}
+  html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-fit-col{width:42px}
+  html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-lineup-table .r31-match-name>span:first-child{font-size:11px!important}
+}
