@@ -1014,12 +1014,13 @@ function growthKeysM30(p){return [...new Set([...(OVR_KEYS[p.pos]||OVR_KEYS.CM),
 function growthRoomM38(p,k){return Math.max(0,99-trainedStatD11(p,k))}
 function growthPlanM30(p){const keys=growthKeysM30(p),primary=new Set(OVR_KEYS[p.pos]||OVR_KEYS.CM),room=Object.fromEntries(keys.map(k=>[k,growthRoomM38(p,k)])),values=Object.fromEntries(keys.map(k=>[k,effectiveStat(p,k)])),plan={};let left=Math.max(0,Math.floor(p.pts||0));while(left>0){const available=keys.filter(k=>room[k]>0).sort((a,b)=>Number(primary.has(b))-Number(primary.has(a))||values[a]-values[b]);if(!available.length)break;const k=available[0];plan[k]=(plan[k]||0)+1;room[k]--;values[k]++;left--}return plan}
 function autoGrowthM30(){const p=myPlayers().find(q=>q.id===selectedPlayer);if(!p||simState)return;const plan=growthPlanM30(p),n=Object.values(plan).reduce((a,b)=>a+b,0);if(!n)return;const old=p.stat99GrowthS03,pts=p.pts,next={...old};for(const [k,v] of Object.entries(plan))next[k]=(Number(next[k])||0)+v;p.stat99GrowthS03=next;p.pts-=n;if(!save(true)){if(old===undefined)delete p.stat99GrowthS03;else p.stat99GrowthS03=old;p.pts=pts;return showGameDialog('저장 실패',[['안내','능력치와 PT를 복구했습니다.']])}render()}
-function growthButtonsM30(p,key){const disabled=simState||!growthRoomM38(p,key)||p.pts<1||!growthKeysM30(p).includes(key);return '<div class="growth-buttons-m30"><button type="button" class="btn mini growth-plus-m30" '+(disabled?'disabled':'')+' onclick="upgrade(\''+key+'\',1)">+1</button></div>'}
+function growthButtonsM30(p,key){const n=Math.max(0,Math.floor(Math.min(Number(p.pts)||0,growthRoomM38(p,key)))),disabled=simState||!n||!growthKeysM30(p).includes(key);return '<div class="growth-buttons-m30"><button type="button" class="btn mini growth-plus-m30" '+(disabled?'disabled':'')+' onclick="upgrade(\''+key+'\',1)">+1</button><button type="button" class="btn mini growth-max-m30" '+(disabled?'disabled':'')+' title="가능한 최대 '+n+' PT 투자" onclick="upgrade(\''+key+'\',\'max\')">MAX</button></div>'}
 function growthAutoButtonM30(p){return '<button type="button" class="btn growth-auto-m30" '+(simState||!p.pts||!Object.keys(growthPlanM30(p)).length?'disabled':'')+' onclick="autoGrowthM30()">자동분배</button>'}
 function upgrade(key,amount=1){
  const p=players.find(x=>x.id===selectedPlayer&&x.club===manager);if(simState||!p||p.pts<1||!growthKeysM30(p).includes(key)||!growthRoomM38(p,key))return;
  const old=p.stat99GrowthS03,pts=p.pts,y=window.scrollY,scroll=document.querySelector('.player-profile-list')?.scrollTop||0;
- p.stat99GrowthS03={...old,[key]:(Number(old?.[key])||0)+1};p.pts--;
+ const n=Math.max(0,Math.floor(Math.min(Number(p.pts)||0,growthRoomM38(p,key),amount==='max'?Infinity:Number(amount)||0)));if(!n)return;
+ p.stat99GrowthS03={...old,[key]:(Number(old?.[key])||0)+n};p.pts-=n;
  if(!save(true)){if(old===undefined)delete p.stat99GrowthS03;else p.stat99GrowthS03=old;p.pts=pts;return showGameDialog('저장 실패',[['안내','능력치와 PT를 복구했습니다.']])}
  render();const el=document.querySelector('.player-profile-list');if(el)el.scrollTop=scroll;window.scrollTo(0,y);
 }
