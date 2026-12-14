@@ -88,7 +88,7 @@ html body dialog#r45-player-detail{
   color:#2b2b2b!important;box-shadow:inset 0 1px #fff,0 12px 30px #0006!important;
 }
 html body #r45-player-detail .r45-detail-heading{
-  position:sticky;top:0;z-index:2;height:27px;
+  position:sticky;top:0;z-index:2;height:28px;
   background:linear-gradient(#fafafa,#cfcfcf)!important;border-color:#a8a8a8!important;
 }
 html body #r45-player-detail .r45-detail-heading h2{font-size:12px}
@@ -289,4 +289,41 @@ html[data-elevos-theme="dark"] body #main#main .r44-market .r47-stat-high{color:
 @media(prefers-reduced-motion:reduce){
   html body #elevos-game-dialog.r45-pack-opening .flip-card.awaiting{filter:none!important}
   html body #main#main .r45-shop-pack{transition:none!important}
+}
+
+/* Keep the classic grey reference readable if the global game theme is dark. */
+html[data-elevos-theme="dark"] body .r45-player-info {
+  --r45-paper:#ececec!important;--r45-ink:#292929!important;
+  --r45-line:#b7b7b7!important;--r45-muted:#606060!important;
+  --r45-bio-alt:#dedede!important;border-color:#a4a4a4!important;
+  color:#292929!important;background:#ececec!important;
+}
+html[data-elevos-theme="dark"] body .r45-player-info .r45-info-title{
+  background:linear-gradient(#f7f7f7,#d0d0d0 46%,#bcbcbc 50%,#e1e1e1)!important;border-color:#aaa!important;
+}
+html[data-elevos-theme="dark"] body .r45-player-info .r45-identity{
+  background:linear-gradient(#fff,#ebebeb)!important;
+}
+html[data-elevos-theme="dark"] body .r45-player-info .r45-level-strip{
+  border-color:#c6c6c6!important;
+}
+html[data-elevos-theme="dark"] body .r45-player-info .r45-stat-row{
+  border-color:#d0d0d0!important;
+}
+html[data-elevos-theme="dark"] body .r45-player-info .r45-stat-row>b.r31-stat-orange{color:#b96f03!important}
+html[data-elevos-theme="dark"] body .r45-player-info .r45-stat-row>b.r31-stat-red{color:#ce342a!important}
+html[data-elevos-theme="dark"] body .r45-player-info .r45-info-foot{
+  background:linear-gradient(#eee,#d4d4d4)!important;
+}
+html[data-elevos-theme="dark"] body #elevos-game-dialog.r45-pack-opening{
+  --r45-window-bg:#e4e4e4!important;--r45-window-surface:#f8f8f8!important;
+  --r45-window-line:#929292!important;--r45-window-text:#292929!important;
+  --r45-window-muted:#5c5c5c!important;
+}
+html[data-elevos-theme="dark"] body #r45-player-detail .r45-detail-notes :is(dt,dd,strong,summary,p){
+  color:#353535!important;
+}
+html[data-elevos-theme="dark"] body #r45-player-detail .r45-detail-heading,
+html[data-elevos-theme="dark"] body #r45-player-detail .r45-detail-actions{
+  color:#333!important;background:linear-gradient(#f7f7f7,#d3d3d3)!important;
 }
