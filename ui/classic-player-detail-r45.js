@@ -24,9 +24,9 @@
     const counts = collection(p), bonus = classicTeamEffect(p);
     const rows = [['카드 종류', specialLabel(p)], ['개인 강화', '+' + enhancementLevel(p)], ['팀 효과', '+' + bonus], ['최종 강화 효과', '+' + classicEnhancementBonus(p)], ['평균 능력치', overall(p)]];
     if (source === 'catalog') rows.unshift(['원본 선수 ID','#'+p.marketSourceIdR53],['구단',p.marketOriginR44||'미소속'],['국적 · 포지션',(p.nationality||'–')+' · '+p.pos]);
-    if (owned) rows.push(['선수단 등록', counts.squad + '명'], ['동일 시즌 보유 카드', counts.cards + '장'], ['사용 가능한 강화 재료', counts.materials + '장']);
+    if (owned) rows.push(['선수단 등록', counts.squad + '명'], ['동일 시즌 보유 카드', counts.cards + '장']);
     return '<details class="r45-detail-notes"><summary class="r47-notes-toggle">카드 정보 · 강화 / 보유 현황</summary><div class="r47-notes-content"><dl>' + rows.map(([label, value]) => '<div><dt>' + escape(label) + '</dt><dd>' + escape(value) + '</dd></div>').join('') + '</dl>' +
-      (owned ? '<div class="r45-collection-note"><strong>' + (enhancementLevel(p) >= 10 ? '최대 강화에 도달했습니다.' : p.locked ? '잠금된 선수 카드입니다.' : counts.materials ? '강화 재료 ' + counts.materials + '장이 있습니다.' : '같은 선수 카드를 모아 보세요.') + '</strong><p>같은 선수·같은 시즌 카드 1장으로 강화에 도전할 수 있습니다.</p></div>' : '<div class="r45-collection-note"><strong>구매 전 능력치를 확인하세요.</strong><p>선수단에 등록하면 팀 구성에 따라 강화 효과가 달라질 수 있습니다.</p></div>') +
+      (owned ? '<div class="r45-collection-note"><strong>' + (enhancementLevel(p) >= 10 ? '최대 강화에 도달했습니다.' : p.locked ? '잠금된 선수 카드입니다.' : 'LP로 선수를 강화하세요.') + '</strong><p>재료 카드 없이 LP만으로 강화할 수 있습니다. +9와 +10 실패 시 한 단계 하락합니다.</p></div>' : '<div class="r45-collection-note"><strong>구매 전 능력치를 확인하세요.</strong><p>선수단에 등록하면 팀 구성에 따라 강화 효과가 달라질 수 있습니다.</p></div>') +
       '<details class="r45-detail-help"><summary>스탯 표시 안내</summary><p>유니폼 숫자는 모든 세부 능력치의 합계입니다. 각 막대는 현재 합계와 해당 그룹의 최대 합계를 표시합니다.</p><p>개인 강화와 팀 효과가 반영되며, 기본 능력치의 육성 상한은 99입니다.</p></details></div></details>';
   }
   function close() {

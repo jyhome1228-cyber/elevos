@@ -12,8 +12,8 @@ const odds=source.match(/const ENHANCE_CHANCE=\{[^}]+\};/);assert.ok(odds);
 const ctx=vm.createContext({manager:1,formation:'433',simState:null,players:[],lineups:{},squadBenchIds:[],playerUnavailable:p=>!!p.unavailable,isBTeam213:p=>!!p.reserve,trainedStatD11:()=>99,collectionKey:p=>p.key,collectionTier:p=>p.tier});
 vm.runInContext(odds[0]+'\n'+names.map(extract).join('\n')+'\nthis.odds=ENHANCE_CHANCE;',ctx);
 let count=0;function check(label,fn){fn();count++;console.log('PASS '+label)}
-for(const [i,chance] of [.95,.90,.80,.70,.60,.50,.40,.30,.15].entries()){
- const n=i+1;check('grade '+n+' probability boundary',()=>{assert.equal(ctx.odds[n+1],chance);assert.equal(ctx.enhancementOutcome(n,chance,false,()=>chance-.000001).level,n+1);const f=ctx.enhancementOutcome(n,chance,true,()=>chance);assert.equal(f.level,Math.max(1,n-1));assert.equal(f.reset,false)});
+for(const [i,chance] of [1,1,1,.98,.95,.90,.85,.30,.15].entries()){
+ const n=i+1;check('grade '+n+' probability boundary',()=>{assert.equal(ctx.odds[n+1],chance);assert.equal(ctx.enhancementOutcome(n,chance,false,()=>chance-.000001).level,n+1);const f=ctx.enhancementOutcome(n,chance,true,()=>chance);assert.equal(f.level,n>=8?n-1:n);assert.equal(f.reset,false)});
 }
 check('maximum grade',()=>assert.equal(ctx.enhancementOutcome(10,0,false,()=>1).level,10));
 check('grade normalization',()=>{for(const [v,w] of [[0,1],[-3,1],[11,10],[4.9,4],['7',7],[undefined,1]])assert.equal(ctx.enhancementLevel({enhancementLevel:v}),w)});

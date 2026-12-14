@@ -111,3 +111,22 @@ html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-p
  html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r06-enhance.r37-enhance .r37-enhance-roster{height:auto;min-height:300px;max-height:none}
  html:root body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r06-enhance.r37-enhance .r37-enhance-table{max-height:420px;flex:auto}
 }
+
+/* R58: original season card + compact LP-only enhancement workspace. */
+html body #main#main .r37-enhance .r58-enhance-player{display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr);align-items:center;gap:10px;padding:10px;min-width:0;border-bottom:1px solid var(--r37-line,#d0d2d4)}
+html body #main#main .r37-enhance .r58-original-card,html body .r58-enhance-confirm-card{display:flex;align-items:center;justify-content:center;min-width:0}
+html body #main#main .r37-enhance .r58-original-card>.official-player-card,html body .r58-enhance-confirm-card>.official-player-card{width:132px!important;max-width:100%!important;min-width:0!important;flex:none!important;height:auto!important;margin:0!important;box-sizing:border-box;overflow:hidden}
+html body #main#main .r37-enhance .r58-enhance-summary{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+html body #main#main .r37-enhance .r58-enhance-summary h3{margin:0!important;font-size:14px!important;font-weight:750;line-height:1.25;overflow-wrap:anywhere;color:var(--r37-ink,#222)!important}
+html body #main#main .r37-enhance .r58-enhance-summary p,html body #main#main .r37-enhance .r58-enhance-summary small{font-size:11px!important;line-height:1.35;overflow-wrap:anywhere;color:var(--r37-muted,#555)!important}
+html body #main#main .r37-enhance .r58-grade{display:grid;gap:2px}
+html body #main#main .r37-enhance .r58-grade strong{font:700 25px/1.1 Arial,sans-serif;letter-spacing:-.04em;color:var(--r37-ink,#222)!important}
+html body #main#main .r37-enhance .r58-grade strong span,html body #main#main .r37-enhance .r58-enhance-compare b span{font-weight:400;color:#85898e}
+html body #main#main .r37-enhance .r58-enhance-compare{display:grid;grid-template-columns:1fr 1fr;background:var(--r37-head,#f3f3f3);border-bottom:1px solid var(--r37-line,#ddd)}
+html body #main#main .r37-enhance .r58-enhance-compare>div{min-width:0;display:grid;gap:4px;justify-items:center;padding:8px 4px}
+html body #main#main .r37-enhance .r58-enhance-compare>div+div{border-left:1px solid var(--r37-line,#ddd)}
+html body #main#main .r37-enhance .r58-enhance-compare small{font-size:10px;color:var(--r37-muted,#555)}
+html body #main#main .r37-enhance .r58-enhance-compare b{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--r37-ink,#222)}
+html body #main#main .r37-enhance .r58-enhance-facts .r58-high-risk{color:#bd2c2e!important}
+html body .r58-enhance-confirm-card{padding:12px 10px;background:#f5f5f5;border-bottom:1px solid #d3d5d6}
+@media(max-width:450px){html body #main#main .r37-enhance .r58-enhance-player{grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:8px}}

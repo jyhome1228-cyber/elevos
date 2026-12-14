@@ -19,8 +19,8 @@ function extractFunction(name) {
   return rest.slice(0, boundary + 1);
 }
 
-function transactionFixture({saveOK = true, roll = .1} = {}) {
-  const target = {id:1, name:'강화 검증 선수', club:1, key:'same-player', tier:80, enhancementLevel:4};
+function transactionFixture({saveOK = true, roll = .1, grade = 4} = {}) {
+  const target = {id:1, name:'강화 검증 선수', club:1, key:'same-player', tier:80, enhancementLevel:grade};
   const material = {id:2, key:'same-player', tier:80, enhancementLevel:1};
   const other = {id:3, key:'other-player', tier:80, enhancementLevel:2};
   const callbacks = [], events = [], presentations = [], counts = {random:0};
@@ -30,7 +30,7 @@ function transactionFixture({saveOK = true, roll = .1} = {}) {
   testMath.random = () => {counts.random++; return roll;};
   const ctx = vm.createContext({
     Math:testMath, manager:1, simState:null, enhancementBusy:false,
-    materialEnhancement:{id:1, source:'squad', level:4, ids:[2]},
+    materialEnhancement:{id:1, source:'squad', level:grade, ids:[]},
     players:[target], coachCards:[material, other], walletGBP:1000,
     recycleIds:[2,3], economyLog:[{kind:'existing', amount:20}], missionData,
     materialTarget:() => target, collectionKey:p => p.key, collectionTier:p => p.tier,
@@ -188,36 +188,36 @@ async function run() {
     f.callbacks[1]();
     assert.equal(f.counts.random, 1);
     assert.equal(f.ctx.walletGBP, 890);
-    assert.deepEqual(Array.from(f.ctx.coachCards, p => p.id), [3]);
+    assert.deepEqual(Array.from(f.ctx.coachCards, p => p.id), [2,3]);
     assert.equal(f.target.enhancementLevel, 5);
     assert.equal(f.ctx.missionData.state.enhance, 3);
     assert.equal(f.ctx.missionData.state.enhanceWin, 2);
     assert.equal(f.ctx.economyLog.length, 2);
     assert.deepEqual(f.events.map(event => event.kind), ['save','render','presentation']);
-    assert.deepEqual(f.events[0], {kind:'save', wallet:890, cards:[3], level:5});
+    assert.deepEqual(f.events[0], {kind:'save', wallet:890, cards:[2,3], level:5});
     assert.equal(f.presentations.length, 1);
     assert.equal(f.presentations[0].result.before, 84, 'The saved before value is OVR');
-    assert.equal(f.presentations[0].result.materials[0], f.material);
+    assert.equal(f.presentations[0].result.materials.length, 0);
     assert.equal(f.ctx.materialEnhancement, null);
   });
 
-  check('a failed upgrade saves its actual lower grade and the single consumed material', () => {
+  check('a failed low-grade upgrade keeps its grade and all cards', () => {
     const f = transactionFixture({roll:.99});
     f.ctx.confirmMaterialEnhancement(); f.callbacks[0](); f.callbacks[0]();
-    assert.equal(f.target.enhancementLevel, 3);
+    assert.equal(f.target.enhancementLevel, 4);
     assert.equal(f.ctx.walletGBP, 890);
-    assert.deepEqual(Array.from(f.ctx.coachCards, p => p.id), [3]);
+    assert.deepEqual(Array.from(f.ctx.coachCards, p => p.id), [2,3]);
     assert.equal(f.counts.random, 1);
     assert.equal(f.ctx.missionData.state.enhance, 3);
     assert.equal(f.ctx.missionData.state.enhanceWin, 1);
     assert.deepEqual(f.events.map(event => event.kind), ['save','render','presentation']);
-    assert.equal(f.events[0].level, 3);
+    assert.equal(f.events[0].level, 4);
     assert.equal(f.presentations[0].result.success, false);
     assert.equal(f.presentations[0].result.level, 4);
     assert.equal(f.presentations[0].result.target, 5);
   });
 
-  check('save failure restores wallet, material, grade, missions and log without opening a result', () => {
+  check('save failure restores wallet, grade, missions and log without opening a result', () => {
     const f = transactionFixture({saveOK:false});
     const before = f.snapshot();
     f.ctx.confirmMaterialEnhancement(); f.callbacks[0]();
@@ -229,6 +229,21 @@ async function run() {
     assert.match(f.events[1].title, /저장 실패/);
   });
 
+  check('high grade failures deduct only LP and drop one grade', () => {
+    for (const grade of [8,9]){
+      const f=transactionFixture({grade,roll:.99});
+      f.ctx.confirmMaterialEnhancement();f.callbacks[0]();f.callbacks[0]();
+      assert.equal(f.target.enhancementLevel,grade-1);
+      assert.equal(f.ctx.walletGBP,1000-(grade===8?470:650));
+      assert.deepEqual(Array.from(f.ctx.coachCards,p=>p.id),[2,3]);
+      assert.deepEqual(Array.from(f.ctx.recycleIds),[2,3]);
+      assert.equal(f.counts.random,1);
+    }
+  });
+  check('insufficient LP and locked target prevent a transaction', () => {
+    const f=transactionFixture();f.ctx.walletGBP=0;f.ctx.confirmMaterialEnhancement();assert.equal(f.callbacks.length,0);
+    f.ctx.walletGBP=1000;f.target.locked=true;f.ctx.confirmMaterialEnhancement();assert.equal(f.callbacks.length,0);
+  });
   const chromium = chromiumRuntime();
   const executablePath = process.env.ELEVOS_CHROMIUM_PATH || (fs.existsSync('/tmp/chromium') ? '/tmp/chromium' : undefined);
   const browser = await chromium.launch({headless:true, executablePath, args:['--no-sandbox','--disable-dev-shm-usage']});

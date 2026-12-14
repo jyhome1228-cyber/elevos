@@ -4649,12 +4649,12 @@ function recoverFitnessAfterMatch(starterIds){
 
 const ENHANCE_COST={2:30,3:45,4:70,5:110,6:160,7:240,8:340,9:470,10:650};
 function enhancementCost(p,target){return ENHANCE_COST[target]||0}
-const ENHANCE_CHANCE={2:.95,3:.90,4:.80,5:.70,6:.60,7:.50,8:.40,9:.30,10:.15};
+const ENHANCE_CHANCE={2:1,3:1,4:1,5:.98,6:.95,7:.90,8:.85,9:.30,10:.15};
 let enhancementBusy=false;
-function resolveEnhancementLevel(current,success,protectedLevel=false,reset=false){return success?Math.min(10,current+1):Math.max(1,current-1)}
+function resolveEnhancementLevel(current,success,protectedLevel=false,reset=false){return success?Math.min(10,current+1):current>=8&&current<10?current-1:current}
 function enhancementResetRate(target,protect=false,chance=ENHANCE_CHANCE[target]){return 0}
 function enhancementOutcome(current,chance,protect=false,random=Math.random){const success=current<10&&random()<chance;return {success,reset:false,level:current>=10?10:resolveEnhancementLevel(current,success)}}
-function enhancementRiskHTML(target){return target>=2&&target<=10?'<div class="enhance-reset-warning"><strong>실패 시 +'+(target-1)+' → +'+Math.max(1,target-2)+'</strong></div>':''}
+function enhancementRiskHTML(target){return target>=9&&target<=10?'<div class="enhance-reset-warning"><strong>실패 시 +'+(target-1)+' → +'+Math.max(1,target-2)+'</strong></div>':''}
 function classicResetAdvancedEnhancement(){
  if(manager===null||simState)return;
  const list=[...new Set([...myPlayers(),...coachCards,...youthVault])],snapshots=[],oldWallet=walletGBP,oldItems={...coachItems};
@@ -4722,32 +4722,23 @@ window.dismissGameDialog=dismissGameDialog;window.closeEnhancementResult=closeEn
 let materialEnhancement=null;
 function materialBonus(){return 0}
 function classicMaterialEligible(p,q){return !!p&&!!q&&!q.locked&&!q.rewardKind&&q.id!==p.id&&collectionKey(q)===collectionKey(p)&&collectionTier(q)===collectionTier(p)}
+/* R58 LP-only enhancement: keep existing roster/card entry-point names. */
 function openMaterialEnhancement(p,source){
- if(simState||enhancementBusy||p.locked||enhancementLevel(p)>=10)return;
- materialEnhancement={id:p.id,source,level:enhancementLevel(p),ids:[],protect:false,gradePS07:'ALL',sortPS07:'low',pageQ08:0};
+ if(manager===null||simState||enhancementBusy||!p||p.rewardKind||p.locked||enhancementLevel(p)>=10||!['card','squad'].includes(source))return;
+ const list=source==='card'?coachCards:myPlayers(),matches=list.filter(q=>q.id===p.id);
+ if(matches.length!==1||matches[0]!==p)return;
+ materialEnhancement={id:p.id,source,owner:manager,level:enhancementLevel(p),ids:[],protect:false};
  drawMaterialEnhancement();
 }
-function materialTarget(){const m=materialEnhancement;return m&&(m.source==='card'?coachCards:players).find(p=>p.id===m.id&&(m.source==='card'?!p.locked:p.club===manager))}
-function materialSeasonM47(q){return '<small class="material-season-m47" style="--material-season:'+specialColor(q)+'">'+txt(specialLabel(q))+' · '+txt(q.pos)+'</small>'}
-function materialSlotInfoM47(q,target){return '<div class="material-slot-portrait-m47">'+avatar(q,44)+enhancementLabel(q)+'</div><b class="material-slot-name-m47">'+txt(q.name)+'</b>'+materialSeasonM47(q)+'<small class="material-slot-meta-m47">OVR '+overall(q)+' · +'+Math.round(materialBonus([q],target)*100)+'%p</small>'}
-function drawMaterialEnhancement(){
- const m=materialEnhancement,p=materialTarget();if(!m||!p||enhancementLevel(p)!==m.level)return;
- const eligible=coachCards.filter(q=>classicMaterialEligible(p,q)),chosen=eligible.find(q=>m.ids.includes(q.id)),target=m.level+1,cost=enhancementCost(p,target);
- m.ids=chosen?[chosen.id]:[];
- const filtered=eligible.filter(q=>m.gradePS07==='ALL'||!m.gradePS07||String(enhancementLevel(q))===m.gradePS07).sort((a,b)=>(m.sortPS07==='high'?enhancementLevel(b)-enhancementLevel(a):enhancementLevel(a)-enhancementLevel(b))||a.id-b.id);
- const info=sliceCardsQ08(filtered,m.pageQ08||0,20);m.pageQ08=info.index;
- const controls='<div class="ps02-filter-row" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><select aria-label="재료 강화 등급" onchange="ps07MaterialFilter(this.value)">'+['ALL',...Array.from({length:10},(_,i)=>String(i+1))].map(v=>'<option value="'+v+'" '+((m.gradePS07||'ALL')===v?'selected':'')+'>'+(v==='ALL'?'전체 강화':'+'+v+'강')+'</option>').join('')+'</select><select aria-label="재료 정렬" onchange="ps07MaterialSort(this.value)"><option value="low" '+(m.sortPS07!=='high'?'selected':'')+'>낮은 강화순</option><option value="high" '+(m.sortPS07==='high'?'selected':'')+'>높은 강화순</option></select><small>'+filtered.length+' / '+eligible.length+'장</small></div>';
- const selection=chosen?'<div class="row"><small>선택 재료: '+txt(chosen.name)+' +'+enhancementLevel(chosen)+'</small><button class="btn sub mini" onclick="toggleMaterial('+chosen.id+')">선택 해제</button></div>':'';
- dismissGameDialog();const el=document.createElement('div');el.id='elevos-game-dialog';el.className='game-dialog';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
- el.innerHTML='<div class="game-dialog-content material-modal"><div class="row"><h2>선수 강화</h2><button class="btn sub mini" onclick="dismissGameDialog()">닫기</button></div><div class="material-target">'+avatar(p,64)+'<div><strong>'+txt(p.name)+'</strong><div>+'+m.level+' → +'+target+' · '+formatGBP(cost)+'</div></div></div><div class="row"><strong>동일 선수 · 동일 시즌 재료</strong><small>'+(chosen?1:0)+' / 1장</small></div>'+controls+selection+'<div class="material-list">'+(info.rows.length?info.rows.map(q=>'<button class="material-choice '+(chosen===q?'selected':'')+'" aria-pressed="'+(chosen===q)+'" onclick="toggleMaterial('+q.id+')">'+avatar(q,28)+'<span>'+txt(q.name)+'</span>'+enhancementLabel(q)+'</button>').join(''):'<p>'+(eligible.length?'선택한 강화 등급의 재료가 없습니다.':'사용 가능한 동일 선수 카드가 없습니다.')+'</p>')+'</div>'+cardPagerQ08(info,filtered.length,'setMaterialPageQ08')+enhancementRiskHTML(target)+'<p class="muted small">성공 여부와 관계없이 재료 1장과 강화 비용이 소모됩니다.</p><button class="btn material-submit" '+(!chosen||walletGBP<cost?'disabled':'')+' onclick="confirmMaterialEnhancement()">강화 시도</button></div>';document.body.appendChild(el);
-}
-function ps07MaterialFilter(value){if(!materialEnhancement)return;materialEnhancement.gradePS07=value;materialEnhancement.pageQ08=0;drawMaterialEnhancement()}
-function ps07MaterialSort(value){if(!materialEnhancement)return;materialEnhancement.sortPS07=value==='high'?'high':'low';materialEnhancement.pageQ08=0;drawMaterialEnhancement()}
+function materialTarget(){const m=materialEnhancement;if(!m||m.owner!==manager||manager===null||!['card','squad'].includes(m.source))return;const list=m.source==='card'?coachCards:myPlayers(),matches=list.filter(p=>p.id===m.id);const p=matches.length===1?matches[0]:null;return p&&!p.locked&&!p.rewardKind?p:undefined}
+function enhancementCardArtR58(p){const copy=JSON.parse(JSON.stringify(p));return officialPlayerCard(copy,enhancementLevel(p),overall(p))}
+function drawMaterialEnhancement(){const p=materialTarget();if(!p)return;confirmMaterialEnhancement();const el=document.getElementById('elevos-game-dialog'),body=el?.querySelector('.economy-dialog-body');if(body&&el.getAttribute('aria-label')==='선수 강화를 진행하시겠습니까?'&&!el.querySelector('.r58-enhance-confirm-card'))body.insertAdjacentHTML('beforebegin','<div class="r58-enhance-confirm-card">'+enhancementCardArtR58(p)+'</div>')}
+function ps07MaterialFilter(){}
+function ps07MaterialSort(){}
 Object.assign(window,{ps07MaterialFilter,ps07MaterialSort,setMaterialPageQ08});
-function toggleMaterial(id){const m=materialEnhancement,p=materialTarget();if(!m||!p)return;const q=coachCards.find(x=>x.id===id);if(!classicMaterialEligible(p,q))return;m.ids=m.ids.includes(id)?[]:[id];drawMaterialEnhancement()}
-function refreshMaterial172(){drawMaterialEnhancement()}
-
-function materialProtection(v){if(materialEnhancement)materialEnhancement.protect=false}
+function toggleMaterial(){}
+function refreshMaterial172(){}
+function materialProtection(){}
 function showAdvancedEnhancement(p,r){showUnifiedEnhancement(p,{...r,card:coachCards.includes(p)})}
 function showUnifiedEnhancement(p,r){
  dismissGameDialog();enhancementBusy=true;
@@ -4761,25 +4752,25 @@ function showUnifiedEnhancement(p,r){
   }catch(error){console.error('enhancement presentation',error)}
  }
  document.getElementById('enhancement-animation')?.remove();enhancementBusy=false;render();
- showGameDialog(r.success?'강화 성공':'강화 실패',[['선수',p.name],['강화','+'+r.level+' → +'+after],['OVR',r.before+' → '+afterOVR],['강화 비용',formatGBP(r.cost)],['소모 재료',(r.materials?.length||0)+'장']]);
+ showGameDialog(r.success?'강화 성공':'강화 실패',[['선수',p.name],['강화','+'+r.level+' → +'+after],['OVR',r.before+' → '+afterOVR],['강화 비용',formatGBP(r.cost)]]);
 }
 function closeAdvancedEnhancement(){closeEnhancementResult()}
 window.closeAdvancedEnhancement=closeAdvancedEnhancement;
 function confirmMaterialEnhancement(){
- const m=materialEnhancement,p=materialTarget();if(!m||!p||p.locked||simState||enhancementBusy||enhancementLevel(p)!==m.level||m.level>=10)return;
- const q=coachCards.find(x=>m.ids.includes(x.id)&&classicMaterialEligible(p,x)),target=m.level+1,cost=enhancementCost(p,target),chance=ENHANCE_CHANCE[target];
- if(!q||walletGBP<cost)return;
- economyConfirm('선수 강화를 진행하시겠습니까?',[['강화','+'+m.level+' → +'+target],['재료 카드','1장'],['비용',formatGBP(cost)],['실패 시','+'+Math.max(1,m.level-1)]],()=>{
- if(simState||enhancementBusy||materialEnhancement!==m||materialTarget()!==p||p.locked||enhancementLevel(p)!==m.level||walletGBP<cost||!coachCards.includes(q)||!classicMaterialEligible(p,q))return;
- const before=overall(p),oldWallet=walletGBP,oldCards=coachCards.slice(),oldRecycle=recycleIds.slice(),oldLevel=p.enhancementLevel,oldMissions=JSON.parse(JSON.stringify(missionData())),oldLog=economyLog.slice();
- enhancementBusy=true;walletGBP-=cost;coachCards=coachCards.filter(x=>x!==q);recycleIds=recycleIds.filter(id=>id!==q.id);
- const outcome=enhancementOutcome(m.level,chance,false);p.enhancementLevel=outcome.level;
- missionAdd('enhance',1);if(outcome.success)missionAdd('enhanceWin',1);logEconomy('강화',-cost,p.name);
- if(!save(true)){walletGBP=oldWallet;coachCards=oldCards;recycleIds=oldRecycle;p.enhancementLevel=oldLevel;missionData.state=oldMissions;economyLog=oldLog;enhancementBusy=false;showGameDialog('강화 저장 실패',[['안내','강화 전 상태로 복원했습니다.']]);return}
- materialEnhancement=null;render();showAdvancedEnhancement(p,{before,level:m.level,target,cost,chance,success:outcome.success,use:false,reset:false,materials:[q]});
- },'강화','재료 카드는 성공·실패와 관계없이 소모됩니다.')
+ const m=materialEnhancement,p=materialTarget();if(manager===null||!m||!p||p.locked||simState||enhancementBusy||enhancementLevel(p)!==m.level||m.level>=10)return;
+ const target=m.level+1,cost=enhancementCost(p,target),chance=ENHANCE_CHANCE[target];if(!Number.isFinite(cost)||cost<=0||!Number.isFinite(chance)||walletGBP<cost)return;
+ let done=false;
+ economyConfirm('선수 강화를 진행하시겠습니까?',[['선수',p.name],['강화','+'+m.level+' → +'+target],['성공 확률',Math.round(chance*100)+'%'],['강화 비용',formatGBP(cost)],['강화 후 잔액',formatGBP(walletGBP-cost)],['실패 시',chance===1?'실패 없음':target>=9?'+'+(m.level-1)+'로 하락':'현재 등급 유지']],()=>{
+ if(done)return;done=true;
+ if(simState||enhancementBusy||materialEnhancement!==m||materialTarget()!==p||p.locked||enhancementLevel(p)!==m.level||walletGBP<cost||enhancementCost(p,target)!==cost)return;
+ const before=overall(p),oldWallet=walletGBP,oldLevel=p.enhancementLevel,oldMissions=JSON.parse(JSON.stringify(missionData())),oldLog=economyLog.slice();
+ enhancementBusy=true;let outcome;
+ try{walletGBP-=cost;outcome=enhancementOutcome(m.level,chance,false);p.enhancementLevel=outcome.level;
+ missionAdd('enhance',1);if(outcome.success)missionAdd('enhanceWin',1);logEconomy('강화',-cost,p.name);if(!save(true))throw Error('save')}
+ catch(error){walletGBP=oldWallet;p.enhancementLevel=oldLevel;missionData.state=oldMissions;economyLog=oldLog;enhancementBusy=false;showGameDialog('강화 저장 실패',[['안내','강화 전 상태로 복원했습니다.']]);return}
+ materialEnhancement=null;render();showAdvancedEnhancement(p,{before,level:m.level,target,cost,chance,success:outcome.success,use:false,reset:false,materials:[]});
+ },'강화','성공 여부와 관계없이 LP만 차감됩니다. 선수 카드는 유지됩니다.')
 }
-
 Object.assign(window,{toggleMaterial,materialProtection,confirmMaterialEnhancement});
 let enhanceSource='squad',enhanceSelected=null,enhanceSearch='';
 function openEnhanceCenter(source,id){if(simState)return showGameDialog('경기 진행 중',[['안내','경기 종료 후 강화할 수 있습니다.']]);if(!['card','squad'].includes(source)||!(source==='card'?coachCards:myPlayers()).some(p=>p.id===id))return;resetPlayerFiltersPS03('enhance');enhanceSource=source;enhanceSelected=id;enhanceSearch='';setEnhancePageQ08.reveal=id;go('enhance')}
@@ -4788,15 +4779,15 @@ function setEnhanceSearch(value){const q=value.trim().toLowerCase();if(q===enhan
 function chooseEnhancePlayer(id){const root=document.querySelector('.enhance-center'),row=root?.querySelector('[data-enhance-id="'+Number(id)+'"]'),aside=root?.querySelector('.enhance-center-grid > aside'),p=(enhanceSource==='card'?coachCards:myPlayers()).find(q=>q.id===id);if(!p)return;if(page==='enhance'&&row&&aside){if(enhanceSelected===id&&row.classList.contains('selected'))return;enhanceSelected=id;aside.innerHTML=enhanceDetailK13(p);root.querySelectorAll('[data-enhance-id]').forEach(q=>{q.classList.toggle('selected',q===row);q.setAttribute('aria-selected',String(q===row))});markPrimaryActions(aside);return}enhanceSelected=id;render()}
 function enhanceDetailK13(p){
  if(!p)return '<div class="r37-enhance-empty"><h3>강화 대상 선택</h3><p>목록에서 선수를 선택하세요.</p></div>';
- const n=enhancementLevel(p),next=n+1,card=enhanceSource==='card',team=classicTeamEffect(p),effect=classicEnhancementBonus(p),cost=enhancementCost(p,next),disabled=simState||enhancementBusy||(card&&p.locked)||n>=10,shortfall=Math.max(0,cost-walletGBP);
- const status=simState?'경기 종료 후 강화할 수 있습니다.':enhancementBusy?'강화 결과를 확인해 주세요.':card&&p.locked?'잠금 카드입니다. 보유 카드에서 잠금을 해제해 주세요.':shortfall?'강화 비용이 '+formatGBP(shortfall)+' 부족합니다.':'';
- const identity='<div class="r37-enhance-panel-head"><h2>강화 대상</h2><span>'+(card?'보유 카드':'선수단')+'</span></div><div class="r37-enhance-identity">'+retroUniformBadgeR16(p)+'<div class="r37-enhance-player-summary"><h3>'+txt(p.name)+'</h3><p>'+txt(p.pos)+' · '+txt(specialLabel(p))+'</p></div></div>';
- const transition='<div class="r37-enhance-transition"><span>개인 강화</span><strong>+'+n+(n<10?' <span aria-hidden="true">→</span> +'+next:'')+'</strong>'+(n>=10?'<small>최대 강화</small>':'')+'</div><p class="r37-enhance-effect">현재 팀 효과 <b>+'+team+'</b><span aria-hidden="true"> · </span>현재 최종 효과 <b>+'+effect+'</b></p>';
- const action=n>=10?'<p class="r37-enhance-complete">개인 강화 최대 +10에 도달했습니다.<br>팀 효과 포함 최종 효과는 최대 +12입니다.</p>':'<dl class="r37-enhance-facts"><div><dt>재료</dt><dd>동일 선수 · 동일 시즌 <b>1장</b></dd></div><div><dt>비용</dt><dd>'+formatGBP(cost)+'</dd></div><div><dt>성공 확률</dt><dd>'+(ENHANCE_CHANCE[next]*100)+'%</dd></div><div><dt>실패 시</dt><dd>개인 +'+n+' → +'+Math.max(1,n-1)+'</dd></div></dl><p class="r37-enhance-consumption">성공·실패 모두 재료 1장과 비용이 소모됩니다.<br>강화 대상 선수는 유지됩니다.</p>'+(status?'<p class="r37-enhance-status" role="status">'+txt(status)+'</p>':'')+'<button type="button" class="btn cta-primary r37-enhance-select" '+(disabled||shortfall?'disabled':'')+' onclick="'+(card?'enhanceStoredCard':'enhancePlayer')+'('+p.id+')">재료 선택</button>';
+ const n=enhancementLevel(p),next=n+1,card=enhanceSource==='card',team=classicTeamEffect(p),effect=classicEnhancementBonus(p),cost=enhancementCost(p,next),disabled=simState||enhancementBusy||p.locked||n>=10,shortfall=Math.max(0,cost-walletGBP);
+ const before=overall(p),total=totalStatR26(p),delta=n<10?Math.min(12,next+team)-effect:0,after=Math.round(positionalOverallM42(p,k=>trainedStatD11(p,k)+effect+delta)),nextTotal=total+[...new Set(Object.values(ATTRIBUTE_GROUPS).flat().map(([k])=>k))].length*delta;
+ const status=simState?'경기 종료 후 강화할 수 있습니다.':enhancementBusy?'강화 결과를 확인해 주세요.':p.locked?'잠금 카드입니다. 잠금을 해제해 주세요.':shortfall?'강화 비용이 '+formatGBP(shortfall)+' 부족합니다.':'';
+ const identity='<div class="r37-enhance-panel-head"><h2>강화 대상</h2><span>'+(card?'보유 카드':'선수단')+'</span></div><div class="r58-enhance-player"><div class="r58-original-card">'+enhancementCardArtR58(p)+'</div><div class="r58-enhance-summary"><h3>'+txt(p.name)+'</h3><p>'+txt(p.pos)+' · '+txt(specialLabel(p))+'</p>'+retroUniformBadgeR16(p)+'<div class="r58-grade"><small>개인 강화</small><strong>+'+n+(n<10?' <span>→</span> +'+next:'')+'</strong></div><small>팀 효과 +'+team+' · 최종 +'+effect+'</small><button type="button" class="btn sub mini" onclick="openPitchPlayer('+p.id+',\''+(card?'card':'squad')+'\')">선수 정보</button></div></div>';
+ const transition='<div class="r58-enhance-compare"><div><small>평균 능력치</small><b>'+before+(n<10?' <span>→</span> '+after:'')+'</b></div><div><small>총 스탯</small><b>'+total+(n<10?' <span>→</span> '+nextTotal:'')+'</b></div></div>';
+ const action=n>=10?'<p class="r37-enhance-complete">개인 강화 +10 완료 · 팀 효과 포함 최대 +12</p>':'<dl class="r37-enhance-facts r58-enhance-facts"><div><dt>보유 LP</dt><dd>'+formatGBP(walletGBP)+'</dd></div><div><dt>강화 비용</dt><dd>'+formatGBP(cost)+'</dd></div><div><dt>성공 확률</dt><dd class="'+(next>=9?'r58-high-risk':'')+'">'+Math.round(ENHANCE_CHANCE[next]*100)+'%</dd></div><div><dt>실패 시</dt><dd>'+ (ENHANCE_CHANCE[next]===1?'실패 없음':next>=9?'+'+n+' → +'+(n-1):'현재 등급 유지')+'</dd></div></dl><p class="r37-enhance-consumption">LP만 소모됩니다. '+(next>=9?'실패 시 한 단계 하락합니다.':'실패해도 현재 등급은 유지됩니다.')+'</p>'+(status?'<p class="r37-enhance-status" role="status">'+txt(status)+'</p>':'')+'<button type="button" class="btn cta-primary r37-enhance-select" '+(disabled||shortfall?'disabled':'')+' onclick="'+(card?'enhanceStoredCard':'enhancePlayer')+'('+p.id+')">+'+next+' 강화 시도</button>';
  const statClass=value=>value>=100?'r37-stat-red':value>=90?'r37-stat-yellow':'';
  const stats=tmStatGroups(p).map(g=>'<section><h4>'+txt(g.name)+'</h4>'+g.attrs.map(([key,label])=>{const value=effectiveStat(p,key);return '<div class="r37-enhance-stat"><span>'+txt(label)+'</span><b class="'+statClass(value)+'">'+value+'</b></div>'}).join('')+'</section>').join('');
- const t=classicTeamStatusEN04(p),teamInfo=card?'보유 카드에는 팀 효과가 적용되지 않습니다. 선수단 등록 후 편성에 따라 반영됩니다.':'개인 강화 +'+t.grade+' 기준 · 선발 '+t.start+'/11 · 후보 '+Math.min(5,t.bench)+'/5. 선발 11명 충족 시 +1, 같은 기준 후보 5명 추가 충족 시 +2입니다.';
- const details='<details class="r37-enhance-details"><summary>능력치 · 팀 효과 자세히</summary><div class="r37-enhance-detail-body"><p>'+teamInfo+'</p><div class="r37-enhance-stat-groups">'+stats+'</div>'+(card?'<div class="r37-enhance-sale"><span>현재 카드 판매가</span><b>'+formatGBP(storedCardPrice(p))+'</b></div>':'')+'<button type="button" class="btn sub mini" onclick="openPitchPlayer('+p.id+',\''+(card?'card':'squad')+'\')">선수 상세 정보</button></div></details>';
+ const details='<details class="r37-enhance-details"><summary>세부 능력치 · 팀 효과</summary><div class="r37-enhance-detail-body"><p>미리보기는 현재 팀 효과 기준입니다. 실제 팀 편성에 따라 달라질 수 있습니다.</p><div class="r37-enhance-stat-groups">'+stats+'</div></div></details>';
  return identity+transition+action+details;
 }
 function viewEnhancementCenter(){
@@ -4814,8 +4805,8 @@ Object.assign(window,{openEnhanceCenter,setEnhanceSource,setEnhanceSearch,choose
 function enhancementPanel(p){
  const n=enhancementLevel(p),next=n+1;
  return '<section class="enhance-panel"><div class="row"><h3>선수 강화</h3>'+enhancementLabel(p)+'</div><p>1–4 브론즈 · 5–7 실버 · 8–10 골드. 강화 능력치는 실제 경기력에 반영됩니다.</p>'+
- (n>=10?'<strong>최대 +10강 완료 · 팀 효과 포함 최대 +12</strong>':'<div class="enhancement-details"><span>다음 단계 <b>+'+next+'</b></span><span>재료 <b>동일 선수 1장</b></span><span>비용 <b>'+formatGBP(enhancementCost(p,next))+'</b></span></div><button class="btn" onclick="enhancePlayer('+p.id+')">강화 시도</button>')+
- '<small>실패 시 한 단계 하락하며 최소 +1을 유지합니다. 재료 카드 1장과 비용은 성공 여부와 관계없이 소모됩니다.</small></section>';
+ (n>=10?'<strong>최대 +10강 완료 · 팀 효과 포함 최대 +12</strong>':'<div class="enhancement-details"><span>다음 단계 <b>+'+next+'</b></span><span>비용 <b>'+formatGBP(enhancementCost(p,next))+'</b></span></div><button class="btn" onclick="enhancePlayer('+p.id+')">강화 시도</button>')+
+ '<small>LP만 소모됩니다. +8 이하 실패 시 유지, +9·+10 도전 실패 시 한 단계 하락합니다.</small></section>';
 }
 window.enhancePlayer=enhancePlayer;
 
