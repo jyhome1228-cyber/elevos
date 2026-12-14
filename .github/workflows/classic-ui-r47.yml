@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'ui/classic-squad-r31.js'
+      - 'ui/classic-faces-r49.js'
+      - 'styles/r48-squad-faces.css'
+      - 'styles/r49-classic-squad.css'
       - 'ui/classic-player-detail-r45.js'
       - 'ui/classic-packs-r45.js'
       - 'ui/classic-market-r44.js'
@@ -19,6 +22,9 @@ on:
   pull_request:
     paths:
       - 'ui/classic-squad-r31.js'
+      - 'ui/classic-faces-r49.js'
+      - 'styles/r48-squad-faces.css'
+      - 'styles/r49-classic-squad.css'
       - 'ui/classic-player-detail-r45.js'
       - 'ui/classic-packs-r45.js'
       - 'ui/classic-market-r44.js'
@@ -47,6 +53,7 @@ jobs:
       - name: Validate classic UI JavaScript
         run: |
           node --check ui/classic-squad-r31.js
+          node --check ui/classic-faces-r49.js
           node --check tests/classic-squad-faces-r48.cjs
           node --check ui/classic-market-r44.js
           node --check ui/classic-player-detail-r45.js
