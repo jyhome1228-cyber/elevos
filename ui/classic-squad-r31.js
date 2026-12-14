@@ -321,7 +321,7 @@
       visibleRowScroll(selected);
     }
   });
-  document.addEventListener('keydown', event => {
+  if (typeof document !== 'undefined') document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !document.querySelector('.r54-lineup[data-armed="true"]')) return;
     if (document.querySelector('dialog[open], #elevos-game-dialog')) return;
     event.preventDefault();
