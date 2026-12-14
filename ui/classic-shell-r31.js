@@ -41,6 +41,8 @@
         button.type = 'button';
         button.setAttribute('onclick', 'openPitchPlayer(' + Number(player.id) + ')');
         button.setAttribute('aria-label', player.name + ' 선수 상세 정보');
+        const total = totalStatR26(player);
+        button.dataset.statTier = total >= 1500 ? 'high' : total >= 1400 ? 'mid' : 'base';
         const name = node('span', 'r35-lineup-name', player.name);
         name.title = player.name;
         const kit = node('span', 'r35-lineup-kit');
