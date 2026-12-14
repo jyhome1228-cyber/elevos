@@ -8,6 +8,7 @@ on:
       - 'ui/classic-faces-r49.js'
       - 'styles/r48-squad-faces.css'
       - 'styles/r49-classic-squad.css'
+      - 'styles/r52-squad-refinement.css'
       - 'ui/classic-player-detail-r45.js'
       - 'ui/classic-packs-r45.js'
       - 'ui/classic-market-r44.js'
@@ -26,6 +27,7 @@ on:
       - 'ui/classic-faces-r49.js'
       - 'styles/r48-squad-faces.css'
       - 'styles/r49-classic-squad.css'
+      - 'styles/r52-squad-refinement.css'
       - 'ui/classic-player-detail-r45.js'
       - 'ui/classic-packs-r45.js'
       - 'ui/classic-market-r44.js'
@@ -86,6 +88,15 @@ jobs:
       - name: Install headless browser
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps chromium
+          # Avoid apt sources returning 403 on hosted Ubuntu runners.
+          npx playwright install chromium
       - name: Test player dossier and pack opening across screen widths
+        env:
+          ELEVOS_QA_SCREENSHOTS: artifacts/r52-squad
         run: node tests/classic-player-packs-r45.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r52-squad-browser-screenshots
+          path: artifacts/r52-squad/*.png
+          if-no-files-found: ignore
