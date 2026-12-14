@@ -53,6 +53,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check direct-play input and rendering
         run: node tests/direct-input-r33.cjs
+      - name: Check receive animation, kick follow-through and replay phase
+        run: node --test tests/first-touch-r44.cjs
       - name: Check eased gait cadence and grounded stance
         run: node --test tests/player-gait-r43.cjs
       - name: Check athlete silhouettes, action poses and render isolation
