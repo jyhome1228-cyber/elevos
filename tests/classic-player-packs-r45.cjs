@@ -169,6 +169,14 @@ function passed(label) { cases++; console.log('PASS ' + label); }
     });
     await page.locator('.batch-done:not(:disabled)').waitFor({state:'visible'});
     assert.equal(await page.locator('.r45-result-card').count(),10);
+    // R52: every revealed card uses the same fallback-safe portrait markup as player info.
+    const revealFaces=await page.evaluate(()=>[...document.querySelectorAll('.r45-result-card .r45-card-portrait')].map(node=>{
+      const face=node.querySelector('.r49-face'),rect=face?.getBoundingClientRect();
+      return {present:!!face,fallback:!!face?.querySelector('svg'),width:rect?.width||0,height:rect?.height||0};
+    }));
+    assert.equal(revealFaces.length,10);
+    assert.ok(revealFaces.every(f=>f.present&&f.fallback&&f.width>=35&&f.height>=35),JSON.stringify(revealFaces));
+    passed('each of ten pack reveal portraits uses the same sized, fallback-safe face renderer');
     assert.equal(await page.locator('.r47-pack-summary').isVisible(),true);
     assert.match(await page.locator('.r47-pack-summary').innerText(),/개봉 완료/);
     assert.deepEqual(await page.evaluate(()=>({cards:coachCards.length,packs:coachPacks.length,stored:JSON.parse(readGameCache(saveKey)).coachCards.length})),{cards:10,packs:0,stored:10});
