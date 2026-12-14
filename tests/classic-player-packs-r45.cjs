@@ -197,15 +197,22 @@ function passed(label) { cases++; console.log('PASS ' + label); }
     passed('R54 selection shows eleven candidate slots; Escape cancels without changing lineup');
 
     await page.locator('.r54-place-player').click();
+    const armedR54=await page.evaluate(target=>({
+      armed:tmSwapArmed,player:tmSwapPlayerId,selected:selectedPlayer,
+      slot:currentLineup()[target],target,
+      valid:!!myPlayers().find(p=>p.id===tmSwapPlayerId&&!playerUnavailable(p)&&!isBTeam213(p))
+    }),sourceR54.target);
+    assert.equal(armedR54.armed,true,'rearmed lineup: '+JSON.stringify(armedR54));
+    assert.equal(armedR54.player,sourceR54.candidate,'placement source: '+JSON.stringify(armedR54));
     await page.locator('.r54-lineup .tm-pitch-dot[data-r54-slot="'+sourceR54.target+'"]').click();
     const promotedR54=await page.evaluate(target=>{
       const ids=currentLineup(),saved=JSON.parse(readGameCache(saveKey));
       const key=manager+':'+formation;
       return {id:ids[target],saved:saved.lineups[key]?.[target],
         selected:selectedPlayer,bench:squadGroups().bench.map(p=>p.id),
-        armed:document.querySelector('.r54-lineup')?.dataset.armed};
+        armed:document.querySelector('.r54-lineup')?.dataset.armed,active:tmSwapArmed,source:tmSwapPlayerId,benchIds:squadBenchIds.slice()};
     },sourceR54.target);
-    assert.equal(promotedR54.id,sourceR54.candidate);
+    assert.equal(promotedR54.id,sourceR54.candidate,'promotion: '+JSON.stringify({armedR54,promotedR54,sourceR54}));
     assert.equal(promotedR54.saved,sourceR54.candidate);
     assert.equal(promotedR54.selected,sourceR54.candidate);
     assert.equal(promotedR54.armed,'false');
