@@ -213,7 +213,14 @@ function passed(label) { cases++; console.log('PASS ' + label); }
         fn:typeof ElevosClassicSquadR31.selectLineupSlot,rect:{x:r.x,y:r.y,w:r.width,h:r.height},
         errors:(typeof __r54DebugErrors)};
     },sourceR54.target);
+    await page.evaluate(target=>{
+      const el=document.querySelector('.r54-lineup .tm-pitch-dot[data-r54-slot="'+target+'"]');
+      window.__r54Events={};
+      for(const type of ['click','pointerdown','pointerup','mousedown','mouseup','dragstart'])
+        el.addEventListener(type,()=>{window.__r54Events[type]=(window.__r54Events[type]||0)+1},{capture:true});
+    },sourceR54.target);
     await page.locator('.r54-lineup .tm-pitch-dot[data-r54-slot="'+sourceR54.target+'"]').click();
+    const observedR54=await page.evaluate(()=>window.__r54Events);
     const promotedR54=await page.evaluate(target=>{
       const ids=currentLineup(),saved=JSON.parse(readGameCache(saveKey));
       const key=manager+':'+formation;
@@ -221,7 +228,7 @@ function passed(label) { cases++; console.log('PASS ' + label); }
         selected:selectedPlayer,bench:squadGroups().bench.map(p=>p.id),
         armed:document.querySelector('.r54-lineup')?.dataset.armed,active:tmSwapArmed,source:tmSwapPlayerId,benchIds:squadBenchIds.slice()};
     },sourceR54.target);
-    assert.equal(promotedR54.id,sourceR54.candidate,'promotion: '+JSON.stringify({armedR54,promotedR54,sourceR54,targetInfoR54,pageErrors:errors}));
+    assert.equal(promotedR54.id,sourceR54.candidate,'promotion: '+JSON.stringify({armedR54,promotedR54,sourceR54,targetInfoR54,observedR54,pageErrors:errors}));
     assert.equal(promotedR54.saved,sourceR54.candidate);
     assert.equal(promotedR54.selected,sourceR54.candidate);
     assert.equal(promotedR54.armed,'false');
