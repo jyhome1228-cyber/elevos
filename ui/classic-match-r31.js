@@ -25,9 +25,11 @@
     return '<tr class="r31-match-player ' + family(position) + (unavailable ? ' unavailable' : '') + '" data-stat-tier="' + tier + '"><td>' + escape(position) + '</td><td><div class="r31-match-name"><span title="' + escape(player.name) + '">' + escape(player.name) + '</span></div>' + (note ? '<small class="r31-player-unavailable">' + escape(note) + '</small>' : '') + '</td><td class="r31-match-kit">' + retroUniformBadgeR16(player) + '</td><td>' + condition(player) + '</td><td class="r31-match-stat">' + stat + '</td><td><span class="r31-match-fitness' + (fit < 40 ? ' low' : fit < 70 ? ' tired' : '') + '" role="meter" aria-label="체력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + fit + '" title="체력 ' + fit + '"><i style="width:' + fit + '%"></i></span></td></tr>';
   }
 
-  function lineupTable(ids, slots, label, scroll = false) {
+  // R55: validate presentation against the live club roster, not stale cached rows.
+  function lineupTable(ids, slots, label, scroll = false, clubId = null) {
     return '<div class="r31-lineup-scroll"' + (scroll ? ' tabindex="0" aria-label="' + escape(label) + ' 스크롤"' : '') + '><table class="r31-lineup-table" aria-label="' + escape(label) + '"><colgroup><col class="r31-pos-col"><col><col class="r31-kit-col"><col class="r31-cond-col"><col class="r31-stat-col"><col class="r31-fit-col"></colgroup><thead><tr><th scope="col">포지션</th><th scope="col">선수</th><th scope="col">강화</th><th scope="col"><abbr title="컨디션">컨디션</abbr></th><th scope="col">스탯</th><th scope="col">체력</th></tr></thead><tbody>' + ids.map((id, i) => {
-      const player = players.find(item => item.id === id);
+      const player = players.find(item => String(item.id) === String(id) &&
+        (clubId == null || String(item.club) === String(clubId)));
       return lineupRow(player, slots?.[i]?.r || player?.pos || '–');
     }).join('') + '</tbody></table></div>';
   }
@@ -40,9 +42,33 @@
   if (typeof previousLineup === 'function') window.pregameLineupHTML = function (clubId, side, ids, form) {
     if (window.ElevosNavigationD01?.enabled() !== true || typeof players === 'undefined' || typeof FORMATIONS === 'undefined' || !clubs[clubId]) return previousLineup.apply(this, arguments);
     const club = clubs[clubId], slots = FORMATIONS[form] || FORMATIONS['433'];
-    const ownTeam = clubId === manager;
-    const bench = ownTeam && Array.isArray(squadBenchIds) ? [...new Set(squadBenchIds)].filter(id => !ids.includes(id) && players.some(player => player.id === id && player.club === clubId)).slice(0, 8) : [];
-    return '<section class="pregame-lineup r31-lineup-section' + (ownTeam ? ' is-own' : '') + '"><div class="r31-match-panel-title">' + (ownTeam ? '내 팀' : '상대 팀') + '<span>' + (side === 'HOME' ? '홈' : '원정') + '</span></div><div class="r31-lineup-identity">' + shield(club) + '<div><strong>' + escape(club.name) + '</strong><small>' + escape(String(form).replace(/(\d)(?=\d)/g, '$1-')) + '</small>' + (typeof clubInfoButtonL21 === 'function' ? clubInfoButtonL21(clubId, '구단 정보') : '') + '</div>' + miniFormation(slots, ids) + '</div>' + lineupTable(ids, slots, club.name + ' 선발 선수') + (bench.length ? '<h3 class="r31-match-panel-title r31-bench-title">후보<span>' + bench.length + '명</span></h3>' + lineupTable(bench, null, club.name + ' 후보 선수', true) : '') + '</section>';
+    const ownTeam = String(clubId) === String(manager);
+    const valid = id => players.some(player => String(player.id) === String(id) &&
+      String(player.club) === String(clubId));
+    // Preparation must use the just-saved squad. Never change an in-progress match snapshot.
+    let starting = Array.isArray(ids) ? ids.slice() : [];
+    if (ownTeam && !simState && typeof currentLineup === 'function') {
+      try {
+        const saved = currentLineup();
+        if (Array.isArray(saved) && saved.length === 11 &&
+            new Set(saved.map(String)).size === 11 && saved.every(valid)) starting = saved.slice();
+      } catch (_) { /* Retain the fixture's original snapshot if roster storage is unavailable. */ }
+    }
+    const unique = new Set();
+    starting = starting.map(id => {
+      const key = String(id);
+      if (unique.has(key) || !valid(id)) return null;
+      unique.add(key);
+      return id;
+    });
+    const bench = ownTeam && Array.isArray(squadBenchIds)
+      ? [...new Set(squadBenchIds.map(String))].filter(id => !unique.has(id) && valid(id)).slice(0, 8)
+      : [];
+    const invalidCount = starting.filter(id => id == null).length;
+    const notice = invalidCount
+      ? '<p class="r31-lineup-warning" role="status" style="padding:7px 10px;color:#a33b2e;font-size:12px">선발 명단에 소속 오류 또는 중복 선수가 있습니다. 선수단에서 배치를 확인해 주세요.</p>'
+      : '';
+    return '<section class="pregame-lineup r31-lineup-section' + (ownTeam ? ' is-own' : '') + '"><div class="r31-match-panel-title">' + (ownTeam ? '내 팀' : '상대 팀') + '<span>' + (side === 'HOME' ? '홈' : '원정') + '</span></div><div class="r31-lineup-identity">' + shield(club) + '<div><strong>' + escape(club.name) + '</strong><small>' + escape(String(form).replace(/(\\d)(?=\\d)/g, '$1-')) + '</small>' + (typeof clubInfoButtonL21 === 'function' ? clubInfoButtonL21(clubId, '구단 정보') : '') + '</div>' + miniFormation(slots, starting) + '</div>' + notice + lineupTable(starting, slots, club.name + ' 선발 선수', false, clubId) + (bench.length ? '<h3 class="r31-match-panel-title r31-bench-title">후보<span>' + bench.length + '명</span></h3>' + lineupTable(bench, null, club.name + ' 후보 선수', true, clubId) : '') + '</section>';
   };
 
   function compactPreparation(html) {
