@@ -23,7 +23,9 @@
     const candidate = [p?.faceImage, p?.faceUrl, p?.portraitImage, p?.portraitUrl, p?.photoUrl]
       .find(value => typeof value === 'string' && /^(https:\/\/|\.\.?\/|\/?assets\/)[^\s<>"']+$/i.test(value.trim()));
     const direct = candidate ? '<img class="r48-face-direct" alt="" src="' + escapeAttr(candidate.trim()) +
-      '" loading="eager" decoding="async" onerror="this.style.display=\'none\'">' : '';
+      '" loading="eager" decoding="async" data-state="loading"'+
+      ' onload="this.dataset.state=\'loaded\'"'+
+      ' onerror="this.dataset.state=\'failed\';this.style.display=\'none\'">' : '';
     return '<div class="r48-portrait" role="img" aria-label="' + label + '" data-photo="' + (candidate ? 'direct' : 'atlas') + '">' +
       '<span class="r48-face-atlas">' + (root.ElevosFaceR49?.render(p, size, { direct: false }) || avatar(p, size) || svgAvatarFallback(p, size)) + '</span>' + direct + '</div>';
   }
