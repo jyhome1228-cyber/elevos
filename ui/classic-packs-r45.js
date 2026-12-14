@@ -87,7 +87,8 @@
     if (p.rewardKind) return capsuleRewardFace(p);
     const level = enhancementLevel(p), metal = level >= 8 ? 'gold' : level >= 5 ? 'silver' : 'bronze';
     const total = totalStatR26(p), summary = summaryFrom(p, options.fresh ? buildCollectionIndex() : revealIndex || buildCollectionIndex()), label = specialLabel(p);
-    const portrait = avatar(p, 64) || (typeof svgAvatarFallback === 'function' ? svgAvatarFallback(p, 64) : '');
+    // R52: use the same season atlas / direct JPG / SVG fallback as squad and original cards.
+    const portrait = root.ElevosFaceR49?.render(p, 64) || avatar(p, 64) || (typeof svgAvatarFallback === 'function' ? svgAvatarFallback(p, 64) : '');
     const collection = summary.owned ? '동일 시즌 ' + summary.owned + '장 보유' : '미보유 선수';
     const material = p.locked ? '잠금 해제 후 강화 가능' : summary.materials ? '강화 재료 ' + summary.materials + '장' : '선수 정보를 확인하세요';
     return '<span class="r45-result-card ' + metal + ' r47-stats-' + (total >= 1500 ? 'high' : total >= 1400 ? 'mid' : 'base') + '" data-player-card-r45="' + Number(p.id) + '">' +
