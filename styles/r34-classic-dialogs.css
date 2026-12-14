@@ -1,0 +1,379 @@
+/* R34: ordinary game dialogs share the light shell's cream and silver surfaces.
+ * Keep this after the legacy inline styles. Scope to light/soft/default only;
+ * player-card art, crests, match canvases and cinematic reward stages stay intact.
+ * The legacy soft palette is dark, so these are dialog-local semantic colors. */
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) {
+  --r34-dialog-paper:#f5f7ee;
+  --r34-dialog-inset:#fbfcf7;
+  --r34-dialog-raised:#e8ecdf;
+  --r34-dialog-line:#aab4a1;
+  --r34-dialog-ink:#293326;
+  --r34-dialog-muted:#596451;
+  --r34-dialog-silver:linear-gradient(180deg,#fbfcf8,#dfe5d7);
+  --r34-dialog-primary:linear-gradient(180deg,#617c4f,#4f6b3e);
+  --r34-dialog-primary-ink:#fff;
+  --r34-dialog-focus:#4d7b94;
+  --r34-dialog-selected:#386b91;
+  --r34-dialog-disabled:#e2e6dc;
+  --r34-dialog-disabled-ink:#737b6d;
+}
+
+/* One real dialog root supplies specificity above the old body-level !important
+ * rules. :is() also covers the coach picker, lobby notices and batch dialog. */
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog)>.game-dialog-content:not(:where(.immortal-forge232,.immortal-modal228,.ln-dossier174,.archive-dossier,.ba104,.batch-reveal,.star-road-reveal,.position-result170,.rare-congrats64,.reward-notice58,.growth-success-new,.pack-confirm-v2)),
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog.game-dialog>.game-dialog-content:is(.economy-confirm,.elevos-notice,.shop-receipt,.material-modal):not(.reward-notice58):not(.shop-quantity200) {
+  background:var(--r34-dialog-paper)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+  border-radius:4px!important;
+  box-shadow:0 14px 42px #1c271a40,inset 0 1px #fff!important;
+  color-scheme:light;
+  scrollbar-color:#a4b098 var(--r34-dialog-raised);
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog)>.game-dialog-content:not(:where(.immortal-forge232,.immortal-modal228,.ln-dossier174,.archive-dossier,.ba104,.batch-reveal,.star-road-reveal,.position-result170,.rare-congrats64,.reward-notice58,.growth-success-new,.pack-confirm-v2))> :is(h2,h3,p,label,.row,.eyebrow,.muted,.cost-row) {
+  color:var(--r34-dialog-ink)!important;
+  text-shadow:none!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog) :is(.economy-dialog-title,.economy-dialog-actions,.shop-quantity-heading,.notice-head,.notice-footer,.ef-policy-head,.batch-top-v2,.batch-footer-v2) {
+  background:var(--r34-dialog-silver)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+  box-shadow:inset 0 1px #fff!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog) :is(.economy-dialog-title strong,.economy-dialog-title small,.economy-dialog-body p,.shop-quantity-body label,.shop-limit200,.receipt-quantity,.receipt-details,.ef-policy-body,.notice-head h2,.notice-intro h3,.notice-benefits-v44,.batch-top-v2 h2) {
+  color:var(--r34-dialog-ink)!important;
+  text-shadow:none!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog) :is(.economy-confirm,.elevos-notice:not(.reward-notice58),.shop-receipt,.coupon-panel150) .cost-row {
+  border-color:var(--r34-dialog-line)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog) :is(.economy-confirm,.elevos-notice:not(.reward-notice58),.shop-receipt,.coupon-panel150) .cost-row> :is(span,strong) {
+  color:var(--r34-dialog-ink)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog) :is(.receipt-details,.notice-intro,.reload-wallet-v38>div,.reload-product-v38,.batch-summary-v2>div,.batch148-results,.difficulty-info-reward,.difficulty-info-grid>div) {
+  background:var(--r34-dialog-inset)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+}
+
+/* Normal actions and form controls. No generic button or descendant reset:
+ * card graphics, colored badges and jersey SVGs keep their own styles. */
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog)>.game-dialog-content:not(:where(.immortal-forge232,.immortal-modal228,.ln-dossier174,.archive-dossier,.ba104,.batch-reveal,.star-road-reveal,.position-result170,.rare-congrats64,.reward-notice58,.growth-success-new,.pack-confirm-v2)) .btn:not(:disabled):not(.danger),
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .coupon-panel150 .coupon-actions151 button.btn[type="submit"]:not(:disabled) {
+  background:var(--r34-dialog-primary)!important;
+  color:var(--r34-dialog-primary-ink)!important;
+  border-color:#526e42!important;
+  box-shadow:inset 0 1px #ffffff45!important;
+  border-radius:3px!important;
+  text-shadow:none!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog)>.game-dialog-content:not(:where(.immortal-forge232,.immortal-modal228,.ln-dossier174,.archive-dossier,.ba104,.batch-reveal,.star-road-reveal,.position-result170,.rare-congrats64,.reward-notice58,.growth-success-new,.pack-confirm-v2)) .btn:is(.sub,.ghost,.outline):not(:disabled),
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog.game-dialog>.game-dialog-content:is(.economy-confirm,.shop-receipt):not(.reward-notice58):not(.shop-quantity200) :is(.economy-dialog-actions,.receipt-actions-m23)>.btn.sub:not(:disabled) {
+  background:var(--r34-dialog-silver)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+  box-shadow:inset 0 1px #fff!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog)>.game-dialog-content:not(:where(.immortal-forge232,.immortal-modal228,.ln-dossier174,.archive-dossier,.ba104,.batch-reveal,.star-road-reveal,.position-result170,.rare-congrats64,.reward-notice58,.growth-success-new,.pack-confirm-v2)) .btn:disabled {
+  background:var(--r34-dialog-disabled)!important;
+  color:var(--r34-dialog-disabled-ink)!important;
+  border-color:#bec6b7!important;
+  box-shadow:none!important;
+  opacity:1!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog)>.game-dialog-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea,.game-select-trigger) {
+  background:var(--r34-dialog-inset)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+  color-scheme:light;
+  box-shadow:inset 0 1px 2px #34452b0d!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog)>.game-dialog-content :is(button,input,select,textarea):focus-visible {
+  outline:2px solid var(--r34-dialog-focus)!important;
+  outline-offset:2px;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog) :is(.notice-close-x,.gift-close,.guide-x233,.coupon-close151) {
+  background:var(--r34-dialog-silver)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog) .economy-busy-v35 {
+  background:#f5f7eef2!important;
+  color:var(--r34-dialog-ink)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog) .economy-busy-v35 small {
+  color:var(--r34-dialog-muted)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog) .economy-busy-v35 i {
+  border-color:#abb99a70;
+  border-top-color:#506f3d;
+}
+
+/* Material choice: retain enhancement badges and blue selected-row contrast. */
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .material-modal :is(.material-target,.material-chance,.material-slots>div) {
+  background:var(--r34-dialog-raised)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .material-modal :is(.material-target>div,.material-target strong,.material-slot-name-m47,.material-list>p) {
+  color:var(--r34-dialog-ink)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .material-modal :is(.material-slot-meta-m47,.ps02-filter-row>small,.row>small,.material-season-m47,.muted) {
+  color:var(--r34-dialog-muted)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .material-modal .material-choice:not(.selected) {
+  background:var(--r34-dialog-inset)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .material-modal .material-choice.selected {
+  background:var(--r34-dialog-selected)!important;
+  color:#fff!important;
+  border-color:#24506f!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .material-modal .material-choice.selected :is(.material-season-m47,.material-slot-name-m47,.material-slot-meta-m47) {
+  color:#fff!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .material-modal .material-chance strong {
+  color:#41682e!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog .material-modal,#main .enhance-center) .enhance-reset-warning {
+  background:#fff2d9!important;
+  color:#7d4c20!important;
+  border-color:#c29d65!important;
+}
+
+/* Player dossier, reserve selection and jersey selection. Card art is untouched. */
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal {
+  box-shadow:0 14px 42px #1c271a40,inset 0 1px #fff!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal::after {
+  background:none!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal :is(.dossier-main>h2,.dossier-details>summary,.tm-detail-radar>summary,.pitch-stat-grid h3,.result-rating-row,.skill-heading) {
+  color:var(--r34-dialog-ink)!important;
+  text-shadow:none!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal .dossier-main>.squad-role-name {
+  color:var(--r34-dialog-muted)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal :is(.dossier-facts>span,.pitch-stat-grid>div,.player-radar-panel,.player-radar-values>div) {
+  background:var(--r34-dialog-inset)!important;
+  color:var(--r34-dialog-muted)!important;
+  border-color:var(--r34-dialog-line)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal :is(.dossier-facts b,.player-radar-values strong) {
+  color:var(--r34-dialog-ink)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal :is(.player-radar-values small,.skill-heading small) {
+  color:var(--r34-dialog-muted)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal .dossier-main>.player-skills .skill-chip {
+  background:var(--r34-dialog-inset)!important;
+  color:var(--r34-skill-role,#596451)!important;
+  border-left-color:var(--r34-skill-role,#596451)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal .dossier-main>.player-skills .skill-chip>span {color:var(--r34-dialog-ink)!important;}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal .dossier-main>.player-skills [data-skill-role="FW"] {--r34-skill-role:#a33143;}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal .dossier-main>.player-skills [data-skill-role="MF"] {--r34-skill-role:#2d6489;}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal .dossier-main>.player-skills [data-skill-role="DF"] {--r34-skill-role:#4c742e;}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal .dossier-main>.player-skills [data-skill-role="GK"] {--r34-skill-role:#846019;}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog :is(.roster-incoming,.roster-pick-row,.jersey-hero) {
+  background:var(--r34-dialog-inset)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog :is(.roster-incoming strong,.roster-pick-row strong,.jersey-hero strong) {
+  color:var(--r34-dialog-ink)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .roster-pick-row>b {
+  color:#315d7b!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog :is(.roster-incoming small,.roster-pick-row small,.roster-pick-dialog>.muted,.jersey-hero small,.jersey-key) {
+  color:var(--r34-dialog-muted)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .jersey-picker-modal .jersey-number {
+  background:var(--r34-dialog-inset)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+  box-shadow:inset 0 1px #fff!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .jersey-picker-modal .jersey-number.occupied {
+  background:#e4e7de!important;
+  border-color:#bbc1b3!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .jersey-picker-modal .jersey-number:is(.chosen,.current) {
+  background:#dce8ce!important;
+  border-color:#69824f!important;
+  box-shadow:inset 0 0 0 1px #69824f!important;
+}
+
+/* Gift dialog already consumes named colors; override those local tokens. */
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog>.game-dialog-content.gift-v5 {
+  --g-surface:var(--r34-dialog-paper);
+  --g-card:var(--r34-dialog-inset);
+  --g-line:var(--r34-dialog-line);
+  --g-ink:var(--r34-dialog-ink);
+  --g-muted:var(--r34-dialog-muted);
+  --g-accent:#6c531f;
+  --g-fill:#5f7f45;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog>.game-dialog-content.gift-v5 .gift-tabs>.btn:is(.on,[aria-selected="true"]):not(:disabled),
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog>.game-dialog-content.shop-quantity200 .qty-presets>.btn.qty-selected:not(:disabled) {
+  background:var(--r34-dialog-selected)!important;
+  color:#fff!important;
+  border-color:#24506f!important;
+}
+
+/* Settings is a header disclosure, not a .game-dialog. Keep theme thumbnails. */
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body .hud-settings-v1 .hud-settings-panel-v1 {
+  background:var(--r34-dialog-paper)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+  box-shadow:0 8px 24px #26311e30!important;
+  color-scheme:light;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body .hud-settings-v1 .hud-settings-panel-v1 :is(.name-lang-button,.theme-option-l18,button),
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body .hud-settings-panel-v1 #master-tutorial45:not([hidden]) {
+  background:var(--r34-dialog-silver)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+  box-shadow:inset 0 1px #fff!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body .hud-settings-v1 .hud-settings-panel-v1 :is(.theme-option-l18[aria-pressed="true"],button:hover:not(:disabled)) {
+  background:#e1ebd5!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:#71885c!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body .hud-settings-v1 .hud-settings-panel-v1 :is(.theme-copy-l18 strong,.theme-setting242>label,.r15-policy-links>summary) {
+  color:var(--r34-dialog-ink)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body .hud-settings-v1 .hud-settings-panel-v1 :is(.theme-copy-l18 small,#theme-note242) {
+  color:var(--r34-dialog-muted)!important;
+}
+
+/* The first-save hint is attached to the header rather than the dialog host. */
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#rookie-save-tip191,.rookie-save-tip191) {
+  background:var(--r34-dialog-paper)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+  border-radius:4px;
+  box-shadow:0 6px 20px #26311e30!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#rookie-save-tip191,.rookie-save-tip191)::before,
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#rookie-save-tip191,.rookie-save-tip191)::after {
+  background:var(--r34-dialog-paper)!important;
+  border-color:var(--r34-dialog-line)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#rookie-save-tip191,.rookie-save-tip191) strong {
+  color:var(--r34-dialog-ink)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#rookie-save-tip191,.rookie-save-tip191) span {
+  color:var(--r34-dialog-muted)!important;
+}
+@media(max-width:600px) {
+  /* The logout button can wrap to the far left. Use the sticky header as the
+   * containing block so the informational hint remains within the viewport. */
+  html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body header .logout-anchor191 {position:static;}
+  html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#rookie-save-tip191,.rookie-save-tip191) {
+    left:8px;
+    right:8px;
+    top:calc(100% + 6px);
+    width:auto;
+    max-width:none;
+  }
+  html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#rookie-save-tip191,.rookie-save-tip191)::before,
+  html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#rookie-save-tip191,.rookie-save-tip191)::after {display:none;}
+}
+
+/* Tutorial panels have their own roots and several fixed navy child controls. */
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#tab-help-v36,#dashboard-tour-v13,#guided-tour47,#master-guide45) :is(.tour-panel,.master-guide-panel45) {
+  background:var(--r34-dialog-paper)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+  box-shadow:0 12px 36px #26311e45!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#tab-help-v36,#dashboard-tour-v13,#guided-tour47,#master-guide45) :is(h2,h3,p,.tour-top,.master-guide-head45 small,.master-guide-body45 article small) {
+  color:var(--r34-dialog-ink)!important;
+  text-shadow:none!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#tab-help-v36,#dashboard-tour-v13,#guided-tour47,#master-guide45) :is(.btn,.guide-x233) {
+  background:var(--r34-dialog-silver)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+  box-shadow:inset 0 1px #fff!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#tab-help-v36,#dashboard-tour-v13,#guided-tour47,#master-guide45) :is(.btn.on,[data-next],[data-guided]) {
+  background:var(--r34-dialog-primary)!important;
+  color:var(--r34-dialog-primary-ink)!important;
+  border-color:#526e42!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#tab-help-v36,#dashboard-tour-v13,#guided-tour47,#master-guide45) .btn:disabled {
+  background:var(--r34-dialog-disabled)!important;
+  color:var(--r34-dialog-disabled-ink)!important;
+  border-color:#bec6b7!important;
+  box-shadow:none!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #master-guide45 .master-guide-flow45 {
+  background:var(--r34-dialog-raised)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #master-guide45 .master-guide-progress45 {
+  background:#dce3d3!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #master-guide45 .master-guide-progress45 i {
+  background:#6b874f!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #guided-tour47 .guided-note47 {
+  color:var(--r34-dialog-muted)!important;
+}
+
+/* Shared search/filter controls use the same palette as their popup choices. */
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body.elevos-d01 #main :is(.ps02-search-bar,.ps02-filter-row,.inventory-toolbar,.squad-filterbar) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,.game-select-trigger) {
+  background:var(--r34-dialog-inset)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+  box-shadow:inset 0 1px 2px #34452b0d!important;
+  color-scheme:light;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body.elevos-d01 #main .ps02-search-bar :is(.ps02-search-submit,.ps02-search-reset) {
+  background:var(--r34-dialog-silver)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+  box-shadow:inset 0 1px #fff!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#main,#elevos-game-dialog) .game-select-menu {
+  background:var(--r34-dialog-inset)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+  box-shadow:0 5px 16px #26311e30!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#main,#elevos-game-dialog) .game-select-menu>button {
+  background:var(--r34-dialog-inset)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#main,#elevos-game-dialog) .game-select-menu>button:is(:hover,.selected,[aria-selected="true"]) {
+  background:var(--r34-dialog-selected)!important;
+  color:#fff!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#main,#elevos-game-dialog) .game-select-trigger:after {
+  border-color:var(--r34-dialog-muted)!important;
+}
+
+/* Legacy news popups and native club details use distinct outer shells. */
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body .news-modal-overlay>.news-modal {
+  background:var(--r34-dialog-paper)!important;
+  color:var(--r34-dialog-ink)!important;
+  border-color:var(--r34-dialog-line)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body .news-modal-overlay>.news-modal :is(h2,p) {
+  color:var(--r34-dialog-ink)!important;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #club-info-l21 {
+  --ci-bg:var(--r34-dialog-paper);
+  --ci-ink:var(--r34-dialog-ink);
+  --ci-muted:var(--r34-dialog-muted);
+  --ci-line:var(--r34-dialog-line);
+}

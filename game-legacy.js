@@ -4635,7 +4635,7 @@ function elevosGoHome(){
 window.elevosGoHome=elevosGoHome;
 function dismissGameDialog(){const el=document.getElementById('elevos-game-dialog');if(el?.dataset.busyV35==='1')return;if(window.elevosCloseAnimated)window.elevosCloseAnimated(el);else el?.remove()}
 function enhancePlayer(id){const p=players.find(x=>x.id===id&&x.club===manager);if(p)openMaterialEnhancement(p,'squad')}
-function closeEnhancementResult(){document.getElementById('enhancement-animation')?.remove();enhancementBusy=false;render()}
+function closeEnhancementResult(){if(window.ElevosEnhancementUI?.close())return;document.getElementById('enhancement-animation')?.remove();enhancementBusy=false;render()}
 window.dismissGameDialog=dismissGameDialog;window.closeEnhancementResult=closeEnhancementResult;
 let materialEnhancement=null;
 function materialBonus(){return 0}
@@ -4668,19 +4668,20 @@ function refreshMaterial172(){drawMaterialEnhancement()}
 function materialProtection(v){if(materialEnhancement)materialEnhancement.protect=false}
 function showAdvancedEnhancement(p,r){showUnifiedEnhancement(p,{...r,card:coachCards.includes(p)})}
 function showUnifiedEnhancement(p,r){
- dismissGameDialog();document.getElementById('enhancement-animation')?.remove();enhancementBusy=true;
- const el=document.createElement('div');el.id='enhancement-animation';el.className='enhancement-overlay upgrade-cinema upgrade-focus';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','선수 강화');
- const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,duration=reduce?0:r.target===8?3100:r.target===5?2700:r.target>=9?2700:2100;
- const accent=r.target===11?'#e8decb':r.target>=8?'#edc36b':r.target>=5?'#dce8f4':'#b47d50';
- const metal=n=>n===11?'immortal226':n>=8?'gold':n>=5?'silver':'bronze';const step=(a,b)=>'<div class="focus-step metal-step110"><b class="enhancement-tier '+metal(a)+'">+'+a+'</b><span>→</span><b class="enhancement-tier '+metal(b)+'">+'+b+'</b></div>';
- const card=(level,ovr)=>officialPlayerCard(p,level,ovr,'focus-official enhance-metal '+(level===11?'metal-immortal227':level>=8?'metal-gold':level>=5?'metal-silver':'metal-bronze'));
- const milestone=r.target===5?'silver':r.target===8?'gold':'',count=milestone==='gold'?64:milestone==='silver'?48:32;const particles=Array.from({length:count},(_,i)=>'<i style="--a:'+i*360/count+'deg;--d:'+(i%5)*.035+'s"></i>').join('');
- const stage=(level,ovr,lightOnly=false)=>'<div class="focus-stage"><div class="focus-aura"></div>'+(lightOnly?'':'<div class="focus-ring"></div><div class="focus-ring milestone-ring"></div><div class="milestone-rays"></div><div class="focus-particles">'+particles+'</div>')+card(level,ovr)+'</div>';
- el.innerHTML='<section class="focus-shell charging '+milestone+' result-metal110 '+metal(r.target)+'" style="--card-accent:'+accent+';--motion-duration:'+duration+'ms">'+stage(r.level,r.before,true)+'<div class="focus-status">'+step(r.level,r.target)+'<div class="focus-progress"><i></i></div><p role="status">강화 진행 중</p></div></section>';document.body.appendChild(el);
- if(duration>0)window.ElevosPackAudio?.upgradeCharge(duration,false);const finish=()=>{if(!el.isConnected){enhancementBusy=false;return}const n=enhancementLevel(p);window.ElevosPackAudio?.upgradeResult(r.success,n,false);const state=r.success?'success':r.use?'protected':'failure';el.innerHTML='<section class="focus-shell '+state+' '+(r.success?milestone:'')+' result-metal110 '+metal(n)+'" style="--card-accent:'+accent+'">'+stage(n,overall(p),r.success)+'<div class="focus-status"><h2 role="status">'+(r.success?'+'+n+' 강화 성공':r.reset?'강화 초기화':'강화 실패')+'</h2>'+step(r.level,n)+'<p>'+ (r.success?'OVR '+r.before+' → '+overall(p):r.reset?'+1강 초기화 · 선수 및 육성 기록 유지':r.use?'보호권 적용 · 기존 등급 유지':n===r.level?'기존 등급 유지':'강화 등급 1단계 하락')+'</p><small>강화 비용 '+formatGBP(r.cost)+(r.materials?.length?' · 재료 '+r.materials.length+'장 소모':'')+'</small><button class="btn focus-confirm">확인</button></div></section>';el.querySelector('.focus-confirm').onclick=()=>{el.remove();enhancementBusy=false;render()};el.querySelector('.focus-confirm').focus();if(r.success&&n>=5&&!reduce)metalBeam137(el.querySelector('.focus-official'),n>=8)};
- setTimeout(finish,duration);
+ dismissGameDialog();enhancementBusy=true;
+ const after=enhancementLevel(p),afterOVR=overall(p);
+ const onClose=()=>{enhancementBusy=false;render();const row=document.querySelector('.enhance-center [data-enhance-id="'+Number(p.id)+'"]');row?.focus({preventScroll:true})};
+ if(window.ElevosEnhancementUI){
+  try{
+   if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)window.ElevosPackAudio?.click();
+   window.ElevosEnhancementUI.open({name:p.name,position:p.pos,season:specialLabel(p),sourceLabel:r.card?'보유 카드':'선수단',portraitHTML:avatar(p,48),beforeLevel:r.level,targetLevel:r.target,afterLevel:after,beforeOVR:r.before,afterOVR,costLabel:formatGBP(r.cost),materialCount:r.materials?.length||0,success:r.success,onClose,onReveal:()=>window.ElevosPackAudio?.upgradeResult(r.success,after,false)});
+   return;
+  }catch(error){console.error('enhancement presentation',error)}
+ }
+ document.getElementById('enhancement-animation')?.remove();enhancementBusy=false;render();
+ showGameDialog(r.success?'강화 성공':'강화 실패',[['선수',p.name],['강화','+'+r.level+' → +'+after],['OVR',r.before+' → '+afterOVR],['강화 비용',formatGBP(r.cost)],['소모 재료',(r.materials?.length||0)+'장']]);
 }
-function closeAdvancedEnhancement(){document.getElementById('enhancement-animation')?.remove();enhancementBusy=false;render()}
+function closeAdvancedEnhancement(){closeEnhancementResult()}
 window.closeAdvancedEnhancement=closeAdvancedEnhancement;
 function confirmMaterialEnhancement(){
  const m=materialEnhancement,p=materialTarget();if(!m||!p||p.locked||simState||enhancementBusy||enhancementLevel(p)!==m.level||m.level>=10)return;

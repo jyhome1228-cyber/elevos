@@ -1,0 +1,106 @@
+/* R34: compact classic enhancement presentation, isolated from old cinema CSS. */
+html body dialog.r34-enhance-dialog {
+  --r34-surface: #f8faf5;
+  --r34-head: linear-gradient(#ffffff, #dce4d8);
+  --r34-stage: #edf2e7;
+  --r34-line: #acb5a8;
+  --r34-text: #28342a;
+  --r34-muted: #53624f;
+  --r34-success: #2b6941;
+  --r34-failure: #9c482e;
+  box-sizing: border-box;
+  width: min(408px, calc(100vw - 28px));
+  max-width: calc(100vw - 28px);
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--r34-line);
+  border-radius: 3px;
+  background: var(--r34-surface);
+  color: var(--r34-text);
+  box-shadow: 0 16px 48px #17221a45, inset 0 1px #fff;
+  font: 13px/1.45 Pretendard, Arial, sans-serif;
+  letter-spacing: -.02em;
+  color-scheme: light;
+}
+html body dialog.r34-enhance-dialog[open] {display: block;}
+html body dialog.r34-enhance-dialog::backdrop {background: #18221a70;}
+html body .r34-enhance-dialog :is(h2,h3,p) {margin: 0; color: inherit;}
+/* The legacy page styles semantic headers and headings with !important. */
+html body dialog.r34-enhance-dialog :is(h2,h3) {color: var(--r34-text) !important;}
+html body .r34-enhance-dialog .r34-enhance-header {
+  position: static !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: auto !important;
+  min-height: 38px !important;
+  padding: 5px 14px !important;
+  background: var(--r34-head) !important;
+  border-bottom: 1px solid var(--r34-line);
+  color: var(--r34-text) !important;
+  box-sizing: border-box;
+}
+html body .r34-enhance-dialog .r34-enhance-header h2 {font-size: 14px; font-weight: 700;}
+html body .r34-enhance-dialog .r34-enhance-header>span {font-size: 11px; color: var(--r34-muted);}
+html body .r34-enhance-dialog .r34-enhance-identity {display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--r34-line);}
+html body .r34-enhance-dialog .r34-enhance-portrait {display: grid; place-items: center; width: 48px; height: 52px; flex: 0 0 48px; overflow: hidden;}
+html body .r34-enhance-dialog .r34-enhance-portrait>img {max-width: 100%; max-height: 100%; object-fit: contain;}
+html body .r34-enhance-dialog .r34-enhance-player {display: grid; gap: 3px; min-width: 0;}
+html body .r34-enhance-dialog .r34-enhance-player strong {font-size: 14px; font-weight: 700; color: var(--r34-text); overflow-wrap: anywhere;}
+html body .r34-enhance-dialog .r34-enhance-player>span {font-size: 11px; color: var(--r34-muted); overflow-wrap: anywhere;}
+html body .r34-enhance-dialog .r34-enhance-stage {position: relative; display: grid; justify-items: center; gap: 7px; padding: 20px 14px 13px; overflow: hidden; background: linear-gradient(90deg,transparent,#ffffff48,transparent),var(--r34-stage); isolation: isolate;}
+html body .r34-enhance-dialog .r34-enhance-uniform {--kit-light: #e0af7c; --kit-base: #b9804c; --kit-dark: #89562f; --kit-stroke: #7c5736; position: relative; width: 148px; height: 116px; z-index: 1; transform-origin: 50% 70%;}
+html body .r34-enhance-dialog .r34-enhance-uniform[data-tier="silver"] {--kit-light: #f5f7f5; --kit-base: #c9d0cf; --kit-dark: #899694; --kit-stroke: #768581;}
+html body .r34-enhance-dialog .r34-enhance-uniform[data-tier="gold"] {--kit-light: #ffe9a7; --kit-base: #d9ae4c; --kit-dark: #a67a2e; --kit-stroke: #937133;}
+html body .r34-enhance-dialog .r34-enhance-uniform>svg {position: relative; display: block; width: 116px; height: 116px; z-index: 2; filter: drop-shadow(0 2px 1px #1b2b1426);}
+html body .r34-enhance-dialog .r34-kit-light {stop-color: var(--kit-light);}
+html body .r34-enhance-dialog .r34-kit-base {stop-color: var(--kit-base);}
+html body .r34-enhance-dialog .r34-kit-dark {stop-color: var(--kit-dark);}
+html body .r34-enhance-dialog .r34-kit-outline {stroke: var(--kit-stroke); stroke-width: 2; stroke-linejoin: round;}
+html body .r34-enhance-dialog .r34-kit-seam {fill: none; stroke: var(--kit-light); stroke-width: 1.4; opacity: .65;}
+html body .r34-enhance-dialog .r34-enhance-badge {position: absolute; right: 0; top: 49px; z-index: 1; display: grid; place-items: center; min-width: 57px; height: 38px; padding: 0 5px 0 12px; box-sizing: border-box; border: 1px solid #fff; border-radius: 4px; background: linear-gradient(#545852,#171b17 56%,#2c302a); color: #fff; box-shadow: 0 0 0 1px #737d71; font: 700 23px/1 Arial,sans-serif; letter-spacing: -.04em;}
+html body .r34-enhance-dialog .r34-enhance-transition {position: relative; z-index: 1; font: 700 15px/1.4 Arial,sans-serif; color: var(--r34-text); letter-spacing: .03em;}
+html body .r34-enhance-dialog .r34-enhance-light {position: absolute; width: 240px; height: 180px; top: 0; left: calc(50% - 120px); opacity: 0; pointer-events: none; background: radial-gradient(ellipse,#fff8bd90,transparent 68%);}
+html body .r34-enhance-dialog .r34-enhance-progress {height: 3px; margin: 0; overflow: hidden; background: #d8e0d1;}
+html body .r34-enhance-dialog .r34-enhance-progress i {display: block; height: 100%; background: #6b9854; transform-origin: left; transform: scaleX(0);}
+html body .r34-enhance-dialog .r34-enhance-status {min-height: 71px; padding: 13px 14px 7px; text-align: center; box-sizing: border-box;}
+html body .r34-enhance-dialog .r34-enhance-status h3 {font-size: 18px; line-height: 1.4; font-weight: 700;}
+html body .r34-enhance-dialog .r34-enhance-status p {margin-top: 4px; font-size: 12px; color: var(--r34-muted);}
+html body .r34-enhance-dialog .r34-enhance-footer {position: static; display: grid; gap: 10px; width: auto; padding: 8px 16px 14px; background: var(--r34-surface); color: var(--r34-text); box-sizing: border-box;}
+html body .r34-enhance-dialog .r34-enhance-receipt {font-size: 11px; text-align: center; color: var(--r34-muted); overflow-wrap: anywhere;}
+html body .r34-enhance-dialog .r34-enhance-action {appearance: none; width: 100%; min-height: 36px; padding: 7px 12px; margin: 0; border: 1px solid #8f9d8b; border-radius: 2px; background: var(--r34-head); color: var(--r34-text); box-shadow: inset 0 1px #ffffff80; font: 650 13px/1.4 Pretendard,Arial,sans-serif; cursor: pointer;}
+html body .r34-enhance-dialog .r34-enhance-action:hover {filter: brightness(.97);}
+html body .r34-enhance-dialog .r34-enhance-action:focus-visible {outline: 2px solid #2875a8; outline-offset: 2px;}
+html body .r34-enhance-dialog[data-phase="charging"] .r34-enhance-uniform {animation: r34-enhance-charge var(--r34-charge-duration) ease-in-out both;}
+html body .r34-enhance-dialog[data-phase="charging"] .r34-enhance-progress i {animation: r34-enhance-progress var(--r34-charge-duration) ease-in-out both;}
+html body .r34-enhance-dialog[data-phase="success"] .r34-enhance-uniform {animation: r34-enhance-reveal .48s cubic-bezier(.16,.75,.25,1) both;}
+html body .r34-enhance-dialog[data-phase="success"] .r34-enhance-light {animation: r34-enhance-light .65s ease-out both;}
+html body dialog.r34-enhance-dialog[data-phase="success"] .r34-enhance-status h3 {color: var(--r34-success) !important;}
+html body .r34-enhance-dialog[data-phase="failure"] .r34-enhance-uniform {animation: r34-enhance-settle .28s ease-out both;}
+html body dialog.r34-enhance-dialog[data-phase="failure"] .r34-enhance-status h3 {color: var(--r34-failure) !important;}
+html body .r34-enhance-dialog:not([data-phase="charging"]) .r34-enhance-progress i {transform: scaleX(1);}
+html body .r34-enhance-dialog[data-phase="failure"] .r34-enhance-progress i {background: #a7735f;}
+html body .r34-enhance-dialog:not([data-phase="charging"]) .r34-enhance-action {background: linear-gradient(#3278a6,#286b9d); color: #fff; border-color: #235c88;}
+html[data-elevos-theme="dark"] body dialog.r34-enhance-dialog {--r34-surface: #232b31; --r34-head: linear-gradient(#3b464e,#2a343b); --r34-stage: #1d2827; --r34-line: #65746c; --r34-text: #f1f4ed; --r34-muted: #c0cbbd; --r34-success: #a8d28d; --r34-failure: #e6ad90; color-scheme: dark; box-shadow: 0 16px 48px #0008;}
+html[data-elevos-theme="soft"] body dialog.r34-enhance-dialog {--r34-surface: #f0f2ec; --r34-stage: #e3e9dc;}
+@keyframes r34-enhance-charge {0%{transform:scale(1)}45%{transform:scale(1.035)}80%{transform:scale(.97)}100%{transform:scale(1)}}
+@keyframes r34-enhance-progress {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes r34-enhance-reveal {0%{transform:translateY(5px) scale(.94)}50%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1)}}
+@keyframes r34-enhance-light {0%{opacity:0;transform:scale(.8)}30%{opacity:1}100%{opacity:0;transform:scale(1.2)}}
+@keyframes r34-enhance-settle {0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}65%{transform:translateX(2px)}}
+@media (max-height: 560px) {
+  html body .r34-enhance-dialog .r34-enhance-identity {padding-block: 7px;}
+  html body .r34-enhance-dialog .r34-enhance-stage {padding-block: 8px; gap: 2px;}
+  html body .r34-enhance-dialog .r34-enhance-uniform {width: 133px; height: 98px;}
+  html body .r34-enhance-dialog .r34-enhance-uniform>svg {width: 98px; height: 98px;}
+  html body .r34-enhance-dialog .r34-enhance-badge {top: 38px;}
+  html body .r34-enhance-dialog .r34-enhance-status {min-height: 60px; padding-top: 8px;}
+  html body .r34-enhance-dialog .r34-enhance-footer {padding-block: 5px 10px; gap: 7px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .r34-enhance-dialog *,html body .r34-enhance-dialog *::before,html body .r34-enhance-dialog *::after {animation: none !important; transition: none !important;}
+  html body .r34-enhance-dialog .r34-enhance-light {display: none;}
+}
