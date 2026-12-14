@@ -1085,7 +1085,7 @@ function directFixtureD10(){
  if(careerArchive.matches[key]||(comp==='league'&&(round>=22||matchResults[fixtureKey(season,own().league,round)]))||(cup?.history||[]).some(h=>h.stage===stage))throw Error('이미 처리된 경기입니다.');
  return {manager,season,round,competition:comp,pair:pair.slice(),stage,attempt,key,difficulty:leagueDifficulty};
 }
-function inspectDirectMatchD07(official=false){try{
+function inspectDirectMatchD07(official=false,autoPlay=false){try{
  if(directOfficialD10||window.ElevosPitchD0801?.isActive?.())throw Error('직접 플레이 경기가 진행 중입니다.');
  if(document.getElementById('elevos-entry'))throw Error('게임 접속을 먼저 완료하세요.');
  if(!saveTactics142())throw Error('전술 저장에 실패했습니다. 다시 시도하세요.');
@@ -1104,7 +1104,7 @@ function inspectDirectMatchD07(official=false){try{
   try{if(payload.competition==='league')playRound();else playCupMatch();if(simFinalOverride)throw Error('정산 완료를 확인하지 못했습니다.');if(!save(true)||!persistCareerArchive())throw Error('기기 저장 실패 · 경기 결과를 다시 확정하지 말고 상단 저장 기능을 이용하세요.');const receipt=careerArchive.matches[fixture.key]||lastMatch;return {totalXP:Number.isFinite(receipt?.totalXP)?receipt.totalXP:null,money:Number.isFinite(receipt?.money)?receipt.money:null,pendingBonus:!!pendingReward};}
   finally{simFinalOverride=null;ticket.settling=false}
  };
- try{if(!window.ElevosPitchD0801.open(context,{onSettlement,onClose:()=>{if(directOfficialD10===ticket)directOfficialD10=null}}))directOfficialD10=null}catch(e){directOfficialD10=null;throw e}
+ try{if(!window.ElevosPitchD0801.open(context,{autoPlay,onSettlement,onClose:()=>{if(directOfficialD10===ticket)directOfficialD10=null}}))directOfficialD10=null}catch(e){directOfficialD10=null;throw e}
  }catch(e){showGameDialog('직접 플레이 준비 불가',[['안내',e.message]])}}
 window.inspectDirectMatchD07=inspectDirectMatchD07;
 function viewMatchCore(){
@@ -2958,6 +2958,8 @@ function preMatchHTML(m){const stage=preMatchStage(m),b=matchBroadcastData(m),cl
 function skipMatchIntro(){if(!simState?.introStart)return;simState.introStart=null;simState.goalRestart89={team:simState.home};kickoffAfterGoal89(simState);simState.kickoffPending37=true;simState.kickoffShownAt37=0;simState.lastTickAt=Date.now();simEvent(null,null,'info','킥오프! 주심 '+matchBroadcastData(simState).ref+'의 휘슬과 함께 경기가 시작됩니다.',null);save();if(page==='match')render();runSimulation()}
 
 function startSimulation(batch148=false){
+ // R57: single supported official matches share the direct-play pitch and settlement.
+ if(!batch148&&!simState&&!pendingReward&&!directOfficialD10&&!window.ElevosPitchD0801?.isActive?.()&&manager!==null&&window.ElevosNavigationD01?.enabled()&&window.ElevosPitchD0801&&(activeCompetition==='league'||(activeCompetition!=='friendly'&&activeCompetition!=='derbyShield'&&!challengeRuleV1(activeCompetition)&&!!CUP_RULES[activeCompetition]))){inspectDirectMatchD07(true,true);return;}
  if(directOfficialD10||window.ElevosPitchD0801?.isActive?.()){showGameDialog('경기 진행 중',[['안내','직접 플레이 경기를 먼저 종료하세요.']]);return}
  if(document.getElementById('elevos-entry'))return;
  if(manager===null)return;
