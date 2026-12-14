@@ -74,7 +74,7 @@
     const header = '<div class="r45-info-title"><h2>player info</h2><span>선수 정보</span></div>' +
       '<div class="r45-identity"><div class="r45-player-face" role="img" aria-label="' + escapeAttr(p.name + ' 선수 얼굴') + '">' +
       (avatar(p, 60) || svgAvatarFallback(p, 60)).replace(/loading="lazy"/g, 'loading="eager"') + (club ? '<span class="r45-player-crest" aria-hidden="true">' + shield(club) + '</span>' : '') + '</div>' +
-      '<div class="r45-total-kit ' + enhancementTier(p) + '" role="img" aria-label="' + escapeAttr('총 스탯 ' + total + ' · ' + effectText) + '" title="' + escapeAttr('18개 세부 능력치 합계 ' + total + ' · ' + effectText) + '"><b>' + total + '</b></div>' +
+      '<div class="r45-total-kit ' + enhancementTier(p) + '" data-stat-tier="' + (total >= 1500 ? 'high' : total >= 1400 ? 'mid' : 'base') + '" data-team-effect="' + team + '" role="img" aria-label="' + escapeAttr('총 스탯 ' + total + ' · ' + effectText) + '" title="' + escapeAttr('18개 세부 능력치 합계 ' + total + ' · ' + effectText) + '"><b>' + total + '</b><em class="r47-kit-bonus">+' + bonus + '</em></div>' +
       '<div class="r45-identity-copy"><h3>' + txt(p.name) + '</h3><p>' + txt(club?.name || p.marketOriginR44 || '미소속') + '</p><small>' + txt(league ? league[0] + ' · ' + league[1] : specialLabel(p)) + '</small></div></div>';
     const progress = '<div class="r45-level-strip"><b>LV. ' + (p.level || 1) + '</b><progress aria-label="선수 경험치 ' + xp + ' / ' + xpNeed + '" value="' + xp + '" max="' + xpNeed + '" title="경험치 ' + xp + ' / ' + xpNeed + '"></progress><span>포인트 <b>' + (Math.max(0, Number(p.pts) || 0)) + '</b></span></div>';
     const rows = groups.map(({ name, attrs, base, value, max }, index) => {
