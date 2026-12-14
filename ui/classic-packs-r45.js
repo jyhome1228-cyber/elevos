@@ -43,9 +43,12 @@
       '<path d="M12 16H108V151H12Z" fill="none" stroke="#fff" stroke-width=".6"/>' +
       '<path d="M15 18H105V149H15Z" fill="none" stroke="' + ink + '" stroke-opacity=".3" stroke-width=".6"/>' +
       '<path d="M15 18H105V44H15Z" fill="' + ink + '"/>' +
+      '<path d="M15 18H105V20H15ZM15 42H105V44H15Z" fill="#fff" opacity=".27"/>' +
+      '<path d="M18 47H22V105H18ZM98 47H102V105H98Z" fill="' + ink + '" opacity=".23"/>' +
       '<text x="60" y="32" fill="#fffdf3" font-family="Arial,sans-serif" font-size="12" font-weight="900" font-style="italic" letter-spacing="1" text-anchor="middle">ELEVOS</text>' +
       '<text x="60" y="39.5" fill="#fffdf3" font-family="Arial,sans-serif" font-size="4.3" font-weight="700" letter-spacing="1.15" text-anchor="middle">' + top + '</text>' +
       '<path d="M25 54H95M25 99H95" stroke="' + ink + '" stroke-opacity=".15" stroke-width=".5"/>' + shirt +
+      '<path d="M17 107H103V134H17Z" fill="' + ink + '" opacity=".07"/>' +
       '<text x="60" y="118" fill="' + ink + '" font-family="Arial,sans-serif" font-size="' + (options.guaranteed ? '14' : '22') + '" font-weight="900" font-style="italic" letter-spacing="-.5" text-anchor="middle">' + grade + '</text>' +
       '<text x="60" y="129" fill="' + ink + '" font-family="Arial,sans-serif" font-size="' + (title.length > 14 ? '5.4' : '6.3') + '" font-weight="700" letter-spacing=".55" text-anchor="middle">' + esc(title) + '</text>' +
       '<path d="M20 136H100" stroke="' + ink + '" stroke-opacity=".35" stroke-width=".6"/>' +
@@ -64,11 +67,13 @@
   function keyOf(p) { return collectionKey(p) + '\u0000' + collectionTier(p); }
   function buildCollectionIndex() {
     const index = new Map();
+    const eligibleIds = new Map();
+    index.eligibleIds = eligibleIds;
     const add = (p, source) => {
       if (!p || p.rewardKind) return;
       const key = keyOf(p), entry = index.get(key) || { owned: 0, stored: 0, squad: 0, youth: 0, eligible: 0 };
       entry.owned++; entry[source]++;
-      if (source === 'stored' && !p.locked) entry.eligible++;
+      if (source === 'stored' && !p.locked) { entry.eligible++; eligibleIds.set(p.id, key); }
       index.set(key, entry);
     };
     coachCards.forEach(p => add(p, 'stored'));
@@ -78,7 +83,7 @@
   }
   function summaryFrom(p, index) {
     const entry = index.get(keyOf(p)) || { owned: 0, stored: 0, squad: 0, youth: 0, eligible: 0 };
-    const self = coachCards.some(q => q.id === p.id && !q.locked && !q.rewardKind && keyOf(q) === keyOf(p));
+    const self = index.eligibleIds.get(p.id) === keyOf(p);
     return { ...entry, materials: Math.max(0, entry.eligible - Number(self)) };
   }
   function collectionSummary(p) { return summaryFrom(p, buildCollectionIndex()); }
@@ -89,9 +94,10 @@
     const total = totalStatR26(p), summary = summaryFrom(p, options.fresh ? buildCollectionIndex() : revealIndex || buildCollectionIndex()), label = specialLabel(p);
     // R52: use the same season atlas / direct JPG / SVG fallback as squad and original cards.
     const portrait = root.ElevosFaceR49?.render(p, 64) || avatar(p, 64) || (typeof svgAvatarFallback === 'function' ? svgAvatarFallback(p, 64) : '');
+    const season = p.ballonSpecial ? 'ballon' : p.momentSpecial ? 'moment' : p.pioneersSpecial ? 'pioneers' : p.lnSpecial ? 'lost' : p.legendSpecial ? 'legend' : p.redSpecial ? 'elite' : 'normal';
     const collection = summary.owned ? '동일 시즌 ' + summary.owned + '장 보유' : '미보유 선수';
     const material = p.locked ? '잠금 해제 후 강화 가능' : summary.materials ? '강화 재료 ' + summary.materials + '장' : '선수 정보를 확인하세요';
-    return '<span class="r45-result-card ' + metal + ' r47-stats-' + (total >= 1500 ? 'high' : total >= 1400 ? 'mid' : 'base') + '" data-player-card-r45="' + Number(p.id) + '">' +
+    return '<span class="r45-result-card ' + metal + ' r47-stats-' + (total >= 1500 ? 'high' : total >= 1400 ? 'mid' : 'base') + '" data-season-r56="' + season + '" data-player-card-r45="' + Number(p.id) + '">' +
       '<span class="r45-card-top"><small>' + esc(label) + '</small><b class="r45-card-grade" aria-label="개인 강화 ' + level + '강">+' + level + '</b></span>' +
       '<span class="r45-card-identity"><span class="r45-card-portrait">' + portrait + '</span><span class="r45-card-shirt" aria-label="총 스탯 ' + total + '">' + shirtArt(total, metal) + '<small>총 스탯</small></span></span>' +
       '<strong class="r45-card-name" title="' + esc(p.name) + '">' + esc(p.name) + '</strong>' +
@@ -107,6 +113,7 @@
     revealIndex = buildCollectionIndex();
     el.classList.add('r45-pack-opening');
     el.dataset.r45Players = String(result.filter(p => !p.rewardKind).length);
+    el.classList.toggle('r56-bulk-reveal', result.length >= 20);
     el.querySelector('.batch-opening-head small')?.classList.add('r45-pack-window-label');
     el.querySelectorAll('.batch-grid>.flip-card').forEach((card, index) => {
       const backNode = card.querySelector('.flip-back');
