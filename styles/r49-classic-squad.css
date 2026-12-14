@@ -239,3 +239,21 @@ html body .r49-face .r51-face-direct {
 }
 html body .r49-face[data-photo="loaded"] .r51-face-direct{opacity:1!important}
 html body .r49-face[data-photo="fallback"] .r51-face-direct{display:none!important}
+
+/* R52: keep pack reveal faces identical to squad portraits and isolate them from shirt art. */
+html body #elevos-game-dialog.r45-pack-opening .r45-card-portrait {
+  position:relative!important;align-items:stretch!important;justify-content:center!important;
+  background:#fff!important;border:1px solid #c0c5c8!important;
+  box-sizing:border-box!important;
+}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-portrait>.r49-face {
+  flex:0 0 auto!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;border:0!important;
+  box-shadow:none!important;background:#fff!important;
+}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-portrait .r49-face .r49-face-sheet {
+  object-fit:fill!important;
+}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-portrait .r49-face :is(.r49-face-fallback,.face-fallback) {
+  pointer-events:none;
+}
