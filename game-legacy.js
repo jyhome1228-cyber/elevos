@@ -1811,6 +1811,30 @@ function normalFaceIndexR51(p){
  const key=String(p.identityKey||'').split('|');if(key.length===4&&valid(key[3]))return Number(key[3]);
  return (Math.imul(Number(p.id)+1,2654435761)>>>0)%Math.max(1,count);
 }
+// R51: read-only diagnostic. No network or save writes during the default audit.
+function portraitAuditR51(){
+ const lists={players,coachCards,youthVault},counts={},issues=[],ids=new Set(),sheets=new Set(FACE_SHEETS.filter(Boolean));
+ const valid=(v,n)=>v!==null&&v!==undefined&&v!==''&&Number.isInteger(Number(v))&&Number(v)>=0&&Number(v)<n;
+ for(const [group,list] of Object.entries(lists)){
+  counts[group]={total:0,normal:0,special:0,direct:0,invalid:0};
+  for(const p of list){
+   if(!p||p.rewardKind)continue;const row=counts[group];row.total++;
+   const direct=[p.faceImage,p.faceUrl,p.portraitImage,p.portraitUrl,p.photoUrl].some(v=>typeof v==='string'&&/^(https:\/\/|\.\.?\/|\/?assets\/)[^\s<>"']+$/i.test(v.trim()));if(direct)row.direct++;
+   let type='normal',index=normalFaceIndexR51(p),limit=FACE_SHEETS.length*12,src=FACE_SHEETS[Math.floor(index/12)];
+   if(p.lnSpecial){type='ln';index=p.lnFaceIndex;limit=LN_ROSTER173.length;src=LN_SHEETS173[LN_ROSTER173[Number(index)]?.sheet];}
+   else if(p.pioneersSpecial){type='pioneers';index=p.pioneersFaceIndex;limit=PIONEERS_ROSTER.length;src=PIONEERS_ROSTER[Number(index)]?.face?.url;}
+   else if(p.ballonSpecial){type='ballon';index=p.ballonFaceIndex;limit=18;src=BALLON_SHEETS54[Math.floor(Number(index)/6)];}
+   else if(p.momentSpecial){type='moment';index=p.momentFaceIndex;limit=24;src=MOMENT_SHEETS56[Math.floor(Number(index)/6)];}
+   else if(p.legendSpecial){type='legend';index=p.legendFaceIndex;limit=24;src=LEGEND_SHEET;}
+   else if(p.redSpecial){type='red';index=p.redFaceIndex;limit=48;src=Number(index)>=24?RED_EXTRA_SHEET:RED_ELITE_FACE_SHEETS[Math.floor(Number(index)/12)];}
+   row[type==='normal'?'normal':'special']++;if(typeof src==='string'&&src)sheets.add(src);
+   if(!valid(index,limit)||typeof src!=='string'||!src){row.invalid++;issues.push({group,id:p.id,name:p.name,type,index,reason:'invalid-portrait-reference'});}
+   if(p.id!=null){const id=String(p.id);if(ids.has(id))issues.push({group,id:p.id,name:p.name,reason:'duplicate-id'});ids.add(id);}
+  }
+ }
+ return {counts,issues,atlasCount:sheets.size,assetUrls:[...sheets]};
+}
+window.ElevosPortraitAuditR51=portraitAuditR51;
 function freezePlayerFaceR51(p){if(p&&!p.rewardKind&&!p.lnSpecial&&!p.pioneersSpecial&&!p.momentSpecial&&!p.ballonSpecial&&!p.legendSpecial&&!p.redSpecial)p.identityFace=normalFaceIndexR51(p);return p;}
 function playerFaceKey(p){if(p.lnSpecial)return p.lnFaceIndex;if(p.pioneersSpecial)return p.pioneersFaceIndex;if(p.momentSpecial)return p.momentFaceIndex;if(p.ballonSpecial)return p.ballonFaceIndex;return p.legendSpecial?p.legendFaceIndex:p.redSpecial?redEliteFaceIndex(p):normalFaceIndexR51(p)}
 function playerIdentity(p){return p.identityKey||[String(p.nameEn||p.name).trim().toLowerCase(),p.pos,p.redSpecial?110:Number(p.packTier)||Math.max(50,Math.min(100,Math.floor(skillBaseOVR(p)/10)*10)),playerFaceKey(p)].join('|')}
