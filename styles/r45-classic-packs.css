@@ -1,0 +1,111 @@
+/* R45: silver foil packs, compact collector cards, and the same grey window as player info. */
+html body .r45-foil-pack{display:block;overflow:visible;flex:none;filter:drop-shadow(1px 3px 1px #28302635)!important;transform:none!important}
+html body .r45-uniform-art{display:block;width:100%;height:auto;overflow:visible}
+
+html body #main#main .r45-pack-shop{--r45-pack-bg:#e8e9e4;--r45-pack-surface:#f5f5f0;--r45-pack-text:#292d28;--r45-pack-muted:#62685e;--r45-pack-line:#aeb3a7;display:grid;gap:8px;padding:8px!important;background:var(--r45-pack-bg)!important;border:1px solid var(--r45-pack-line)!important;border-radius:2px!important;color:var(--r45-pack-text)!important;box-shadow:inset 0 1px #fff!important}
+html body #main#main .r45-pack-shop *{box-sizing:border-box}
+html body #main#main .r45-pack-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:36px;padding:3px 0 7px;border-bottom:1px solid var(--r45-pack-line)}
+html body #main#main .r45-pack-tabs{display:flex;align-self:stretch;gap:3px}
+html body #main#main .r45-pack-tabs button{padding:5px 14px;min-height:28px;margin:0;background:linear-gradient(#fcfcf7,#d8dcd2)!important;border:1px solid #989f91!important;border-radius:2px!important;box-shadow:inset 0 1px #fff!important;color:#454d40!important;font:700 12px/1.4 Arial,"돋움",sans-serif;cursor:pointer}
+html body #main#main .r45-pack-tabs button.active{background:linear-gradient(#687361,#424b3c)!important;border-color:#48553d!important;color:#fff!important;text-shadow:0 1px #0005;box-shadow:inset 0 1px #8d987e!important}
+html body #main#main .r45-shop-balance{display:flex;align-items:baseline;gap:8px;font-size:11px;color:var(--r45-pack-muted);font-variant-numeric:tabular-nums}
+html body #main#main .r45-shop-balance strong{font-size:13px;color:var(--r45-pack-text);white-space:nowrap}
+html body #main#main .r45-shop-pack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+html body #main#main .r45-shop-pack{display:grid;grid-template-columns:94px minmax(0,1fr);grid-template-rows:1fr auto;gap:8px 10px;min-width:0;min-height:175px;padding:11px;border:1px solid var(--r45-pack-line);border-radius:1px;background:linear-gradient(120deg,var(--r45-pack-surface),var(--r45-pack-bg));box-shadow:inset 0 1px #fff9,inset 0 -1px #70796020;color:var(--r45-pack-text)}
+html body #main#main .r45-shop-pack-art{grid-row:1/3;display:flex;align-items:center;justify-content:center;width:94px;min-width:0}
+html body #main#main .r45-shop-pack-art .r45-foil-pack{width:88px!important;height:124px!important;max-width:100%!important;max-height:none!important;margin:0!important}
+html body #main#main .r45-shop-pack-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-width:0}
+html body #main#main .r45-shop-pack-series{font:700 10px/1.3 Arial,sans-serif;letter-spacing:.7px;color:var(--r45-pack-muted)}
+html body #main#main .r45-shop-pack h3{margin:0!important;color:var(--r45-pack-text)!important;font-size:13px!important;font-weight:700;line-height:1.4;word-break:keep-all}
+html body #main#main .r45-shop-pack p{margin:0!important;color:var(--r45-pack-muted)!important;font-size:11px!important;line-height:1.45;word-break:keep-all}
+html body #main#main .r45-shop-pack-copy>small{margin-top:3px;color:var(--r45-pack-muted)!important;font-size:11px!important;line-height:1.4;font-variant-numeric:tabular-nums}
+html body #main#main .r45-shop-pack-copy>small b{color:var(--r45-pack-text)}
+html body #main#main .r45-shop-pack-buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;min-width:0;padding-top:7px;border-top:1px solid var(--r45-pack-line)}
+html body #main#main .r45-shop-pack-buy>strong{color:var(--r45-pack-text)!important;font:700 12px/1.4 Arial,"돋움",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body #main#main .r45-pack-shop .btn{height:28px!important;min-height:28px!important;padding:4px 9px!important;margin:0!important;font-size:11px!important;border-radius:2px!important;white-space:nowrap!important}
+html body #main#main .r45-pack-shop-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:3px 1px;color:var(--r45-pack-muted);font-size:11px}
+
+/* Existing inventory and purchase behavior are kept; the packet and row proportions change together. */
+html body #main#main .r37-pack-page,html body #main#main .r37-pack-inventory{--r37-pack-bg:#edeee8;--r37-pack-alt:#e2e4dc;--r37-pack-text:#2c332a;--r37-pack-muted:#60695c;--r37-pack-line:#acb3a3}
+html body #main#main .r37-pack-grid{gap:8px}
+html body #main#main .r37-pack-card{grid-template-columns:82px minmax(0,1fr);gap:7px 9px;min-height:172px;padding:10px;border:1px solid var(--r37-pack-line);border-radius:1px;background:linear-gradient(125deg,#f8f8f2,var(--r37-pack-bg));box-shadow:inset 0 1px #fff,inset 0 -1px #747f6820}
+html body #main#main .r37-pack-art{width:82px;height:120px}
+html body #main#main .r37-pack-art>.r45-foil-pack{width:78px!important;height:110px!important;max-width:78px!important;max-height:110px!important;filter:drop-shadow(1px 3px 1px #28302635)!important}
+html body #main#main .r37-pack-info{justify-content:center;gap:6px}
+html body #main#main .r37-pack-kind{font-size:10px;line-height:1.3}
+html body #main#main .r37-pack-name{flex-wrap:wrap;gap:3px 8px}
+html body #main#main .r37-pack-name>strong{font-size:13px;line-height:1.35}
+html body #main#main .r37-pack-count{margin-left:auto}
+html body #main#main .r37-pack-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;align-items:end}
+html body #main#main .r37-pack-actions>.btn:only-child{grid-column:1/-1;width:100%!important}
+html body #main#main .r37-pack-card.empty{background:var(--r37-pack-alt);box-shadow:inset 0 1px #fff6}
+html body #main#main .r37-pack-card.empty .r37-pack-art{opacity:.42}
+
+/* Reveal cards intentionally use no nested controls: the outer button opens player info. */
+html body #elevos-game-dialog.r45-pack-opening{--r45-window-bg:#e3e5df;--r45-window-surface:#f4f5ef;--r45-window-line:#92998b;--r45-window-text:#282f24;--r45-window-muted:#5d6658;background:#11180fd9!important;backdrop-filter:none!important}
+html body #elevos-game-dialog.r45-pack-opening .batch-opening{display:flex!important;flex-direction:column;gap:10px;width:min(980px,calc(100vw - 32px))!important;max-width:980px!important;max-height:min(90dvh,850px)!important;padding:12px!important;overflow:hidden!important;border:1px solid var(--r45-window-line)!important;border-radius:2px!important;background:var(--r45-window-bg)!important;box-shadow:inset 0 1px #fff,0 10px 35px #0006!important;color:var(--r45-window-text)!important}
+html body #elevos-game-dialog.r45-pack-opening.single-opening .batch-opening{width:min(354px,calc(100vw - 28px))!important;max-width:354px!important}
+html body #elevos-game-dialog.r45-pack-opening .batch-opening-head{flex:none;align-items:center;gap:8px;min-height:38px;margin:0!important;padding:0 2px 8px;border-bottom:1px solid var(--r45-window-line);color:var(--r45-window-text)}
+html body #elevos-game-dialog.r45-pack-opening .batch-opening-head small{font:10px/1.2 Arial,sans-serif;letter-spacing:.4px;color:var(--r45-window-muted)!important}
+html body #elevos-game-dialog.r45-pack-opening .batch-opening-head h2{margin:3px 0 0!important;color:var(--r45-window-text)!important;font-size:14px!important;line-height:1.35}
+html body #elevos-game-dialog.r45-pack-opening .batch-count{flex:none;color:var(--r45-window-muted)!important;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+html body #elevos-game-dialog.r45-pack-opening .batch-grid{flex:1 1 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;min-height:0;max-height:100%;margin:0!important;padding:3px!important;overflow:auto;overscroll-behavior:contain;align-content:start}
+html body #elevos-game-dialog.r45-pack-opening.single-opening .batch-grid{grid-template-columns:minmax(0,244px)!important;justify-content:center}
+html body #elevos-game-dialog.r45-pack-opening.bulk-opening156 .batch-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html body #elevos-game-dialog.r45-pack-opening .batch-grid>.flip-card{height:224px!important;min-height:224px!important;aspect-ratio:auto!important;min-width:0;filter:none!important;box-shadow:none!important}
+html body #elevos-game-dialog.r45-pack-opening.single-opening .batch-grid>.flip-card{height:270px!important;min-height:270px!important}
+html body #elevos-game-dialog.r45-pack-opening .flip-card{font-family:Arial,"돋움",sans-serif!important;letter-spacing:0!important}
+html body #elevos-game-dialog.r45-pack-opening .flip-card.flipped:not(:disabled){cursor:pointer}
+html body #elevos-game-dialog.r45-pack-opening .flip-card:focus-visible{outline:2px solid #638598!important;outline-offset:2px}
+html body #elevos-game-dialog.r45-pack-opening .flip-card .flip-side{gap:0!important;border-radius:2px!important;border:1px solid var(--r45-window-line)!important;box-shadow:inset 0 1px #fff9!important;overflow:hidden!important}
+html body #elevos-game-dialog.r45-pack-opening .flip-card .flip-side.flip-back{justify-content:center!important;padding:10px!important;background:linear-gradient(130deg,#eff0e9,#d5d9cd)!important;border-color:var(--r45-window-line)!important;box-shadow:inset 0 0 0 3px #f8f9f0,0 1px 2px #0002!important}
+html body #elevos-game-dialog.r45-pack-opening .r45-pack-back-art{display:flex;flex:1;justify-content:center;align-items:center;width:100%;min-height:0}
+html body #elevos-game-dialog.r45-pack-opening .r45-pack-back-art>.r45-foil-pack{width:100px!important;height:144px!important;max-width:100%!important;max-height:100%!important}
+html body #elevos-game-dialog.r45-pack-opening .r45-pack-back-label{display:block;flex:none;margin:7px 0 2px;font-size:11px;color:#68715e}
+html body #elevos-game-dialog.r45-pack-opening .flip-card .flip-side.flip-front{display:block!important;padding:0!important;background:var(--r45-window-surface)!important;border-color:var(--r45-window-line)!important;box-shadow:inset 0 1px #fff!important}
+html body #elevos-game-dialog.r45-pack-opening .r45-result-card{display:flex;flex-direction:column;align-items:stretch;width:100%;height:100%;min-width:0;box-sizing:border-box;background:linear-gradient(118deg,#fafaf5,#eff0e8 74%,#e4e8dd);color:#30372a;text-align:left;overflow:hidden;font-size:11px;line-height:1.35;--r45-metal-line:#a99273}
+html body #elevos-game-dialog.r45-pack-opening .r45-result-card.silver{--r45-metal-line:#919b8c}
+html body #elevos-game-dialog.r45-pack-opening .r45-result-card.gold{--r45-metal-line:#ab913f}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-top{display:flex;align-items:center;justify-content:space-between;gap:3px;flex:none;min-height:25px;padding:3px 6px;border-bottom:1px solid #bdc4b3;background:linear-gradient(#fcfdf8,#d9ddd2);color:#414a39}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-top>small{min-width:0;font:700 8px/1.25 Arial,sans-serif;letter-spacing:.2px;color:#505a45;overflow-wrap:anywhere}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-grade{display:block;flex:none;min-width:28px;padding:1px 4px;border:1px solid #5f6856;border-radius:1px;background:linear-gradient(#697461,#303829);box-shadow:inset 0 1px #b6bfa5;color:#fffdf1;font:italic 700 12px/1.1 Arial,sans-serif;text-align:center}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-identity{display:flex;align-items:center;justify-content:center;gap:3px;flex:1 1 auto;min-height:72px;max-height:102px;padding:8px 5px 4px}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-portrait{display:flex;align-items:flex-end;justify-content:center;flex:1 1 46%;min-width:0;max-width:73px;height:73px;overflow:hidden}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-portrait>:is(.face-tile,.ln-face173,.ln-avatar186,.pioneers-face){display:block;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;min-width:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-portrait>:is(img,svg),html body #elevos-game-dialog.r45-pack-opening .r45-card-portrait .face-fallback>svg{display:block;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;margin:0!important;object-fit:contain;object-position:center bottom;border:0!important;border-radius:0!important}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-shirt{display:flex;flex-direction:column;align-items:center;flex:1 1 54%;min-width:0;max-width:96px}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-shirt>.r45-uniform-art{width:100%;height:auto;max-height:75px;filter:drop-shadow(0 1px 1px #0002)}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-shirt>small{margin:-1px 0 0;color:#6a705f;font-size:9px;line-height:1.2}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-name{display:block;flex:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin:5px 8px 2px;font-size:13px;line-height:1.35;color:#252c21}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-position{display:flex;flex:none;align-items:baseline;gap:6px;margin:0 8px 7px;color:#66705c;font-size:10px;min-width:0}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-position>b{color:#4d6449;font-size:10px}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-position>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-collection{display:grid;flex:none;gap:2px;margin-top:auto;padding:6px 8px;background:#dfe4d7;border-top:1px solid #b7c1aa;color:#3e4d34;font-size:10px;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-collection>small{font-size:9px;color:#5f6f51;line-height:1.4}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-collection .has-materials{font-weight:700;color:#406534}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-inspect{display:block;flex:none;padding:4px 8px;border-top:1px solid #f9fbf5;background:linear-gradient(#f6f7f0,#e7ebdf);color:#5b6b4e;text-align:right;font-size:9px;line-height:1.4}
+html body #elevos-game-dialog.r45-pack-opening .batch-help{flex:none;margin:0!important;padding:2px 3px;color:var(--r45-window-muted)!important;font-size:11px;line-height:1.5;text-align:center}
+html body #elevos-game-dialog.r45-pack-opening .batch-actions,html body #elevos-game-dialog.r45-pack-opening.single-opening .batch-actions:has(.batch-next50v162){display:flex!important;flex:none;flex-wrap:wrap;justify-content:flex-end;gap:5px!important;margin:0!important;padding-top:9px;border-top:1px solid var(--r45-window-line)}
+html body #elevos-game-dialog.r45-pack-opening .batch-actions>.btn,html body #elevos-game-dialog.r45-pack-opening.single-opening .batch-actions>.btn{flex:1 1 130px;min-width:0!important;min-height:30px!important;height:auto!important;padding:6px 10px!important;margin:0!important;border:1px solid #939c86!important;border-radius:2px!important;background:linear-gradient(#f8f9f2,#dce2d3)!important;color:#435037!important;box-shadow:inset 0 1px #fff!important;font-size:11px!important;line-height:1.3!important;white-space:nowrap!important}
+html body #elevos-game-dialog.r45-pack-opening .batch-actions>.batch-done{background:linear-gradient(#7d8a6a,#4e6040)!important;border-color:#58674a!important;box-shadow:inset 0 1px #a7b497!important;color:#fff!important}
+html body #elevos-game-dialog.r45-pack-opening .batch-actions>.btn:disabled{opacity:.55!important;cursor:not-allowed!important}
+html body #elevos-game-dialog.r45-pack-opening.single-opening .batch-skip{display:inline-flex!important;align-items:center;justify-content:center}
+html body #elevos-game-dialog.r45-pack-opening .batch-grid>.flip-card.flipped .flip-inner{animation-duration:.25s!important}
+html body #elevos-game-dialog .pack-confirm-v2{width:min(390px,calc(100vw - 28px))!important;padding:16px!important;border:1px solid #a6ae9b!important;border-radius:2px!important;background:linear-gradient(#f4f5ee,#e3e7dc)!important;color:#33402a!important;box-shadow:inset 0 1px #fff,0 6px 25px #0005!important}
+html body #elevos-game-dialog .pack-confirm-v2 h2{margin:10px 0 6px!important;color:#293720!important;font-size:15px!important;line-height:1.4}
+html body #elevos-game-dialog .pack-confirm-v2 h2 em{font-size:15px!important;color:#687c4e!important}
+html body #elevos-game-dialog .pack-confirm-v2 p,html body #elevos-game-dialog .pack-confirm-v2>small{color:#647457!important;font-size:12px!important}
+html body #elevos-game-dialog .pack-confirm-art{height:142px!important}
+html body #elevos-game-dialog .pack-confirm-art .r45-foil-pack{width:98px!important;height:137px!important;margin:auto!important}
+
+html[data-elevos-theme="dark"] body #main#main .r45-pack-shop{--r45-pack-bg:#30362c;--r45-pack-surface:#3c4436;--r45-pack-text:#f0f2e9;--r45-pack-muted:#bec7b4;--r45-pack-line:#656f59;box-shadow:inset 0 1px #6d765e!important}
+html[data-elevos-theme="dark"] body #main#main .r37-pack-page,html[data-elevos-theme="dark"] body #main#main .r37-pack-inventory{--r37-pack-bg:#30362c;--r37-pack-alt:#292f26;--r37-pack-text:#f0f2e9;--r37-pack-muted:#bec7b4;--r37-pack-line:#626d57}
+html[data-elevos-theme="dark"] body #main#main .r37-pack-card{background:linear-gradient(125deg,#3b4334,var(--r37-pack-bg));box-shadow:inset 0 1px #69745b}
+html[data-elevos-theme="dark"] body #elevos-game-dialog.r45-pack-opening{--r45-window-bg:#30372b;--r45-window-surface:#e6eadc;--r45-window-line:#778366;--r45-window-text:#f3f5ec;--r45-window-muted:#c2ccb8}
+
+@media(min-width:1400px){html body #main#main .r45-shop-pack-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1080px){html body #main#main .r45-shop-pack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}html body #elevos-game-dialog.r45-pack-opening.bulk-opening156 .batch-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:800px){html body #elevos-game-dialog.r45-pack-opening .batch-grid,html body #elevos-game-dialog.r45-pack-opening.bulk-opening156 .batch-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}html body #elevos-game-dialog.r45-pack-opening.single-opening .batch-grid{grid-template-columns:minmax(0,244px)!important}}
+@media(max-width:650px){html body #main#main .r45-shop-pack-grid{grid-template-columns:1fr}html body #main#main .r45-shop-pack{min-height:160px;grid-template-columns:88px minmax(0,1fr)}html body #main#main .r45-shop-pack-art{width:88px}html body #main#main .r37-pack-card{min-height:166px;grid-template-columns:80px minmax(0,1fr)}html body #main#main .r37-pack-art{width:80px;height:116px}html body #elevos-game-dialog.r45-pack-opening .batch-grid,html body #elevos-game-dialog.r45-pack-opening.bulk-opening156 .batch-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}html body #elevos-game-dialog.r45-pack-opening.single-opening .batch-grid{grid-template-columns:minmax(0,244px)!important}}
+@media(max-width:470px){html body #elevos-game-dialog.r45-pack-opening .batch-grid,html body #elevos-game-dialog.r45-pack-opening.bulk-opening156 .batch-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body #elevos-game-dialog.r45-pack-opening.single-opening .batch-grid{grid-template-columns:minmax(0,244px)!important}html body #main#main .r45-shop-balance{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){html body #elevos-game-dialog.r45-pack-opening .flip-card,html body #elevos-game-dialog.r45-pack-opening .flip-inner,html body #elevos-game-dialog.r45-pack-opening .flip-front{animation:none!important;transition:none!important}}

@@ -20,7 +20,7 @@ function renderAnalytics(){
 }
 
 function rewardLabel(v){return ({claimed:'수령 완료',pending:'수령 대기',absent:'등록 기록 없음'})[v]||'미확인'}
-function money(v){return Number.isFinite(v)?'£'+v.toLocaleString('ko-KR'):'—'}
+function money(v){return Number.isFinite(v)?Math.round(v*100).toLocaleString('ko-KR')+' LP':'—'}
 function renderPlay(){const known=members.filter(u=>u.play),unknown=members.length-known.length;
  $('play-coverage').textContent='동기화 '+known.length+' / '+members.length+'명';
  $('play-matches').textContent=known.length?known.reduce((a,u)=>a+(Number(u.play.matches)||0),0).toLocaleString('ko-KR'):'—';

@@ -1,0 +1,174 @@
+'use strict';
+
+// Isolated end-to-end check: dev server disables cloud, and every external request is blocked.
+// Run: ELEVOS_CHROMIUM_PATH=/path/to/chromium node tests/classic-player-packs-r45.cjs
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const fs = require('node:fs');
+const {spawn} = require('node:child_process');
+let chromium;
+try { ({chromium} = require('playwright')); }
+catch (error) {
+  if (!process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES) throw error;
+  ({chromium} = require(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES, 'playwright')));
+}
+const root = path.resolve(__dirname, '..');
+const origin = 'http://127.0.0.1:4173';
+const screenshotDir = process.env.ELEVOS_QA_SCREENSHOTS;
+let cases = 0;
+function passed(label) { cases++; console.log('PASS ' + label); }
+
+(async () => {
+  const server = spawn(process.execPath, ['tools/dev/server.mjs'], {cwd:root, stdio:['ignore','pipe','pipe']});
+  let browser;
+  try {
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(Error('Local server did not start')), 10000);
+      server.stdout.once('data', () => { clearTimeout(timer); resolve(); });
+      server.once('error', error => { clearTimeout(timer); reject(error); });
+      server.once('exit', code => { clearTimeout(timer); reject(Error('Local server exited: ' + code)); });
+    });
+    browser = await chromium.launch({headless:true, executablePath:process.env.ELEVOS_CHROMIUM_PATH || undefined, args:['--no-sandbox','--disable-dev-shm-usage']});
+    const page = await browser.newPage({viewport:{width:1440,height:1000}, reducedMotion:'reduce'});
+    page.setDefaultTimeout(12000);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('**/*', route => route.request().url().startsWith(origin + '/') ? route.continue() : route.abort());
+    await page.goto(origin + '/game/index.html?ui=v2', {waitUntil:'load'});
+    await page.evaluate(() => {
+      document.querySelectorAll('#elevos-entry,#elevos-entry-splash,#guided-tour47,#elevos-manager-guide-modal').forEach(el => el.remove());
+      document.body.classList.remove('entry-locked','onboarding-active');
+      document.querySelectorAll('[inert]').forEach(el => el.removeAttribute('inert'));
+      manager=0; selectedPlayer=myPlayers()[0].id; dashboardTourDone=true;
+      if(rookieGuide39)rookieGuide39.dismissed=true;
+      if(firstLossGuide38)firstLossGuide38.stage='done';
+      ['squad','shop','market','cards','packs'].forEach(key=>tabHelpSeen36[key]=true);
+      saveKey='elevos-r45-isolated-regression';
+      coachCards=[]; coachPacks=[]; youthVault=[]; walletGBP=100000;
+      page='squad'; render(); closeTabHelp36();
+      document.querySelectorAll('[inert]').forEach(el=>el.removeAttribute('inert'));
+      if(!save(true))throw Error('Fixture could not save locally');
+    });
+    if(screenshotDir)fs.mkdirSync(screenshotDir,{recursive:true});
+    const shot=async name=>{if(screenshotDir)await page.screenshot({path:path.join(screenshotDir,name+'.png'),fullPage:true});};
+    const wallet=()=>page.evaluate(()=>({wallet:walletGBP,cards:coachCards.map(p=>p.id),packs:coachPacks.map(p=>p.id)}));
+
+    assert.deepEqual(await page.evaluate(()=>[formatGBP(1000),formatLP(.5),walletGBP]),['100,000 LP','50 LP',100000]);
+    const totals=await page.evaluate(()=>{
+      const p=myPlayers().find(q=>q.id===selectedPlayer),cap=99+classicEnhancementBonus(p);
+      return {actual:[...document.querySelectorAll('.r45-player-info .r45-gauge')].map(el=>[+el.getAttribute('aria-valuenow'),+el.getAttribute('aria-valuemax')]),expected:tmStatGroups(p).map(g=>[g.attrs.reduce((sum,[key])=>sum+effectiveStat(p,key),0),g.attrs.length*cap]),shirt:+document.querySelector('.r45-total-kit>b').textContent,total:totalStatR26(p)};
+    });
+    assert.deepEqual(totals.actual,totals.expected);assert.equal(totals.shirt,totals.total);
+    passed('LP conversion preserves balance; five gauges and shirt show real effective totals');
+    await shot('r45-squad-final');
+
+    const points=await page.evaluate(()=>myPlayers().find(q=>q.id===selectedPlayer).pts);
+    await page.locator('.r45-player-info .r45-group-toggle').first().click();
+    assert.equal(await page.locator('.r45-group-details').first().isVisible(),true);
+    assert.equal(await page.evaluate(()=>myPlayers().find(q=>q.id===selectedPlayer).pts),points);
+    passed('group + expands individual stats without spending growth points');
+
+    await page.locator('.r31-selected-actions button').first().click();
+    assert.equal(await page.locator('#r45-player-detail').evaluate(el=>el.open),true);
+    assert.equal(await page.locator('#r45-player-detail .r45-detail-heading').evaluate(el=>Math.round(el.getBoundingClientRect().height)),28);
+    assert.equal(await page.locator('#r45-player-detail .r45-player-info').getAttribute('data-editable'),'false');
+    await shot('r45-player-final');
+    await page.keyboard.press('Escape');
+    await page.locator('#r45-player-detail').waitFor({state:'detached'});
+    passed('read-only detail uses compact silver heading and closes with Escape');
+
+    await page.evaluate(()=>{page='shop';shopTab='packs';render();closeTabHelp36();});
+    assert.equal(await page.locator('.r45-shop-pack').count(),6);
+    assert.equal(await page.locator('.r45-shop-pack-buy strong').first().textContent(),'13,000 LP');
+    await page.locator('.r45-shop-pack-buy button').first().click();
+    await page.locator('#shop-qty').fill('10');
+    assert.equal(await page.locator('[data-total]').textContent(),'130,000 LP');
+    await page.locator('[data-buy]').click();
+    await page.locator('.shop-receipt').waitFor({state:'visible'});
+    assert.deepEqual(await page.evaluate(()=>({balance:walletGBP,packs:coachPacks.length,stored:JSON.parse(readGameCache(saveKey)).walletGBP})),{balance:98700,packs:10,stored:98700});
+    await page.locator('[data-receipt-close]').click();
+    passed('buying 10 packs deducts exactly the displayed LP amount and persists once');
+
+    await page.evaluate(()=>{
+      const random=Math.random;Math.random=()=>.5;
+      try{openPackBatch(coachPacks.slice(0,10));}finally{Math.random=random;}
+    });
+    await page.locator('.batch-done:not(:disabled)').waitFor({state:'visible'});
+    assert.equal(await page.locator('.r45-result-card').count(),10);
+    assert.deepEqual(await page.evaluate(()=>({cards:coachCards.length,packs:coachPacks.length,stored:JSON.parse(readGameCache(saveKey)).coachCards.length})),{cards:10,packs:0,stored:10});
+    const afterDraw=await wallet();
+    await page.locator('.batch-grid>.flip-card').first().click();
+    assert.equal(await page.locator('#elevos-game-dialog').evaluate(el=>el.inert),true);
+    await page.locator('#r45-player-detail .r45-group-toggle').last().click();
+    assert.equal(await page.locator('#r45-player-detail .r45-group-details').last().isVisible(),true);
+    await page.getByRole('button',{name:'개봉 결과로 돌아가기',exact:true}).click();
+    assert.equal(await page.locator('#elevos-game-dialog').evaluate(el=>el.inert),false);
+    assert.equal(await page.locator('.batch-grid>.flip-card').first().evaluate(el=>el===document.activeElement),true);
+    assert.deepEqual(await wallet(),afterDraw);
+    passed('10-pack opening saves cards; inspect and return preserve result, focus and economy');
+
+    await page.evaluate(()=>{
+      const ids=coachCards.slice(0,2).map(p=>p.id);
+      ElevosClassicPlayerDetailR45.open(ids[0],'card',{origin:'pack'});
+      ElevosClassicPlayerDetailR45.open(ids[1],'card',{origin:'pack'});
+    });
+    assert.equal(await page.locator('#r45-player-detail').count(),1);
+    assert.equal(await page.locator('#elevos-game-dialog').evaluate(el=>el.inert),true);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#r45-player-detail').count(),0);
+    assert.equal(await page.locator('#elevos-game-dialog').evaluate(el=>el.inert),false);
+    assert.deepEqual(await wallet(),afterDraw);
+    passed('reopening a detail in one task cannot strand the result in an inert state');
+
+    const metadata=await page.evaluate(()=>{
+      const card=coachCards[0];delete card.height;delete card.weight;delete card.contractUntil;
+      const before=JSON.stringify(card);ElevosClassicPlayerDetailR45.open(card.id,'card',{origin:'pack'});
+      const same=JSON.stringify(card)===before;ElevosClassicPlayerDetailR45.close();return same;
+    });
+    assert.equal(metadata,true);
+    passed('inspecting incomplete card metadata does not fill or rewrite the saved player');
+    await shot('r45-pack-results-final');
+
+    for(const width of [1024,820]){
+      await page.setViewportSize({width,height:900});
+      await page.locator('.batch-grid>.flip-card').first().click();
+      assert.equal(await page.locator('#r45-player-detail').evaluate(el=>el.getBoundingClientRect().right<=innerWidth&&el.scrollWidth<=el.clientWidth),true);
+      await page.keyboard.press('Escape');
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    }
+    passed('pack result and player detail fit desktop and tablet widths without horizontal overflow');
+
+    await page.evaluate(()=>{history.replaceState(null,'','?ui=legacy');document.body.classList.remove('elevos-d01');});
+    await page.locator('.batch-grid>.flip-card').first().click();
+    assert.equal(await page.locator('#r45-player-detail').evaluate(el=>el.open),true);
+    assert.ok(await page.locator('#r45-player-detail .r45-player-info').evaluate(el=>getComputedStyle(el).borderTopStyle==='solid'));
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.batch-grid>.flip-card').count(),10);
+    assert.equal(await page.locator('#elevos-game-dialog').evaluate(el=>el.inert),false);
+    passed('legacy entry also preserves pack results when viewing a player');
+
+    await page.evaluate(()=>{history.replaceState(null,'','?ui=v2');document.body.classList.add('elevos-d01');});
+    await page.locator('.batch-done').click();
+    await page.setViewportSize({width:1440,height:1000});
+    const quote=await page.evaluate(()=>{
+      page='market';render();closeTabHelp36();
+      const p=players.find(q=>!q.redSpecial&&!q.legendSpecial&&q.club!==manager);
+      ElevosClassicMarketR44.tab('auction');ElevosClassicMarketR44.search(p.name);ElevosClassicMarketR44.select(p.id);
+      return {id:p.id,name:p.name,fee:ElevosClassicMarketR44.quote(p,5)};
+    });
+    assert.equal(await page.locator('.r44-detail-link').count(),8);
+    const beforeCatalog=await wallet();
+    await page.locator('.r44-detail-link').nth(4).click();
+    assert.ok((await page.locator('#r45-player-detail').innerText()).includes('개인 강화\n+5'));
+    await page.keyboard.press('Escape');
+    assert.deepEqual(await wallet(),beforeCatalog);
+    assert.equal(await page.evaluate(id=>ElevosClassicMarketR44.quote(players.find(p=>p.id===id),5),quote.id),quote.fee);
+    passed('market previews show the selected enhancement grade without purchasing or changing quotes');
+    assert.deepEqual(errors,[]);
+    passed('no uncaught browser errors across the complete collection flow');
+    console.log(cases+' classic player/pack integration cases passed');
+  } finally {
+    if(browser)await browser.close();
+    server.kill();
+  }
+})().catch(error=>{console.error(error);process.exitCode=1;});
