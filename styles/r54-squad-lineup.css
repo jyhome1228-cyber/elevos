@@ -96,7 +96,8 @@ html body.elevos-d01 #main#main .r31-squad .r54-lineup[data-armed="true"] .tm-pi
   box-shadow:0 0 0 3px #f9e29a60,0 1px 4px #1b251881!important;
 }
 html body.elevos-d01 #main#main .r31-squad .r54-lineup[data-armed="true"] .tm-pitch-dot:not(:disabled):hover{
-  transform:scale(1.12)!important;
+  /* Keep the position anchor stable while hovered; moving targets cancel clicks. */
+  transform:translate(-50%,-50%)!important;
   z-index:7!important;
 }
 html body.elevos-d01 #main#main .r31-squad .r54-lineup .tm-formation-controls{
