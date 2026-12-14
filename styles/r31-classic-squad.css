@@ -3,7 +3,8 @@ html body.elevos-d01 #main .r31-squad {
   --r31-paper:#fff; --r31-panel:#fff; --r31-line:#bfc5cd; --r31-ink:#252b32;
   --r31-muted:#59616c; --r31-row:#fff; --r31-row-alt:#f7f8fa; --r31-select:#2c73a5;
   --r31-title-top:#fff; --r31-title-bottom:#e6e9ed; --r31-title-ink:#252b32;
-  display:grid; grid-template-columns:220px minmax(400px,1fr) 260px; width:100%; max-width:var(--elevos-client-width,1440px); margin-inline:auto;
+  --r38-kit-width:48px; --r38-badge-width:30px; --r38-badge-height:16px; --r38-badge-font:12px;
+  display:grid; grid-template-columns:minmax(320px,440px) minmax(400px,1fr) 260px; width:100%; max-width:var(--elevos-client-width,1440px); margin-inline:auto;
   align-items:start; gap:8px; min-width:0; color:var(--r31-ink); font:12px/1.4 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; letter-spacing:-.025em;
 }
 html[data-elevos-theme="dark"] body.elevos-d01 #main .r31-squad {
@@ -56,18 +57,17 @@ html body.elevos-d01 #main .r31-squad .r31-roster-table { width:100%!important; 
 html body.elevos-d01 #main .r31-squad .r31-col-pos { width:47px; }
 html body.elevos-d01 #main .r31-squad .r31-col-kit { width:66px; }
 html body.elevos-d01 #main .r31-squad .r31-col-condition { width:47px; }
-html body.elevos-d01 #main .r31-squad .r31-col-stat { width:48px; }
+html body.elevos-d01 #main .r31-squad .r31-col-stat { width:56px; }
 html body.elevos-d01 #main .r31-squad .r31-col-fitness { width:48px; }
 html body.elevos-d01 #main .r31-squad .r31-roster-table th { height:24px; padding:2px 4px!important; background:linear-gradient(var(--r31-title-top),var(--r31-title-bottom))!important; color:var(--r31-title-ink)!important; font-size:10px!important; font-weight:500; border:0; box-shadow:inset 0 1px var(--r38-row-highlight,#ffffff70); text-align:center; white-space:nowrap; }
 html body.elevos-d01 #main .r31-squad .r31-roster-table th:nth-child(2) { text-align:left; }
 html body.elevos-d01 #main .r31-squad .r31-roster-table th button { display:inline-flex; align-items:center; min-height:20px; padding:0; background:transparent!important; color:var(--r31-title-ink)!important; border:0; font-size:10px; white-space:nowrap; }
 html body.elevos-d01 #main .r31-squad .r31-roster-table td { height:28px!important; padding:2px 5px!important; background:linear-gradient(var(--r38-row-base-top,#fff),var(--r38-row-base-bottom,#f2f1e9))!important; color:var(--r31-ink)!important; border:0; border-bottom:1px solid var(--r38-row-base-line,#d4d3c7)!important; box-shadow:inset 0 1px var(--r38-row-highlight,#ffffff70); text-align:center; vertical-align:middle; font-variant-numeric:tabular-nums; }
 html body.elevos-d01 #main .r31-squad .r31-roster-table td.r31-player-kit { padding-block:1px!important; }
-/* Existing total-stat thresholds: 1400–1499 yellow, 1500+ peach with red totals; shared by every roster group. */
+/* Existing row thresholds: 1400–1499 yellow, 1500+ peach. R39 keeps nonselected light totals black. */
 html body.elevos-d01 #main .r31-squad .r31-roster-row[data-stat-tier="mid"]:not(.selected) td { background:linear-gradient(var(--r38-row-mid-top,#fff2b5),var(--r38-row-mid-bottom,#f0da87))!important; border-bottom-color:var(--r38-row-mid-line,#c6b36e)!important; }
 html body.elevos-d01 #main .r31-squad .r31-roster-row[data-stat-tier="high"]:not(.selected) td { background:linear-gradient(var(--r38-row-high-top,#f6cea3),var(--r38-row-high-bottom,#edb480))!important; border-bottom-color:var(--r38-row-high-line,#c8976f)!important; }
-html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body.elevos-d01 #main .r31-squad .r31-roster-row[data-stat-tier="mid"]:not(.selected) td.r31-total { color:#9a5000!important; }
-html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body.elevos-d01 #main .r31-squad .r31-roster-row[data-stat-tier="high"]:not(.selected) td.r31-total { color:#a32119!important; }
+html:not([data-elevos-theme="dark"]) body.elevos-d01 #main .r31-squad .r31-roster-row:not(.selected) td.r31-total { color:#171717!important; }
 html body.elevos-d01 #main .r31-squad .r31-roster-row { cursor:pointer; }
 html body.elevos-d01 #main .r31-squad .r31-roster-row:hover td { filter:brightness(.97); }
 html body.elevos-d01 #main .r31-squad .r31-roster-table tr.r31-roster-row.selected td { background:linear-gradient(var(--r38-row-selected-top,#3e8bb6),var(--r38-row-selected-bottom,#236b99))!important; color:#fff!important; border-bottom-color:var(--r38-row-selected-line,#205b83)!important; }
@@ -77,7 +77,7 @@ html body.elevos-d01 #main .r31-squad .r31-roster-row[data-family="DF"] .r31-pos
 html body.elevos-d01 #main .r31-squad .r31-roster-row[data-family="FW"] .r31-pos { border-left-color:#d86048!important; }
 html body.elevos-d01 #main .r31-squad .r31-player-name>div { display:flex; align-items:center; gap:5px; min-width:0; }
 html body.elevos-d01 #main .r31-squad .r31-player-name b { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; font-weight:600; text-align:left; }
-html body.elevos-d01 #main .r31-squad .r31-total { font-size:12px; font-weight:700; text-align:right; }
+html body.elevos-d01 #main .r31-squad .r31-total { font:700 16px/1.2 Arial,sans-serif; font-variant-numeric:tabular-nums; letter-spacing:0; text-align:right; white-space:nowrap; }
 html body.elevos-d01 #main .r31-squad .r31-condition { display:inline-flex; justify-content:center; align-items:center; width:15px; height:15px; border-radius:2px; color:#fff; background:#839080; vertical-align:middle; }
 html body.elevos-d01 #main .r31-squad .r31-condition.up { background:#cf5c3c; }
 html body.elevos-d01 #main .r31-squad .r31-condition.down { background:#4380b6; }
@@ -87,9 +87,9 @@ html body.elevos-d01 #main .r31-squad .r31-fitness i { display:block; height:100
 html body.elevos-d01 #main .r31-squad .r31-fitness.tired i { background:#c29a35; }
 html body.elevos-d01 #main .r31-squad .r31-fitness.low i { background:#c9543e; }
 html body.elevos-d01 #main .r31-squad .r31-unavailable { flex:none; border-radius:2px; padding:0 3px; background:#a4382c; color:white; font-size:10px; }
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-squad .retro-uniform-r16.retro-kit-r19.r26-kit { display:inline-flex!important; width:var(--r38-kit-width,44px)!important; min-width:var(--r38-kit-width,44px)!important; height:var(--r38-kit-height,20px)!important; flex:0 0 var(--r38-kit-width,44px)!important; margin:0!important; overflow:visible!important; }
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-squad .retro-uniform-r16.retro-kit-r19.r26-kit { display:inline-flex!important; width:var(--r38-kit-width,45px)!important; min-width:var(--r38-kit-width,45px)!important; height:var(--r38-kit-height,20px)!important; flex:0 0 var(--r38-kit-width,45px)!important; margin:0!important; overflow:visible!important; }
 html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-squad .retro-uniform-r16.retro-kit-r19.r26-kit .kit-shirt-r19 { width:var(--r38-shirt-width,23px)!important; height:var(--r38-kit-height,20px)!important; flex:0 0 var(--r38-shirt-width,23px)!important; z-index:1; }
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-squad .retro-uniform-r16.retro-kit-r19.r26-kit .kit-level-r19 { width:var(--r38-badge-width,26px)!important; min-width:var(--r38-badge-width,26px)!important; flex:0 0 var(--r38-badge-width,26px)!important; height:var(--r38-badge-height,14px)!important; margin-left:var(--r38-kit-overlap,-5px)!important; padding:0 2px 0 var(--r38-badge-padding,4px)!important; font:italic 700 var(--r38-badge-font,10px)/1 Arial,sans-serif!important; }
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-squad .retro-uniform-r16.retro-kit-r19.r26-kit .kit-level-r19 { width:var(--r38-badge-width,27px)!important; min-width:var(--r38-badge-width,27px)!important; flex:0 0 var(--r38-badge-width,27px)!important; height:var(--r38-badge-height,15px)!important; margin-left:var(--r38-kit-overlap,-5px)!important; padding:0 2px 0 var(--r38-badge-padding,4px)!important; font:italic 700 var(--r38-badge-font,11px)/1 Arial,sans-serif!important; }
 html body.elevos-d01 #main .r31-squad .r31-growth-top { display:flex; align-items:center; justify-content:space-between; gap:4px; padding:7px 8px; border-bottom:1px solid var(--r31-line); font-size:11px; }
 html body.elevos-d01 #main .r31-squad .growth-auto-m30 { width:auto!important; margin:0!important; }
 html body.elevos-d01 #main .r31-squad .r31-stat-list { padding:0 8px 7px; }
@@ -160,7 +160,7 @@ html body.elevos-d01 #main .r31-squad .r31-empty { padding:16px!important; text-
   html body.elevos-d01 #main .r31-squad .r31-roster-table { min-width:330px!important; }
   html body.elevos-d01 #main .r31-squad .r31-col-pos { width:43px; }
   html body.elevos-d01 #main .r31-squad .r31-col-condition { width:41px; }
-  html body.elevos-d01 #main .r31-squad .r31-col-stat { width:45px; }
+  html body.elevos-d01 #main .r31-squad .r31-col-stat { width:52px; }
   html body.elevos-d01 #main .r31-squad .r31-col-fitness { width:42px; }
   html body.elevos-d01 #main .r31-squad .r31-player-name b { font-size:11px; }
 }

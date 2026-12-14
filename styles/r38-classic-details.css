@@ -5,9 +5,9 @@ html body.elevos-d01 #main {
   --r38-row-high-top:#f6cea3; --r38-row-high-bottom:#edb480; --r38-row-high-line:#c8976f;
   --r38-row-selected-top:#3e8bb6; --r38-row-selected-bottom:#236b99; --r38-row-selected-line:#205b83;
   --r38-row-highlight:#ffffff70;
-  --r38-kit-width:44px; --r38-kit-height:20px; --r38-shirt-width:23px;
-  --r38-badge-width:26px; --r38-badge-height:14px; --r38-kit-overlap:-5px;
-  --r38-badge-padding:4px; --r38-badge-font:10px;
+  --r38-kit-width:45px; --r38-kit-height:20px; --r38-shirt-width:23px;
+  --r38-badge-width:27px; --r38-badge-height:15px; --r38-kit-overlap:-5px;
+  --r38-badge-padding:4px; --r38-badge-font:11px;
 }
 html[data-elevos-theme="dark"] body.elevos-d01 #main {
   --r38-row-base-top:#323933; --r38-row-base-bottom:#272f2a; --r38-row-base-line:#4b554c;
