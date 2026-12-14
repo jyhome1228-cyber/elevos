@@ -172,6 +172,67 @@ function passed(label) { cases++; console.log('PASS ' + label); }
     assert.ok(navR53.height>=34&&navR53.height<=44,JSON.stringify(navR53));
     passed('R53 bottom navigation uses compact charcoal active styling');
 
+    // R54: two-step placement keeps existing career swap/save/rollback semantics.
+    const sourceR54=await page.evaluate(()=>{
+      const starters=currentLineup(),list=squadGroups().bench;
+      const p=list.find(q=>!playerUnavailable(q)&&!isBTeam213(q));
+      if(!p)throw Error('R54 QA requires an eligible bench player');
+      const slots=formationSlots103();
+      let target=slots.findIndex((slot,i)=>slot.r===p.pos&&starters[i]!=null&&!playerUnavailable(players.find(q=>q.id===starters[i])));
+      if(target<0)target=starters.findIndex(id=>id!=null&&!playerUnavailable(players.find(q=>q.id===id)));
+      if(target<0)throw Error('R54 QA requires a filled healthy starter position');
+      return {candidate:p.id,name:p.name,target,previous:starters[target],lineup:starters.slice()};
+    });
+    assert.equal(await page.locator('.r54-lineup .tm-pitch-dot[data-r54-slot]').count(),11);
+    assert.equal(await page.locator('.r54-lineup').getAttribute('data-armed'),'false');
+    await page.locator('.r31-roster-row[data-player-id="'+sourceR54.candidate+'"]').click();
+    assert.equal(await page.evaluate(()=>Number(selectedPlayer)),sourceR54.candidate);
+    await page.locator('.r54-place-player').click();
+    assert.equal(await page.locator('.r54-lineup').getAttribute('data-armed'),'true');
+    assert.equal(await page.locator('.r54-lineup .tm-pitch-dot[data-r54-slot]').count(),11);
+    assert.ok((await page.locator('.r54-lineup-guide').innerText()).includes(sourceR54.name));
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.r54-lineup').getAttribute('data-armed'),'false');
+    assert.deepEqual(await page.evaluate(()=>currentLineup().slice()),sourceR54.lineup);
+    passed('R54 selection shows eleven candidate slots; Escape cancels without changing lineup');
+
+    await page.locator('.r54-place-player').click();
+    await page.locator('.r54-lineup .tm-pitch-dot[data-r54-slot="'+sourceR54.target+'"]').click();
+    const promotedR54=await page.evaluate(target=>{
+      const ids=currentLineup(),saved=JSON.parse(readGameCache(saveKey));
+      const key=manager+':'+formation;
+      return {id:ids[target],saved:saved.lineups[key]?.[target],
+        selected:selectedPlayer,bench:squadGroups().bench.map(p=>p.id),
+        armed:document.querySelector('.r54-lineup')?.dataset.armed};
+    },sourceR54.target);
+    assert.equal(promotedR54.id,sourceR54.candidate);
+    assert.equal(promotedR54.saved,sourceR54.candidate);
+    assert.equal(promotedR54.selected,sourceR54.candidate);
+    assert.equal(promotedR54.armed,'false');
+    assert.ok(promotedR54.bench.includes(sourceR54.previous),
+      'the substituted starter must remain on the bench');
+    passed('R54 bench-to-starter promotion saves once, updates selected card and retains outgoing bench player');
+
+    const secondR54=await page.evaluate(start=>{
+      const ids=currentLineup(),slots=formationSlots103(),first=slots[start];
+      const same=ids.findIndex((id,i)=>i!==start&&id!=null&&ROLE_FAMILY[slots[i].r]===ROLE_FAMILY[first.r]);
+      const next=same>=0?same:ids.findIndex((id,i)=>i!==start&&id!=null);
+      return {next,id:ids[next]};
+    },sourceR54.target);
+    assert.ok(secondR54.next>=0);
+    await page.locator('.r54-place-player').click();
+    await page.locator('.r54-lineup .tm-pitch-dot[data-r54-slot="'+secondR54.next+'"]').click();
+    const swappedR54=await page.evaluate(([first,second])=>{
+      const ids=currentLineup(),saved=JSON.parse(readGameCache(saveKey));
+      return {first:ids[first],second:ids[second],
+        saved:saved.lineups[manager+':'+formation]?.slice()};
+    },[sourceR54.target,secondR54.next]);
+    assert.equal(swappedR54.first,secondR54.id);
+    assert.equal(swappedR54.second,sourceR54.candidate);
+    assert.equal(swappedR54.saved[sourceR54.target],secondR54.id);
+    assert.equal(swappedR54.saved[secondR54.next],sourceR54.candidate);
+    passed('R54 starter-to-starter swaps preserve both players and persist formation');
+
     const points=await page.evaluate(()=>myPlayers().find(q=>q.id===selectedPlayer).pts);
     await page.locator('.r45-player-info .r45-group-toggle').first().click();
     assert.equal(await page.locator('.r45-group-details').first().isVisible(),true);
