@@ -396,6 +396,31 @@ function passed(label) { cases++; console.log('PASS ' + label); }
       assert.deepEqual(await wallet(),before);
     }
     passed('LP-only enhancement displays original card and comparison without material selection or pre-confirmation spending');
+    // R59: verify exact identity when selecting a second card and switching to the squad.
+    const inspectOriginal=()=>page.evaluate(()=>{
+      const host=document.querySelector('.r59-enhance-card-preview'),card=host?.querySelector('.official-player-card'),rect=card?.getBoundingClientRect(),face=card?.querySelector('.opc-face .r49-face'),fr=face?.getBoundingClientRect(),panel=host?.closest('.r37-enhance-panel'),pr=panel?.getBoundingClientRect();
+      return {id:host?.dataset.cardPlayerId,name:card?.querySelector('.opc-name')?.textContent,visible:!!rect&&rect.width>=150&&rect.height>=180&&getComputedStyle(card).visibility==='visible'&&Number(getComputedStyle(card).opacity)>0,face:!!fr&&fr.width*fr.height>=400&&!!face.querySelector('.face-fallback svg,.r49-face-fallback svg'),inside:!!rect&&!!pr&&rect.left>=pr.left&&rect.right<=pr.right+1,release:document.querySelector('.r37-enhance')?.dataset.enhanceUi};
+    });
+    const beforePreview=await wallet();
+    let preview=await inspectOriginal();
+    assert.equal(preview.id,String(upgrade.id));assert.equal(preview.name,upgrade.name);assert.equal(preview.visible,true);assert.equal(preview.face,true);assert.equal(preview.inside,true);assert.equal(preview.release,'r59');
+    const nextRow=page.locator('.r37-enhance-row:not(.selected)').first();
+    if(await nextRow.count()){
+      const nextId=await nextRow.getAttribute('data-enhance-id');
+      const nextName=await nextRow.locator('.r37-enhance-player b').innerText();
+      await nextRow.click();
+      preview=await inspectOriginal();
+      assert.equal(preview.id,nextId);assert.equal(preview.name,nextName);assert.equal(preview.visible,true);assert.equal(preview.face,true);
+    }
+    await page.locator('.r37-enhance-tabs button').first().click();
+    const squadId=await page.locator('.r37-enhance-row.selected').getAttribute('data-enhance-id');
+    preview=await inspectOriginal();assert.equal(preview.id,squadId);assert.equal(preview.visible,true);assert.equal(preview.inside,true);
+    await shot('r59-enhance-original-card-desktop');
+    await page.setViewportSize({width:1024,height:900});
+    preview=await inspectOriginal();assert.equal(preview.visible,true);assert.equal(preview.inside,true);
+    await shot('r59-enhance-original-card-tablet');
+    assert.deepEqual(await wallet(),beforePreview);
+    passed('original enhancement card is large, visible and follows selection in both squad and owned-card tabs');
     assert.deepEqual(errors,[]);
     passed('no uncaught browser errors across the complete collection flow');
     console.log(cases+' classic player/pack integration cases passed');
