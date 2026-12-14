@@ -203,3 +203,46 @@ html body.elevos-d01 #main .r31-squad .r40-selected-heading small,html body.elev
 html body.elevos-d01 #main .r31-squad .r40-selected-meta{display:grid;gap:3px;text-align:right;white-space:nowrap;font-size:11px}
 html body.elevos-d01 #main .r31-squad .r40-selected-meta b{font:700 14px/1.2 Arial,sans-serif}
 @media(max-width:440px){html body.elevos-d01 #main .r31-squad .r40-selected-header{gap:6px;padding:5px}html body.elevos-d01 #main .r31-squad .r40-club-crest{display:none}html body.elevos-d01 #main .r31-squad .r40-selected-heading h1{font-size:13px!important}}
+
+
+/* R41: use the existing official card artwork in the selected player sidebar.
+   Scope changes to squad so shop, inventory, and enhancement cards stay unchanged. */
+html body.elevos-d01 #main#main .r31-squad .r41-selected-summary {
+  display:grid!important; grid-template-columns:minmax(0,112px) minmax(0,1fr);
+  align-items:center; gap:9px; padding:9px 8px 8px;
+}
+html body.elevos-d01 #main#main .r31-squad .r41-original-card {
+  display:block; min-width:0; width:100%; max-width:112px; margin:0;
+}
+html body.elevos-d01 #main#main .r31-squad .r41-original-card>.official-player-card {
+  width:100%!important; max-width:100%!important; min-width:0!important;
+  height:auto!important; margin:0!important; aspect-ratio:3/5!important;
+  box-sizing:border-box; flex:none!important;
+}
+html body.elevos-d01 #main#main .r31-squad .r41-selected-meta {min-width:0;align-self:center}
+html body.elevos-d01 #main#main .r31-squad .r41-selected-meta h3 {font-size:13px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+html body.elevos-d01 #main#main .r31-squad .r41-selected-meta p {font-size:11px;line-height:1.5;margin-top:4px;overflow-wrap:anywhere}
+html body.elevos-d01 #main#main .r31-squad .r31-player-health {border-top:1px solid var(--r31-line);padding-top:7px}
+html body.elevos-d01 #main#main .r31-squad .r40-selected-header {min-height:78px;gap:8px;padding:5px 9px}
+html body.elevos-d01 #main#main .r31-squad .r40-portrait {display:flex!important;align-items:center;justify-content:center;isolation:isolate;position:relative;overflow:hidden;width:72px;height:72px;flex:0 0 72px;background:#fff!important}
+html body.elevos-d01 #main#main .r31-squad .r40-portrait>span {display:block!important;position:relative!important;visibility:visible!important;opacity:1!important;width:72px!important;height:72px!important;min-width:72px!important;max-width:none!important;min-height:72px!important;max-height:none!important;overflow:hidden!important;transform:none!important}
+html body.elevos-d01 #main#main .r31-squad .r40-portrait .face-fallback {display:block!important;position:absolute!important;inset:0!important;z-index:0;opacity:1!important;visibility:visible!important}
+html body.elevos-d01 #main#main .r31-squad .r40-portrait .face-fallback svg {display:block!important;width:100%!important;height:100%!important;visibility:visible!important;opacity:1!important;border-radius:0!important}
+html body.elevos-d01 #main#main .r31-squad .r40-portrait .face-fallback svg>rect:first-child {fill:#fff!important}
+html body.elevos-d01 #main#main .r31-squad .r40-portrait .face-tile>img {position:absolute!important;max-width:none!important;max-height:none!important;z-index:1;opacity:1!important;visibility:visible!important}
+html body.elevos-d01 #main#main .r31-squad .r40-growth-summary {padding:9px 10px 8px;gap:10px}
+html body.elevos-d01 #main#main .r31-squad .r40-stat-list {padding:5px 10px 6px}
+html body.elevos-d01 #main#main .r31-squad .r40-growth-group {padding:3px 0}
+html body.elevos-d01 #main#main .r31-squad .r40-group-label {margin:0 0 2px 22px;font-size:11px}
+html body.elevos-d01 #main#main .r31-squad .r40-gauge-row {grid-template-columns:18px minmax(0,1fr) 17px;gap:4px}
+html body.elevos-d01 #main#main .r31-squad :is(.r40-group-plus,.r40-group-toggle) {height:18px!important;font-size:12px!important}
+html body.elevos-d01 #main#main .r31-squad .r40-group-toggle {font-size:9px!important}
+html body.elevos-d01 #main#main .r31-squad .r40-gauge {height:17px}
+html body.elevos-d01 #main#main .r31-squad .r40-gauge i {inset:1px auto 1px 1px;max-width:calc(100% - 2px)}
+html body.elevos-d01 #main#main .r31-squad .r40-gauge em {top:1px;bottom:1px}
+html body.elevos-d01 #main#main .r31-squad .r40-gauge b {min-width:32px;font-size:10px}
+html body.elevos-d01 #main#main .r31-squad .r40-auto {padding:0 10px 6px}
+html body.elevos-d01 #main#main .r31-squad .r40-bio {padding:6px 10px;gap:3px 12px}
+@media(max-width:440px){
+  html body.elevos-d01 #main#main .r31-squad .r41-selected-summary{grid-template-columns:112px minmax(0,1fr)}
+}
