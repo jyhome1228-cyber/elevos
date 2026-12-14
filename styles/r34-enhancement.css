@@ -73,7 +73,7 @@ html body .r34-enhance-dialog .r34-enhance-footer {position: static; display: gr
 html body .r34-enhance-dialog .r34-enhance-receipt {font-size: 11px; text-align: center; color: var(--r34-muted); overflow-wrap: anywhere;}
 html body .r34-enhance-dialog .r34-enhance-action {appearance: none; width: 100%; min-height: 36px; padding: 7px 12px; margin: 0; border: 1px solid var(--r34-line); border-radius: 2px; background: var(--r34-head); color: var(--r34-text); box-shadow: inset 0 1px #ffffff80; font: 650 13px/1.4 Pretendard,Arial,sans-serif; cursor: pointer;}
 html body .r34-enhance-dialog .r34-enhance-action:hover {filter: brightness(.97);}
-html body .r34-enhance-dialog .r34-enhance-action:focus-visible {outline: 2px solid #2c73a5; outline-offset: 2px;}
+html body .r34-enhance-dialog .r34-enhance-action:focus-visible {outline: 2px solid var(--r34-text); outline-offset: 2px;}
 html body .r34-enhance-dialog[data-phase="charging"] .r34-enhance-uniform {animation: r34-enhance-charge var(--r34-charge-duration) ease-in-out both;}
 html body .r34-enhance-dialog[data-phase="charging"] .r34-enhance-progress i {animation: r34-enhance-progress var(--r34-charge-duration) ease-in-out both;}
 html body .r34-enhance-dialog[data-phase="success"] .r34-enhance-uniform {animation: r34-enhance-reveal .48s cubic-bezier(.16,.75,.25,1) both;}
@@ -83,7 +83,7 @@ html body .r34-enhance-dialog[data-phase="failure"] .r34-enhance-uniform {animat
 html body dialog.r34-enhance-dialog[data-phase="failure"] .r34-enhance-status h3 {color: var(--r34-failure) !important;}
 html body .r34-enhance-dialog:not([data-phase="charging"]) .r34-enhance-progress i {transform: scaleX(1);}
 html body .r34-enhance-dialog[data-phase="failure"] .r34-enhance-progress i {background: #a7735f;}
-html body .r34-enhance-dialog:not([data-phase="charging"]) .r34-enhance-action {background: #2c73a5; color: #fff; border-color: #235c88;}
+html body .r34-enhance-dialog:not([data-phase="charging"]) .r34-enhance-action {background: #343a40; color: #fff; border-color: #272c31;}
 html[data-elevos-theme="dark"] body dialog.r34-enhance-dialog {--r34-surface: #232b31; --r34-head: linear-gradient(#3b464e,#2a343b); --r34-stage: #1d2827; --r34-line: #65746c; --r34-text: #f1f4ed; --r34-muted: #c0cbbd; --r34-success: #a8d28d; --r34-failure: #e6ad90; color-scheme: dark; box-shadow: 0 16px 48px #0008;}
 @keyframes r34-enhance-charge {0%{transform:scale(1)}45%{transform:scale(1.035)}80%{transform:scale(.97)}100%{transform:scale(1)}}
 @keyframes r34-enhance-progress {from{transform:scaleX(0)}to{transform:scaleX(1)}}

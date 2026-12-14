@@ -24,5 +24,5 @@ html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-activ
 html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r06-enhance .r06-estimate strong{font-variant-numeric:tabular-nums;white-space:nowrap}
 html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r06-enhance .enhance-center-metrics>div{min-width:0;overflow-wrap:anywhere}
 html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r06-enhance .enhance-center-metrics strong{font-variant-numeric:tabular-nums}
-html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r06-enhance .cta-primary:not(:disabled){background:#286ba5!important;color:#fff!important;border-color:#245887!important}
+html:not([data-elevos-theme="dark"]) body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r06-enhance .cta-primary:not(:disabled){background:#343a40!important;color:#fff!important;border-color:#272c31!important}
 html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r06-enhance .cta-primary{min-height:38px!important}

@@ -9,7 +9,8 @@ html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-a
   --r31-shell-line: #bfc5cd;
   --r31-shell-surface: #ffffff;
   --r31-shell-head: linear-gradient(#ffffff, #e6e9ed);
-  --r31-shell-accent: #2c73a5;
+  --r31-shell-accent: #343a40;
+  --r31-shell-control-hover: #e6e9ed;
 }
 html:not([data-elevos-theme="dark"]) body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) {
   background: #ffffff !important;
@@ -20,7 +21,8 @@ html[data-elevos-theme="dark"] body.elevos-d01.r31-classic-shell:not(.entry-lock
   --r31-shell-line: #526171;
   --r31-shell-surface: #242e38;
   --r31-shell-head: linear-gradient(#3e4c59, #293642);
-  --r31-shell-accent: #448bc0;
+  --r31-shell-accent: #d5dce4;
+  --r31-shell-control-hover: #444c54;
 }
 html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header {
   min-height: 44px !important;
@@ -95,46 +97,48 @@ html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-a
   color: var(--r31-shell-text) !important;
 }
 html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 {
-  row-gap: 3px !important;
+  row-gap: 5px !important;
   padding-top: 3px !important;
   border-top: 1px solid var(--r31-shell-line) !important;
   box-shadow: 0 -1px 4px #202a3512 !important;
-  background: var(--r31-shell-head) !important;
+  background: var(--r31-shell-surface) !important;
   color: var(--r31-shell-text) !important;
 }
-html:not([data-elevos-theme="dark"]) body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 {background: var(--r31-shell-head) !important;}
+html:not([data-elevos-theme="dark"]) body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 {background: var(--r31-shell-surface) !important;}
 html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav {
   min-height: 34px !important;
   height: 34px !important;
   padding: 4px 8px !important;
   font-size: 12px !important;
   border: 1px solid var(--r31-shell-line) !important;
-  border-radius: 1px !important;
+  border-radius: 0 !important;
   flex-direction: row !important;
-  background: var(--r31-shell-head) !important;
+  background: var(--r31-shell-surface) !important;
   color: var(--r31-shell-text) !important;
 }
 html:not([data-elevos-theme="dark"]) body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav {
-  background: linear-gradient(#ffffff, #e6e9ed) !important;
+  background: #f7f8fa !important;
   color: var(--r31-shell-text) !important;
 }
 html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav:is(.active,[aria-current="page"]) {
-  background: linear-gradient(#347ca9, #286894) !important;
-  border-color: #225f8f !important;
+  background: #343a40 !important;
+  border-color: #272c31 !important;
   color: #fff !important;
-  box-shadow: inset 0 1px #ffffff40 !important;
+  box-shadow: none !important;
 }
 html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 :is(#primary-subnav button.subnav-tile-v31,.subnav-page-tools265 .btn,#d01-utilities .btn) {
   min-height: 26px !important;
   height: 26px !important;
   padding: 3px 7px !important;
   font-size: 11px !important;
-  border-radius: 1px !important;
+  border-radius: 0 !important;
   color: var(--r31-shell-text) !important;
-  background: var(--r31-shell-head) !important;
+  background: var(--r31-shell-surface) !important;
   border-color: var(--r31-shell-line) !important;
 }
-html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #primary-subnav button.subnav-tile-v31.on {color: #fff !important;background: #2c73a5 !important;border-color: #225f8f !important;}
+html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #primary-subnav button.subnav-tile-v31.on {color: #fff !important;background: #343a40 !important;border-color: #272c31 !important;}
+html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 :is(#nav.sidebar .nav:not(.active):not([aria-current="page"]),#primary-subnav .subnav-tile-v31:not(.on)):hover {background:var(--r31-shell-control-hover)!important;color:var(--r31-shell-text)!important;}
+html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 :is(.nav,.subnav-tile-v31,.btn):focus-visible {outline:2px solid var(--r31-shell-accent)!important;outline-offset:1px;position:relative;z-index:1;}
 html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52 #d01-full-menu-toggle {color: var(--r31-shell-text) !important;}
 
 /* Three fixed columns: club and squad, next match and schedule, league results. */
@@ -274,7 +278,7 @@ html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-a
   margin-top: 2px !important; gap: 5px !important;
 }
 html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-match-actions>button {
-  min-height: 38px !important; font-size: 13px !important; border-radius: 2px !important; background: linear-gradient(#347ca9,#286894) !important; color: #fff !important; border: 1px solid #225f8f !important; box-shadow: inset 0 1px #ffffff40 !important;
+  min-height: 38px !important; font-size: 13px !important; border-radius: 2px !important; background: #343a40 !important; color: #fff !important; border: 1px solid #272c31 !important; box-shadow: none !important;
 }
 html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-match-actions>button:disabled {
   opacity: .55;
@@ -359,7 +363,7 @@ html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-a
 html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) :is(.client-page-heading,#main#main) {width:100%!important;max-width:var(--elevos-client-width)!important;margin-inline:auto!important;box-sizing:border-box;}
 html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 {padding-inline:var(--elevos-client-inline)!important;box-sizing:border-box;}
 html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52 #nav.sidebar {grid-template-columns:repeat(8,minmax(0,1fr))!important;}
-html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52 #primary-subnav {min-height:30px!important;}
+html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52 #primary-subnav {min-height:30px!important;align-items:center!important;gap:6px!important;}
 
 /* Season fixtures and the current squad use the lobby's available height.
  * Existing calendar buttons retain their original callbacks and cup ordering. */
@@ -408,7 +412,7 @@ html body.elevos-d01.r31-classic-shell #main#main .r31-lobby .r35-fixture-row.wi
 html body.elevos-d01.r31-classic-shell #main#main .r31-lobby .r35-fixture-row.loss .r35-fixture-status {color:#aa3d35;}
 html body.elevos-d01.r31-classic-shell #main#main .r31-lobby .r35-recent-list .r35-fixture-row {grid-template-columns:69px 17px minmax(0,1fr) 48px;gap:4px;}
 html body.elevos-d01.r31-classic-shell #main#main .r31-lobby :is(.r35-lineup-row,.r35-fixture-row):hover:not(:disabled) {background:#eaf2f9;color:#235b83;}
-html body.elevos-d01.r31-classic-shell #main#main .r31-lobby :is(.r35-lineup-row,.r35-fixture-row,.r35-fixture-list):focus-visible {outline:2px solid #2c73a5;outline-offset:-2px;}
+html body.elevos-d01.r31-classic-shell #main#main .r31-lobby :is(.r35-lineup-row,.r35-fixture-row,.r35-fixture-list):focus-visible {outline:2px solid var(--r31-shell-accent);outline-offset:-2px;}
 html[data-elevos-theme="dark"] body.elevos-d01.r31-classic-shell #main#main .r31-lobby .r35-fixture-row:is(.next,.live),html[data-elevos-theme="dark"] body.elevos-d01.r31-classic-shell #main#main .r31-lobby :is(.r35-lineup-row,.r35-fixture-row):hover:not(:disabled) {background:#2c506b;color:#fff;}
 
 @media (min-width: 1001px) and (max-height: 800px) {
