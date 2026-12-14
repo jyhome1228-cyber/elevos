@@ -50,7 +50,8 @@ jobs:
       - name: Install browser test tools
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps chromium
+          # Hosted runners already have browser dependencies; avoid blocked apt mirror.
+          npx playwright install chromium
       - name: Check direct-play input and rendering
         run: node tests/direct-input-r33.cjs
       - name: Check physical first touch R45
