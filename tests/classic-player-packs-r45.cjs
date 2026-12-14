@@ -239,7 +239,7 @@ function passed(label) { cases++; console.log('PASS ' + label); }
     assert.equal(await page.evaluate(()=>myPlayers().find(q=>q.id===selectedPlayer).pts),points);
     passed('group + expands individual stats without spending growth points');
 
-    await page.locator('.r31-selected-actions button').first().click();
+    await page.locator('.r31-selected-actions button').filter({hasText:'선수 카드'}).first().click();
     assert.equal(await page.locator('#r45-player-detail').evaluate(el=>el.open),true);
     assert.equal(await page.locator('#r45-player-detail .r45-detail-heading').evaluate(el=>Math.round(el.getBoundingClientRect().height)),28);
     assert.equal(await page.locator('#r45-player-detail .r45-player-info').getAttribute('data-editable'),'false');
