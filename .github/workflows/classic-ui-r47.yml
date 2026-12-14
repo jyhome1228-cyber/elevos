@@ -1,0 +1,57 @@
+name: Classic player and packs R47 QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ui/classic-squad-r31.js'
+      - 'ui/classic-player-detail-r45.js'
+      - 'ui/classic-packs-r45.js'
+      - 'ui/classic-market-r44.js'
+      - 'styles/r45-player-info.css'
+      - 'styles/r47-classic-complete.css'
+      - 'game/index.html'
+      - 'tests/classic-player-packs-r45.cjs'
+      - 'tests/classic-market-r44.cjs'
+      - '.github/workflows/classic-ui-r47.yml'
+  pull_request:
+    paths:
+      - 'ui/classic-squad-r31.js'
+      - 'ui/classic-player-detail-r45.js'
+      - 'ui/classic-packs-r45.js'
+      - 'ui/classic-market-r44.js'
+      - 'styles/r45-player-info.css'
+      - 'styles/r47-classic-complete.css'
+      - 'game/index.html'
+      - 'tests/classic-player-packs-r45.cjs'
+      - 'tests/classic-market-r44.cjs'
+      - '.github/workflows/classic-ui-r47.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  classic-ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate classic UI JavaScript
+        run: |
+          node --check ui/classic-squad-r31.js
+          node --check ui/classic-market-r44.js
+          node --check ui/classic-player-detail-r45.js
+          node --check ui/classic-packs-r45.js
+          node --check tests/classic-player-packs-r45.cjs
+      - name: Test auction search and pricing logic
+        run: node tests/classic-market-r44.cjs
+      - name: Install headless browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test player dossier and pack opening across screen widths
+        run: node tests/classic-player-packs-r45.cjs
