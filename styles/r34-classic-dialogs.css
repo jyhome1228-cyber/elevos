@@ -1,21 +1,21 @@
-/* R34: ordinary game dialogs share the light shell's cream and silver surfaces.
+/* R34: ordinary game dialogs share the light shell's white and silver surfaces.
  * Keep this after the legacy inline styles. Scope to light/soft/default only;
  * player-card art, crests, match canvases and cinematic reward stages stay intact.
- * The legacy soft palette is dark, so these are dialog-local semantic colors. */
+ * Dialog-local semantic colors keep older page themes from leaking into forms. */
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) {
-  --r34-dialog-paper:#f5f7ee;
-  --r34-dialog-inset:#fbfcf7;
-  --r34-dialog-raised:#e8ecdf;
-  --r34-dialog-line:#aab4a1;
-  --r34-dialog-ink:#293326;
-  --r34-dialog-muted:#596451;
-  --r34-dialog-silver:linear-gradient(180deg,#fbfcf8,#dfe5d7);
-  --r34-dialog-primary:linear-gradient(180deg,#617c4f,#4f6b3e);
+  --r34-dialog-paper:#ffffff;
+  --r34-dialog-inset:#f7f8fa;
+  --r34-dialog-raised:#f7f8fa;
+  --r34-dialog-line:#bfc5cd;
+  --r34-dialog-ink:#252b32;
+  --r34-dialog-muted:#59616c;
+  --r34-dialog-silver:linear-gradient(180deg,#fff,#e6e9ed);
+  --r34-dialog-primary:#2c73a5;
   --r34-dialog-primary-ink:#fff;
-  --r34-dialog-focus:#4d7b94;
-  --r34-dialog-selected:#386b91;
-  --r34-dialog-disabled:#e2e6dc;
-  --r34-dialog-disabled-ink:#737b6d;
+  --r34-dialog-focus:#2c73a5;
+  --r34-dialog-selected:#2c73a5;
+  --r34-dialog-disabled:#e6e9ed;
+  --r34-dialog-disabled-ink:#737b85;
 }
 
 /* One real dialog root supplies specificity above the old body-level !important
@@ -26,9 +26,9 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
   color:var(--r34-dialog-ink)!important;
   border-color:var(--r34-dialog-line)!important;
   border-radius:4px!important;
-  box-shadow:0 14px 42px #1c271a40,inset 0 1px #fff!important;
+  box-shadow:0 14px 42px #252b3240,inset 0 1px #fff!important;
   color-scheme:light;
-  scrollbar-color:#a4b098 var(--r34-dialog-raised);
+  scrollbar-color:#9aa4af var(--r34-dialog-raised);
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog)>.game-dialog-content:not(:where(.immortal-forge232,.immortal-modal228,.ln-dossier174,.archive-dossier,.ba104,.batch-reveal,.star-road-reveal,.position-result170,.rare-congrats64,.reward-notice58,.growth-success-new,.pack-confirm-v2))> :is(h2,h3,p,label,.row,.eyebrow,.muted,.cost-row) {
   color:var(--r34-dialog-ink)!important;
@@ -62,7 +62,7 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .coupon-panel150 .coupon-actions151 button.btn[type="submit"]:not(:disabled) {
   background:var(--r34-dialog-primary)!important;
   color:var(--r34-dialog-primary-ink)!important;
-  border-color:#526e42!important;
+  border-color:#245f88!important;
   box-shadow:inset 0 1px #ffffff45!important;
   border-radius:3px!important;
   text-shadow:none!important;
@@ -77,7 +77,7 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog)>.game-dialog-content:not(:where(.immortal-forge232,.immortal-modal228,.ln-dossier174,.archive-dossier,.ba104,.batch-reveal,.star-road-reveal,.position-result170,.rare-congrats64,.reward-notice58,.growth-success-new,.pack-confirm-v2)) .btn:disabled {
   background:var(--r34-dialog-disabled)!important;
   color:var(--r34-dialog-disabled-ink)!important;
-  border-color:#bec6b7!important;
+  border-color:#bfc5cd!important;
   box-shadow:none!important;
   opacity:1!important;
 }
@@ -86,7 +86,7 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
   color:var(--r34-dialog-ink)!important;
   border-color:var(--r34-dialog-line)!important;
   color-scheme:light;
-  box-shadow:inset 0 1px 2px #34452b0d!important;
+  box-shadow:inset 0 1px 2px #252b320d!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog)>.game-dialog-content :is(button,input,select,textarea):focus-visible {
   outline:2px solid var(--r34-dialog-focus)!important;
@@ -98,15 +98,15 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
   border-color:var(--r34-dialog-line)!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog) .economy-busy-v35 {
-  background:#f5f7eef2!important;
+  background:#fffffff2!important;
   color:var(--r34-dialog-ink)!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog) .economy-busy-v35 small {
   color:var(--r34-dialog-muted)!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#elevos-game-dialog,.game-dialog) .economy-busy-v35 i {
-  border-color:#abb99a70;
-  border-top-color:#506f3d;
+  border-color:#bfc5cd70;
+  border-top-color:#2c73a5;
 }
 
 /* Material choice: retain enhancement badges and blue selected-row contrast. */
@@ -145,7 +145,7 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
 
 /* Player dossier, reserve selection and jersey selection. Card art is untouched. */
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal {
-  box-shadow:0 14px 42px #1c271a40,inset 0 1px #fff!important;
+  box-shadow:0 14px 42px #252b3240,inset 0 1px #fff!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal::after {
   background:none!important;
@@ -170,8 +170,8 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal .dossier-main>.player-skills .skill-chip {
   background:var(--r34-dialog-inset)!important;
-  color:var(--r34-skill-role,#596451)!important;
-  border-left-color:var(--r34-skill-role,#596451)!important;
+  color:var(--r34-skill-role,#59616c)!important;
+  border-left-color:var(--r34-skill-role,#59616c)!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal .dossier-main>.player-skills .skill-chip>span {color:var(--r34-dialog-ink)!important;}
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .tm-detail-modal .dossier-main>.player-skills [data-skill-role="FW"] {--r34-skill-role:#a33143;}
@@ -199,13 +199,13 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
   box-shadow:inset 0 1px #fff!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .jersey-picker-modal .jersey-number.occupied {
-  background:#e4e7de!important;
-  border-color:#bbc1b3!important;
+  background:#e6e9ed!important;
+  border-color:#bfc5cd!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog .jersey-picker-modal .jersey-number:is(.chosen,.current) {
-  background:#dce8ce!important;
-  border-color:#69824f!important;
-  box-shadow:inset 0 0 0 1px #69824f!important;
+  background:#eaf2f8!important;
+  border-color:#2c73a5!important;
+  box-shadow:inset 0 0 0 1px #2c73a5!important;
 }
 
 /* Gift dialog already consumes named colors; override those local tokens. */
@@ -216,7 +216,7 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
   --g-ink:var(--r34-dialog-ink);
   --g-muted:var(--r34-dialog-muted);
   --g-accent:#6c531f;
-  --g-fill:#5f7f45;
+  --g-fill:#2c73a5;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog>.game-dialog-content.gift-v5 .gift-tabs>.btn:is(.on,[aria-selected="true"]):not(:disabled),
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #elevos-game-dialog>.game-dialog-content.shop-quantity200 .qty-presets>.btn.qty-selected:not(:disabled) {
@@ -230,7 +230,7 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
   background:var(--r34-dialog-paper)!important;
   color:var(--r34-dialog-ink)!important;
   border-color:var(--r34-dialog-line)!important;
-  box-shadow:0 8px 24px #26311e30!important;
+  box-shadow:0 8px 24px #252b3230!important;
   color-scheme:light;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body .hud-settings-v1 .hud-settings-panel-v1 :is(.name-lang-button,.theme-option-l18,button),
@@ -241,9 +241,9 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
   box-shadow:inset 0 1px #fff!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body .hud-settings-v1 .hud-settings-panel-v1 :is(.theme-option-l18[aria-pressed="true"],button:hover:not(:disabled)) {
-  background:#e1ebd5!important;
+  background:#eaf2f8!important;
   color:var(--r34-dialog-ink)!important;
-  border-color:#71885c!important;
+  border-color:#2c73a5!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body .hud-settings-v1 .hud-settings-panel-v1 :is(.theme-copy-l18 strong,.theme-setting242>label,.r15-policy-links>summary) {
   color:var(--r34-dialog-ink)!important;
@@ -258,7 +258,7 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
   color:var(--r34-dialog-ink)!important;
   border-color:var(--r34-dialog-line)!important;
   border-radius:4px;
-  box-shadow:0 6px 20px #26311e30!important;
+  box-shadow:0 6px 20px #252b3230!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#rookie-save-tip191,.rookie-save-tip191)::before,
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#rookie-save-tip191,.rookie-save-tip191)::after {
@@ -291,7 +291,7 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
   background:var(--r34-dialog-paper)!important;
   color:var(--r34-dialog-ink)!important;
   border-color:var(--r34-dialog-line)!important;
-  box-shadow:0 12px 36px #26311e45!important;
+  box-shadow:0 12px 36px #252b3245!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#tab-help-v36,#dashboard-tour-v13,#guided-tour47,#master-guide45) :is(h2,h3,p,.tour-top,.master-guide-head45 small,.master-guide-body45 article small) {
   color:var(--r34-dialog-ink)!important;
@@ -306,12 +306,12 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#tab-help-v36,#dashboard-tour-v13,#guided-tour47,#master-guide45) :is(.btn.on,[data-next],[data-guided]) {
   background:var(--r34-dialog-primary)!important;
   color:var(--r34-dialog-primary-ink)!important;
-  border-color:#526e42!important;
+  border-color:#245f88!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#tab-help-v36,#dashboard-tour-v13,#guided-tour47,#master-guide45) .btn:disabled {
   background:var(--r34-dialog-disabled)!important;
   color:var(--r34-dialog-disabled-ink)!important;
-  border-color:#bec6b7!important;
+  border-color:#bfc5cd!important;
   box-shadow:none!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #master-guide45 .master-guide-flow45 {
@@ -320,10 +320,10 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
   border-color:var(--r34-dialog-line)!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #master-guide45 .master-guide-progress45 {
-  background:#dce3d3!important;
+  background:#e6e9ed!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #master-guide45 .master-guide-progress45 i {
-  background:#6b874f!important;
+  background:#2c73a5!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body #guided-tour47 .guided-note47 {
   color:var(--r34-dialog-muted)!important;
@@ -334,7 +334,7 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
   background:var(--r34-dialog-inset)!important;
   color:var(--r34-dialog-ink)!important;
   border-color:var(--r34-dialog-line)!important;
-  box-shadow:inset 0 1px 2px #34452b0d!important;
+  box-shadow:inset 0 1px 2px #252b320d!important;
   color-scheme:light;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body.elevos-d01 #main .ps02-search-bar :is(.ps02-search-submit,.ps02-search-reset) {
@@ -347,7 +347,7 @@ html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos
   background:var(--r34-dialog-inset)!important;
   color:var(--r34-dialog-ink)!important;
   border-color:var(--r34-dialog-line)!important;
-  box-shadow:0 5px 16px #26311e30!important;
+  box-shadow:0 5px 16px #252b3230!important;
 }
 html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body :is(#main,#elevos-game-dialog) .game-select-menu>button {
   background:var(--r34-dialog-inset)!important;

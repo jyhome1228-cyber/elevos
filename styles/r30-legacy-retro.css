@@ -16,18 +16,17 @@ html[data-elevos-theme="light"] body.elevos-d01 #main#main :is(.r14-workspace .r
 html[data-elevos-theme="light"] body.elevos-d01 #main#main .r08-quests{--q-bg:#f5f7f9;--q-head:#d9e0e7;--q-text:#26323e;--q-muted:#536170;--q-line:#a2abb4;--q-alt:#e6eaef}
 
 
-/* R19: paired metal jersey and dark level plate, compact enough for roster tables. */
-html body.elevos-d01 #main#main .retro-uniform-r16.retro-kit-r19{display:inline-flex!important;align-items:center;justify-content:flex-start;flex:0 0 65px!important;width:65px!important;height:32px!important;gap:0;filter:none;vertical-align:middle;white-space:nowrap}
-html body.elevos-d01 #main#main .kit-shirt-r19{position:relative;isolation:isolate;display:grid;place-items:center;flex:0 0 36px;width:36px;height:32px;z-index:1;filter:drop-shadow(0 1px 1px #0008)}
-html body.elevos-d01 #main#main .kit-shirt-r19::before,html body.elevos-d01 #main#main .kit-shirt-r19::after{content:"";position:absolute;inset:0;clip-path:polygon(32% 3%,43% 12%,57% 12%,68% 3%,88% 16%,99% 47%,79% 62%,72% 49%,72% 97%,28% 97%,28% 49%,21% 62%,1% 47%,12% 16%)}
+/* Shared jersey: a clean silhouette and one fixed-width, two-digit level plate. */
+html body.elevos-d01 #main#main .retro-uniform-r16.retro-kit-r19{display:inline-flex!important;align-items:center;justify-content:flex-start;flex:0 0 56px!important;width:56px!important;height:25px!important;gap:0;filter:none;vertical-align:middle;white-space:nowrap}
+html body.elevos-d01 #main#main .kit-shirt-r19{position:relative;isolation:isolate;display:grid;place-items:center;flex:0 0 28px;width:28px;height:25px;z-index:1;filter:none}
+html body.elevos-d01 #main#main .kit-shirt-r19::before,html body.elevos-d01 #main#main .kit-shirt-r19::after{content:"";position:absolute;inset:0;clip-path:polygon(30% 3%,40% 10%,46% 13%,54% 13%,60% 10%,70% 3%,89% 18%,100% 43%,80% 59%,73% 47%,73% 97%,27% 97%,27% 47%,20% 59%,0 43%,11% 18%)}
 html body.elevos-d01 #main#main .kit-shirt-r19::before{background:var(--ru-edge);z-index:-2}
-html body.elevos-d01 #main#main .kit-shirt-r19::after{inset:1px;background:linear-gradient(105deg,#0003,transparent 23%,#fff3 36%,transparent 50%,#0003 73%,#fff2),linear-gradient(180deg,var(--ru-top),var(--ru-mid) 44%,var(--ru-bottom) 92%);z-index:-1}
+html body.elevos-d01 #main#main .kit-shirt-r19::after{inset:1px;background:linear-gradient(150deg,var(--ru-top),var(--ru-mid) 58%,var(--ru-bottom));z-index:-1}
 html body.elevos-d01 #main#main .kit-digit-r19{font:800 11px/1 Arial,sans-serif;color:white!important;text-shadow:0 1px 2px #000,0 0 1px #000;transform:translateY(2px)}
-html body.elevos-d01 #main#main .kit-level-r19{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:34px;height:22px;margin-left:-4px;padding:0 3px 0 5px;border:1px solid #252b32;border-radius:3px;background:linear-gradient(180deg,#737e89 0%,#424a53 43%,#1b2026 48%,#343b43 100%)!important;box-shadow:inset 0 1px 0 #fff8,inset 0 -1px 0 #0008,0 1px 2px #0005;color:#fff!important;font:italic 900 13px/1 Arial,sans-serif;text-shadow:0 1px 1px #000}
+html body.elevos-d01 #main#main .kit-level-r19{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:33px;min-width:33px;height:20px;margin-left:-5px;padding:0 2px 0 5px;border:1px solid #e4e8e7;border-radius:3px;background:linear-gradient(#383e40,#24292b)!important;box-shadow:0 0 0 1px #7d878c;color:#fff!important;font:700 12px/1 Arial,sans-serif;font-variant-numeric:tabular-nums;text-shadow:none}
 html body.elevos-d01 #main#main .tm-name{gap:6px!important;justify-content:flex-start!important}
 html body.elevos-d01 #main#main .tm-name>b{flex:0 1 auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body.elevos-d01 #main#main .r06-enhance .inventory-player>.retro-kit-r19{flex-shrink:0!important}
-@media(max-width:980px){html body.elevos-d01 #main#main .retro-uniform-r16.retro-kit-r19{flex-basis:58px!important;width:58px!important}html body.elevos-d01 #main#main .kit-shirt-r19{flex-basis:30px;width:30px;height:28px}html body.elevos-d01 #main#main .kit-level-r19{min-width:32px;font-size:12px}}
 
 
 /* R20: compact game roster, preserving existing selection and actions. */
@@ -267,12 +266,10 @@ html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboardi
 html[data-elevos-theme="light"] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-manage .tm-extra-body{padding:7px!important}
 
 
-/* R26-04: tier-metal shirt and compact black enhancement plate, independent of club colors. */
-html body.elevos-d01 #main#main .retro-uniform-r16.retro-kit-r19.r26-kit,html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-roster-table .retro-uniform-r16.retro-kit-r19.r26-kit{width:43px!important;flex:0 0 43px!important;height:20px!important;gap:0!important}
-html body.elevos-d01 #main#main .r26-kit .kit-shirt-r19,html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-roster-table .r26-kit .kit-shirt-r19{width:21px!important;flex:0 0 21px!important;height:19px!important;filter:drop-shadow(0 1px 1px #0006)}
-html body.elevos-d01 #main#main .r26-kit .kit-shirt-r19::before,html body.elevos-d01 #main#main .r26-kit .kit-shirt-r19::after{clip-path:polygon(30% 4%,42% 13%,58% 13%,70% 4%,88% 18%,100% 43%,79% 62%,72% 49%,73% 96%,27% 96%,28% 49%,21% 62%,0 43%,12% 18%)}
-html body.elevos-d01 #main#main .r26-kit .kit-shirt-r19::after{background:linear-gradient(110deg,#0002 10%,#fff8 30%,transparent 45%,#0003 70%,#fff2 90%),linear-gradient(180deg,var(--ru-top),var(--ru-mid) 48%,var(--ru-bottom))!important}
-html body.elevos-d01 #main#main .r26-kit .kit-level-r19,html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-roster-table .r26-kit .kit-level-r19{height:15px!important;min-width:26px!important;margin-left:-4px!important;padding:0 2px 0 4px!important;border-radius:1px!important;background:linear-gradient(#656565,#252525 45%,#080808 50%,#333)!important;color:#fff!important;font:bold italic 11px/1 Arial,sans-serif!important;box-shadow:inset 0 1px #fff7,0 1px 1px #0004!important}
+/* Preserve the same readable kit dimensions in the older roster layout. */
+html body.elevos-d01 #main#main .retro-uniform-r16.retro-kit-r19.r26-kit,html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-roster-table .retro-uniform-r16.retro-kit-r19.r26-kit{width:56px!important;flex:0 0 56px!important;height:25px!important;gap:0!important}
+html body.elevos-d01 #main#main .r26-kit .kit-shirt-r19,html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-roster-table .r26-kit .kit-shirt-r19{width:28px!important;flex:0 0 28px!important;height:25px!important;filter:none}
+html body.elevos-d01 #main#main .r26-kit .kit-level-r19,html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-roster-table .r26-kit .kit-level-r19{width:33px!important;min-width:33px!important;height:20px!important;margin-left:-5px!important;padding:0 2px 0 5px!important;border-radius:3px!important;background:linear-gradient(#383e40,#24292b)!important;color:#fff!important;font:700 12px/1 Arial,sans-serif!important;box-shadow:0 0 0 1px #7d878c!important}
 html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-roster-table .tm-name{gap:3px!important}
 html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-roster-table .tm-name>b{flex:0 1 auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important}
 html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-roster-table col:nth-last-child(3){width:46px!important}

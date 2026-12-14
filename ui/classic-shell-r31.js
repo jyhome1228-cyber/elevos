@@ -1,9 +1,11 @@
-/* R31: compact lobby composition. Career state and existing actions stay owned by the game. */
+/* Classic client shell. Career state and existing actions stay owned by the game. */
 (function (root) {
   'use strict';
   if (root.ElevosClassicShellR31 || typeof document === 'undefined') return;
 
-  const expanded = {season: false, rival: false, extra: false};
+  const expanded = {rival: false, extra: false};
+  let frameObserver = null;
+  let fixtureFrame = null;
   function node(tag, className, text) {
     const result = document.createElement(tag);
     if (className) result.className = className;
@@ -20,7 +22,51 @@
     const club = own(), key = dashboardNextCompetition();
     const pair = simState?.club === manager ? [simState.home, simState.away]
       : key === 'league' ? (fixtures[club.league]?.[round] || []).find(game => game.includes(manager)) : cupPair(key);
-    return {clubId: manager, pair, starters: currentLineup().map(id => players.find(player => player.id === id))};
+    const groups = squadGroups();
+    return {clubId: manager, pair, starters: currentLineup().map(id => players.find(player => player.id === id)), bench: groups.bench};
+  }
+
+  function lineupList(context) {
+    const section = node('section', 'r35-lobby-lineup');
+    const heading = node('div', 'r35-list-heading');
+    heading.append(node('h3', '', '선발 · 후보'), node('span', '', '선수 / 능력치'));
+    const list = node('div', 'r35-lineup-scroll');
+    list.setAttribute('aria-label', '현재 선발과 후보 선수');
+    for (const [label, players] of [['선발', context.starters], ['후보', context.bench || []]]) {
+      const available = players.filter(Boolean);
+      if (!available.length) continue;
+      list.append(node('div', 'r35-lineup-group', label + ' ' + available.length + '명'));
+      available.forEach(player => {
+        const button = node('button', 'r35-lineup-row');
+        button.type = 'button';
+        button.setAttribute('onclick', 'openPitchPlayer(' + Number(player.id) + ')');
+        button.setAttribute('aria-label', player.name + ' 선수 상세 정보');
+        const name = node('span', 'r35-lineup-name', player.name);
+        name.title = player.name;
+        const kit = node('span', 'r35-lineup-kit');
+        kit.innerHTML = retroUniformBadgeR16(player);
+        const value = overall(player);
+        button.append(node('span', 'r35-lineup-pos', player.pos), name, kit,
+          node('b', value >= 100 ? 'r35-stat-red' : value >= 90 ? 'r35-stat-orange' : '', value));
+        list.append(button);
+      });
+    }
+    section.append(heading, list);
+    return section;
+  }
+
+  function prepareCalendarRows(grid) {
+    grid.className = 'r35-fixture-list';
+    grid.setAttribute('aria-label', '리그와 컵 대회 시즌 일정');
+    grid.tabIndex = 0;
+    grid.querySelectorAll('.season-tile').forEach(button => {
+      button.classList.replace('season-tile', 'r35-fixture-row');
+      button.querySelector('.calendar-tile-top')?.classList.replace('calendar-tile-top', 'r35-fixture-label');
+      button.querySelector('.season-tile-crest')?.classList.replace('season-tile-crest', 'r35-fixture-crest');
+      button.querySelector('.calendar-tile-bottom')?.classList.replace('calendar-tile-bottom', 'r35-fixture-score');
+      button.querySelector('.calendar-status')?.classList.replace('calendar-status', 'r35-fixture-status');
+    });
+    return grid;
   }
 
   function simplifyLobby(markup) {
@@ -84,7 +130,7 @@
           marker.setAttribute('role', 'img');
           marker.setAttribute('aria-label', description);
         });
-        clubBody.append(formation);
+        clubBody.append(formation, lineupList(context));
         lineup.remove();
       }
     }
@@ -132,12 +178,16 @@
       }
     }
 
-    // Season controls are still one click away, but no longer need their own card.
+    // Restore the real season schedule to the lobby. Keep its existing result
+    // and next-match actions, including the chronological cup fixtures.
     const season = lobby.querySelector('.r12-season');
-    const matchBody = lobby.querySelector('.d12-next-match > .r12-panel-body');
-    if (season && matchBody) {
+    const calendar = content.querySelector('.r12-extra .season-calendar');
+    const calendarGrid = calendar?.querySelector('.season-calendar-grid');
+    if (season) {
       const seasonBody = season.querySelector('.r12-panel-body');
       if (seasonBody) {
+        season.classList.add('r35-season-panel');
+        season.querySelector('h2').textContent = '시즌 경기 일정';
         const overview = node('div', 'r31-season-overview');
         const values = [...seasonBody.querySelectorAll(':scope > .home-datum')];
         const seasonValue = values[0]?.querySelector('strong')?.textContent;
@@ -149,14 +199,22 @@
         const meter = seasonBody.querySelector('.home-progress-meter');
         if (meter) overview.append(meter);
         values.forEach(row => row.remove());
-        const details = node('details', 'r31-season');
-        const summary = node('summary', '', '일정 · 대회');
-        details.append(summary);
-        while (seasonBody.firstChild) details.append(seasonBody.firstChild);
-        overview.append(details);
-        matchBody.append(overview);
-        rememberDetails(details, 'season');
-        season.remove();
+        seasonBody.prepend(overview);
+        if (calendarGrid) {
+          const rows = prepareCalendarRows(calendarGrid);
+          overview.after(rows);
+          const completed = [...rows.children].filter(row => /\b(win|draw|loss)\b/.test(row.className)).slice(-5).reverse();
+          const recent = node('section', 'card r12-panel r35-recent-matches');
+          const head = node('div', 'home-heading r12-panel-head');
+          head.append(node('h2', '', '리그 · 컵 최근 경기'));
+          const history = node('div', 'r35-recent-list');
+          history.setAttribute('aria-label', '리그와 컵 대회의 최근 5경기 결과');
+          if (completed.length) completed.forEach(row => history.append(row.cloneNode(true)));
+          else history.append(node('p', 'r35-empty-history', '첫 경기를 마치면 결과가 표시됩니다.'));
+          recent.append(head, history);
+          lobby.querySelector('.d02-right')?.append(recent);
+          calendar.remove();
+        }
       }
     }
 
@@ -194,7 +252,12 @@
       if (all) all.textContent = '전체 보기';
     }
     rememberDetails(lobby.querySelector('.k26-rival-details'), 'rival');
-    rememberDetails(content.querySelector('.r12-extra'), 'extra');
+    const extra = content.querySelector('.r12-extra');
+    if (extra) {
+      extra.classList.add('r35-club-details');
+      lobby.querySelector('.d02-right')?.append(extra);
+      rememberDetails(extra, 'extra');
+    }
 
     // The main match button already expresses this first-match action.
     const firstGuide = content.querySelector('.first-match-guide-v33');
@@ -212,10 +275,31 @@
   function install() {
     if (!root.ElevosNavigationD01?.enabled()) return;
     document.body.classList.add('r31-classic-shell');
+    const updateFrame = () => {
+      for (const [selector, variable, fallback] of [['body>header', '--elevos-header-height', 44], ['#sticky-game-nav52', '--elevos-nav-height', 83]]) {
+        const height = Math.ceil(document.querySelector(selector)?.getBoundingClientRect().height || fallback) + 'px';
+        if (document.body.style.getPropertyValue(variable) !== height) document.body.style.setProperty(variable, height);
+      }
+    };
+    if (!frameObserver && typeof ResizeObserver === 'function') {
+      frameObserver = new ResizeObserver(updateFrame);
+      ['body>header', '#sticky-game-nav52'].forEach(selector => { const element = document.querySelector(selector); if (element) frameObserver.observe(element); });
+      updateFrame();
+    }
     const original = root.viewDashboard;
     if (typeof original !== 'function' || original.r31ClassicLobby) return;
     const compactDashboard = function () {
-      return simplifyLobby(original.apply(this, arguments));
+      const markup = simplifyLobby(original.apply(this, arguments));
+      if (fixtureFrame !== null) root.cancelAnimationFrame(fixtureFrame);
+      fixtureFrame = root.requestAnimationFrame(() => {
+        fixtureFrame = null;
+        const list = document.querySelector('.r35-fixture-list');
+        const next = list?.querySelector('.next,.live');
+        if (!next) return;
+        const context = Math.min(60, Math.max(0, (list.clientHeight - next.offsetHeight) / 2));
+        list.scrollTop += next.getBoundingClientRect().top - list.getBoundingClientRect().top - context;
+      });
+      return markup;
     };
     compactDashboard.r31ClassicLobby = true;
     root.viewDashboard = compactDashboard;

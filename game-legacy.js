@@ -491,7 +491,19 @@ function updateNickname(s){setupNickname=s}
 function setupChooseLeague(i){selectedLeague=i;setupClubId=null;render()}
 function setupChooseClub(i){setupClubId=i;render()}
 let dashboardTourIndex=0,dashboardTourReturnFocus=null;
-const dashboardTourSteps=[['#nav','주요 메뉴','구단 관리, 경기 센터, 선수 카드와 상점은 여기서 이동합니다.'],['#primary-subnav','세부 메뉴','선택한 메뉴의 세부 기능을 바로 이용할 수 있습니다.'],['#wallet-value','운영 자금','선수 영입과 아이템 구매에 사용하는 파운드입니다.'],['#client-coach','감독 프로필','감독 레벨과 성장 상태를 확인합니다.'],['#client-gifts','선물함','획득한 보상과 선물을 확인하고 수령합니다.'],['.home-match-actions','경기 시작','경기 시뮬레이션 시작을 누르면 경기 준비 화면으로 이동합니다. 선발·전술 설정은 그 옆에서 변경할 수 있습니다.'],['.home-club-identity','나의 구단','여기에 감독님이 선택한 구단의 이름과 소속 리그가 표시됩니다. 아래에서 전적, 순위, 예산을 확인하세요.'],['.calendar-season-summary','리그 진행 방식','한 시즌은 리그 22경기입니다. 승리 3점, 무승부 1점, 패배 0점으로 순위를 결정합니다. 컵대회는 별도로 진행됩니다.'],['.season-calendar-grid .season-tile.next, .season-calendar-grid .season-tile.live, .season-calendar-grid .season-tile','시즌 경기 일정','파란 카드는 다음 경기, 초록은 승리, 붉은색은 패배입니다. 완료 경기를 누르면 결과를 확인할 수 있습니다. H는 홈, A는 원정입니다.'],['.home-standings .home-heading','리그 전체 순위','승점과 골 득실을 기준으로 순위를 확인합니다. 전체 일정을 누르면 리그 경기와 순위 상세 화면으로 이동합니다.'],['.home-standings tr.mine','내 팀의 순위','강조된 행이 감독님의 구단입니다. 시즌 동안 승점을 쌓아 상위 순위에 도전하세요.']];
+const dashboardTourSteps=[
+ ['#nav','주요 메뉴','로비, 감독 관리, 선수단, 경기, 이적시장, 강화, 상점, 미션은 이 메뉴에서 이동합니다.'],
+ ['#primary-subnav','세부 메뉴','선택한 메뉴의 세부 기능을 바로 이용할 수 있습니다.'],
+ ['#wallet-value','운영 자금','선수 영입과 아이템 구매에 사용하는 파운드입니다.'],
+ ['#client-coach','감독 프로필','감독 레벨과 성장 상태를 확인합니다.'],
+ ['#client-gifts','선물함','획득한 보상과 선물을 확인하고 수령합니다.'],
+ ['.r12-match-actions, .home-match-actions','경기 준비','경기 준비를 누르면 직접 플레이 또는 자동 진행을 선택할 수 있습니다. 전술 설정은 포메이션 아래에서 변경하세요.'],
+ ['.home-club-identity','나의 구단','감독님의 구단 이름과 소속 리그입니다. 아래에서 전적, 순위와 선발·후보를 확인하세요.'],
+ ['.r31-season-overview, .calendar-season-summary','리그 진행 방식','한 시즌은 리그 22경기입니다. 승리 3점, 무승부 1점, 패배 0점으로 순위를 결정합니다. 컵대회는 별도로 진행됩니다.'],
+ ['.r35-fixture-list, .season-calendar-grid','시즌 경기 일정','강조된 행이 다음 경기입니다. 완료된 경기에는 승·무·패와 점수가 표시되며 누르면 결과를 확인할 수 있습니다. H는 홈, A는 원정입니다.'],
+ ['.home-standings .home-heading','리그 전체 순위','승점과 골 득실을 기준으로 순위를 확인합니다. 전체 보기를 누르면 리그 경기와 순위 상세 화면으로 이동합니다.'],
+ ['.home-standings tr.mine','내 팀의 순위','강조된 행이 감독님의 구단입니다. 시즌 동안 승점을 쌓아 상위 순위에 도전하세요.']
+];
 function tourKey(){return saveKey+':dashboard-tour-v2'}
 function closeDashboardTour(mark=true){stopDashboardTourEventsK16();document.getElementById('dashboard-tour-v13')?.remove();if(mark){dashboardTourDone=true;try{localStorage.setItem(tourKey(),'done')}catch(e){}save()}dashboardTourReturnFocus?.focus?.();dashboardTourReturnFocus=null}
 function dashboardTourPaint(){const root=document.getElementById('dashboard-tour-v13');if(!root)return;const [selector,title,desc]=dashboardTourSteps[dashboardTourIndex];const target=document.querySelector(selector);const rect=target?.getBoundingClientRect();const W=window.innerWidth,H=window.innerHeight;const valid=rect&&rect.width>0&&rect.height>0&&rect.bottom>0&&rect.top<H;const l=valid?Math.max(4,rect.left-6):W/2,t=valid?Math.max(4,rect.top-6):H/2,w=valid?Math.max(0,Math.min(W-4,rect.right+6)-l):0,h=valid?Math.max(0,Math.min(H-4,rect.bottom+6)-t):0;const spot=root.querySelector('.tour-spot');Object.assign(spot.style,{left:l+'px',top:t+'px',width:w+'px',height:h+'px'});const panel=root.querySelector('.tour-panel');panel.querySelector('.tour-number').textContent=(dashboardTourIndex+1)+' / '+dashboardTourSteps.length;panel.querySelector('h2').textContent=title;panel.querySelector('p').textContent=desc;panel.querySelector('[data-prev]').disabled=dashboardTourIndex===0;panel.querySelector('[data-next]').textContent=dashboardTourIndex===dashboardTourSteps.length-1?'시작하기':'다음';const pw=panel.offsetWidth,ph=panel.offsetHeight;const below=t+h+14;const top=below+ph<H-12?below:t-ph-14>12?t-ph-14:Math.max(12,H-ph-16);panel.style.left=Math.max(12,Math.min(W-pw-12,l+w/2-pw/2))+'px';panel.style.top=top+'px'}
