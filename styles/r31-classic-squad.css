@@ -164,3 +164,42 @@ html body.elevos-d01 #main .r31-squad .r31-empty { padding:16px!important; text-
   html body.elevos-d01 #main .r31-squad .r31-col-fitness { width:42px; }
   html body.elevos-d01 #main .r31-squad .r31-player-name b { font-size:11px; }
 }
+
+
+/* R40: compact classic five-category training panel and player portrait. */
+html body.elevos-d01 #main .r31-squad .r40-growth-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px 10px 10px;border-bottom:1px solid var(--r31-line)}
+html body.elevos-d01 #main .r31-squad .r40-level{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 8px;font-size:11px}
+html body.elevos-d01 #main .r31-squad .r40-level strong{font:700 28px/1 Arial,sans-serif;color:var(--r31-ink)}
+html body.elevos-d01 #main .r31-squad .r40-level small,html body.elevos-d01 #main .r31-squad .r40-level progress{grid-column:1/-1}
+html body.elevos-d01 #main .r31-squad .r40-level progress{width:100%;height:7px;accent-color:#c3a34a}
+html body.elevos-d01 #main .r31-squad .r40-growth-summary dl>div{display:flex;justify-content:space-between;gap:4px;font-size:11px;padding:2px 0}
+html body.elevos-d01 #main .r31-squad .r40-growth-summary dd{font-weight:700;font-variant-numeric:tabular-nums}
+html body.elevos-d01 #main .r31-squad .r40-stat-list{display:block!important;padding:7px 10px 9px}
+html body.elevos-d01 #main .r31-squad .r40-growth-group{padding:5px 0}
+html body.elevos-d01 #main .r31-squad .r40-group-label{font-size:11px;font-weight:650;margin:0 0 3px 25px}
+html body.elevos-d01 #main .r31-squad .r40-gauge-row{display:grid;grid-template-columns:20px minmax(0,1fr) 18px;align-items:center;gap:5px}
+html body.elevos-d01 #main .r31-squad :is(.r40-group-plus,.r40-group-toggle){width:100%!important;height:20px!important;min-width:0!important;min-height:0!important;padding:0!important;border:1px solid #666d70!important;border-radius:1px!important;background:linear-gradient(#858b8c,#44494b)!important;color:#fff!important;font:700 14px/1 Arial,sans-serif!important;box-shadow:inset 0 1px #ffffff65!important;cursor:pointer}
+html body.elevos-d01 #main .r31-squad .r40-group-toggle{font-size:11px!important}
+html body.elevos-d01 #main .r31-squad .r40-gauge{position:relative;overflow:hidden;height:19px;border:1px solid #747c7c;background:linear-gradient(#8a9190,#5b6362);box-shadow:inset 0 1px 2px #0004}
+html body.elevos-d01 #main .r31-squad .r40-gauge i{position:absolute;inset:2px auto 2px 2px;max-width:calc(100% - 4px);background:linear-gradient(#fff,#e9eceb);border-right:1px solid #c4c9c7}
+html body.elevos-d01 #main .r31-squad .r40-gauge em{position:absolute;top:2px;bottom:2px;background:linear-gradient(#e5d69c,#c3ad64);opacity:.9}
+html body.elevos-d01 #main .r31-squad .r40-gauge b{position:absolute;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:flex-end;min-width:38px;padding:0 4px;background:linear-gradient(90deg,#596160cc,#3e4445);color:white!important;font:700 11px/1 Arial,sans-serif;font-variant-numeric:tabular-nums}
+html body.elevos-d01 #main .r31-squad .r40-group-details{padding:4px 0 0 25px}
+html body.elevos-d01 #main .r31-squad .r40-group-details[hidden]{display:none!important}
+html body.elevos-d01 #main .r31-squad .r40-auto{display:flex;justify-content:flex-end;padding:0 10px 9px}
+html body.elevos-d01 #main .r31-squad .r40-bio{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--r31-line);padding:7px 10px;gap:5px 12px}
+html body.elevos-d01 #main .r31-squad .r40-bio>div{display:flex;justify-content:space-between;gap:5px;min-width:0;font-size:11px}
+html body.elevos-d01 #main .r31-squad .r40-bio b{font-weight:600;overflow-wrap:anywhere;text-align:right}
+html body.elevos-d01 #main .r31-squad .r40-selected-header{display:flex;align-items:center;gap:10px;min-height:86px;padding:6px 10px;background:var(--r31-paper);border:1px solid var(--r31-line)}
+html body.elevos-d01 #main .r31-squad .r40-portrait{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;overflow:hidden;background:#fff}
+html body.elevos-d01 #main .r31-squad .r40-portrait>span{border-radius:0!important;border:0!important;box-shadow:none!important;margin:0!important;background-color:#fff!important}
+html body.elevos-d01 #main .r31-squad .r40-club-crest{width:36px;flex:0 0 36px;display:grid;place-items:center}
+html body.elevos-d01 #main .r31-squad .r40-club-crest .crest{width:34px!important;height:40px!important;margin:0!important}
+html body.elevos-d01 #main .r31-squad .r40-club-crest svg{width:100%;height:100%}
+html body.elevos-d01 #main .r31-squad .r40-selected-heading{flex:1;min-width:0}
+html body.elevos-d01 #main .r31-squad .r40-selected-heading h1{font-size:16px!important;font-weight:750;line-height:1.3;overflow-wrap:anywhere}
+html body.elevos-d01 #main .r31-squad .r40-selected-heading p{font-size:12px;margin-top:3px}
+html body.elevos-d01 #main .r31-squad .r40-selected-heading small,html body.elevos-d01 #main .r31-squad .r40-selected-meta small{font-size:10px;color:var(--r31-muted)}
+html body.elevos-d01 #main .r31-squad .r40-selected-meta{display:grid;gap:3px;text-align:right;white-space:nowrap;font-size:11px}
+html body.elevos-d01 #main .r31-squad .r40-selected-meta b{font:700 14px/1.2 Arial,sans-serif}
+@media(max-width:440px){html body.elevos-d01 #main .r31-squad .r40-selected-header{gap:6px;padding:5px}html body.elevos-d01 #main .r31-squad .r40-club-crest{display:none}html body.elevos-d01 #main .r31-squad .r40-selected-heading h1{font-size:13px!important}}
