@@ -72,6 +72,8 @@ function passed(label) { cases++; console.log('PASS ' + label); }
     assert.equal(await page.locator('#r45-player-detail').evaluate(el=>el.open),true);
     assert.equal(await page.locator('#r45-player-detail .r45-detail-heading').evaluate(el=>Math.round(el.getBoundingClientRect().height)),28);
     assert.equal(await page.locator('#r45-player-detail .r45-player-info').getAttribute('data-editable'),'false');
+    assert.equal(await page.locator('#r45-player-detail .r45-detail-notes').evaluate(el=>el.open),false);
+    assert.equal(await page.locator('#r45-player-detail .r47-kit-bonus').count(),1);
     await shot('r45-player-final');
     await page.keyboard.press('Escape');
     await page.locator('#r45-player-detail').waitFor({state:'detached'});
@@ -95,7 +97,24 @@ function passed(label) { cases++; console.log('PASS ' + label); }
     });
     await page.locator('.batch-done:not(:disabled)').waitFor({state:'visible'});
     assert.equal(await page.locator('.r45-result-card').count(),10);
+    assert.equal(await page.locator('.r47-pack-summary').isVisible(),true);
+    assert.match(await page.locator('.r47-pack-summary').innerText(),/개봉 완료/);
     assert.deepEqual(await page.evaluate(()=>({cards:coachCards.length,packs:coachPacks.length,stored:JSON.parse(readGameCache(saveKey)).coachCards.length})),{cards:10,packs:0,stored:10});
+    const receiptGuard=await page.evaluate(async()=>{
+      const el=document.createElement('div');
+      el.className='r45-pack-opening';
+      el.innerHTML='<div class="batch-grid"><button class="flip-card"><span class="flip-back"></span></button></div>';
+      document.body.appendChild(el);
+      ElevosClassicPacksR45.decorateReveal(el,[coachCards[0]],50);
+      const before=el.querySelector('.r47-pack-summary').hidden;
+      el.querySelector('.flip-card').classList.add('flipped');
+      await Promise.resolve();
+      const after=el.querySelector('.r47-pack-summary').hidden;
+      el.remove();
+      return {before,after};
+    });
+    assert.deepEqual(receiptGuard,{before:true,after:false});
+    passed('pack receipt cannot spoil unrevealed cards');
     const afterDraw=await wallet();
     await page.locator('.batch-grid>.flip-card').first().click();
     assert.equal(await page.locator('#elevos-game-dialog').evaluate(el=>el.inert),true);
@@ -159,6 +178,7 @@ function passed(label) { cases++; console.log('PASS ' + label); }
     assert.equal(await page.locator('.r44-detail-link').count(),8);
     const beforeCatalog=await wallet();
     await page.locator('.r44-detail-link').nth(4).click();
+    await page.locator('#r45-player-detail .r47-notes-toggle').click();
     assert.ok((await page.locator('#r45-player-detail').innerText()).includes('개인 강화\n+5'));
     await page.keyboard.press('Escape');
     assert.deepEqual(await wallet(),beforeCatalog);
