@@ -8,3 +8,9 @@
 - Manual authenticated QA still required: real account with sufficient/insufficient GBP, save/reload, IME input, actual player names, 15-row pagination, and tablet layout.
 
 - Mocked regression test: `node tests/classic-market-r44.cjs`; covers search ordering, initials, all eight options, no-sale arbitrage, grade purchase, double confirmation, insufficient funds, and rollback.
+
+## R52 market detailed filters
+- Position family or exact position, nationality, league, club, and +1 OVR band can be used alone or together with the existing Korean/English/initials search.
+- League changes reset the club choice; filter or search changes clear the prior selection and first-page results. Reset clears all search criteria. Actual roster nationalities and league/club data supply the dropdowns.
+- Search result rows show nationality and the same +1 OVR as the auction profile and eight grade offers. The existing pricing, wallet, purchase confirmation, rollback, and portrait functions are unchanged.
+- Native selects and responsive 5/3/2-column filter layout; real signed-in desktop/tablet visual and IME QA remains required.

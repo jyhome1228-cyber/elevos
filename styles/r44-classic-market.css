@@ -142,3 +142,18 @@ html body #main#main .r44-market .r44-btn{height:24px!important;min-height:24px!
 html body #main#main .r44-market :is(.r44-pager,.r44-note,.r44-empty,.r44-legacy){background:#f6f6f6;border-color:#d2d4d6;color:#444}
 html body #main#main .r44-market :is(.r44-grade-title,.r44-bottom){background:#e9ebec;border-color:#c6c9cb}
 @media(max-width:650px){html body #main#main .r44-market .r44-profile{gap:9px;padding:8px;min-height:90px}html body #main#main .r44-market .r44-face{flex-basis:66px;width:66px;height:66px}html body #main#main .r44-market .r44-profile-kit{min-width:45px}html body #main#main .r44-market .r44-profile-kit .retro-uniform-r16{transform:scale(1.08)}html body #main#main .r44-market .r44-profile-stat{min-width:60px;padding:4px}html body #main#main .r44-market .r44-profile-stat b{font-size:24px!important}html body #main#main .r44-market .r44-title b{position:static;margin-left:auto;padding-right:8px}html body #main#main .r44-market .r44-toolbar input{flex:1;min-width:100px}}
+
+/* R52 market — compact detailed search, native selects, no changes to the existing card or portrait design. */
+html body #main#main .r44-market .r52-market-filters{display:grid;grid-template-columns:1fr 1fr 1.5fr 1.5fr 1.05fr;gap:8px;background:#f5f5f5;border-bottom:1px solid #c7c9cb;padding:8px 10px 10px}
+html body #main#main .r44-market .r52-market-filters label{display:grid;min-width:0;gap:4px;margin:0!important;font-size:11px!important;font-weight:700;color:#303236!important;line-height:1.35}
+html body #main#main .r44-market .r52-market-filters select{appearance:auto!important;display:block;width:100%!important;min-width:0!important;height:29px!important;min-height:29px!important;padding:3px 5px!important;border:1px solid #aeb2b5!important;border-radius:2px!important;box-shadow:inset 0 1px 2px #0000000b!important;background:#fff!important;color:#202124!important;font:inherit!important;font-size:12px!important;font-weight:500!important}
+html body #main#main .r44-market .r52-market-filters select:focus-visible{outline:2px solid #687d91!important;outline-offset:1px}
+html body #main#main .r44-market .r44-results{min-width:530px}
+html body #main#main .r44-market .r44-results th:nth-child(1){width:12%}
+html body #main#main .r44-market .r44-results th:nth-child(2){width:26%}
+html body #main#main .r44-market .r44-results th:nth-child(3){width:15%}
+html body #main#main .r44-market .r44-results th:nth-child(4){width:26%}
+html body #main#main .r44-market .r44-results th:nth-child(5){width:9%}
+html body #main#main .r44-market .r44-results th:nth-child(6){width:12%}
+@media(max-width:760px){html body #main#main .r44-market .r52-market-filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}}
+@media(max-width:500px){html body #main#main .r44-market .r52-market-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}

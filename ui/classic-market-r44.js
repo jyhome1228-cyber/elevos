@@ -2,7 +2,8 @@
 (function(root){
 'use strict';
 if(root.ElevosClassicMarketR44 || typeof viewMarket!=='function')return;
-const S={tab:'cards',owner:null,cardPage:0,cardId:null,cardSort:'stat',desc:true,cardQuery:'',query:'',resultPage:0,selected:null,legacy:false};
+const freshFilters=()=>({position:'',nation:'',league:'',club:'',ovr:''});
+const S={filters:freshFilters(),tab:'cards',owner:null,cardPage:0,cardId:null,cardSort:'stat',desc:true,cardQuery:'',query:'',resultPage:0,selected:null,legacy:false};
 const SIZE=10;
 const norm=v=>String(v??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/[\u1100-\u1112]/g,c=>initialLetters[c.charCodeAt(0)-0x1100]).toLowerCase().replace(/[\s.·_\-'’]+/g,'');
 const initialLetters='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
@@ -21,7 +22,39 @@ function names(p){return [...new Set([p.name,p.nameKo,p.nameEn,p.nameEn&&typeof 
 function rank(p,q){if(!q)return 0;const query=norm(q);if(!query)return 0;const consonants=/^[ㄱ-ㅎ]+$/.test(query);let best=99;for(const n of names(p)){const x=norm(n),ini=norm(initials(n));if(x===query)best=Math.min(best,0);else if(x.startsWith(query))best=Math.min(best,1);else if(consonants&&ini.startsWith(query))best=Math.min(best,2);else if(x.includes(query)||(consonants&&ini.includes(query)))best=Math.min(best,3)}const tokens=String(q).trim().split(/\s+/).map(norm).filter(Boolean);if(best===99&&tokens.length>1&&tokens.every(t=>names(p).some(n=>norm(n).includes(t)||(/^[ㄱ-ㅎ]+$/.test(t)&&norm(initials(n)).includes(t)))))best=3;const club=clubOf(p);if(best===99&&[clubLabel(p),club?.nameEn,club?.nameKo].some(n=>norm(n).includes(query)))best=4;return best}
 function catalog(){return [...new Map(players.filter(eligible).map(p=>[idOf(p),p])).values()]}
 function source(id){return players.find(p=>idOf(p)===Number(id)&&eligible(p))}
-function hits(){const q=S.query.trim();if(!q)return [];return catalog().map(p=>({p,r:rank(p,q)})).filter(x=>x.r<99).sort((a,b)=>a.r-b.r||String(a.p.name).localeCompare(String(b.p.name),'ko')||idOf(a.p)-idOf(b.p)).map(x=>x.p)}
+/* R52 market: search only the ordinary catalog; filter the same +1 OVR shown in the purchase panel. */
+const OVR_BANDS=[['0-69','69 이하'],['70-79','70 ~ 79'],['80-89','80 ~ 89'],['90-99','90 ~ 99'],['100-999','100 이상']];
+const ROLE_LABELS=[['GK','골키퍼 (GK)'],['DF','수비수 (DF)'],['MF','미드필더 (MF)'],['FW','공격수 (FW)']];
+const sortedOptions=entries=>entries.sort((a,b)=>String(a[1]).localeCompare(String(b[1]),'ko'));
+function nationOf(p){return String(p.nationality??'').trim()}
+function leagueOf(c){return c?.league==null?'':String(c.league)}
+function baseStat(p){return stat(cloneCard(p,1,idOf(p)))}
+function activeSearch(){return !!S.query.trim()||Object.values(S.filters).some(Boolean)}
+function matchingFilters(p,f){
+ const c=clubOf(p);
+ if(f.position&&String(p.pos)!==f.position&&role(p)!==f.position)return false;
+ if(f.nation&&nationOf(p)!==f.nation)return false;
+ if(f.league&&leagueOf(c)!==f.league)return false;
+ if(f.club&&String(c?.id??'')!==f.club)return false;
+ if(f.ovr){const [min,max]=f.ovr.split('-').map(Number),v=baseStat(p);if(!Number.isFinite(v)||v<min||v>max)return false}
+ return true
+}
+function hits(){if(!activeSearch())return [];const q=S.query.trim();return catalog().filter(p=>matchingFilters(p,S.filters)).map(p=>({p,r:rank(p,q)})).filter(x=>x.r<99).sort((a,b)=>a.r-b.r||String(a.p.name).localeCompare(String(b.p.name),'ko')||idOf(a.p)-idOf(b.p)).map(x=>x.p)}
+function filterOptions(key){
+ switch(key){
+ case 'position':return ROLE_LABELS.concat(Object.keys(ROLE_FAMILY).filter(k=>k!=='GK').map(k=>[k,k]));
+ case 'nation':return sortedOptions([...new Set(catalog().map(nationOf).filter(Boolean))].map(n=>[n,n]));
+ case 'league':return typeof LEAGUES==='undefined'?[]:LEAGUES.map((l,i)=>[String(i),l[0]+' · '+l[1]]);
+ case 'club':return sortedOptions(clubs.filter(c=>!S.filters.league||leagueOf(c)===S.filters.league).map(c=>[String(c.id),c.name]));
+ case 'ovr':return OVR_BANDS;
+ default:return []
+ }
+}
+function optionMarkup(key){return '<option value="">전체</option>'+filterOptions(key).map(([v,label])=>'<option value="'+esc(v)+'"'+(S.filters[key]===v?' selected':'')+'>'+esc(label)+'</option>').join('')}
+function filterMarkup(){return '<div class="r52-market-filters" aria-label="상세 검색 조건">'+[['position','포지션'],['nation','국적'],['league','리그'],['club','구단'],['ovr','평균 능력치 (+1)']].map(([key,label])=>'<label for="r52-filter-'+key+'"><span>'+label+'</span><select id="r52-filter-'+key+'" onchange="ElevosClassicMarketR44.filter(\''+key+'\',this.value)">'+optionMarkup(key)+'</select></label>').join('')+'</div>'}
+function refreshSearch(){S.selected=null;S.resultPage=0;replace('r44-profile',profile(null,'auction'));replace('r44-results',searchResults());replace('r44-grades',gradeList(null))}
+function filter(key,value){if(!Object.hasOwn(S.filters,key))return;const v=String(value??'');if(v&&!filterOptions(key).some(([k])=>k===v))return;if(S.filters[key]===v)return;S.filters[key]=v;if(key==='league'){S.filters.club='';const el=document.getElementById('r52-filter-club');if(el)el.innerHTML=optionMarkup('club')}refreshSearch()}
+
 function directFace(p){return [p.faceImage,p.faceUrl,p.portraitImage,p.portraitUrl,p.photoUrl].find(v=>typeof v==='string'&&/^(https:\/\/|\.\.?\/|\/?assets\/)[^\s<>"']+$/i.test(v.trim()))?.trim()||''}
 function portrait(p){const label=esc((p.name||'선수')+' 얼굴'),direct=directFace(p),fallback='<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="#fff"/><circle cx="40" cy="29" r="15" fill="#b9bdc1"/><path d="M12 80V71c0-15 13-23 28-23s28 8 28 23v9" fill="#b9bdc1"/></svg>';let markup='';try{markup=root.ElevosFaceR49?.render(p,80)||avatar(p,80)||''}catch{}return '<div class="r44-face" role="img" aria-label="'+label+'"><span class="r44-face-placeholder">'+fallback+'</span><span class="r44-face-layer">'+markup.replace(/loading="lazy"/g,'loading="eager"')+'</span>'+(direct?'<img class="r44-face-direct" alt="" loading="eager" decoding="async" src="'+esc(direct)+'" onerror="this.hidden=true">':'')+'</div>'}
 function cloneCard(p,g,id){
@@ -45,19 +78,19 @@ function ownedMarkup(){
 function ownedList(body,pages,n){return '<div class="r44-table-scroll"><table class="r44-table"><thead><tr>'+header('잠금','lock')+header('등급','grade')+header('포지션','position')+header('이름','name')+header('OVR','stat')+'<th>카드 종류</th>'+header('팀 이름','club')+'<th>관리</th></tr></thead><tbody>'+body+'</tbody></table>'+(!n?'<div class="r44-empty">표시할 카드가 없습니다.</div>':'')+'</div>'+pager(S.cardPage,pages,'ownedPage',n,'장')}
 function searchResults(){
  const all=hits(),pages=Math.max(1,Math.ceil(all.length/SIZE));S.resultPage=Math.max(0,Math.min(S.resultPage,pages-1));const rows=all.slice(S.resultPage*SIZE,(S.resultPage+1)*SIZE);
- if(!S.query.trim())return '<div class="r44-empty r44-search-empty">선수명 · 초성 · 영문명 · 구단명으로 일반 선수를 검색하세요.</div>';
- if(!all.length)return '<div class="r44-empty r44-search-empty">일치하는 일반 선수가 없습니다. 다른 이름이나 구단을 검색해 주세요. 특별 카드는 하단 특별 매물에서 확인할 수 있습니다.</div>';
- return '<div class="r44-result-scroll"><table class="r44-table r44-results"><thead><tr><th>포지션</th><th>이름</th><th>팀 이름</th><th>상세</th></tr></thead><tbody>'+rows.map(p=>'<tr tabindex="0" class="'+(S.selected===idOf(p)?'on':'')+'" aria-selected="'+(S.selected===idOf(p))+'" onclick="ElevosClassicMarketR44.select('+idOf(p)+')" onkeydown="if(event.target===this&&event.key===\'Enter\')ElevosClassicMarketR44.select('+idOf(p)+')"><td>'+pos(p)+'</td><td class="r44-name">'+esc(p.name)+'</td><td class="r44-team">'+esc(clubLabel(p))+'</td><td>'+button('상세검색','event.stopPropagation();ElevosClassicMarketR44.select('+idOf(p)+')')+'</td></tr>').join('')+'</tbody></table></div>'+pager(S.resultPage,pages,'resultPage',all.length,'명')
+ if(!activeSearch())return '<div class="r44-empty r44-search-empty">선수명을 입력하거나 상세 검색 조건을 선택하세요.</div>';
+ if(!all.length)return '<div class="r44-empty r44-search-empty">검색 조건에 맞는 일반 선수가 없습니다. 이름이나 상세 조건을 변경해 주세요.</div>';
+ return '<div class="r44-result-scroll"><table class="r44-table r44-results"><thead><tr><th>포지션</th><th>이름</th><th>국적</th><th>팀 이름</th><th>OVR</th><th>상세</th></tr></thead><tbody>'+rows.map(p=>'<tr tabindex="0" class="'+(S.selected===idOf(p)?'on':'')+'" aria-selected="'+(S.selected===idOf(p))+'" onclick="ElevosClassicMarketR44.select('+idOf(p)+')" onkeydown="if(event.target===this&&event.key===\'Enter\')ElevosClassicMarketR44.select('+idOf(p)+')"><td>'+pos(p)+'</td><td class="r44-name" title="'+esc(p.name)+'">'+esc(p.name)+'</td><td title="'+esc(nationOf(p))+'">'+esc(nationOf(p)||'–')+'</td><td class="r44-team" title="'+esc(clubLabel(p))+'">'+esc(clubLabel(p))+'</td><td class="r47-stat-total r47-stat-'+statTier(cloneCard(p,1,idOf(p)))+'">'+baseStat(p)+'</td><td>'+button('상세검색','event.stopPropagation();ElevosClassicMarketR44.select('+idOf(p)+')')+'</td></tr>').join('')+'</tbody></table></div>'+pager(S.resultPage,pages,'resultPage',all.length,'명')
 }
 function gradeList(p){if(!p)return '<div class="r44-empty r44-grade-empty">검색 결과에서 선수를 선택하면 +1 ~ +8 카드의 가격을 확인할 수 있습니다.</div>';const rows=Array.from({length:8},(_,i)=>{const g=i+1,card=cloneCard(p,g,idOf(p)),fee=quote(p,g);return '<tr><td>'+retroUniformBadgeR16(card)+'</td><td class="r44-name"><button type="button" class="r44-detail-link" onclick="ElevosClassicPlayerDetailR45.openCatalog('+idOf(p)+','+g+')" aria-label="'+esc(p.name)+' +'+g+' 선수 정보">'+esc(p.name)+'</button></td><td>'+pos(p)+'</td><td class="r47-stat-total r47-stat-'+statTier(card)+'">'+stat(card)+'</td><td class="r44-price">'+formatGBP(fee)+'</td><td>'+button('구매','ElevosClassicMarketR44.buy('+idOf(p)+','+g+','+fee+')',!!simState||walletGBP<fee)+'</td></tr>'}).join('');
  return '<div class="r44-grade-title"><b>'+esc(p.name)+' · 강화 등급별 구매</b><span>구매 시 카드함 즉시 지급</span></div><div class="r44-table-scroll r44-grade-scroll"><table class="r44-table"><thead><tr><th>등급</th><th>이름</th><th>포지션</th><th>OVR</th><th>구매가</th><th>거래</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="r44-note">일반 선수 NPC 카드 · +1 ~ +8 · 보유 '+formatGBP(walletGBP)+'</div>'
 }
 function legacyMarkup(){const s=marketEnsure();const rare=(s.rare||[]).map(p=>'<div class="r44-rare-row">'+avatar(p,34)+retroUniformBadgeR16(p)+'<b>'+esc(p.name)+'</b><span>'+formatGBP(p.marketFee)+'</span>'+button('영입','buyRareMarket('+idOf(p)+')',!!simState||walletGBP<p.marketFee)+button('보류','holdMarketV37('+idOf(p)+')',!!simState)+'</div>').join('');return '<details class="r44-legacy" '+(S.legacy?'open':'')+' ontoggle="ElevosClassicMarketR44.legacy(this.open)"><summary>특별 매물 · 기존 입찰 및 거래 내역</summary><div class="r44-legacy-inner">'+(rare||'<div class="r44-note">현재 특별 매물이 없습니다.</div>')+transferWindowSummary()+tm05BidList()+marketHeldHTMLV37()+pendingTransfersHTML()+'</div></details>'}
-function auctionMarkup(){const p=source(S.selected);return {profile:profile(p,'auction'),body:'<div class="r44-toolbar"><label for="r44-query">선수명</label><input type="search" id="r44-query" autocomplete="off" value="'+esc(S.query)+'" placeholder="선수명 / 초성 / 영문 / 구단" oninput="if(!event.isComposing)ElevosClassicMarketR44.search(this.value)" oncompositionend="ElevosClassicMarketR44.search(this.value)" onkeydown="if(event.key===\'Enter\'&&!event.isComposing&&event.keyCode!==229){event.preventDefault();ElevosClassicMarketR44.enter()}">'+button('검색','ElevosClassicMarketR44.enter()')+button('초기화','ElevosClassicMarketR44.clear()')+'</div><div id="r44-results" aria-live="polite">'+searchResults()+'</div><div id="r44-grades">'+gradeList(p)+'</div>'+legacyMarkup()}}
-function view(){if(manager===null)return viewStart();if(S.owner!==manager){Object.assign(S,{owner:manager,tab:'cards',cardPage:0,cardId:null,cardQuery:'',query:'',resultPage:0,selected:null,legacy:false})}const m=S.tab==='cards'?ownedMarkup():auctionMarkup();return '<section class="r44-market" aria-label="유니폼 카드 이적시장"><div class="r44-title"><span>유니폼카드</span><b>보유 '+formatGBP(walletGBP)+'</b></div><div id="r44-profile">'+m.profile+'</div><nav class="r44-tabs" aria-label="선수 거래"><button type="button" class="'+(S.tab==='cards'?'on':'')+'" aria-pressed="'+(S.tab==='cards')+'" onclick="ElevosClassicMarketR44.tab(\'cards\')">내 유니폼카드</button><button type="button" class="'+(S.tab==='auction'?'on':'')+'" aria-pressed="'+(S.tab==='auction')+'" onclick="ElevosClassicMarketR44.tab(\'auction\')">경매시장</button></nav>'+m.body+'</section>'}
+function auctionMarkup(){const p=source(S.selected);return {profile:profile(p,'auction'),body:'<div class="r44-toolbar"><label for="r44-query">선수명</label><input type="search" id="r44-query" autocomplete="off" value="'+esc(S.query)+'" placeholder="선수명 / 초성 / 영문 / 구단" oninput="if(!event.isComposing)ElevosClassicMarketR44.search(this.value)" oncompositionend="ElevosClassicMarketR44.search(this.value)" onkeydown="if(event.key===\'Enter\'&&!event.isComposing&&event.keyCode!==229){event.preventDefault();ElevosClassicMarketR44.enter()}">'+button('검색','ElevosClassicMarketR44.enter()')+button('초기화','ElevosClassicMarketR44.clear()')+'</div>'+filterMarkup()+'<div id="r44-results" aria-live="polite">'+searchResults()+'</div><div id="r44-grades">'+gradeList(p)+'</div>'+legacyMarkup()}}
+function view(){if(manager===null)return viewStart();if(S.owner!==manager){Object.assign(S,{owner:manager,tab:'cards',cardPage:0,cardId:null,cardQuery:'',query:'',resultPage:0,selected:null,legacy:false,filters:freshFilters()})}const m=S.tab==='cards'?ownedMarkup():auctionMarkup();return '<section class="r44-market" aria-label="유니폼 카드 이적시장"><div class="r44-title"><span>유니폼카드</span><b>보유 '+formatGBP(walletGBP)+'</b></div><div id="r44-profile">'+m.profile+'</div><nav class="r44-tabs" aria-label="선수 거래"><button type="button" class="'+(S.tab==='cards'?'on':'')+'" aria-pressed="'+(S.tab==='cards')+'" onclick="ElevosClassicMarketR44.tab(\'cards\')">내 유니폼카드</button><button type="button" class="'+(S.tab==='auction'?'on':'')+'" aria-pressed="'+(S.tab==='auction')+'" onclick="ElevosClassicMarketR44.tab(\'auction\')">경매시장</button></nav>'+m.body+'</section>'}
 function replace(id,markup){const el=document.getElementById(id);if(el)el.innerHTML=markup}
 function filterOwned(q){S.cardQuery=q;S.cardPage=0;const m=ownedMarkup();replace('r44-profile',m.profile);const temp=document.createElement('template');temp.innerHTML=m.body;replace('r44-owned-list',temp.content.querySelector('#r44-owned-list').innerHTML);const bottom=document.querySelector('.r44-market .r44-bottom');if(bottom)bottom.replaceWith(temp.content.querySelector('.r44-bottom'))}
-function search(q){q=String(q??'');if(q===S.query)return;S.query=q;S.selected=null;S.resultPage=0;replace('r44-profile',profile(null,'auction'));replace('r44-results',searchResults());replace('r44-grades',gradeList(null))}
+function search(q){q=String(q??'');if(q===S.query)return;S.query=q;refreshSearch()}
 function select(id){const p=source(id);if(!p||!hits().includes(p))return;S.selected=idOf(p);replace('r44-profile',profile(p,'auction'));replace('r44-results',searchResults());replace('r44-grades',gradeList(p))}
 function enter(){const input=document.getElementById('r44-query');if(input)search(input.value);const p=hits()[0];if(p){S.resultPage=0;select(idOf(p))}else replace('r44-results',searchResults())}
 function buy(id,g,quoted){if(manager===null||simState||!Number.isInteger(g)||g<1||g>8)return;const p=source(id);if(!p||S.selected!==idOf(p))return;const fee=quote(p,g),buyer=manager;if(fee!==quoted||walletGBP<fee){showGameDialog('구매 조건 확인',[['안내','구매 가격과 보유 LP를 확인해 주세요.']]);return}let done=false;
@@ -70,9 +103,9 @@ function buy(id,g,quoted){if(manager===null||simState||!Number.isInteger(g)||g<1
  },'구매','게임 시스템에서 일반 선수 카드를 구매합니다. 원본 구단의 선수는 이동하지 않습니다.')
 }
 const oldGo=go,oldDiscovery=marketDiscoveryV37;
-root.ElevosClassicMarketR44=Object.freeze({tab(t){S.tab=t==='auction'?'auction':'cards';render()},card(id){S.cardId=id;render()},ownedPage(n){S.cardPage=n;S.cardId=null;render()},sort(k){if(S.cardSort===k)S.desc=!S.desc;else{S.cardSort=k;S.desc=!['name','position','club'].includes(k)}S.cardPage=0;render()},lock(id){if(!simState)toggleStoredLock(id)},filterOwned,search,select,enter,clear(){S.query='';S.selected=null;S.resultPage=0;render();document.getElementById('r44-query')?.focus()},resultPage(n){S.resultPage=n;replace('r44-results',searchResults())},buy,legacy(open){S.legacy=!!open},rank,initials,quote,cloneCard});
+root.ElevosClassicMarketR44=Object.freeze({tab(t){S.tab=t==='auction'?'auction':'cards';render()},card(id){S.cardId=id;render()},ownedPage(n){S.cardPage=n;S.cardId=null;render()},sort(k){if(S.cardSort===k)S.desc=!S.desc;else{S.cardSort=k;S.desc=!['name','position','club'].includes(k)}S.cardPage=0;render()},lock(id){if(!simState)toggleStoredLock(id)},filterOwned,search,filter,select,enter,clear(){S.query='';S.filters=freshFilters();S.selected=null;S.resultPage=0;render();document.getElementById('r44-query')?.focus()},resultPage(n){S.resultPage=n;replace('r44-results',searchResults())},buy,legacy(open){S.legacy=!!open},rank,initials,quote,cloneCard});
 viewMarket=view;
-go=function(p){if(p==='market'&&page!=='market'){S.tab='cards';S.cardPage=0;S.cardId=null;S.cardQuery='';S.query='';S.selected=null;S.legacy=false}return oldGo.apply(this,arguments)};
+go=function(p){if(p==='market'&&page!=='market'){S.tab='cards';S.cardPage=0;S.cardId=null;S.cardQuery='';S.query='';S.filters=freshFilters();S.resultPage=0;S.selected=null;S.legacy=false}return oldGo.apply(this,arguments)};
 marketOpenRare=function(){if(manager===null)return;go('market');S.tab='auction';S.legacy=true;render()};
 marketDiscoveryV37=function(){if(S.tab==='auction'&&S.legacy)return oldDiscovery.apply(this,arguments)};
 if(page==='market'&&manager!==null)render();
