@@ -1,0 +1,188 @@
+/* R53 — squad interaction, focus and classic navigation refinements.
+   Visual-only: no gameplay, saving or enhancement changes. */
+html body.elevos-d01 #main#main .r31-squad .r31-roster-tabs {
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  column-gap:3px!important;row-gap:4px!important;
+  padding:1px 0!important;min-width:0!important;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-roster-tabs button {
+  position:relative;min-height:26px!important;min-width:45px!important;
+  padding:4px 11px!important;
+  border:1px solid #aeb3b8!important;border-radius:2px!important;
+  background:linear-gradient(#fff,#e7e8e9)!important;
+  box-shadow:inset 0 1px #fff!important;color:#34383b!important;
+  font:600 11px/1.35 Pretendard,"Malgun Gothic",sans-serif!important;
+  white-space:nowrap;letter-spacing:-.02em!important;
+  transition:background-color 120ms ease,border-color 120ms ease!important;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-roster-tabs button.active,
+html body.elevos-d01 #main#main .r31-squad .r31-roster-tabs button[aria-pressed="true"] {
+  background:linear-gradient(#575b5f,#32373b)!important;
+  border-color:#3a4146!important;box-shadow:inset 0 1px #85898d!important;
+  color:#fff!important;text-shadow:0 1px #222!important;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-roster-tabs button:not(.active):hover{
+  background:linear-gradient(#fff,#d8dce0)!important;border-color:#838d96!important;
+}
+html body.elevos-d01 #main#main .r31-squad :is(
+  .r31-roster-tabs button,.r31-roster-row,.r31-filter-actions summary,
+  .r31-search button,.r31-selected-actions button,.r31-squad-more summary,
+  .r31-reserves summary,.r31-player-details summary
+):focus-visible {
+  outline:2px solid #256da2!important;outline-offset:1px!important;
+  position:relative;z-index:2;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-search :is(input,select):focus-visible {
+  outline:2px solid #397aaa!important;outline-offset:1px!important;
+}
+html body.elevos-d01 #main#main .r31-squad .ps02-search-bar {
+  display:flex!important;align-items:center!important;
+  flex-wrap:wrap!important;gap:4px 5px!important;
+  min-width:0!important;padding:6px 7px!important;
+}
+html body.elevos-d01 #main#main .r31-squad .ps02-search-bar input {
+  min-width:0!important;flex:1 1 170px!important;
+  border:1px solid #b2b9c0!important;border-radius:2px!important;
+  background:#f8f9fa!important;color:#2c3338!important;
+  font:500 11px/1.4 Pretendard,"Malgun Gothic",sans-serif!important;
+}
+html body.elevos-d01 #main#main .r31-squad .ps02-search-bar :is(.ps02-search-submit,.ps02-search-reset) {
+  flex:0 0 auto!important;min-width:40px!important;min-height:26px!important;
+  margin:0!important;padding:4px 7px!important;
+  background:linear-gradient(#fff,#dddfe1)!important;border:1px solid #a8afb5!important;
+  color:#272c31!important;font:600 10.5px/1.3 Pretendard,"Malgun Gothic",sans-serif!important;
+  box-shadow:inset 0 1px #fff!important;border-radius:2px!important;
+}
+html body.elevos-d01 #main#main .r31-squad .ps02-search-bar small {
+  flex:0 0 auto!important;white-space:nowrap!important;
+  color:#5d646b!important;font-size:10px!important;
+  font-variant-numeric:tabular-nums!important;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-filter-actions {
+  gap:5px!important;min-width:0!important;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-filter-actions summary {
+  color:#384047!important;cursor:pointer!important;
+  font-size:10.5px!important;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-filter-body{
+  min-width:0!important;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-table-scroll{
+  scrollbar-width:thin;
+  scrollbar-color:#b5bdc3 #e8eaed;
+  overscroll-behavior:contain;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-roster-row{
+  cursor:pointer!important;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-roster-row.selected{
+  position:relative;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-roster-row.selected td:first-child{
+  box-shadow:inset 2px 0 #e1e9f2!important;
+}
+html body.elevos-d01 #main#main .r31-squad :is(.r31-reserves,.r31-squad-more,.r31-player-details)>summary{
+  min-height:28px!important;padding:6px 9px!important;
+  background:linear-gradient(#fff,#ecedef)!important;
+  font:600 10.5px/1.35 Pretendard,"Malgun Gothic",sans-serif!important;
+  letter-spacing:-.025em!important;color:#32383e!important;
+  border-color:#c1c6cb!important;cursor:pointer!important;
+}
+html body.elevos-d01 #main#main .r31-squad :is(.r31-reserves,.r31-squad-more,.r31-player-details)[open]>summary {
+  background:linear-gradient(#f8f9fa,#dfe2e5)!important;
+  border-bottom:1px solid #bdc3c7!important;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-selected-actions>.btn{
+  background:linear-gradient(#fff,#e0e2e3)!important;
+  border:1px solid #b6bcc1!important;box-shadow:inset 0 1px #fff!important;
+  color:#31363a!important;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-selected-actions>.btn:not(:disabled):hover{
+  background:linear-gradient(#fff,#cdd3d8)!important;border-color:#88949e!important;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-selected-actions>.btn:disabled{
+  opacity:.45!important;cursor:not-allowed!important;
+}
+
+/* Bottom client menu — one charcoal active state, no duplicate decorative icons. */
+html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)
+#sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 {
+  row-gap:4px!important;padding-top:4px!important;
+  padding-bottom:max(3px,env(safe-area-inset-bottom))!important;
+  background:#f7f8f9!important;border-top:1px solid #b9bdc0!important;
+  box-shadow:0 -2px 5px #1e293b10!important;
+}
+html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)
+#sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav{
+  min-height:38px!important;height:38px!important;
+  padding:7px 5px!important;
+  border:1px solid #b7bec4!important;border-right-width:0!important;
+  background:linear-gradient(#fff,#e8e9eb)!important;
+  color:#363d43!important;
+  box-shadow:inset 0 1px #fff!important;
+  font:600 11px/1.35 Pretendard,"Malgun Gothic",sans-serif!important;
+  white-space:nowrap!important;letter-spacing:-.03em!important;
+}
+html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)
+#sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav:last-child{
+  border-right-width:1px!important;
+}
+html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)
+#sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav:is(.active,[aria-current="page"]){
+  background:linear-gradient(#4d555b,#30363b)!important;
+  border-color:#343e46!important;
+  box-shadow:inset 0 1px #868d91!important;
+  color:#fff!important;text-shadow:0 1px #263039!important;
+}
+html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)
+#sticky-game-nav52#sticky-game-nav52#sticky-game-nav52
+:is(#primary-subnav button.subnav-tile-v31,.subnav-page-tools265 .btn,#d01-utilities .btn){
+  min-height:27px!important;height:27px!important;
+  padding:4px 9px!important;
+  border:1px solid #abb2b8!important;border-radius:1px!important;
+  background:linear-gradient(#fff,#e7e8ea)!important;color:#343b41!important;
+  font:600 10px/1.3 Pretendard,"Malgun Gothic",sans-serif!important;
+  white-space:nowrap!important;box-shadow:inset 0 1px #fff!important;
+}
+html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)
+#sticky-game-nav52#sticky-game-nav52#sticky-game-nav52
+#primary-subnav button.subnav-tile-v31.on {
+  background:linear-gradient(#555b5f,#33383c)!important;color:#fff!important;
+  border-color:#363d43!important;box-shadow:inset 0 1px #898e92!important;
+}
+html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)
+#sticky-game-nav52#sticky-game-nav52#sticky-game-nav52
+:is(#nav.sidebar .nav,#primary-subnav button.subnav-tile-v31):focus-visible{
+  outline:2px solid #2474b2!important;outline-offset:1px!important;
+}
+@media(max-width:880px){
+  html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)
+  #sticky-game-nav52 #nav.sidebar{
+    display:grid!important;
+    grid-template-columns:repeat(8,minmax(86px,1fr))!important;
+    min-width:0!important;max-width:100%!important;
+    overflow-x:auto!important;overscroll-behavior-inline:contain;
+    scrollbar-width:thin!important;
+  }
+  html:root body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)
+  #sticky-game-nav52 #primary-subnav{
+    min-width:0!important;max-width:100%!important;
+    overflow-x:auto!important;scrollbar-width:thin!important;
+    overscroll-behavior-inline:contain;
+  }
+}
+@media(max-width:480px){
+  html body.elevos-d01 #main#main .r31-squad .r31-roster-tabs button{
+    min-width:40px!important;padding-inline:7px!important;
+    font-size:10px!important;
+  }
+  html body.elevos-d01 #main#main .r31-squad .ps02-search-bar{
+    padding:5px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body.elevos-d01 #main#main .r31-squad .r31-roster-tabs button{
+    transition:none!important;
+  }
+}
