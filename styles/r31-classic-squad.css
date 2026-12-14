@@ -4,7 +4,7 @@ html body.elevos-d01 #main .r31-squad {
   --r31-muted:#59616c; --r31-row:#fff; --r31-row-alt:#f7f8fa; --r31-select:#2c73a5;
   --r31-title-top:#fff; --r31-title-bottom:#e6e9ed; --r31-title-ink:#252b32;
   --r38-kit-width:48px; --r38-badge-width:30px; --r38-badge-height:16px; --r38-badge-font:12px;
-  display:grid; grid-template-columns:minmax(320px,440px) minmax(400px,1fr) 260px; width:100%; max-width:var(--elevos-client-width,1440px); margin-inline:auto;
+  display:grid; grid-template-columns:minmax(320px,34fr) minmax(400px,43fr) minmax(280px,23fr); width:100%; max-width:var(--elevos-client-width,1440px); margin-inline:auto;
   align-items:start; gap:8px; min-width:0; color:var(--r31-ink); font:12px/1.4 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; letter-spacing:-.025em;
 }
 html[data-elevos-theme="dark"] body.elevos-d01 #main .r31-squad {
