@@ -514,7 +514,11 @@ function advanceMotion(p,dt){
  const speed=Math.hypot(p.motionX||0,p.motionY||0),target=p.moving?Math.min(1,speed/10):0;
  const previous=p.visualBlend||0;
  p.visualBlend=previous+(target-previous)*(1-Math.exp(-(target>previous?17:13)*dt));
- p.visualPhase=((p.visualPhase??((p.id||0)*.7))+(speed>.10?Math.min(19,5+speed*1.15):0)*dt)%(Math.PI*2);
+ // R43: ease animation cadence separately from physics so feet do not snap on start/stop.
+ const desiredCadence=speed>.10&&p.moving?Math.min(19,5+speed*1.15):0;
+ const previousCadence=Number.isFinite(p.visualCadence)?Math.max(0,Math.min(19,p.visualCadence)):0;
+ p.visualCadence=previousCadence+(desiredCadence-previousCadence)*(1-Math.exp(-10*dt));
+ p.visualPhase=((p.visualPhase??((p.id||0)*.7))+p.visualCadence*dt)%(Math.PI*2);
  p.visualTime=Math.max(0,(p.visualTime||0)-dt);
  if(!p.visualTime){p.visualAction=null;p.visualContact=false;p.visualBallX=null;p.visualBallY=null;}
  const dribble=p.hasBall?1:0,previousDribble=p.visualDribble??dribble;p.visualDribble=previousDribble+(dribble-previousDribble)*(1-Math.exp(-dt*12));
@@ -531,7 +535,7 @@ function keeperDivePose(progress,height=1){
 // PL01: each leg has a longer ground-contact phase and a smooth recovery swing.
 function footCycle(phase,run=0){
  const t=((phase/(Math.PI*2))%1+1)%1,stance=.60-.17*Math.max(0,Math.min(1,run));
- if(t<stance)return {stride:1-2*t/stance,lift:0,contact:true};
+ if(t<stance){const u=t/stance,s=u*u*(3-2*u);return {stride:1-2*s,lift:0,contact:true};}
  const u=(t-stance)/(1-stance),s=u*u*(3-2*u);
  return {stride:-1+2*s,lift:Math.sin(Math.PI*u)**2,contact:false};
 }
