@@ -14,7 +14,7 @@ test('receive action peaks and returns to neutral, without changing authoritativ
  const p=pawn(),original={x:12,y:17,fitness:94,hasBall:true};Object.assign(p,original);
  assert.equal(sandbox.triggerMotion(p,'receive',1.1,.4,true),true);
  const before=sandbox.motionPose(p);
- assert.equal(before.state,'receive');assert.equal(before.receive,0);
+ assert.equal(before.state,'receive');assert.ok(before.receive>0&&before.receive<=1,'contact frames begin partway into the reception animation');
  for(let i=0;i<7;i++)sandbox.advanceMotion(p,1/60);
  const mid=sandbox.motionPose(p);
  assert.ok(mid.receive>.4,'receiving leg moves while ball is trapped');
