@@ -20,3 +20,9 @@
 - Null, blank and invalid IDs do not resolve to player zero. Duplicate player IDs in the live roster are excluded and cannot be previewed or purchased. Existing records are not rewritten.
 - Selected player ID and grade resolve through the same market catalog function in the dossier. Purchase confirmation shows the club, nationality, position and source ID. Purchased cards retain source ID, original club, existing canonical identity and face mapping; collection and enhancement rules are unchanged.
 - Unit coverage includes same-name players, ID zero, duplicate ID rejection, mismatched preview and purchased face preservation. Browser regression verifies exact dossier ID and grade. Live account and CDN image QA remain separate.
+
+## R54 market owned cards
+- Combined name/club, position, personal grade, and locked/unlocked filters; sortable headers include season. Current selected card is retained on sorting and when still matching a filter.
+- Row management is reduced to lock and player info; selected-card actions and sale quote appear in the footer. Locked or maximum-grade cards cannot invoke restricted actions. LP-only enhancement uses the existing entry point.
+- Duplicate/invalid IDs and non-player rewards are excluded. Lock changes require a successful verified save and restore state on failure.
+- Mock regressions cover 24 cards, cross-page sorting, combined filters, maximum grade, lock rollback and duplicate IDs. Live account verification remains separate.
