@@ -60,6 +60,26 @@ function passed(label) { cases++; console.log('PASS ' + label); }
     });
     assert.deepEqual(totals.actual,totals.expected);assert.equal(totals.shirt,totals.total);
     passed('LP conversion preserves balance; five gauges and shirt show real effective totals');
+    const portraitQA=await page.evaluate(()=>{
+      return ['.r45-player-info .r49-face','.r48-selected-heading .r49-face','.r48-secondary-card .opc-face .r49-face'].map(selector=>{
+        const face=document.querySelector(selector),bounds=face?.getBoundingClientRect();
+        return {selector,rendered:!!face,area:bounds?bounds.width*bounds.height:0,
+          fallback:!!face?.querySelector('.face-fallback svg,.r49-face-fallback svg')};
+      });
+    });
+    assert.ok(portraitQA.every(x=>x.rendered&&x.area>=400&&x.fallback),JSON.stringify(portraitQA));
+    passed('left portrait, selected player portrait and original card all render visible fallback-safe faces');
+    const seasonPhoto=await page.evaluate(()=>{
+      const p={id:99901,club:0,name:'얼굴 검수',ballonSpecial:true,ballonFaceIndex:0};
+      const node=document.createElement('div');node.style.cssText='width:96px;height:96px;position:fixed;left:0;top:0';
+      node.innerHTML=ElevosFaceR49.render(p,96);document.body.appendChild(node);
+      const face=node.querySelector('.r49-face'),image=face.querySelector('.r49-face-sheet'),svg=face.querySelector('svg');
+      const good=!!image&&!!svg&&face.getBoundingClientRect().width>=90&&svg.getBoundingClientRect().height>=90;
+      const valid=!!image?.getAttribute('src')?.startsWith('https://');
+      node.remove();return {good,valid};
+    });
+    assert.deepEqual(seasonPhoto,{good:true,valid:true});
+    passed('special-season atlas has a real image source plus an always-present SVG face fallback');
     await shot('r45-squad-final');
 
     const points=await page.evaluate(()=>myPlayers().find(q=>q.id===selectedPlayer).pts);
