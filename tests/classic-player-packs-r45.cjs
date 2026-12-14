@@ -81,6 +81,58 @@ function passed(label) { cases++; console.log('PASS ' + label); }
     assert.deepEqual(seasonPhoto,{good:true,valid:true});
     passed('special-season atlas has a real image source plus an always-present SVG face fallback');
     await shot('r45-squad-final');
+    // R52: actual layout track geometry, portrait overlay and palette at desktop widths.
+    for (const width of [1366,1440,1920]) {
+      await page.setViewportSize({width,height:930});
+      const geometry=await page.evaluate(()=>{
+        const host=document.querySelector('.r31-squad');
+        const items=['.r31-squad-growth','.r31-squad-roster','.r31-squad-side']
+          .map(selector=>host.querySelector(selector).getBoundingClientRect());
+        const box=host.getBoundingClientRect();
+        return {x:box.x,width:box.width,panels:items.map(item=>({x:item.x,width:item.width,right:item.right})),
+          viewport:innerWidth, columns:getComputedStyle(host).gridTemplateColumns.split(' ').length};
+      });
+      assert.equal(geometry.columns,3,'three squad columns at '+width);
+      assert.ok(geometry.width<=1443,'squad width should not expand beyond 1440 at '+width);
+      assert.ok(geometry.panels.every((item,i)=>item.width>=280&&item.right<=width+2),
+        'roster columns must fit at '+width+': '+JSON.stringify(geometry));
+      assert.ok(geometry.panels[0].x<geometry.panels[1].x&&geometry.panels[1].x<geometry.panels[2].x,
+        'ordered squad panels at '+width);
+      assert.ok(geometry.panels[1].width<=geometry.panels[0].width*1.18,
+        'center roster should not dominate the player info panel at '+width);
+      await shot('r52-squad-'+width);
+    }
+    await page.setViewportSize({width:1440,height:1000});
+    const overlay=await page.evaluate(()=>{
+      const el=document.createElement('div');
+      el.className='r48-portrait';el.innerHTML='<img class="r48-face-direct" data-state="loading">';
+      el.style.cssText='position:fixed;top:0;left:0;width:80px;height:80px';
+      document.body.appendChild(el);
+      const image=el.firstElementChild;
+      const loading=getComputedStyle(image).opacity;
+      image.dataset.state='loaded';
+      const loaded=getComputedStyle(image).opacity;
+      image.dataset.state='failed';
+      const failed=getComputedStyle(image).display;
+      el.remove();
+      return {loading,loaded,failed};
+    });
+    assert.deepEqual(overlay,{loading:'0',loaded:'1',failed:'none'});
+    passed('R52 desktop widths, column balance, screenshots and no-white-flash portrait loading');
+
+    const tierPalette=await page.evaluate(()=>{
+      const tbody=document.querySelector('.r31-roster-table tbody');
+      const row=document.createElement('tr');
+      row.className='r31-roster-row';row.innerHTML='<td>TEST</td>';tbody.appendChild(row);
+      row.dataset.statTier='high';
+      const high=getComputedStyle(row.firstElementChild).backgroundImage;
+      row.dataset.statTier='mid';
+      const mid=getComputedStyle(row.firstElementChild).backgroundImage;
+      row.remove();return {high,mid};
+    });
+    assert.match(tierPalette.high,/linear-gradient/);
+    assert.notEqual(tierPalette.high,tierPalette.mid);
+    passed('R52 high-stat roster uses stronger red/orange palette, distinct from mid tier');
 
     const points=await page.evaluate(()=>myPlayers().find(q=>q.id===selectedPlayer).pts);
     await page.locator('.r45-player-info .r45-group-toggle').first().click();
