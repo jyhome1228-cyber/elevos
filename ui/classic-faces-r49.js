@@ -5,7 +5,7 @@
   'use strict';
   if(root.ElevosFaceR49) return;
   const html = v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
-  const integer = (n,max)=>Number.isInteger(Number(n))&&Number(n)>=0&&Number(n)<max?Number(n):null;
+  const integer = (n,max)=>n!==null&&n!==undefined&&n!==''&&Number.isInteger(Number(n))&&Number(n)>=0&&Number(n)<max?Number(n):null;
   function sprite(p){
     let src, cols, rows, col, row, i;
     if(p.ballonSpecial){
@@ -44,7 +44,7 @@
         ' src="'+html(source.src)+'" style="width:'+(source.cols*100)+'%;height:'+(source.rows*100)+'%;left:-'+(source.col*100)+'%;top:-'+(source.row*100)+'%;"'+
         ' onload="this.closest(\'.r49-face\')?.setAttribute(\'data-image\',\'loaded\')"'+
         ' onerror="this.style.display=\'none\';this.closest(\'.r49-face\')?.setAttribute(\'data-image\',\'fallback\')">'
-      : '<span class="r49-face-atlas">'+(typeof avatar==='function'?avatar(p,w):fallback)+'</span>';
+      : '<span class="r49-face-atlas">'+(typeof avatar==='function'?avatar(p,w).replace(/loading="lazy"/g,'loading="eager"'):fallback)+'</span>';
     return '<span class="r49-face" role="img" aria-label="'+name+' 선수 얼굴" data-image="'+(source?'loading':'atlas')+'">'+face+'</span>';
   }
   root.ElevosFaceR49=Object.freeze({render});
