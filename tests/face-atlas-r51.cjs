@@ -62,3 +62,13 @@ assert.ok(page.indexOf('classic-faces-r49.js')<page.indexOf('classic-packs-r45.j
 assert.match(css,/r45-card-portrait>\.r49-face/);
 
 console.log('PASS R52 shared squad, original-card and pack portraits; R51 source atlas mapping for '+(18+24+P.length+L.length)+' season faces; invalid indices, JPG and fallback behavior verified');
+
+// R53: match portraits use shared rendering without changing match data.
+const matchHelper=legacy.match(/function matchFaceR53\(p,size\)\{[^\n]+\}/)?.[0];
+assert.ok(matchHelper,'match portrait helper');
+const matchCtx={window:win,avatar:()=>'<span>legacy</span>'};vm.createContext(matchCtx);vm.runInContext(matchHelper,matchCtx);
+const fixture={id:8,name:'경기 선수',ballonSpecial:true,ballonFaceIndex:2,faceImage:'https://example.com/real.jpg'};
+const matchFace=matchCtx.matchFaceR53(fixture,30);
+assert.ok(matchFace.includes(render(fixture,30)));assert.match(matchFace,/r53-match-face/);assert.match(matchFace,/r51-face-direct/);
+assert.match(legacy,/matchFaceR53\(p,30\)/);assert.match(legacy,/matchFaceR53\(p,68\)/);assert.match(legacy,/portrait\.innerHTML=matchFaceR53\(p,84\)/);assert.match(legacy,/matchFaceR53\(portrait,36\)/);
+console.log('PASS R53 match lineup, goal, MVP and log portrait parity');
