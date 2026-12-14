@@ -90,7 +90,7 @@
     const portrait = avatar(p, 64) || (typeof svgAvatarFallback === 'function' ? svgAvatarFallback(p, 64) : '');
     const collection = summary.owned ? '동일 시즌 ' + summary.owned + '장 보유' : '미보유 선수';
     const material = p.locked ? '잠금 해제 후 강화 가능' : summary.materials ? '강화 재료 ' + summary.materials + '장' : '선수 정보를 확인하세요';
-    return '<span class="r45-result-card ' + metal + '" data-player-card-r45="' + Number(p.id) + '">' +
+    return '<span class="r45-result-card ' + metal + ' r47-stats-' + (total >= 1500 ? 'high' : total >= 1400 ? 'mid' : 'base') + '" data-player-card-r45="' + Number(p.id) + '">' +
       '<span class="r45-card-top"><small>' + esc(label) + '</small><b class="r45-card-grade" aria-label="개인 강화 ' + level + '강">+' + level + '</b></span>' +
       '<span class="r45-card-identity"><span class="r45-card-portrait">' + portrait + '</span><span class="r45-card-shirt" aria-label="총 스탯 ' + total + '">' + shirtArt(total, metal) + '<small>총 스탯</small></span></span>' +
       '<strong class="r45-card-name" title="' + esc(p.name) + '">' + esc(p.name) + '</strong>' +
@@ -113,6 +113,34 @@
     });
     const skip = el.querySelector('.batch-skip');
     if (skip) skip.textContent = '한 번에 보기';
+
+    // A collector's receipt appears only after every card is flipped.
+    // Results have already been committed by the existing opening logic.
+    const cards = [...el.querySelectorAll('.batch-grid > .flip-card')];
+    const grid = el.querySelector('.batch-grid');
+    if (grid && cards.length && !el.querySelector('.r47-pack-summary')) {
+      const receipt = document.createElement('section');
+      receipt.className = 'r47-pack-summary';
+      receipt.setAttribute('aria-label', '팩 개봉 결과 요약');
+      receipt.hidden = true;
+      grid.after(receipt);
+      let observer;
+      const refresh = () => {
+        if (!el.isConnected) { observer?.disconnect(); return; }
+        if (!cards.every(card => card.classList.contains('flipped'))) return;
+        const valid = result.filter(p => p && !p.rewardKind);
+        const top = valid.reduce((best, p) => !best || totalStatR26(p) > totalStatR26(best) ? p : best, null);
+        const highest = valid.reduce((n, p) => Math.max(n, enhancementLevel(p)), 0);
+        const rare = valid.filter(p => p.lnSpecial || p.pioneersSpecial || p.redSpecial || p.legendSpecial || p.momentSpecial || p.ballonSpecial).length;
+        receipt.innerHTML = '<div class="r47-summary-lead"><b>개봉 완료</b><span>획득 카드 ' + valid.length + '장 · 보관함 저장</span></div>' +
+          (top ? '<div class="r47-summary-metrics"><span>최고 스탯 <strong>' + totalStatR26(top).toLocaleString('ko-KR') + '</strong></span><span>대표 선수 <strong>' + esc(top.name) + '</strong></span><span>최고 강화 <strong>+' + highest + '</strong></span><span>특별 선수 <strong>' + rare + '명</strong></span></div>' : '');
+        receipt.hidden = false;
+        observer?.disconnect();
+      };
+      observer = new MutationObserver(refresh);
+      cards.forEach(card => observer.observe(card, { attributes:true, attributeFilter:['class'] }));
+      refresh();
+    }
   }
 
   const originalShop = root.viewItemShop;
