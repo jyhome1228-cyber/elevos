@@ -4,7 +4,7 @@
 if(root.ElevosClassicMarketR44 || typeof viewMarket!=='function')return;
 const S={tab:'cards',owner:null,cardPage:0,cardId:null,cardSort:'stat',desc:true,cardQuery:'',query:'',resultPage:0,selected:null,legacy:false};
 const SIZE=15;
-const norm=v=>String(v??'').normalize('NFKC').toLowerCase().replace(/[\s.·_\-'’]+/g,'');
+const norm=v=>String(v??'').normalize('NFKC').replace(/[\u1100-\u1112]/g,c=>initialLetters[c.charCodeAt(0)-0x1100]).toLowerCase().replace(/[\s.·_\-'’]+/g,'');
 const initialLetters='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const initials=v=>Array.from(String(v??'').normalize('NFC'),c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?initialLetters[Math.floor(n/588)]:c}).join('');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -32,7 +32,7 @@ function profile(p,mode){if(!p)return '<div class="r44-profile r44-blank">선수
 function pos(p){return '<span class="r44-pos" data-role="'+esc(role(p))+'"><i></i>'+esc(p.pos)+'</span>'}
 function button(label,action,disabled=false,cls=''){return '<button type="button" class="r44-btn '+cls+'" onclick="'+action+'" '+(disabled?'disabled':'')+'>'+label+'</button>'}
 function pager(current,total,method,count,suffix){return '<div class="r44-pager"><span>'+count+suffix+'</span><div>'+button('◀◀','ElevosClassicMarketR44.'+method+'(0)',current===0)+button('◀ 이전','ElevosClassicMarketR44.'+method+'('+Math.max(0,current-1)+')',current===0)+'<b>'+(current+1)+' / '+total+'</b>'+button('다음 ▶','ElevosClassicMarketR44.'+method+'('+Math.min(total-1,current+1)+')',current>=total-1)+button('▶▶','ElevosClassicMarketR44.'+method+'('+(total-1)+')',current>=total-1)+'</div><span></span></div>'}
-function sortCards(){const q=S.cardQuery.trim(),rows=coachCards.filter(p=>!p.rewardKind&&(!q||rank(p,q)<99));const d=S.desc?-1:1;return rows.sort((a,b)=>{let v=0;switch(S.cardSort){case'name':v=String(a.name).localeCompare(String(b.name),'ko');break;case'grade':v=grade(a)-grade(b);break;case'position':v=String(a.pos).localeCompare(String(b.pos));break;case'club':v=clubLabel(a).localeCompare(clubLabel(b),'ko');break;case'lock':v=Number(!!a.locked)-Number(!!b.locked);break;default:v=stat(a)-stat(b)}return d*v||idOf(a)-idOf(b)})}
+function sortCards(){const q=S.cardQuery.trim(),rows=coachCards.filter(p=>!p.rewardKind&&(!q||rank(p,q)<99));const d=S.desc?-1:1,values=S.cardSort==='stat'?new Map(rows.map(p=>[p,stat(p)])):null;return rows.sort((a,b)=>{let v=0;switch(S.cardSort){case'name':v=String(a.name).localeCompare(String(b.name),'ko');break;case'grade':v=grade(a)-grade(b);break;case'position':v=String(a.pos).localeCompare(String(b.pos));break;case'club':v=clubLabel(a).localeCompare(clubLabel(b),'ko');break;case'lock':v=Number(!!a.locked)-Number(!!b.locked);break;default:v=values.get(a)-values.get(b)}return d*v||idOf(a)-idOf(b)})}
 function header(label,key){return '<th><button type="button" onclick="ElevosClassicMarketR44.sort(\''+key+'\')">'+label+(S.cardSort===key?(S.desc?' ▼':' ▲'):'')+'</button></th>'}
 function ownedMarkup(){
  const all=sortCards(),pages=Math.max(1,Math.ceil(all.length/SIZE));S.cardPage=Math.max(0,Math.min(S.cardPage,pages-1));const rows=all.slice(S.cardPage*SIZE,(S.cardPage+1)*SIZE),p=rows.find(x=>idOf(x)===S.cardId)||rows[0];S.cardId=p?idOf(p):null;
@@ -66,7 +66,7 @@ function buy(id,g,quoted){if(manager===null||simState||!Number.isInteger(g)||g<1
  S.tab='cards';S.cardQuery='';S.cardSort='stat';S.desc=true;S.cardId=idOf(card);S.cardPage=Math.max(0,Math.floor(sortCards().indexOf(card)/SIZE));render();showGameDialog('카드 구매 완료',[['선수',p.name+' +'+g],['구매 금액',formatGBP(fee)],['지급','내 유니폼카드']])
  },'구매','게임 시스템에서 일반 선수 카드를 구매합니다. 원본 구단의 선수는 이동하지 않습니다.')
 }
-const oldGo=go,oldRare=marketOpenRare,oldDiscovery=marketDiscoveryV37;
+const oldGo=go,oldDiscovery=marketDiscoveryV37;
 root.ElevosClassicMarketR44=Object.freeze({tab(t){S.tab=t==='auction'?'auction':'cards';render()},card(id){S.cardId=id;render()},ownedPage(n){S.cardPage=n;S.cardId=null;render()},sort(k){if(S.cardSort===k)S.desc=!S.desc;else{S.cardSort=k;S.desc=!['name','position','club'].includes(k)}S.cardPage=0;render()},lock(id){if(!simState)toggleStoredLock(id)},filterOwned,search,select,enter,clear(){S.query='';S.selected=null;S.resultPage=0;render();document.getElementById('r44-query')?.focus()},resultPage(n){S.resultPage=n;replace('r44-results',searchResults())},buy,legacy(open){S.legacy=!!open},rank,initials,quote,cloneCard});
 viewMarket=view;
 go=function(p){if(p==='market'&&page!=='market'){S.tab='cards';S.cardPage=0;S.cardId=null;S.cardQuery='';S.query='';S.selected=null;S.legacy=false}return oldGo.apply(this,arguments)};
