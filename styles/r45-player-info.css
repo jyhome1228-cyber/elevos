@@ -321,24 +321,8 @@ html[data-elevos-theme="dark"] body .r45-player-info .r45-stat-row>b.r31-stat-re
 html[data-elevos-theme="dark"] body .r45-player-info .r45-profile-bottom { box-shadow:inset 0 1px #526147; }
 html[data-elevos-theme="dark"] body .r45-player-info .r45-info-foot { background:linear-gradient(#454e3e,#343d2d); }
 
-/* The selected card keeps its portrait and season, with the same silver frame. */
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-squad .r41-original-card>.official-player-card {
-  border:1px solid #8e9889!important;
-  border-radius:2px!important;
-  background:linear-gradient(135deg,#fff,#dfe4da 35%,#f7f8f1 60%,#bfc9b7)!important;
-  box-shadow:inset 0 0 0 2px #f9fbf4,inset 0 0 0 3px #bcc7b1,0 1px 2px #0002!important;
-  color:#2e3929!important;
-}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-squad .r41-original-card>.official-player-card::before,
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-squad .r41-original-card>.official-player-card::after { border-color:#aebba3!important; border-radius:1px!important; }
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-squad .r41-original-card .official-player-card :is(.opc-name,.opc-top,.opc-top>b,.opc-top strong,.opc-top small,.opc-bio,.opc-bottom>span,.opc-archive188,.opc-archive188 strong,.opc-archive188 small) {
-  color:#31402b!important;
-  text-shadow:none!important;
-}
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-squad .r41-original-card .official-player-card .opc-face { background:#e2e9db!important; border-color:#b1bda5!important; }
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-squad .r41-original-card .opc-face .face-fallback,
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-squad .r41-original-card .opc-face .face-fallback svg { position:absolute!important; inset:0!important; width:100%!important; height:100%!important; max-width:none!important; max-height:none!important; }
-html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-squad .r41-original-card .official-player-card .opc-bottom { border-top-color:#aebc9e!important; }
+/* Player cards in the selected-player pane retain their authentic series art.
+   R45 intentionally no longer recolors the official card variants. */
 
 /* Keep the dossier readable beside the roster on tablets as well as desktop. */
 @media (min-width:1161px) {
