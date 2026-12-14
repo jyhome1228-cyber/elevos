@@ -337,3 +337,11 @@ html body .r45-player-info .r45-info-foot{min-height:32px!important;padding:5px 
 html body .r45-player-info .growth-auto-m30{min-height:24px!important;height:auto!important;padding:3px 8px!important;white-space:nowrap!important;font-size:11px!important;border-radius:2px!important;background:linear-gradient(#555,#353535)!important;color:#fff!important;border:1px solid #333!important}
 html body .r45-player-info .growth-auto-m30:disabled{opacity:.45!important}
 @media(max-width:760px){html body .r45-player-info .r45-gauge{grid-template-columns:minmax(0,1fr) 65px!important}html body .r45-player-info .r45-total-kit>b{font-size:15px!important}}
+
+/* R59: per-stat maximum investment, without squeezing the numeric column. */
+html body .r45-player-info[data-editable="true"] .r45-stat-row{grid-template-columns:minmax(0,1fr) 34px 68px!important}
+html body .r45-player-info .r45-stat-row .growth-buttons-m30{gap:3px!important}
+html body .r45-player-info .r45-stat-row .growth-max-m30{width:35px!important;min-width:35px!important;max-width:35px!important;height:20px!important;min-height:20px!important;padding:0!important;margin:0!important;border-radius:2px!important;background:linear-gradient(#737373,#494949)!important;color:#fff!important;border:1px solid #414141!important;font:700 10px/1 Arial,sans-serif!important;box-shadow:inset 0 1px #ffffff26!important}
+html body .r45-player-info .r45-stat-row .growth-max-m30:disabled{opacity:.42!important;cursor:not-allowed!important}
+/* Classic auction filters use light controls instead of inherited dark inputs. */
+html body #main#main .r44-market :is(.r52-market-filters,.r54-owned-filters) select{background:#fff!important;color:#252525!important;border:1px solid #a9afb5!important;border-radius:2px!important;box-shadow:inset 0 1px 2px #0000000a!important}
