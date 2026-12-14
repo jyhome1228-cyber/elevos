@@ -134,6 +134,44 @@ function passed(label) { cases++; console.log('PASS ' + label); }
     assert.notEqual(tierPalette.high,tierPalette.mid);
     passed('R52 high-stat roster uses stronger red/orange palette, distinct from mid tier');
 
+
+    // R53: controls survive DOM re-render, keyboard selection and focus are preserved.
+    await page.locator('.r31-roster-tabs [data-r53-group="ALL"]').focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('.r31-roster-tabs button:focus').getAttribute('data-r53-group'),'선발');
+    assert.equal(await page.locator('.r31-roster-tabs button[aria-pressed="true"]').getAttribute('data-r53-group'),'선발');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('.r31-roster-tabs button:focus').getAttribute('data-r53-group'),'후보 (최대 8명)');
+    assert.equal(await page.locator('.r31-roster-table tbody .r31-roster-row').count(),8);
+    await page.keyboard.press('Home');
+    assert.equal(await page.locator('.r31-roster-tabs button:focus').getAttribute('data-r53-group'),'ALL');
+    passed('R53 squad tabs support arrow keys, focus and category filtering');
+
+    const selection=await page.locator('.r31-roster-row').nth(1).getAttribute('data-player-id');
+    await page.locator('.r31-roster-row').first().focus();
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await page.locator('.r31-roster-row:focus').getAttribute('data-player-id'),selection);
+    assert.equal(await page.evaluate(()=>Number(selectedPlayer)),Number(selection));
+    assert.equal(await page.locator('.r31-roster-row.selected').getAttribute('data-player-id'),selection);
+    passed('R53 arrow-select keeps keyboard focus on the selected player');
+
+    const selectedName=await page.evaluate(()=>myPlayers().find(p=>p.id===selectedPlayer).name);
+    await page.locator('#squad-search').fill(selectedName);
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('#squad-search').evaluate(el=>el===document.activeElement),true);
+    assert.ok(await page.locator('.r31-roster-row').count()>=1);
+    assert.equal(await page.evaluate(()=>squadFilterQuery),selectedName.trim().toLowerCase());
+    await page.locator('.ps02-search-reset').click();
+    assert.equal(await page.evaluate(()=>squadFilterQuery),'');
+    assert.equal(await page.locator('#squad-search').evaluate(el=>el===document.activeElement),true);
+    passed('R53 search and reset preserve input focus and restore complete roster');
+
+    const navR53=await page.locator('#sticky-game-nav52 #nav.sidebar .nav.active')
+      .first().evaluate(el=>({bg:getComputedStyle(el).backgroundImage,height:Math.round(el.getBoundingClientRect().height)}));
+    assert.match(navR53.bg,/linear-gradient/i);
+    assert.ok(navR53.height>=34&&navR53.height<=44,JSON.stringify(navR53));
+    passed('R53 bottom navigation uses compact charcoal active styling');
+
     const points=await page.evaluate(()=>myPlayers().find(q=>q.id===selectedPlayer).pts);
     await page.locator('.r45-player-info .r45-group-toggle').first().click();
     assert.equal(await page.locator('.r45-group-details').first().isVisible(),true);
