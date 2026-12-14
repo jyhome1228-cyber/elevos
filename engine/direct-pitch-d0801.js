@@ -102,9 +102,8 @@ function drawPitch(ctx,width,height,zoom,focus=null,venue=stadiumProfileL27()){
  for(const [x,y,r,a] of worn){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(165,145,83,'+a+')');g.addColorStop(1,'rgba(165,145,83,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);}
  const light=ctx.createLinearGradient(0,0,W*.6,H);light.addColorStop(0,'#172a1424');light.addColorStop(.5,'#f5e6aa12');light.addColorStop(1,'#18290e2a');ctx.fillStyle=light;ctx.fillRect(0,0,W,H);
  ctx.restore();
- // Neutral, original fictional ad boards.
- const ads=['ELEVOS','TRIPLE FROG','MATCHDAY','ELEVOS FOOTBALL'];
- for(let i=0;i<12;i++){const x=i*W/12+.12,w=W/12-.24;for(const y of [-3.1,H+2.05]){ctx.fillStyle=i%2?'#243f58':'#dce4e4';ctx.fillRect(x-.04,y-.08,w+.08,1.21);ctx.fillRect(x,y,w,1.05);ctx.fillStyle='#ffffff35';ctx.fillRect(x,y,w,.07);ctx.fillStyle='#10192055';ctx.fillRect(x,y+.94,w,.11);ctx.fillStyle=i%2?'#edf4fa':'#284457';ctx.font='bold .60px Arial,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';if(i===2||i===9){const awaySection=i===9;ctx.fillStyle=awaySection?venue.away:venue.home;ctx.fillRect(x,y,w,1.05);ctx.fillStyle='#10182070';ctx.fillRect(x,y,w,1.05);ctx.fillStyle='#fff';ctx.fillText(awaySection?venue.awaySlogan:venue.homeSlogan,x+w/2,y+.54,w-.25)}else ctx.fillText(ads[i%4],x+w/2,y+.54)}}
+ // R40: adboards share the existing static pitch cache.
+ drawStadiumBoardsR40(ctx,venue);
  ctx.strokeStyle='#f1f6e9';ctx.lineWidth=.15;ctx.strokeRect(0,0,W,H);
  ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();
  const circle=(x,y,r)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke()};
@@ -128,6 +127,34 @@ function drawPitch(ctx,width,height,zoom,focus=null,venue=stadiumProfileL27()){
  ctx.strokeStyle='#e6f0df';ctx.lineWidth=.18;
  for(const [x,y,start] of [[0,0,0],[W,0,Math.PI/2],[W,H,Math.PI],[0,H,Math.PI*1.5]]){ctx.beginPath();ctx.arc(x,y,1,start,start+Math.PI/2);ctx.stroke()}
  for(const [x,y] of [[0,0],[W,0],[W,H],[0,H]]){ctx.fillStyle='#f2c95b';ctx.fillRect(x-.12,y-.12,.24,.24)}
+}
+// R40: perimeter-only artwork; source proportions and pitch geometry stay independent.
+function drawStadiumBoardsR40(ctx,venue){
+ const adboards=root.ElevosStadiumR40;
+ const panel=(index,x,y,w,h,slogan=null,color=null)=>{
+  ctx.fillStyle='#18242c';ctx.fillRect(x-.07,y-.09,w+.14,h+.18);
+  const drawn=!slogan&&adboards?.paintBoard(ctx,index,x,y,w,h);
+  if(!drawn){
+   ctx.fillStyle=color||'#243f58';ctx.fillRect(x,y,w,h);
+   if(slogan){ctx.fillStyle='#10182070';ctx.fillRect(x,y,w,h)}
+   ctx.fillStyle='#f5f7fa';ctx.font='bold .54px Arial,sans-serif';
+   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(slogan||'ELEVOS',x+w/2,y+h/2,w-.25);
+  }
+  ctx.fillStyle='#ffffff42';ctx.fillRect(x-.04,y-.07,w+.08,.05);
+  ctx.fillStyle='#0a111b66';ctx.fillRect(x-.04,y+h+.01,w+.08,.07);
+ };
+ ctx.save();
+ for(let i=0;i<12;i++){
+  const x=i*W/12+.12,w=W/12-.24,slogan=i===2?venue.homeSlogan:i===9?venue.awaySlogan:null;
+  const color=i===9?venue.away:venue.home;
+  for(const y of [-3.1,H+2.05])panel(i,x,y,w,1.05,slogan,color);
+ }
+ // Goal-line panels sit beyond the net; the gap keeps each goal mouth clear.
+ for(const right of [false,true])for(const [i,center] of [7,17,26,42,51,61].entries()){
+  ctx.save();ctx.translate(right?W+4.7:-4.7,center);ctx.rotate(right?-Math.PI/2:Math.PI/2);
+  panel(i+(right?3:1),-3.8,-.5,7.6,1);ctx.restore();
+ }
+ ctx.restore();
 }
 const pitchCache=new WeakMap(),labelCache=new WeakMap();
 // GQ01: keep the entire ball silhouette clear of player nameplates.
@@ -331,11 +358,18 @@ function drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache){
 
 }
 function draw(ctx,width,height,zoom,pawns=[],ball=null,focus=null,clock=0){
+ const adboards=root.ElevosStadiumR40;adboards?.ensureLoaded();
+ const artRevision=adboards?.revision||0;
  const canvas=ctx.canvas;let cache=canvas&&pitchCache.get(canvas);
  // Cache the entire pitch at a fixed resolution; camera moves never rebuild it.
  if(canvas&&typeof document!=='undefined'&&!cache){
   const layer=document.createElement('canvas');layer.width=1755;layer.height=1200;
-  const bg=layer.getContext('2d');if(bg){drawPitch(bg,layer.width,layer.height,1,null,stadiumProfileL27(pawns));cache={layer,base:camera(layer.width,layer.height,1)};pitchCache.set(canvas,cache)}
+  const bg=layer.getContext('2d');if(bg){drawPitch(bg,layer.width,layer.height,1,null,stadiumProfileL27(pawns));cache={layer,base:camera(layer.width,layer.height,1),artRevision};pitchCache.set(canvas,cache)}
+ }
+ // Late image loads repaint only the small boards, never the 92,000 grass details.
+ if(cache&&cache.artRevision!==artRevision){
+  const bg=cache.layer.getContext('2d'),c=cache.base;
+  if(bg){bg.save();bg.setTransform(c.scale,0,0,c.scale,c.x,c.y);drawStadiumBoardsR40(bg,stadiumProfileL27(pawns));bg.restore();cache.artRevision=artRevision;}
  }
  if(cache&&focus?.mode==='broadcast'){drawBroadcast(ctx,width,height,zoom,pawns,ball,focus,clock,cache);return;}
  const c=camera(width,height,zoom,focus);

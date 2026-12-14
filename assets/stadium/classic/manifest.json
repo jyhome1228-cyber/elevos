@@ -1,0 +1,79 @@
+{
+  "source": "User-supplied archive (2), 2026-12-14",
+  "conversion": "FSH/DDS base texture level to PNG at native dimensions; no resampling or AI upscaling",
+  "usage": "Static pitch perimeter decoration only",
+  "assets": [
+    {
+      "file": "adidas.png",
+      "label": "adidas",
+      "source": "adidas0.fsh",
+      "width": 256,
+      "height": 22,
+      "pixelSha256": "58ada8d349f849a345a6081093e6e167b4388ec13b5dca8277c9e8194c58480d",
+      "pngSha256": "b91afb55db9399112691c4fc6849ffb6bf154fcb8fc0519db928d3217f3e1d52"
+    },
+    {
+      "file": "nike.png",
+      "label": "Nike swoosh",
+      "source": "AFC1.fsh",
+      "width": 256,
+      "height": 22,
+      "pixelSha256": "4e29eb760b6c27f6b8b1eccf955496488136fef633fc06fa1b3e2f6e810615ff",
+      "pngSha256": "abbb14afe37296bf4578a35b25a0f9c691aa595782da6d5a20b010d139ee9077"
+    },
+    {
+      "file": "hyundai.png",
+      "label": "HYUNDAI",
+      "source": "hm0.fsh",
+      "width": 256,
+      "height": 22,
+      "pixelSha256": "9659ad3feff89c5d2a0807d90ec1f84264cb59a0124ec3181a188f9e250aada9",
+      "pngSha256": "d5dc59a10b821e0b41eb5e82cf1904bf65fa868ffd7bda86dc714f10a2a7ad96"
+    },
+    {
+      "file": "powerade.png",
+      "label": "POWERADE",
+      "source": "powerade_board.dds",
+      "width": 256,
+      "height": 32,
+      "pixelSha256": "140d1b7efbe696cb410e1d8159ed625b7deff53713967c4291be5378a1675704",
+      "pngSha256": "02309a21086b14cfc63288b8259ca14e08b2f219b1be8c49cc74b85328813dc4"
+    },
+    {
+      "file": "emirates.png",
+      "label": "Fly Emirates",
+      "source": "AFC3.fsh",
+      "width": 256,
+      "height": 22,
+      "pixelSha256": "f13b6b25e1fc9a4ca1ad45ae9649c995eec6c12667edca78bf767dec83950a1a",
+      "pngSha256": "32d47720cfe54a9b565837f6299a221ad7f4f207a75eef04a0aeea3f5061fb9a"
+    },
+    {
+      "file": "toyota.png",
+      "label": "TOYOTA",
+      "source": "AFC8.fsh",
+      "width": 256,
+      "height": 22,
+      "pixelSha256": "ab3a956e49c7e9b5730178500b0037c87cbddfee1a2de287ebdb80bc7af5123e",
+      "pngSha256": "bfe09e2d01a8f8af68c29e7ee4e28eeec1ac72209724fdb6b37f20680283b29a"
+    },
+    {
+      "file": "epson.png",
+      "label": "EPSON",
+      "source": "AFC2.fsh",
+      "width": 256,
+      "height": 22,
+      "pixelSha256": "c77a08156ed262537a78fa1f529a09c69143e774710d4cb0584c72edad494ead",
+      "pngSha256": "a364ee2a457b33318b3f51fbab0e0bd4a8c2c24247787e5ece671c253702c47c"
+    },
+    {
+      "file": "pocari.png",
+      "label": "POCARI SWEAT",
+      "source": "AFC0.fsh",
+      "width": 256,
+      "height": 22,
+      "pixelSha256": "9e39728bd5ec8bfe5b8b9a0dd5d637cb3230ae9fa5ef96b9417a910cd403a9f0",
+      "pngSha256": "8afbc2bc81cb30a0e66e1ee28c39bfc7a189b5e5a65c0810a0a61c188af8392f"
+    }
+  ]
+}
