@@ -23,6 +23,7 @@
     const owned = source === 'squad' || source === 'card';
     const counts = collection(p), bonus = classicTeamEffect(p);
     const rows = [['카드 종류', specialLabel(p)], ['개인 강화', '+' + enhancementLevel(p)], ['팀 효과', '+' + bonus], ['최종 강화 효과', '+' + classicEnhancementBonus(p)], ['평균 능력치', overall(p)]];
+    if (source === 'catalog') rows.unshift(['원본 선수 ID','#'+p.marketSourceIdR53],['구단',p.marketOriginR44||'미소속'],['국적 · 포지션',(p.nationality||'–')+' · '+p.pos]);
     if (owned) rows.push(['선수단 등록', counts.squad + '명'], ['동일 시즌 보유 카드', counts.cards + '장'], ['사용 가능한 강화 재료', counts.materials + '장']);
     return '<details class="r45-detail-notes"><summary class="r47-notes-toggle">카드 정보 · 강화 / 보유 현황</summary><div class="r47-notes-content"><dl>' + rows.map(([label, value]) => '<div><dt>' + escape(label) + '</dt><dd>' + escape(value) + '</dd></div>').join('') + '</dl>' +
       (owned ? '<div class="r45-collection-note"><strong>' + (enhancementLevel(p) >= 10 ? '최대 강화에 도달했습니다.' : p.locked ? '잠금된 선수 카드입니다.' : counts.materials ? '강화 재료 ' + counts.materials + '장이 있습니다.' : '같은 선수 카드를 모아 보세요.') + '</strong><p>같은 선수·같은 시즌 카드 1장으로 강화에 도전할 수 있습니다.</p></div>' : '<div class="r45-collection-note"><strong>구매 전 능력치를 확인하세요.</strong><p>선수단에 등록하면 팀 구성에 따라 강화 효과가 달라질 수 있습니다.</p></div>') +
@@ -47,6 +48,7 @@
     el.id = 'r45-player-detail';
     el.className = 'r45-player-dialog';
     el.setAttribute('aria-label', p.name + ' 선수 정보');
+    if(source==='catalog'){el.dataset.catalogId=String(p.marketSourceIdR53);el.dataset.catalogGrade=String(enhancementLevel(p));}
     el.innerHTML = '<div class="r45-detail-heading"><h2>선수 정보</h2><button type="button" data-close aria-label="선수 정보 닫기">×</button></div><div class="r45-detail-body">' + root.ElevosClassicPlayerInfoR45.render(p, { readOnly:true, compact:true }) + info(p, source) + '</div><footer class="r45-detail-actions">' +
       (!fromPack && owned ? '<button type="button" data-manage>' + (source === 'card' ? '보관함에서 관리' : '선수단에서 육성') + '</button><button type="button" data-enhance ' + (simState || p.locked || enhancementLevel(p) >= 10 ? 'disabled' : '') + '>선수 강화</button>' : '') +
       '<button type="button" class="r45-detail-primary" data-close>' + (fromPack ? '개봉 결과로 돌아가기' : '확인') + '</button></footer>';
@@ -98,9 +100,8 @@
     return show(p, source, options);
   }
   function openCatalog(id, level = 1) {
-    const p = players.find(q => Number(q.id) === Number(id));
-    if (!p || !Number.isInteger(level) || level < 1 || level > 8 || !root.ElevosClassicMarketR44) return;
-    show(root.ElevosClassicMarketR44.cloneCard(p, level, p.id), 'catalog');
+    const card = root.ElevosClassicMarketR44?.catalogCard(id, level);
+    if (card) show(card, 'catalog');
   }
   root.ElevosClassicPlayerDetailR45 = Object.freeze({ open, openCatalog, close, collection });
   root.openPitchPlayer = open;

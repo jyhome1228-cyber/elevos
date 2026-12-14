@@ -14,3 +14,9 @@
 - League changes reset the club choice; filter or search changes clear the prior selection and first-page results. Reset clears all search criteria. Actual roster nationalities and league/club data supply the dropdowns.
 - Search result rows show nationality and the same +1 OVR as the auction profile and eight grade offers. The existing pricing, wallet, purchase confirmation, rollback, and portrait functions are unchanged.
 - Native selects and responsive 5/3/2-column filter layout; real signed-in desktop/tablet visual and IME QA remains required.
+
+## R53 market identity
+- Same-name results keep individual player IDs and show an additional ID/English name line. Multiple results require explicit selection; one result can be selected by Enter.
+- Null, blank and invalid IDs do not resolve to player zero. Duplicate player IDs in the live roster are excluded and cannot be previewed or purchased. Existing records are not rewritten.
+- Selected player ID and grade resolve through the same market catalog function in the dossier. Purchase confirmation shows the club, nationality, position and source ID. Purchased cards retain source ID, original club, existing canonical identity and face mapping; collection and enhancement rules are unchanged.
+- Unit coverage includes same-name players, ID zero, duplicate ID rejection, mismatched preview and purchased face preservation. Browser regression verifies exact dossier ID and grade. Live account and CDN image QA remain separate.

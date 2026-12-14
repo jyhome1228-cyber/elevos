@@ -364,9 +364,13 @@ function passed(label) { cases++; console.log('PASS ' + label); }
       return {id:p.id,name:p.name,fee:ElevosClassicMarketR44.quote(p,5)};
     });
     assert.equal(await page.locator('.r44-detail-link').count(),8);
+    assert.equal(await page.locator('#r44-profile .r44-profile').getAttribute('data-player-id'),String(quote.id));
     const beforeCatalog=await wallet();
     await page.locator('.r44-detail-link').nth(4).click();
+    assert.equal(await page.locator('#r45-player-detail').getAttribute('data-catalog-id'),String(quote.id));
+    assert.equal(await page.locator('#r45-player-detail').getAttribute('data-catalog-grade'),'5');
     await page.locator('#r45-player-detail .r47-notes-toggle').click();
+    assert.ok((await page.locator('#r45-player-detail').innerText()).includes('원본 선수 ID\n#'+quote.id));
     assert.ok((await page.locator('#r45-player-detail').innerText()).includes('개인 강화\n+5'));
     await page.keyboard.press('Escape');
     assert.deepEqual(await wallet(),beforeCatalog);

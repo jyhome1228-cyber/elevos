@@ -157,3 +157,10 @@ html body #main#main .r44-market .r44-results th:nth-child(5){width:9%}
 html body #main#main .r44-market .r44-results th:nth-child(6){width:12%}
 @media(max-width:760px){html body #main#main .r44-market .r52-market-filters{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}}
 @media(max-width:500px){html body #main#main .r44-market .r52-market-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* R53 market — distinguish same-name players without crowding ordinary rows. */
+html body #main#main .r44-market .r53-player-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #main#main .r44-market .r53-duplicate-id{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#65686c;font-size:10px;line-height:1.25;font-weight:500;font-variant-numeric:tabular-nums}
+html body #main#main .r44-market .r53-profile-info{align-self:flex-start;margin-top:2px}
+html body #main#main .r44-market .r44-grade-title{flex-wrap:wrap;align-items:center}
+html body #main#main .r44-market .r44-grade-title b{overflow-wrap:anywhere;min-width:0}
