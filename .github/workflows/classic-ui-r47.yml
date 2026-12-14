@@ -15,6 +15,7 @@ on:
       - 'styles/r47-classic-complete.css'
       - 'styles/r48-squad-faces.css'
       - 'tests/classic-squad-faces-r48.cjs'
+      - 'tests/face-atlas-r51.cjs'
       - 'game/index.html'
       - 'tests/classic-player-packs-r45.cjs'
       - 'tests/classic-market-r44.cjs'
@@ -32,6 +33,7 @@ on:
       - 'styles/r47-classic-complete.css'
       - 'styles/r48-squad-faces.css'
       - 'tests/classic-squad-faces-r48.cjs'
+      - 'tests/face-atlas-r51.cjs'
       - 'game/index.html'
       - 'tests/classic-player-packs-r45.cjs'
       - 'tests/classic-market-r44.cjs'
@@ -54,6 +56,7 @@ jobs:
         run: |
           node --check ui/classic-squad-r31.js
           node --check ui/classic-faces-r49.js
+          node --check tests/face-atlas-r51.cjs
           node --check tests/classic-squad-faces-r48.cjs
           node --check ui/classic-market-r44.js
           node --check ui/classic-player-detail-r45.js
@@ -61,6 +64,8 @@ jobs:
           node --check tests/classic-player-packs-r45.cjs
       - name: Test separated player portrait and club logo
         run: node tests/classic-squad-faces-r48.cjs
+      - name: Test all season face positions and invalid portrait fallbacks
+        run: node tests/face-atlas-r51.cjs
       - name: Test auction search and pricing logic
         run: node tests/classic-market-r44.cjs
       - name: Verify public face-atlas assets

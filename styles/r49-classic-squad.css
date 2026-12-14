@@ -231,3 +231,11 @@ html body .r45-player-info .r45-radar>svg{max-width:180px!important}
 @media(prefers-reduced-motion:reduce){
   html body .r49-face .r49-face-sheet{transition:none!important}
 }
+/* R51: use a real JPG in the collectible card only after it has loaded. */
+html body .r49-face .r51-face-direct {
+  display:block;position:absolute!important;inset:0!important;width:100%!important;
+  height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;z-index:3!important;opacity:0;background:#fff;
+}
+html body .r49-face[data-photo="loaded"] .r51-face-direct{opacity:1!important}
+html body .r49-face[data-photo="fallback"] .r51-face-direct{display:none!important}

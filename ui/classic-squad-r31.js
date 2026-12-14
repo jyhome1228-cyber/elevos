@@ -25,7 +25,7 @@
     const direct = candidate ? '<img class="r48-face-direct" alt="" src="' + escapeAttr(candidate.trim()) +
       '" loading="eager" decoding="async" onerror="this.style.display=\'none\'">' : '';
     return '<div class="r48-portrait" role="img" aria-label="' + label + '" data-photo="' + (candidate ? 'direct' : 'atlas') + '">' +
-      '<span class="r48-face-atlas">' + (root.ElevosFaceR49?.render(p, size) || avatar(p, size) || svgAvatarFallback(p, size)) + '</span>' + direct + '</div>';
+      '<span class="r48-face-atlas">' + (root.ElevosFaceR49?.render(p, size, { direct: false }) || avatar(p, size) || svgAvatarFallback(p, size)) + '</span>' + direct + '</div>';
   }
   function clubMarkR48(c) { return c ? '<span class="r48-club-mark" aria-label="' + escapeAttr(c.name + ' 구단 로고') + '">' + shield(c) + '</span>' : ''; }
   function row(p, focusable = false) {
