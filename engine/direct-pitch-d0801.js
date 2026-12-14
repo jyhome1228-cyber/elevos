@@ -624,7 +624,7 @@ function steerPlayer(p,vx,vy,dt,rate=14){
  // GQ07: normalized directional steering with a short, bounded change-of-heading arc.
  const agility=Math.min(1,attributeSkill(p,['acceleration','dribble'])),oldAngle=velocity>.1?Math.atan2(p.motionY,p.motionX):(p.facing||0);
  const targetAngle=desired>.1?Math.atan2(vy,vx):oldAngle,delta=Math.atan2(Math.sin(targetAngle-oldAngle),Math.cos(targetAngle-oldAngle));
- const turnRate=(p.skillRemaining>0?28:18+agility*8),angle=oldAngle+delta*(1-Math.exp(-turnRate*dt));
+ const turnRate=(p.skillRemaining>0?32:23+agility*9),angle=oldAngle+delta*(1-Math.exp(-turnRate*dt));
  const blend=1-Math.exp(-Math.min(rate,22+agility*8)*(desired<.1?1.5:1)*dt);
  const cornerBrake=desired>.1&&velocity>.1?1-Math.min(.24,Math.abs(delta)/Math.PI*.24):1;
  const wanted=desired*cornerBrake,accel=24+agility*15,brake=38+agility*16;
@@ -654,7 +654,7 @@ function actionProfile(p){
 // GQ04: shared locomotion limits for human and AI players, independent of club ownership.
 function movementSpeed(p,sprint=false,withBall=false){
  const pace=attributeSkill(p,['sprint']),fitness=Math.max(0,Math.min(100,p.fitness??100)),control=attributeSkill(p,['firstTouch','dribble']);
- return (5.8+pace*3.6)*(.78+.22*fitness/100)*(sprint&&fitness>5?1.28:1)*(withBall?.88+.12*control:1);
+ return (6.4+pace*3.9)*(.78+.22*fitness/100)*(sprint&&fitness>5?1.28:1)*(withBall?.88+.12*control:1);
 }
 function movePlayer(p,keys,dt){
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));dt=clamp(Number(dt)||0,0,.05);
@@ -690,7 +690,7 @@ function receptionPoint(p,ball){
  // A through receiver keeps the forward run until the ball passes the lead point.
  // Earliest-intercept pursuit makes a powerful pass pull its receiver backwards.
  if(ball.kickKind==='through'&&ball.targetId===p.id&&Number.isFinite(ball.landingX)&&Number.isFinite(ball.landingY)&&((ball.landingX-ball.x)*ball.vx+(ball.landingY-ball.y)*ball.vy)>0&&((ball.landingX-p.x)*ball.vx+(ball.landingY-p.y)*ball.vy)>=0)return {x:ball.landingX,y:ball.landingY};
- if(speed<.5)return {x:ball.x,y:ball.y};
+ if(speed<.5||Math.hypot(p.x-ball.x,p.y-ball.y)<2.2&&speed<5)return {x:ball.x,y:ball.y};
  let best={x:ball.x,y:ball.y};
  for(let t=.08;t<=1.201;t+=.08){
   const travel=(1-Math.exp(-drag*t))/drag,x=ball.x+ball.vx*travel,y=ball.y+ball.vy*travel;
@@ -761,7 +761,7 @@ function stepBall(ball,pawns,dt,keys,live=false){
   if(!ball.touchCooldown&&ball.z<.6&&(!live||(ball.x>-BALL_RADIUS&&ball.x<W+BALL_RADIUS&&ball.y>-BALL_RADIUS&&ball.y<H+BALL_RADIUS))){
    let nearest=null,distance=Infinity;
    const sx=ball.x-oldX,sy=ball.y-oldY,len=sx*sx+sy*sy,speed=Math.hypot(ball.vx,ball.vy);
-   for(const p of pawns){if(p.sentOff||(p.position==='GK'&&!keeperBackPass(p,ball))||(ball.pendingPass&&p.id===ball.pendingPass.playerId&&ball.targetId!=null&&Math.hypot(p.x-ball.x,p.y-ball.y)<3))continue;const t=len?clamp(((p.x-oldX)*sx+(p.y-oldY)*sy)/len,0,1):0,d=Math.hypot(p.x-oldX-sx*t,p.y-oldY-sy*t);const receiving=p.id===ball.targetId;if(d>=distance||d>1.75)continue;const profile={control:attributeSkill(p,['firstTouch','dribble']),tackle:attributeSkill(p,['tackle','interception'])},limit=receiving?25+profile.control*13:ball.kickKind==='shot'?6+profile.tackle*6:12+profile.control*6+profile.tackle*6;if(d<distance&&d<(receiving?1.10:.85)+profile.control*.45&&speed<limit){nearest=p;distance=d}}
+   for(const p of pawns){if(p.sentOff||(p.position==='GK'&&!keeperBackPass(p,ball))||(ball.pendingPass&&p.id===ball.pendingPass.playerId&&ball.targetId!=null&&Math.hypot(p.x-ball.x,p.y-ball.y)<3))continue;const t=len?clamp(((p.x-oldX)*sx+(p.y-oldY)*sy)/len,0,1):0,d=Math.hypot(p.x-oldX-sx*t,p.y-oldY-sy*t);const receiving=p.id===ball.targetId;if(d>=distance||d>2.0)continue;const profile={control:attributeSkill(p,['firstTouch','dribble']),tackle:attributeSkill(p,['tackle','interception'])},limit=receiving?25+profile.control*13:ball.kickKind==='shot'?6+profile.tackle*6:12+profile.control*6+profile.tackle*6;if(d<distance&&d<(receiving?1.28:speed<5?1.22:.92)+profile.control*.48&&speed<limit){nearest=p;distance=d}}
    if(nearest){if((ball.offsideIds||[]).includes(nearest.id)){ball.ruleEvent={kind:'offside',team:1-nearest.teamIndex,x:nearest.x,y:nearest.y};ball.offsideIds=[];return true}ball.offsideIds=[];ball.restartKind=null;ball.landingX=null;ball.landingY=null;if(ball.pendingPass&&ball.pendingPass.team===nearest.teamIndex&&ball.pendingPass.playerId!==nearest.id){recordAction(ball,'passComplete',{id:ball.pendingPass.playerId,teamIndex:nearest.teamIndex},{receiverId:nearest.id});ball.assistCandidate={...ball.pendingPass,receiverId:nearest.id}}else if(ball.pendingPass||ball.lastTouchTeam!==nearest.teamIndex)ball.assistCandidate=null;ball.pendingPass=null;ball.lastTouchTeam=nearest.teamIndex;ball.lastTouchPlayer=nearest.id;ball.ownerId=nearest.id;nearest.hasBall=true;const touchRoll=nearest.position==='GK'?{vx:0,vy:0}:firstTouchVelocityR45(ball.vx,ball.vy,attributeSkill(nearest,['firstTouch','dribble']));ball.vx=touchRoll.vx;ball.vy=touchRoll.vy;ball.z=0;ball.vz=0;ball.kickKind=null;ball.targetId=null;nearest.receiveRemaining=.18;nearest.receiveAngle=Math.atan2(oldY-nearest.y,oldX-nearest.x);if(nearest.position!=='GK')triggerMotion(nearest,'receive',nearest.receiveAngle,.4,true);}
   }
  }
@@ -955,16 +955,16 @@ function planAIAction(owner,pawns,transition=false){
   },8);
  };
  const candidates=pawns.filter(p=>!p.sentOff&&p.teamIndex===owner.teamIndex&&p.id!==owner.id&&p.position!=='GK').map(p=>{
-  const d=dist(owner,p),progress=(p.x-owner.x)*dir;if(d<3.5||d>40||offside.has(p.id))return null;const predicted={x:p.x+(p.motionX||0)*.25,y:p.y+(p.motionY||0)*.25};const space=Math.min(nearest(p),nearest(predicted)+1);if(space<=1.8)return null;const lane=Math.min(laneClear(p),laneClear(predicted)+.5);
+  const d=dist(owner,p),progress=(p.x-owner.x)*dir;if(d<3.5||d>40||offside.has(p.id))return null;const predicted={x:p.x+(p.motionX||0)*.25,y:p.y+(p.motionY||0)*.25};const space=Math.min(nearest(p),nearest(predicted)+1);if(space<=1.5)return null;const lane=Math.min(laneClear(p),laneClear(predicted)+.5);
   return {p,d,progress,space,lane,score:progress*(.10+.14*tactics.passing+(transition?.14:0))+Math.min(space,10)*.68+Math.min(lane,6)*.85-Math.abs(d-(8+16*tactics.passing))*.15};
  }).filter(c=>c&&c.lane>1.25).sort((a,b)=>b.score-a.score||a.p.id-b.p.id);
  const best=candidates[0],shotLane=Math.max(...[-2,0,2].map(offset=>laneClear({x:goalX,y:H/2+offset}))),finish=actionProfile(owner).finish;
  const wideAttack=Math.abs(owner.y-H/2)>19&&Math.abs(goalX-owner.x)<30;
  const crossTarget=wideAttack?pawns.filter(p=>!p.sentOff&&p.teamIndex===owner.teamIndex&&p.id!==owner.id&&p.position!=='GK'&&!offside.has(p.id)&&Math.abs(goalX-p.x)<24&&Math.abs(p.y-H/2)<13&&dist(owner,p)>9&&dist(owner,p)<42).map(p=>({p,space:nearest(p)})).filter(c=>c.space>2.2).sort((a,b)=>b.space-a.space||a.p.id-b.p.id)[0]:null;
  if(crossTarget)return {kind:'cross',target:crossTarget.p,power:Math.min(.85,.35+dist(owner,crossTarget.p)/65)};
- const shotRange=(owner.difficulty?.shotRange??25)+level*.35+finish*3;
- if(goalDistance<shotRange&&Math.abs(owner.y-H/2)<17&&shotLane>(owner.difficulty?.shotLane??1.4))return {kind:'shot',target:null,power:Math.min(.86,.30+goalDistance/55)};
- if(best&&(pressure<5.2||(transition&&best.progress>8&&best.lane>2)||(best.progress>10&&best.space>3.5&&best.score>7.5))){const through=best.progress>(transition?8:12)&&best.space>4.5;return {kind:through?'through':'pass',target:best.p,power:Math.min(.85,.18+best.d/55)};}
+ const shotRange=(owner.difficulty?.shotRange??25)+level*.35+finish*3+3;
+ if(goalDistance<shotRange&&Math.abs(owner.y-H/2)<17&&shotLane>Math.max(.65,(owner.difficulty?.shotLane??1.4)*.78))return {kind:'shot',target:null,power:Math.min(.74,.32+goalDistance/65)};
+ if(best&&(pressure<6.2||(transition&&best.progress>6&&best.lane>1.6)||(best.progress>7&&best.space>2.8&&best.score>6.5))){const through=best.progress>(transition?7:10)&&best.space>3.8;return {kind:through?'through':'pass',target:best.p,power:Math.min(.85,.18+best.d/55)};}
  const switchTarget=candidates.find(c=>Math.abs(c.p.y-owner.y)>22&&c.d>24&&c.space>5&&c.progress>=-4);
  if(switchTarget&&(tactics.passing>=.55||pressure<5))return {kind:'lob',target:switchTarget.p,power:Math.min(.95,.4+switchTarget.d/90)};
  return {kind:null,target:null};
@@ -1096,6 +1096,7 @@ function stepTeams(pawns,ball,selected,dt,clock){
   let vx=tx-p.x,vy=ty-p.y,d=Math.hypot(vx,vy);
   if(d>.25){vx/=d;vy/=d}else{vx=0;vy=0;d=0}
   for(const q of pawns){if(q===p||q.sentOff)continue;const dx=p.x-q.x,dy=p.y-q.y;if(Math.abs(dx)>=2.8||Math.abs(dy)>=2.8)continue;const len=Math.hypot(dx,dy);if(len>.001&&len<2.8){const repel=(2.8-len)/2.8*1.5;vx+=dx/len*repel;vy+=dy/len*repel}}
+  if(!owner&&(p===target||nearestLoose[p.teamIndex]===p)&&Math.hypot(p.x-ball.x,p.y-ball.y)<3.2){const aim=p===target?receptionPoint(p,ball):ball;vx=aim.x-p.x;vy=aim.y-p.y;d=Math.hypot(vx,vy);if(d>.08){vx/=d;vy/=d}else{vx=0;vy=0;d=0}}
   const norm=Math.max(1,Math.hypot(vx,vy)),speed=movementSpeed(p,false,owner===p);
   const pressing=!attack&&pressed[p.teamIndex].includes(p),intensity=attack?tactics.tempo:pressing?tactics.pressure:.5;
   const pursuit=p===target&&!owner?1.25:attack&&overlap[p.teamIndex]===p?1.28:attack&&runners[p.teamIndex].includes(p)?1.26:!attack&&marks.has(p.id)?1.15:attack&&support[p.teamIndex].includes(p)?1.20:pressing&&pressed[p.teamIndex][0]===p?1.26:loose&&nearestLoose[p.teamIndex]===p?(rebound?1.45:1.12):attack&&role==='attack'?1.18:1;
@@ -1104,13 +1105,13 @@ function stepTeams(pawns,ball,selected,dt,clock){
   const targetSpeed=Math.min(movementSpeed(p,urgent,owner===p),speed*(.88+.3*intensity)*pursuit*transitionBoost*(owner===p?1.16:attack&&(p.oneTwo||p.passSupport)&&role!=='defense'?1.20:1),Math.max(0,d*5.5));
   if(steerPlayer(p,vx/norm*targetSpeed,vy/norm*targetSpeed,dt,15+12*attributeSkill(p,['acceleration'])+(ball.aiTransitionRemaining>0?5:0))){changed=true;p.fitness=clamp(p.fitness-dt*(.035+.11*intensity)*(1.25-.5*attributeSkill(p,['stamina'])),0,100)}
  }
- if(owner&&!owner.own&&owner.position!=='GK'&&!owner.aiCooldown){
+ if(owner&&(!owner.own||selected===null)&&owner!==selected&&owner.position!=='GK'&&!owner.aiCooldown){
   const action=planAIAction(owner,pawns,ball.aiTransitionRemaining>0);
   if(action.kind){
    if(action.target)owner.facing=Math.atan2(action.target.y-owner.y,action.target.x-owner.x);
    else owner.facing=Math.atan2(H/2-owner.y,(owner.side===0?W:0)-owner.x);
    if(kickBall(ball,owner,pawns,action.kind,action.power??.55,new Set(),action.target))changed=true;
-   owner.aiCooldown=(owner.difficulty?.decisionDelay??(1.5-.7*tacticalProfile(owner).tempo))*(ball.aiTransitionRemaining>0?.52:.64);
+   owner.aiCooldown=(owner.difficulty?.decisionDelay??(1.5-.7*tacticalProfile(owner).tempo))*(ball.aiTransitionRemaining>0?.40:.52);
   }else owner.aiCooldown=owner.difficulty?Math.max(.18,owner.difficulty.decisionDelay*.35):.32;
  }
  return changed;
@@ -1675,7 +1676,7 @@ function open(context,options={}){
   if(replay){if(!replay.audioStarted){replay.audioStarted=true;audio?.setReplay?.(true);}const speed=.72;replay.elapsed+=frame;const snap=sampleReplay(replay.frames,replay.elapsed*speed);if(snap&&replay.elapsed<(replay.frames.at(-1).clock-replay.frames[0].clock)/speed+.20){setText(banner,'REPLAY · '+replay.name+' · S 건너뛰기');banner.hidden=false;banner.dataset.kind='goal';updateCameraMode(view,'broadcast',snap.ball,null,{restart:{kind:'goal'}},snap.pawns,frame);const ctx=pitchCtx;if(ctx)draw(ctx,canvas.width,canvas.height,view.zoom,snap.pawns,snap.ball,view,snap.clock);raf=root.requestAnimationFrame(tick);return}stopReplay();raf=root.requestAnimationFrame(tick);return}
   if(match.phase==='setPiece'){match.setPiece.remaining-=frame;renderPiece();if(match.setPiece.remaining<=0)finishPiece();const target={x:ball.x+(ball.x>W/2?5:-5),y:ball.y,zoom:2.1};view.x+=(target.x-view.x)*Math.min(1,frame*5);view.y+=(target.y-view.y)*Math.min(1,frame*5);view.zoom+=(target.zoom-view.zoom)*Math.min(1,frame*4);const ctx=pitchCtx;if(ctx)draw(ctx,canvas.width,canvas.height,view.zoom,pawns,ball,view,clock);updateScore();raf=root.requestAnimationFrame(tick);return}
   // IG01: scale live simulation time only; UI and input retain wall-clock timing.
-  const simulationRate = (match.phase === 'play' ? 0.8 : 1)*(autoPlay?autoSpeed:1);
+  const simulationRate = (match.phase === 'play' ? 1.12 : 1)*(autoPlay?autoSpeed:1);
   const stepLimit=autoPlay?Math.min(24,8*autoSpeed):8;
   accumulator += frame * simulationRate;
   let steps=0;
