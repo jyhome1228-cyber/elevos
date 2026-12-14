@@ -165,9 +165,9 @@
     const selectedLists = lists.filter(([label]) => squadFilterGroup === 'ALL' || label === squadFilterGroup);
     const count = selectedLists.reduce((n, [, , list]) => n + list.length, 0);
     const hasSearch = !!squadFilterQuery || squadFilterPos !== 'ALL' || squad.some(q => !playerFilterMatchPS03(q, 'squad'));
-    const tabs = '<div class="r31-roster-tabs" role="group" aria-label="선수단 구분">' + [['ALL', '전체'], ['선발', '선발'], ['후보 (최대 8명)', '후보'], ['2군', '2군']].map(([key, label]) => '<button type="button" aria-pressed="' + (squadFilterGroup === key) + '" class="' + (squadFilterGroup === key ? 'active' : '') + '" onclick="squadFilterSet(\'group\',\'' + key + '\')">' + label + '</button>').join('') + '</div>';
+    const tabs = '<div class="r31-roster-tabs" role="group" aria-label="선수단 구분">' + [['ALL', '전체'], ['선발', '선발'], ['후보 (최대 8명)', '후보'], ['2군', '2군']].map(([key, label]) => '<button type="button" data-r53-group="' + escapeAttr(key) + '" aria-pressed="' + (squadFilterGroup === key) + '" class="' + (squadFilterGroup === key ? 'active' : '') + '" onclick="ElevosClassicSquadR31.filterGroup(this.dataset.r53Group)" onkeydown="ElevosClassicSquadR31.filterKey(event)">' + label + '</button>').join('') + '</div>';
     const options = values => values.map(([key, label]) => '<option value="' + key + '" ' + (squadFilterSort === key ? 'selected' : '') + '>' + label + '</option>').join('');
-    const filters = playerSearchBarPS02('squad-search', squadFilterQuery, 'applySquadSearchPS02', 'squadFilterReset', count, squad.length) + '<div class="r31-filter-actions">' + tabs + '<details ' + (state.extraFilters ? 'open' : '') + ' ontoggle="ElevosClassicSquadR31.remember(\'extraFilters\',this.open)"><summary>상세 검색</summary><div class="r31-filter-body">' + playerFilterBarPS03('squad', squad) + '<select aria-label="포지션" onchange="squadFilterSet(\'pos\',this.value)"><option value="ALL">전체 포지션</option>' + [...new Set(squad.map(q => q.pos))].sort().map(pos => '<option value="' + pos + '" ' + (pos === squadFilterPos ? 'selected' : '') + '>' + pos + '</option>').join('') + '</select><select aria-label="정렬" onchange="squadFilterSet(\'sort\',this.value)">' + options([['lineup', '배치 순'], ['ovr', '스탯 순'], ['fitness', '체력 순'], ['pts', '포인트 순'], ['level', '레벨 순'], ['enhance', '강화 순'], ['name', '이름 순']]) + '</select></div></details></div>';
+    const filters = playerSearchBarPS02('squad-search', squadFilterQuery, 'ElevosClassicSquadR31.search', 'ElevosClassicSquadR31.resetSearch', count, squad.length) + '<div class="r31-filter-actions">' + tabs + '<details ' + (state.extraFilters ? 'open' : '') + ' ontoggle="ElevosClassicSquadR31.remember(\'extraFilters\',this.open)"><summary>상세 검색</summary><div class="r31-filter-body">' + playerFilterBarPS03('squad', squad) + '<select aria-label="포지션" onchange="squadFilterSet(\'pos\',this.value)"><option value="ALL">전체 포지션</option>' + [...new Set(squad.map(q => q.pos))].sort().map(pos => '<option value="' + pos + '" ' + (pos === squadFilterPos ? 'selected' : '') + '>' + pos + '</option>').join('') + '</select><select aria-label="정렬" onchange="squadFilterSet(\'sort\',this.value)">' + options([['lineup', '배치 순'], ['ovr', '스탯 순'], ['fitness', '체력 순'], ['pts', '포인트 순'], ['level', '레벨 순'], ['enhance', '강화 순'], ['name', '이름 순']]) + '</select></div></details></div>';
     const club = own(), record = points[manager] || { w: 0, d: 0, l: 0 };
     const rank = standing(club.league).findIndex(q => q.id === manager) + 1;
     const clubHeader = '<div class="r31-club-heading">' + shield(club) + '<div><h1>' + txt(club.name) + '</h1><p>' + (rank > 0 ? rank + '위 · ' : '') + record.w + '승 ' + record.d + '무 ' + record.l + '패</p></div><span>' + squad.length + ' / ' + squadCapacity() + '명</span></div>';
@@ -188,9 +188,49 @@
     if (!root.ElevosNavigationD01?.enabled() || manager === null) return previous.apply(this, arguments);
     return renderSquad();
   };
+  /* R53: keep input focus and viewport position when a filter re-renders the squad. */
+  const groupKeys = ['ALL', '선발', '후보 (최대 8명)', '2군'];
+  function rememberViewport(action, focusSelector) {
+    const y = Number(root.scrollY) || 0;
+    const x = Number(root.scrollX) || 0;
+    action();
+    const target = focusSelector ? document.querySelector(focusSelector) : null;
+    if (target && typeof target.focus === 'function') target.focus({ preventScroll:true });
+    if (typeof root.scrollTo === 'function' &&
+        (Math.abs((Number(root.scrollY) || 0) - y) > 1 || Math.abs((Number(root.scrollX) || 0) - x) > 1)) {
+      root.scrollTo(x, y);
+    }
+  }
+  function visibleRowScroll(row) {
+    const scroll = row?.closest('.r31-table-scroll');
+    if (!scroll) return;
+    const bounds = scroll.getBoundingClientRect(), rect = row.getBoundingClientRect();
+    if (rect.top < bounds.top) scroll.scrollTop += rect.top - bounds.top;
+    else if (rect.bottom > bounds.bottom) scroll.scrollTop += rect.bottom - bounds.bottom;
+  }
   root.ElevosClassicSquadR31 = Object.freeze({
     portraitHTML: portraitR48,
     remember(key, open) { if (Object.hasOwn(state, key)) state[key] = !!open; },
+    filterGroup(key) {
+      if (!groupKeys.includes(key)) return;
+      rememberViewport(() => squadFilterSet('group',key),
+        '.r31-roster-tabs button[data-r53-group="'+key+'"]');
+    },
+    filterKey(event) {
+      if (event.target !== event.currentTarget) return;
+      const i = groupKeys.indexOf(event.currentTarget.dataset.r53Group);
+      if (i < 0 || !['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? groupKeys.length-1 :
+        (i + (event.key === 'ArrowRight' ? 1 : -1) + groupKeys.length) % groupKeys.length;
+      this.filterGroup(groupKeys[next]);
+    },
+    search(value) {
+      rememberViewport(() => applySquadSearchPS02(value), '#squad-search');
+    },
+    resetSearch() {
+      rememberViewport(() => squadFilterReset(), '#squad-search');
+    },
     growGroup(index) {
       const p=myPlayers().find(q=>q.id===selectedPlayer);
       if(!p||simState||p.pts<1)return;
@@ -202,12 +242,20 @@
       root.ElevosClassicPlayerInfoR45.toggleGroup(button);
     },
     pick(id) {
-      const active = document.activeElement;
-      const restore = active?.classList?.contains('r31-roster-row');
-      const offsets = [...document.querySelectorAll('.r31-table-scroll')].map(node => node.scrollTop);
-      tmPickRoster(id);
-      document.querySelectorAll('.r31-table-scroll').forEach((node, index) => { node.scrollTop = offsets[index] || 0; });
-      if (restore) document.querySelector('.r31-roster-row[data-player-id="' + id + '"]')?.focus({ preventScroll: true });
+      if (!Number.isSafeInteger(Number(id)) || !myPlayers().some(p=>Number(p.id)===Number(id))) return;
+      const wasFocused = document.activeElement?.classList?.contains('r31-roster-row');
+      const offsets = [...document.querySelectorAll('.r31-table-scroll')].map(node => ({
+        scroll: node.scrollTop, left: node.scrollLeft,
+        section: node.closest('.r31-panel')?.className || ''
+      }));
+      rememberViewport(() => tmPickRoster(Number(id)), null);
+      document.querySelectorAll('.r31-table-scroll').forEach((node, index) => {
+        const sameSection = offsets.find(item => item.section && item.section === (node.closest('.r31-panel')?.className || '')) || offsets[index];
+        if (!sameSection) return;
+        node.scrollTop = sameSection.scroll;
+        node.scrollLeft = sameSection.left;
+      });
+      if (wasFocused) document.querySelector('.r31-roster-row[data-player-id="'+id+'"]')?.focus({preventScroll:true});
     },
     key(event, id) {
       if (event.target !== event.currentTarget) return;
@@ -220,7 +268,7 @@
       event.preventDefault(); this.pick(Number(rows[next].dataset.playerId));
       const selected = document.querySelector('.r31-roster-row[data-player-id="' + rows[next].dataset.playerId + '"]');
       selected?.focus({ preventScroll: true });
-      selected?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      visibleRowScroll(selected);
     }
   });
 })(window);
