@@ -1,0 +1,70 @@
+/* R38: one shared finish for compact FIFA2-style rows and uniform badges. */
+html body.elevos-d01 #main {
+  --r38-row-base-top:#fff; --r38-row-base-bottom:#f2f1e9; --r38-row-base-line:#d4d3c7;
+  --r38-row-mid-top:#fff2b5; --r38-row-mid-bottom:#f0da87; --r38-row-mid-line:#c6b36e;
+  --r38-row-high-top:#f6cea3; --r38-row-high-bottom:#edb480; --r38-row-high-line:#c8976f;
+  --r38-row-selected-top:#3e8bb6; --r38-row-selected-bottom:#236b99; --r38-row-selected-line:#205b83;
+  --r38-row-highlight:#ffffff70;
+  --r38-kit-width:44px; --r38-kit-height:20px; --r38-shirt-width:23px;
+  --r38-badge-width:26px; --r38-badge-height:14px; --r38-kit-overlap:-5px;
+  --r38-badge-padding:4px; --r38-badge-font:10px;
+}
+html[data-elevos-theme="dark"] body.elevos-d01 #main {
+  --r38-row-base-top:#323933; --r38-row-base-bottom:#272f2a; --r38-row-base-line:#4b554c;
+  --r38-row-mid-top:#594f30; --r38-row-mid-bottom:#443c25; --r38-row-mid-line:#756440;
+  --r38-row-high-top:#674732; --r38-row-high-bottom:#4d3427; --r38-row-high-line:#80543d;
+  --r38-row-selected-top:#357eaa; --r38-row-selected-bottom:#225d86; --r38-row-selected-line:#174464;
+  --r38-row-highlight:#ffffff24;
+}
+
+/* The shared component replaces kit-effective-bonus-01; numbers still come from retroUniformBadgeR16. */
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .retro-uniform-r16.retro-kit-r19.r26-kit,
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-roster-table .retro-uniform-r16.retro-kit-r19.r26-kit {
+  display:inline-flex!important; align-items:center!important; justify-content:flex-start!important;
+  width:var(--r38-kit-width)!important; min-width:var(--r38-kit-width)!important;
+  height:var(--r38-kit-height)!important; flex:0 0 var(--r38-kit-width)!important;
+  gap:0!important; margin:0!important; overflow:visible!important; vertical-align:middle;
+  isolation:isolate; filter:none!important; white-space:nowrap;
+}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .retro-uniform-r16.retro-kit-r19.r26-kit.bronze {
+  --ru-top:#e8bf8e; --ru-mid:#b98757; --ru-bottom:#765033; --ru-edge:#79563d;
+}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .retro-uniform-r16.retro-kit-r19.r26-kit.silver {
+  --ru-top:#f4f4ed; --ru-mid:#c0c4bc; --ru-bottom:#7f8780; --ru-edge:#747c74;
+}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .retro-uniform-r16.retro-kit-r19.r26-kit.gold {
+  --ru-top:#f9e9a4; --ru-mid:#cfac52; --ru-bottom:#91702d; --ru-edge:#927234;
+}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .retro-uniform-r16.retro-kit-r19.r26-kit .kit-shirt-r19,
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-roster-table .retro-uniform-r16.retro-kit-r19.r26-kit .kit-shirt-r19 {
+  position:relative; display:block!important; isolation:isolate; z-index:2!important;
+  width:var(--r38-shirt-width)!important; height:var(--r38-kit-height)!important;
+  flex:0 0 var(--r38-shirt-width)!important; margin:0!important;
+  filter:drop-shadow(0 .6px .35px #0005)!important;
+}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .retro-uniform-r16.retro-kit-r19.r26-kit .kit-shirt-r19::before,
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .retro-uniform-r16.retro-kit-r19.r26-kit .kit-shirt-r19::after {
+  content:""; position:absolute; inset:0;
+  clip-path:polygon(29% 3%,41% 11%,50% 14%,59% 11%,71% 3%,89% 18%,100% 43%,80% 58%,73% 46%,73% 96%,27% 96%,27% 46%,20% 58%,0 43%,11% 18%)!important;
+}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .retro-uniform-r16.retro-kit-r19.r26-kit .kit-shirt-r19::before {
+  background:var(--ru-edge)!important; z-index:-2;
+}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .retro-uniform-r16.retro-kit-r19.r26-kit .kit-shirt-r19::after,
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-roster-table .retro-uniform-r16.retro-kit-r19.r26-kit .kit-shirt-r19::after {
+  inset:.7px!important; z-index:-1;
+  background:radial-gradient(ellipse 25% 16% at 50% 0%,#0005 75%,transparent 80%),linear-gradient(108deg,#0002 7%,#fff9 27%,#fff2 38%,transparent 48%,#0004 73%,#fff2 91%),linear-gradient(180deg,var(--ru-top),var(--ru-mid) 48%,var(--ru-bottom))!important;
+}
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .retro-uniform-r16.retro-kit-r19.r26-kit .kit-level-r19,
+html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .tm-workspace.r14-workspace .tm-roster-table .retro-uniform-r16.retro-kit-r19.r26-kit .kit-level-r19 {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  position:relative; z-index:1; box-sizing:border-box!important;
+  width:var(--r38-badge-width)!important; min-width:var(--r38-badge-width)!important; flex:0 0 var(--r38-badge-width)!important;
+  height:var(--r38-badge-height)!important; margin-left:var(--r38-kit-overlap)!important;
+  padding:0 2px 0 var(--r38-badge-padding)!important; border:1px solid #535a55!important; border-radius:1px!important;
+  background:linear-gradient(#72756f,#3a3d38 32%,#101310 49%,#272c27)!important;
+  box-shadow:inset 0 1px #ffffff80,inset 0 -1px #0006,0 1px #0003!important;
+  color:#fff!important; font:italic 700 var(--r38-badge-font)/1 Arial,sans-serif!important;
+  font-variant-numeric:tabular-nums; letter-spacing:-.25px!important; text-shadow:0 1px #000!important;
+  transform:skewX(-5deg)!important; white-space:nowrap!important;
+}
