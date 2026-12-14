@@ -6,7 +6,7 @@ const source=fs.readFileSync(path.join(root,'ui/classic-faces-r49.js'),'utf8');
 const css=fs.readFileSync(path.join(root,'styles/r49-classic-squad.css'),'utf8');
 const squad=fs.readFileSync(path.join(root,'ui/classic-squad-r31.js'),'utf8');
 const page=fs.readFileSync(path.join(root,'game/index.html'),'utf8');
-const table=(key)=>{const from=legacy.indexOf('const '+key+'=');assert.ok(from>=0,key);const a=from+('const '+key+'=').length;const b=legacy.indexOf(';',a);assert.ok(b>a);return JSON.parse(legacy.slice(a,b));};
+const table=(key)=>{const from=legacy.indexOf('const '+key+'=');assert.ok(from>=0,key);const a=from+('const '+key+'=').length;const b=legacy.indexOf(';',a);assert.ok(b>a);return vm.runInNewContext('('+legacy.slice(a,b)+')',Object.create(null),{timeout:1000});};
 const B=table('BALLON_SHEETS54'),M=table('MOMENT_SHEETS56'),
       P=table('PIONEERS_ROSTER'),L=table('LN_ROSTER173'),LS=table('LN_SHEETS173');
 const win={},ctx={window:win,BALLON_SHEETS54:B,MOMENT_SHEETS56:M,PIONEERS_ROSTER:P,LN_ROSTER173:L,LN_SHEETS173:LS,
