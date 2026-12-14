@@ -1,0 +1,37 @@
+/* R46: classic player dossier and foil pack polish. Visual-only overrides. */
+html body .r45-player-info{--r45-paper:#ededed;--r45-ink:#232323;--r45-line:#b6b6b6;--r45-muted:#585858;--r45-bio-alt:#dedede;background:#ededed;border-color:#9c9c9c;box-shadow:inset 1px 1px #fff,inset -1px -1px #bcbcbc}
+html body .r45-player-info .r45-info-title{background:linear-gradient(#fafafa 0%,#dedede 47%,#bababa 49%,#d7d7d7 100%);border-bottom-color:#a8a8a8}
+html body .r45-player-info .r45-identity{background:linear-gradient(#fff,#ebebeb);border-bottom-color:#b3b3b3}
+html body .r45-player-info .r45-player-face{background:#fff;border:1px solid #e0e0e0}
+html body .r45-player-info .r45-identity-copy small{color:#37759a}
+html body .r45-player-info .r45-stat-list{padding:7px 9px 9px}
+html body .r45-player-info .r45-stat-group{padding:4px 0 5px}
+html body .r45-player-info .r45-group-toggle{border-color:#777!important;background:linear-gradient(#a1a1a1,#686868)!important;box-shadow:inset 0 1px #c6c6c6!important}
+html body .r45-player-info .r45-gauge{grid-template-columns:minmax(0,1fr) 63px;height:15px;border-color:#666;background:#777;box-shadow:inset 0 1px 2px #0003}
+html body .r45-player-info .r45-gauge-track{background:linear-gradient(#9e9e9e,#8b8b8b)}
+html body .r45-player-info .r45-gauge-fill{background:linear-gradient(#fff,#ededed)}
+html body .r45-player-info .r45-gauge-cursor{width:9px;background:linear-gradient(90deg,#b3131b,#f12c37 52%,#ba0b15);box-shadow:0 0 1px #700}
+html body .r45-player-info .r45-gauge-value{background:linear-gradient(#666,#4f4f4f);font-size:10px!important}
+html body .r45-player-info .r45-profile-bottom{gap:5px;padding:6px;border-top-color:#aaa}
+html body .r45-player-info .r45-radar{background:#52575a;border-color:#a0a0a0}
+html body .r45-player-info .r45-radar .r45-radar-grid{stroke:#c4d2cf;stroke-opacity:.45}
+html body .r45-player-info .r45-radar .r45-radar-value{stroke:#4ec1a3;fill:#50b9a1;fill-opacity:.08;stroke-width:1.6}
+html body .r45-player-info .r45-info-foot{background:linear-gradient(#efefef,#d7d7d7)}
+html body dialog#r45-player-detail{border-color:#828282;background:#e7e7e7;box-shadow:0 14px 36px #0006,inset 0 1px #fff}
+#r45-player-detail .r45-detail-heading{background:linear-gradient(#f9f9f9,#d3d3d3);border-bottom-color:#aaa}
+#r45-player-detail .r45-detail-notes{background:#f2f2f2;border-color:#bbb}
+#r45-player-detail .r45-detail-notes h3{background:#dadada;border-color:#bbb}
+#r45-player-detail .r45-detail-actions{background:#d7d7d7;border-color:#aaa}
+#r45-player-detail .r45-detail-actions button{background:linear-gradient(#fff,#d7d7d7);border-color:#999}
+#r45-player-detail .r45-detail-actions .r45-detail-primary{background:linear-gradient(#676767,#454545);border-color:#3e3e3e;color:#fff}
+html body #main#main .r45-pack-shop{--r45-pack-bg:#e9e9e9;--r45-pack-surface:#f8f8f8;--r45-pack-text:#292929;--r45-pack-muted:#626262;--r45-pack-line:#b5b5b5}
+html body #main#main .r45-shop-pack{background:linear-gradient(125deg,#fff,#e7e7e7);transition:border-color .15s ease,box-shadow .15s ease}
+html body #main#main .r45-shop-pack:hover{border-color:#888;box-shadow:inset 0 1px #fff,0 2px 6px #0002}
+html body #main#main .r45-pack-tabs button{background:linear-gradient(#fff,#d4d4d4)!important;color:#3c3c3c!important;border-color:#a0a0a0!important}
+html body #main#main .r45-pack-tabs button.active{background:linear-gradient(#686868,#444)!important;border-color:#444!important;color:#fff!important}
+html body .r45-foil-pack{filter:drop-shadow(2px 4px 2px #0004)!important}
+html body #elevos-game-dialog.r45-pack-opening{--r45-window-bg:#e6e6e6;--r45-window-surface:#f8f8f8;--r45-window-line:#a0a0a0;--r45-window-text:#292929;--r45-window-muted:#606060;background:#101010c9!important}
+html body #elevos-game-dialog.r45-pack-opening .flip-card .flip-side.flip-back{background:linear-gradient(130deg,#f9f9f9,#d4d4d4)!important}
+html body #elevos-game-dialog.r45-pack-opening .flip-card:focus-visible{outline:2px solid #2778a0!important}
+@media(max-width:580px){html body .r45-player-info .r45-identity{grid-template-columns:55px 55px minmax(0,1fr);gap:5px;padding:6px}html body .r45-player-info .r45-gauge{grid-template-columns:minmax(0,1fr) 61px}html body .r45-player-info .r45-profile-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html body #main#main .r45-shop-pack{transition:none}}
