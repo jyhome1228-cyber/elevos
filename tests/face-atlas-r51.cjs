@@ -43,4 +43,22 @@ assert.match(squad,/render\(p, size, \{ direct: false \}\)/);
 assert.match(legacy,/window\.ElevosFaceR49\?\.render\(p,128\)/);
 assert.match(css,/\[data-photo="loaded"\]/);
 assert.ok(page.indexOf('classic-faces-r49.js')<page.indexOf('classic-squad-r31.js'));
-console.log('PASS R51 source atlas mapping for '+(18+24+P.length+L.length)+' season faces; invalid indices, JPG and fallback behavior verified');
+// R52: pack reveal must use the exact same image pipeline as the selected squad player.
+const packSource=fs.readFileSync(path.join(root,'ui/classic-packs-r45.js'),'utf8');
+const packWin={ElevosFaceR49:win.ElevosFaceR49};
+const packCtx={window:packWin,enhancementLevel:()=>0,totalStatR26:()=>1450,specialLabel:()=>'시즌 카드',
+  avatar:()=>'<span class="face-tile">legacy-only</span>',svgAvatarFallback:()=>'<svg viewBox="0 0 80 80"></svg>',
+  coachCards:[],myPlayers:()=>[],youthVault:[],collectionKey:p=>p.name,collectionTier:()=>0};
+vm.createContext(packCtx);vm.runInContext(packSource,packCtx);
+const packFace=packWin.ElevosClassicPacksR45.face({id:7,name:'팩 선수',pos:'MF',ballonSpecial:true,ballonFaceIndex:2});
+assert.match(packFace,/class="r49-face"/);assert.match(packFace,/class="r49-face-sheet"/);
+assert.ok(packFace.includes('src="'+B[0]+'"'),'pack uses the identical season atlas as squad');
+assert.doesNotMatch(packFace,/legacy-only/,'pack does not fall back to the old face renderer');
+const packDirect=packWin.ElevosClassicPacksR45.face({id:8,name:'실사 선수',pos:'FW',faceImage:'https://example.com/real.jpg'});
+assert.match(packDirect,/class="r51-face-direct"/);
+const packInvalid=packWin.ElevosClassicPacksR45.face({id:9,name:'인덱스 오류',pos:'DF',ballonSpecial:true,ballonFaceIndex:null});
+assert.match(packInvalid,/data-image="fallback"/);assert.doesNotMatch(packInvalid,/r49-face-sheet/);
+assert.ok(page.indexOf('classic-faces-r49.js')<page.indexOf('classic-packs-r45.js'),'face renderer loads before pack views');
+assert.match(css,/r45-card-portrait>\.r49-face/);
+
+console.log('PASS R52 shared squad, original-card and pack portraits; R51 source atlas mapping for '+(18+24+P.length+L.length)+' season faces; invalid indices, JPG and fallback behavior verified');
