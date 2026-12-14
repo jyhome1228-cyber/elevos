@@ -22,7 +22,7 @@ check('material identity',()=>{const q={id:2,key:'a',tier:80};assert.equal(ctx.c
 ctx.players=Array.from({length:20},(_,i)=>({...p,id:i+1}));ctx.lineups={'1:433':ctx.players.slice(0,11).map(p=>p.id)};ctx.squadBenchIds=[12,13,14,15,16];const first=ctx.players[0];
 check('11 starters and 5 bench yield +2',()=>{assert.equal(ctx.classicTeamEffect(first),2);assert.equal(ctx.effectiveStat(first,'pace'),111);assert.equal(ctx.classicTeamEffect(ctx.players[11]),2);assert.equal(ctx.classicTeamEffect(ctx.players[19]),0)});
 check('four bench yield +1',()=>{ctx.squadBenchIds=[12,13,14,15];assert.equal(ctx.classicTeamEffect(first),1)});
-check('lower grade starter',()=>{ctx.players[1].enhancementLevel=9;assert.equal(ctx.classicTeamEffect(first),0);ctx.players[1].enhancementLevel=10});
+check('lower grade starter sets the qualifying team minimum',()=>{ctx.players[1].enhancementLevel=9;assert.equal(ctx.classicTeamStatusEN04(first).grade,9);assert.equal(ctx.classicTeamEffect(first),1);ctx.players[1].enhancementLevel=10});
 check('unavailable starter',()=>{ctx.players[1].unavailable=true;assert.equal(ctx.classicTeamEffect(first),0);ctx.players[1].unavailable=false});
 check('live substitution',()=>{ctx.simState={club:1,activeLineup:[12,...ctx.lineups['1:433'].slice(1)],matchBench:[12,13,14,15,16,1],substitutions:[{out:1,in:12}]};assert.equal(ctx.classicTeamEffect(ctx.players[11]),1);assert.equal(ctx.classicTeamEffect(first),0);ctx.simState=null});
 check('retired items',()=>{assert.equal(ctx.update2BoostChance(.3),.3);for(const k of ['protect','boost','starToken','redStarToken','universalStar195'])assert.equal(ctx.retiredEnhancementItemEN05(k),true);assert.equal(ctx.retiredEnhancementItemEN05('xp'),false)});

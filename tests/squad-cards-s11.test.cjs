@@ -18,23 +18,23 @@ function harness(){
  vm.runInContext([odds[0],...declarations,'globalThis.odds=ENHANCE_CHANCE;'].join('\n'),s);return s;
 }
 test('base enhancement probabilities preserve high-level balance',()=>{const s=harness();assert.equal(s.odds[9],.30);assert.equal(s.odds[10],.15);for(let i=3;i<=10;i++)assert.ok(s.odds[i]<=s.odds[i-1])});
-test('enhancement outcomes respect success boundary and one-grade failure',()=>{
+test('enhancement outcomes preserve low grades and drop only at +9/+10',()=>{
  const s=harness();
  for(let current=1;current<10;current++){
   const chance=s.odds[current+1];
   const success=s.enhancementOutcome(current,chance,false,()=>chance-.000001);
   assert.equal(success.success,true);assert.equal(success.level,current+1);assert.equal(success.reset,false);
   const failure=s.enhancementOutcome(current,chance,false,()=>chance);
-  assert.equal(failure.success,false);assert.equal(failure.level,Math.max(1,current-1));assert.equal(failure.reset,false);
+  assert.equal(failure.success,false);assert.equal(failure.level,current>=8?current-1:current);assert.equal(failure.reset,false);
  }
 });
 test('retired protection flags do not prevent classic downgrades or cause resets',()=>{
  const s=harness();
  // Protection was removed from the classic rules; its legacy argument is retained for callers.
  assert.equal(s.retiredEnhancementItemEN05('protect'),true);
- for(const current of [2,9])for(const protect of [false,true]){
+ for(const current of [4,8,9])for(const protect of [false,true]){
   const result=s.enhancementOutcome(current,s.odds[current+1],protect,()=>.99);
-  assert.equal(result.success,false);assert.equal(result.level,current-1);assert.equal(result.reset,false);
+  assert.equal(result.success,false);assert.equal(result.level,current>=8?current-1:current);assert.equal(result.reset,false);
   assert.equal(s.enhancementResetRate(current+1,protect),0);
  }
 });

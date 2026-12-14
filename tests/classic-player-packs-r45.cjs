@@ -376,6 +376,26 @@ function passed(label) { cases++; console.log('PASS ' + label); }
     assert.deepEqual(await wallet(),beforeCatalog);
     assert.equal(await page.evaluate(id=>ElevosClassicMarketR44.quote(players.find(p=>p.id===id),5),quote.id),quote.fee);
     passed('market previews show the selected enhancement grade without purchasing or changing quotes');
+    const upgrade=await page.evaluate(()=>{
+      const p=coachCards.find(q=>!q.rewardKind&&!q.locked&&enhancementLevel(q)<10);
+      if(!p)throw Error('No upgrade candidate');
+      openEnhanceCenter('card',p.id);closeTabHelp36();
+      return {id:p.id,name:p.name,grade:enhancementLevel(p),cost:enhancementCost(p,enhancementLevel(p)+1),wallet:walletGBP};
+    });
+    assert.equal(await page.locator('.r58-original-card .official-player-card').count(),1);
+    assert.equal(await page.locator('.r58-enhance-summary h3').innerText(),upgrade.name);
+    assert.ok((await page.locator('.r58-enhance-compare').innerText()).includes('총 스탯'));
+    assert.ok(!(await page.locator('.r37-enhance-panel').innerText()).includes('재료 선택'));
+    if(upgrade.wallet>=upgrade.cost){
+      const before=await wallet();
+      await page.locator('.r37-enhance-select').click();
+      assert.equal(await page.locator('#elevos-game-dialog .r58-enhance-confirm-card .official-player-card').count(),1);
+      assert.equal(await page.locator('#elevos-game-dialog .material-list').count(),0);
+      await page.locator('#elevos-game-dialog [data-cancel]').click();
+      await page.waitForFunction(()=>!document.getElementById('elevos-game-dialog'));
+      assert.deepEqual(await wallet(),before);
+    }
+    passed('LP-only enhancement displays original card and comparison without material selection or pre-confirmation spending');
     assert.deepEqual(errors,[]);
     passed('no uncaught browser errors across the complete collection flow');
     console.log(cases+' classic player/pack integration cases passed');
