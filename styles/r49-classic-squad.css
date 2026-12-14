@@ -257,3 +257,9 @@ html body #elevos-game-dialog.r45-pack-opening .r45-card-portrait .r49-face .r49
 html body #elevos-game-dialog.r45-pack-opening .r45-card-portrait .r49-face :is(.r49-face-fallback,.face-fallback) {
   pointer-events:none;
 }
+
+/* R53: explicitly sized match portraits share the squad photo layers. */
+html body .r53-match-face{display:inline-block!important;position:relative!important;flex:none!important;overflow:hidden!important;vertical-align:middle;isolation:isolate;background:#fff!important;box-sizing:border-box;max-width:100%}
+html body .match-portrait-v9>.r53-match-face{width:100%!important;height:100%!important;display:block!important}
+html body .goal-portrait131>.r53-match-face{display:block!important;margin:auto}
+html body .r53-match-face>.r49-face{width:100%!important;height:100%!important}
