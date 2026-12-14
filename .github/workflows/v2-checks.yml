@@ -27,6 +27,7 @@ jobs:
           node --check game-audio.js
           node --check theme-controller.js
           node --check ui/enhancement-presentation-r34.js
+          node --check ui/classic-match-r41.js
           node --input-type=module --check < cloud-save.js
           node --input-type=module --check < home-career.js
           node --input-type=module --check < public-auth.js
@@ -44,6 +45,7 @@ jobs:
         run: |
           node tests/direct-engine-d09.cjs
           node tests/direct-inplay-r33.cjs
+          node --test tests/classic-match-audio-r41.cjs
 
       - name: Install browser test tools
         run: |
@@ -51,6 +53,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check direct-play input and rendering
         run: node tests/direct-input-r33.cjs
+      - name: Check classic match presentation and sampled audio integration
+        run: node tests/classic-match-r41.cjs
       - name: Check enhancement presentation and saved outcomes
         run: node tests/classic-enhancement-r34.cjs
       - name: Run isolated Chromium gameplay smoke

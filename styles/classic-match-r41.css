@@ -1,0 +1,135 @@
+/* Scoped match UI; graphic hierarchy is based on the supplied in-match GUI. */
+.r41-match-stage { position:relative; }
+.r41-match-stage .r41-match-notice {
+  position:absolute; left:12px; bottom:12px; z-index:26;
+  width:min(420px,calc(100% - 24px)); box-sizing:border-box;
+  overflow:hidden; border:1px solid #64798d; border-radius:9px 9px 9px 3px;
+  background:linear-gradient(155deg,#263e51 0%,#142635 48%,#0b1824 100%);
+  color:#fff; box-shadow:0 3px 12px #0004; pointer-events:none;
+  font-family:Pretendard,"Malgun Gothic",Arial,sans-serif;
+  font-size:13px; line-height:1.3; letter-spacing:0; text-align:left;
+}
+.r41-match-stage .r41-match-notice[hidden] { display:none!important; }
+.r41-match-stage .r41-notice-row {
+  display:grid; grid-template-columns:36px minmax(0,1fr) auto;
+  align-items:center; gap:7px; min-height:34px; padding:2px 10px 2px 4px;
+}
+.r41-match-stage .r41-notice-top { background:linear-gradient(100deg,#ffffff0d,#ffffff03); }
+.r41-match-stage .r41-notice-bottom { border-top:1px solid #a8c5dd22; background:#020b1459; }
+.r41-match-stage .r41-notice-icon { display:block; width:32px; height:32px; max-width:none; object-fit:contain; margin:0; padding:0; }
+.r41-match-stage .r41-notice-cards { display:block; position:relative; width:36px; height:32px; }
+.r41-match-stage .r41-notice-cards.is-second-yellow .r41-notice-icon { position:absolute; top:0; left:-4px; }
+.r41-match-stage .r41-notice-cards.is-second-yellow .r41-notice-icon:last-child { left:8px; }
+.r41-match-stage .r41-notice-kind { color:#fff; font-size:13px; font-weight:700; }
+.r41-match-stage .r41-notice-name { display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#fff; font-size:15px; font-weight:700; }
+.r41-match-stage .r41-notice-meta { min-width:0; max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#e4edf6; font-size:11px; font-variant-numeric:tabular-nums; }
+.r41-match-stage .r41-notice-detail { color:#c8d7e5; font-size:11px; white-space:nowrap; }
+
+/* Override the legacy centered goal panel, including its dialog-local stylesheet. */
+.d0801-preview .r41-match-stage .s0413-goal-visual:not([hidden]) {
+  position:absolute; left:12px; right:auto; top:auto; bottom:12px; transform:none;
+  width:min(440px,calc(100% - 24px)); min-height:82px; box-sizing:border-box;
+  display:grid; grid-template-columns:64px minmax(0,1fr) auto;
+  grid-template-rows:30px minmax(32px,auto); gap:0 10px;
+  align-items:center; justify-items:start; padding:8px 12px 8px 8px;
+  background:linear-gradient(to bottom,#20384b 0%,#182d3e 48%,#0c1c29 49%,#0a1722 100%);
+  color:#fff; border:1px solid #738a9d; border-radius:9px 9px 9px 3px;
+  box-shadow:0 3px 12px #0004; text-align:left; z-index:25; pointer-events:none;
+}
+.d0801-preview .r41-match-stage .s0413-goal-visual[hidden] { display:none!important; }
+.d0801-preview .r41-match-stage .s0413-goal-visual>.ig23-goal-portrait {
+  grid-column:1; grid-row:1/3; display:grid; width:64px; height:64px;
+  min-width:64px; min-height:64px; margin:0; border-radius:3px; overflow:hidden;
+  background:#edf1f5; color:#152638; place-items:center;
+}
+.d0801-preview .r41-match-stage .s0413-goal-visual>.ig23-goal-portrait:empty { display:none; }
+.d0801-preview .r41-match-stage .s0413-goal-visual .ig23-goal-portrait img {
+  display:block; width:64px; height:64px; max-height:64px; object-fit:contain; margin:0;
+}
+.d0801-preview .r41-match-stage .s0413-goal-visual>.s0508-goal-team {
+  grid-column:2; grid-row:1; max-width:100%; min-width:0; overflow:hidden;
+  text-overflow:ellipsis; white-space:nowrap; color:#e7f0f7; font-size:12px; line-height:1.25;
+}
+.d0801-preview .r41-match-stage .s0413-goal-visual>strong {
+  grid-column:3; grid-row:1; color:#f2d288; font-size:12px; line-height:1.2; letter-spacing:.04em;
+}
+.d0801-preview .r41-match-stage .s0413-goal-visual>.s0508-goal-score {
+  grid-column:3; grid-row:2; justify-self:end; color:#fff; font-size:21px;
+  line-height:1.15; font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.d0801-preview .r41-match-stage .s0413-goal-visual>span {
+  grid-column:2; grid-row:2; min-width:0; max-width:100%; color:#fff;
+  font-size:14px; line-height:1.3; font-weight:700; overflow-wrap:anywhere;
+}
+
+/* In-match management uses local tokens; soft and light intentionally stay bright. */
+.d0801-preview .r41-match-stage .d10-management {
+  --r41-panel:#132333; --r41-surface:#1d3043; --r41-field:#0d1c2b;
+  --r41-text:#f0f5fb; --r41-muted:#bdcddd; --r41-line:#4c6279;
+  --r41-heading:linear-gradient(#2a4056,#203348); --r41-accent:#b9d8fa;
+  --r41-meter:#95c767; --r41-track:#0d1926;
+  position:absolute; inset:0; z-index:40; display:flex; flex-direction:column; gap:12px;
+  min-width:0; padding:14px; box-sizing:border-box; overflow:auto;
+  background:var(--r41-panel); color:var(--r41-text); font-size:13px; line-height:1.4;
+  font-family:Pretendard,"Malgun Gothic",Arial,sans-serif; text-align:left;
+}
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"]) .d0801-preview .r41-match-stage .d10-management {
+  --r41-panel:#f2f4f6; --r41-surface:#fff; --r41-field:#fff;
+  --r41-text:#111820; --r41-muted:#455365; --r41-line:#b7c1cb;
+  --r41-heading:linear-gradient(#fff,#e5eaf0); --r41-accent:#285986;
+  --r41-meter:#53852f; --r41-track:#e2e7ec;
+}
+html[data-elevos-theme="soft"] .d0801-preview .r41-match-stage .d10-management { --r41-panel:#eceee9; --r41-surface:#fafbf7; --r41-heading:linear-gradient(#fafbf7,#e2e6dc); }
+.d0801-preview .r41-match-stage .d10-management[hidden] { display:none!important; }
+.d0801-preview .r41-match-stage .r41-management-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:10px; border-bottom:1px solid var(--r41-line); }
+.d0801-preview .r41-match-stage .d10-management h3 { color:var(--r41-text); font-size:15px; font-weight:700; line-height:1.35; margin:0 0 10px; }
+.d0801-preview .r41-match-stage .r41-management-heading h3 { margin:0; }
+.d0801-preview .r41-match-stage .r41-management-body { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; gap:12px; min-width:0; }
+.d0801-preview .r41-match-stage :is(.r41-substitution-panel,.r41-tactics-panel) { min-width:0; padding:12px; border:1px solid var(--r41-line); border-radius:3px; background:var(--r41-surface); color:var(--r41-text); }
+.d0801-preview .r41-match-stage .d10-management :is(label,.d10-tactic-row) { display:grid; gap:6px; color:var(--r41-text); font-size:12px; font-weight:600; padding:5px 0; }
+.d0801-preview .r41-match-stage .d10-management select { display:block; width:100%; min-width:0; min-height:36px; box-sizing:border-box; margin:4px 0 8px; padding:7px 9px; border:1px solid var(--r41-line); border-radius:3px; background:var(--r41-field); color:var(--r41-text); font:inherit; line-height:1.3; }
+.d0801-preview .r41-match-stage .d10-management option { background:var(--r41-field); color:var(--r41-text); }
+.d0801-preview .r41-match-stage .d10-management input[type="range"] { display:block; width:100%; min-width:0; height:22px; margin:1px 0; padding:0; accent-color:var(--r41-accent); cursor:pointer; }
+.d0801-preview .r41-match-stage .d10-management :is(button,.btn) { min-height:34px; max-width:100%; padding:7px 12px; border:1px solid var(--r41-line); border-radius:3px; background:var(--r41-heading); color:var(--r41-text); font:inherit; font-weight:700; line-height:1.3; cursor:pointer; box-shadow:none; }
+.d0801-preview .r41-match-stage .d10-management button:disabled { opacity:.5; cursor:not-allowed; }
+.d0801-preview .r41-match-stage .d10-management :is(button,select,input):focus-visible { outline:2px solid var(--r41-accent); outline-offset:2px; }
+.d0801-preview .r41-match-stage .d10-management p { margin:8px 0 0; color:var(--r41-muted); font-size:12px; line-height:1.45; }
+.d0801-preview .r41-match-stage .r41-sub-player { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px 10px; min-width:0; margin:6px 0 10px; padding:10px; border:1px solid var(--r41-line); border-radius:3px; background:var(--r41-field); color:var(--r41-text); }
+.d0801-preview .r41-match-stage .r41-sub-player strong { min-width:0; color:var(--r41-text); font-size:14px; line-height:1.35; overflow-wrap:anywhere; }
+.d0801-preview .r41-match-stage .r41-sub-player small { color:var(--r41-muted); font-size:11px; line-height:1.35; }
+.d0801-preview .r41-match-stage .r41-sub-player :is(.r41-sub-ovr,b) { color:var(--r41-text); font-size:17px; font-weight:800; font-variant-numeric:tabular-nums; line-height:1.25; }
+.d0801-preview .r41-match-stage .r41-sub-player :is(.r41-sub-fitness,.r41-sub-stamina) { grid-column:1/-1; display:flex; align-items:center; gap:8px; color:var(--r41-text); font-size:12px; font-variant-numeric:tabular-nums; }
+.d0801-preview .r41-match-stage .r41-sub-player progress { width:100%; min-width:50px; height:10px; appearance:none; overflow:hidden; border:1px solid var(--r41-line); border-radius:2px; background:var(--r41-track); accent-color:var(--r41-meter); }
+.d0801-preview .r41-match-stage .r41-sub-player>progress { grid-column:1/-1; }
+.d0801-preview .r41-match-stage .r41-sub-player progress::-webkit-progress-bar { background:var(--r41-track); }
+.d0801-preview .r41-match-stage .r41-sub-player progress::-webkit-progress-value { background:var(--r41-meter); }
+.d0801-preview .r41-match-stage .r41-sub-player progress::-moz-progress-bar { background:var(--r41-meter); }
+@media(max-width:680px) {
+  .d0801-preview .r41-match-stage .d10-management { padding:10px; gap:10px; }
+  .d0801-preview .r41-match-stage .r41-management-body { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .d0801-preview .r41-match-stage :is(.r41-substitution-panel,.r41-tactics-panel) { padding:10px; }
+}
+@media(max-width:420px) {
+  .r41-match-stage .r41-match-notice { left:8px; bottom:8px; width:calc(100% - 16px); }
+  .r41-match-stage .r41-notice-meta { max-width:100px; font-size:10px; }
+  .r41-match-stage .r41-notice-name { font-size:13px; }
+  .d0801-preview .r41-match-stage .s0413-goal-visual:not([hidden]) { left:8px; bottom:8px; width:calc(100% - 16px); gap:0 7px; padding-right:8px; }
+  .d0801-preview .r41-match-stage .s0413-goal-visual>.s0508-goal-score { font-size:18px; }
+  .d0801-preview .r41-match-stage .s0413-goal-visual>span { font-size:12px; }
+}
+/* Engine-generated comparison cards. */
+.d0801-preview .r41-match-stage .r41-sub-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:4px 0 8px; }
+.d0801-preview .r41-match-stage .r41-sub-comparison .r41-sub-player { grid-template-columns:minmax(0,1fr); align-content:start; margin:0; padding:9px; }
+.d0801-preview .r41-match-stage .r41-sub-player-name { display:flex; align-items:baseline; flex-wrap:wrap; gap:5px; min-width:0; }
+.d0801-preview .r41-match-stage .r41-sub-position { flex:none; color:var(--r41-muted); font-size:11px; font-weight:700; }
+.d0801-preview .r41-match-stage .r41-sub-player-stats { display:flex; align-items:baseline; justify-content:space-between; gap:8px; border-top:1px solid var(--r41-line); padding-top:6px; }
+.d0801-preview .r41-match-stage .r41-sub-player-stats>span { color:var(--r41-muted); font-size:11px; }
+.d0801-preview .r41-match-stage .r41-sub-player .r41-sub-rating { color:var(--r41-text); font-size:18px; font-weight:800; font-variant-numeric:tabular-nums; }
+.d0801-preview .r41-match-stage .r41-sub-player .r41-sub-stamina { display:grid; grid-template-columns:minmax(0,1fr); gap:4px; padding:0; font-size:11px; }
+.d0801-preview .r41-match-stage .r41-sub-player progress[data-low="true"] { accent-color:#c67b3b; }
+.d0801-preview .r41-match-stage .r41-sub-player progress[data-low="true"]::-webkit-progress-value { background:#c67b3b; }
+.d0801-preview .r41-match-stage .r41-sub-player progress[data-low="true"]::-moz-progress-bar { background:#c67b3b; }
+.d0801-preview .r41-match-stage .r41-sub-player .r41-sub-caution { color:#f3d089; font-weight:700; }
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"]) .d0801-preview .r41-match-stage .r41-sub-player .r41-sub-caution { color:#80520a; }
+.d0801-preview .r41-match-stage .d10-management .r41-sub-feedback { color:var(--r41-text); margin-top:8px; font-size:12px; }
+.d0801-preview .r41-match-stage .r41-sub-feedback:empty { display:none; }

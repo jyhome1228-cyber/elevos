@@ -1,0 +1,50 @@
+{
+  "version": "r41-20261214-1",
+  "source_archive": "아카이브(3).zip",
+  "analysis_note": "Metadata and decoded PCM verified. Direct listening was unavailable in this environment. Source music has 186 full-scale samples; gain reduction provides headroom but does not reconstruct source clipping.",
+  "chant_deduplication": {
+    "chosen": "replaychant/RamLoopHigh_Bass44100.wav",
+    "omitted": "replaychant/RamLoopHigh_Bass22050.wav",
+    "resampled_correlation": 0.9999993427449861
+  },
+  "entries": [
+    {
+      "id": "crowd-loop",
+      "source": "replaychant/RamLoopHigh_Bass44100.wav",
+      "file": "crowd-loop.mp3",
+      "sample_rate": 44100,
+      "channels": 2,
+      "bitrate": "128k",
+      "encoded_bytes": 25956,
+      "decoded_frames": 68723,
+      "decoded_seconds": 1.558344671201814,
+      "gain_db": -6,
+      "peak_dbfs": -6.701701825056519,
+      "rms_dbfs": -18.764286171783983,
+      "clipped_samples": 0,
+      "dominant_frequency_hz": 877.47802734375,
+      "energy_below_250hz_fraction": 0.008501444285240333,
+      "loop_crossfade_ms": 20,
+      "sha256": "82245f45e905fbc7664d43117dd7ddcab974c293bb84eeee464129b08a7a6092"
+    },
+    {
+      "id": "replay-music",
+      "source": "replaymusic/New York Minute_Loop.wav",
+      "file": "replay-music.mp3",
+      "sample_rate": 22050,
+      "channels": 2,
+      "bitrate": "96k",
+      "encoded_bytes": 648298,
+      "decoded_frames": 1189440,
+      "decoded_seconds": 53.94285714285714,
+      "gain_db": -8,
+      "peak_dbfs": -7.465352520771809,
+      "rms_dbfs": -18.699243405666742,
+      "clipped_samples": 0,
+      "dominant_frequency_hz": 51.141357421875,
+      "energy_below_250hz_fraction": 0.4676945606200907,
+      "loop_crossfade_ms": 0,
+      "sha256": "38f55f47052c94999de2912ef23aa5f9a76cb0cb38172e10402b0b43dba44056"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": "r41-1",
+  "assets": [
+    {
+      "file": "card-yellow.png",
+      "source_archive": "gui.zip",
+      "source_big": "gui/gui_new/popups/card.big",
+      "source_fsh": "card.fsh",
+      "entry": "17",
+      "width": 32,
+      "height": 32,
+      "sha256": "c5c4cdbac30cae30ecac9441945b06876786420ed0943fe132ec53ac3047f6cb",
+      "operation": "BGRA32 FSH decoded to RGBA PNG; no enlargement"
+    },
+    {
+      "file": "card-red.png",
+      "source_archive": "gui.zip",
+      "source_big": "gui/gui_new/popups/card.big",
+      "source_fsh": "card.fsh",
+      "entry": "14",
+      "width": 32,
+      "height": 32,
+      "sha256": "2c17066d33c591f96895d94269c27b1b3022d3feed8cdd6297a644d41efe5dbf",
+      "operation": "BGRA32 FSH decoded to RGBA PNG; no enlargement"
+    },
+    {
+      "file": "player-in.png",
+      "source_archive": "gui.zip",
+      "source_big": "gui/gui_new/PauseMenu/pauseTeamManagement.big",
+      "source_fsh": "pauseTeamManagement.fsh",
+      "entry": "78",
+      "width": 32,
+      "height": 32,
+      "sha256": "d0961f4d3f63dbbc4c98a1d9a59f2fc8a66c443823a58a532791313e5f836eaf",
+      "operation": "BGRA32 FSH decoded to RGBA PNG; no enlargement"
+    },
+    {
+      "file": "player-out.png",
+      "source_archive": "gui.zip",
+      "source_big": "gui/gui_new/PauseMenu/pauseTeamManagement.big",
+      "source_fsh": "pauseTeamManagement.fsh",
+      "entry": "81",
+      "width": 32,
+      "height": 32,
+      "sha256": "940f0fa61fb6c0b5cfcafdb7cda3ef600c28f63a7e8e614ed08d6ab3ada48fb4",
+      "operation": "BGRA32 FSH decoded to RGBA PNG; no enlargement"
+    }
+  ]
+}

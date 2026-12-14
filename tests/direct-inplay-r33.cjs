@@ -19,6 +19,17 @@ function pawn(id, x, y, position = 'ST', overrides = {}) {
   };
 }
 
+test('classic in-play skills preserve the final team-bonus point and position fit', () => {
+  const enhanced=pawn(1,30,34,'ST',{ovr:111,effectiveStats:Object.fromEntries(keys.map(key=>[key,111]))});
+  const previous={...enhanced,ovr:110,effectiveStats:Object.fromEntries(keys.map(key=>[key,110]))};
+  assert.equal(api.attributeSkill(enhanced,['sprint','acceleration']),111/99);
+  assert.ok(api.attributeSkill(enhanced,['sprint'])>api.attributeSkill(previous,['sprint']));
+  assert.equal(api.attributeSkill({...enhanced,positionFit:.8},['sprint']),111/99*.8);
+  assert.equal(api.attributeSkill({...enhanced,effectiveStats:null},['sprint']),111/99);
+  assert.equal(api.attributeSkill({...enhanced,effectiveStats:{sprint:200}},['sprint']),111/99);
+  assert.equal(api.attributeSkill({...enhanced,statScale:200,effectiveStats:{sprint:400}},['sprint']),1);
+});
+
 function traceThrough(side, power, diagonal = false) {
   const direction = side === 0 ? 1 : -1;
   const passer = pawn(1, side === 0 ? 25 : 80, diagonal ? 20 : 34, 'CM', {side, facing:side === 0 ? 0 : Math.PI});

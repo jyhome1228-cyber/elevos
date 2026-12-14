@@ -4,6 +4,40 @@ const assert = require('node:assert/strict');
 require('../engine/direct-match-d07.js');
 require('../engine/direct-pitch-d0801.js');
 const E = globalThis.ElevosPitchD0801;
+const statKeys=['acceleration','sprint','finishing','shotPower','positioning','shortPass','longPass','vision','dribble','firstTouch','tackle','interception','marking','stamina','strength','reflex','handling','gkPosition'];
+const matchInput99=()=>({manager:0,season:2026,round:0,competition:'league',statScale:99,teams:[0,1].map(id=>{
+ const roster=Array.from({length:12},(_,i)=>({id:id*100+i,name:'Player '+id+'-'+i,position:i===0?'GK':'CM',ovr:75,fitness:100,x:50,y:50,number:i+1,enhancement:10,positionFit:1,effectiveStats:Object.fromEntries(statKeys.map(k=>[k,75]))}));
+ return {id,name:'Team '+id,formation:'433',players:roster.slice(0,11),bench:roster.slice(11)};
+})});
+
+test('classic match preparation preserves the full 99 plus 12 bonus for starters and bench',()=>{
+ const input=matchInput99();
+ // The real adapter supplies effective stats including team/condition effects, but personal grade separately.
+ for(const p of [input.teams[0].players[0],input.teams[0].bench[0]]){
+  p.ovr=111;p.effectiveStats=Object.fromEntries(statKeys.map(k=>[k,111]));
+ }
+ const context=globalThis.ElevosDirectD07.prepare(input);
+ for(const p of [context.teams[0].players[0],context.teams[0].bench[0]]){
+  assert.equal(p.ovr,111);assert.equal(p.enhancement,10);assert.equal(p.statScale,99);
+  assert.ok(statKeys.every(k=>p.effectiveStats[k]===111));assert.ok(Object.isFrozen(p.effectiveStats));
+ }
+ input.teams[0].players[0].effectiveStats.sprint=1;
+ assert.equal(context.teams[0].players[0].effectiveStats.sprint,111);
+ const pawn=E.createPlayers(context).find(p=>p.id===0);
+ assert.equal(pawn.ovr,111);assert.equal(pawn.effectiveStats.sprint,111);assert.equal(pawn.enhancement,10);
+});
+
+test('classic match preparation still rejects invalid stats beyond the legal combined cap',()=>{
+ for(const roster of ['players','bench']){
+  for(const value of [112,Infinity,NaN]){
+   const input=matchInput99();input.teams[0][roster][0].effectiveStats.sprint=value;
+   assert.throws(()=>globalThis.ElevosDirectD07.prepare(input),/Invalid effective stats/);
+  }
+  const input=matchInput99();input.teams[0][roster][0].ovr=112;
+  assert.throws(()=>globalThis.ElevosDirectD07.prepare(input),/Invalid player/);
+ }
+});
+
 const player = (id, x, y, own=true) => ({id, x, y, own, teamId:own?1:2, teamIndex:own?0:1, side:own?0:1, position:'CM', facing:0, fitness:100, ovr:75, statScale:99, positionFit:1, motionX:0, motionY:0, effectiveStats:{sprint:75,acceleration:75,stamina:75,firstTouch:75,dribble:75,shortPass:75,vision:75,longPass:75,shotPower:75,finishing:75,tackle:75,interception:75,strength:75}});
 test('movement follows direction and sprint increases distance',()=>{
  const a=player(1,30,30),b=player(2,30,30);
