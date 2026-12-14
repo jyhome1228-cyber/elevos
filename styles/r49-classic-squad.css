@@ -301,3 +301,39 @@ html body.elevos-d01 #main#main .r31-squad .r31-selected-actions>.btn:disabled{o
   html body.elevos-d01 #main#main .r31-squad .r31-roster-table td.r31-total{font-size:15px!important;padding-right:4px!important}
   html body.elevos-d01 #main#main .r31-squad .r31-player-name b{font-size:11px!important}
 }
+
+/* R55: classic player dossier, aligned growth gauges and readable stat controls. */
+html body .r45-player-info{font-family:Pretendard,"Malgun Gothic",sans-serif!important;letter-spacing:-.03em!important}
+html body .r45-player-info .r45-stat-list{padding:9px 10px 10px!important;min-width:0}
+html body .r45-player-info .r45-stat-group{padding:4px 0 6px!important;min-width:0}
+html body .r45-player-info .r45-group-label{font-size:11px!important;font-weight:650!important;margin:0 0 4px 23px!important;line-height:1.3!important}
+html body .r45-player-info .r45-gauge-row{grid-template-columns:17px minmax(0,1fr)!important;gap:6px!important}
+html body .r45-player-info .r45-group-toggle{width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;padding:0!important;margin:0!important;border-radius:1px!important;font:700 12px/1 Arial,sans-serif!important;background:linear-gradient(#777,#535353)!important;color:#fff!important;box-shadow:inset 0 1px #aaa!important}
+html body .r45-player-info .r45-gauge{grid-template-columns:minmax(0,1fr) 70px!important;height:17px!important;min-width:0!important;overflow:hidden!important;border:1px solid #828282!important;border-radius:0!important;box-sizing:border-box!important}
+html body .r45-player-info .r45-gauge-track{height:100%!important;min-height:0!important;box-sizing:border-box!important;padding:1px!important;background:#a2a2a2!important}
+html body .r45-player-info .r45-gauge-fill{height:100%!important;max-width:100%!important;overflow:hidden!important;background:linear-gradient(#fff,#f2f2f2)!important}
+html body .r45-player-info .r45-gauge-cursor{width:min(7px,100%)!important;max-width:100%!important;background:linear-gradient(90deg,#ae1720,#ef3c46 60%,#b81720)!important;box-sizing:border-box!important}
+html body .r45-player-info .r45-gauge-value{padding:0 4px!important;gap:2px!important;white-space:nowrap!important;font:700 10px/1 Arial,sans-serif!important;font-variant-numeric:tabular-nums!important;letter-spacing:0!important;background:linear-gradient(#626262,#484848)!important}
+html body .r45-player-info .r45-group-details{padding:5px 0 3px 23px!important}
+html body .r45-player-info[data-editable="true"] .r45-stat-row{grid-template-columns:minmax(0,1fr) 34px 32px!important;gap:5px!important;min-height:27px!important}
+html body .r45-player-info[data-editable="false"] .r45-stat-row{grid-template-columns:minmax(0,1fr) 36px!important;gap:5px!important;min-height:25px!important}
+html body .r45-player-info .r45-stat-row>span:first-child{font-size:11px!important;line-height:1.3!important;overflow-wrap:anywhere}
+html body .r45-player-info .r45-stat-row>b{font:750 13px/1.2 Arial,sans-serif!important;font-variant-numeric:tabular-nums!important;color:#222!important}
+html body .r45-player-info .r45-stat-row>b.r31-stat-orange{color:#b96c05!important}
+html body .r45-player-info .r45-stat-row>b.r31-stat-red{color:#c9252a!important}
+html body .r45-player-info .r45-stat-row .growth-buttons-m30{display:flex!important;justify-content:flex-end!important;align-items:center!important;min-width:0!important;margin:0!important;padding:0!important}
+html body .r45-player-info .r45-stat-row .growth-plus-m30{width:30px!important;min-width:30px!important;max-width:30px!important;height:20px!important;min-height:20px!important;padding:0!important;margin:0!important;border-radius:2px!important;background:linear-gradient(#606060,#393939)!important;color:#fff!important;border:1px solid #3b3b3b!important;font:700 11px/1 Arial,sans-serif!important;box-shadow:inset 0 1px #ffffff26!important}
+html body .r45-player-info .r45-stat-row .growth-plus-m30:disabled{opacity:.42!important;cursor:not-allowed!important}
+html body .r45-player-info .r45-total-kit>b,
+html body .r45-player-info .r45-total-kit[data-stat-tier]>b{font:800 17px/1 Arial,sans-serif!important;color:#191919!important;letter-spacing:-.5px!important;text-shadow:0 1px 1px #ffffffb0!important}
+html body .r45-player-info .r47-kit-bonus{min-width:26px!important;height:18px!important;font:italic 700 12px/1 Arial,sans-serif!important;border-radius:2px!important}
+html body .r45-player-info .r45-total-kit[data-team-effect]:not([data-team-effect="0"]) .r47-kit-bonus{background:linear-gradient(#505050,#202020)!important;border-color:#222!important;color:#fff!important}
+html body .r45-player-info .r45-profile-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:7px!important;padding:8px!important}
+html body .r45-player-info .r45-bio>div{min-height:22px!important;gap:4px!important}
+html body .r45-player-info .r45-bio dd{font-weight:700!important;word-break:keep-all;overflow-wrap:anywhere}
+html body .r45-player-info .r45-radar{background:linear-gradient(#555b60,#41484d)!important;border-color:#8d9498!important}
+html body .r45-player-info .r45-radar .r45-radar-value{stroke:#68d0b8!important;fill:#68d0b8!important;fill-opacity:.15!important;stroke-width:1.7!important}
+html body .r45-player-info .r45-info-foot{min-height:32px!important;padding:5px 8px!important;gap:5px!important;flex-wrap:wrap!important;font-size:11px!important}
+html body .r45-player-info .growth-auto-m30{min-height:24px!important;height:auto!important;padding:3px 8px!important;white-space:nowrap!important;font-size:11px!important;border-radius:2px!important;background:linear-gradient(#555,#353535)!important;color:#fff!important;border:1px solid #333!important}
+html body .r45-player-info .growth-auto-m30:disabled{opacity:.45!important}
+@media(max-width:760px){html body .r45-player-info .r45-gauge{grid-template-columns:minmax(0,1fr) 65px!important}html body .r45-player-info .r45-total-kit>b{font-size:15px!important}}
