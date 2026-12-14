@@ -63,6 +63,21 @@ jobs:
         run: node tests/classic-squad-faces-r48.cjs
       - name: Test auction search and pricing logic
         run: node tests/classic-market-r44.cjs
+      - name: Verify public face-atlas assets
+        shell: bash
+        run: |
+          for name in standard ballon; do
+            if [ "$name" = standard ]; then
+              asset='https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261123-092017-0b6524c6-87f2-4dfe-b7bb-605ca4216f8a-8e3c351f.webp'
+            else
+              asset='https://nineworksdatabase.planus253.workers.dev/cdn/uncategorized/20261124-110138-le-1-48632146.webp'
+            fi
+            status=$(curl --max-time 12 -L -sS -o /dev/null -w '%{http_code}' "$asset") || status="unreachable"
+            echo "$name portrait atlas HTTP $status"
+            if [ "$status" != "200" ]; then
+              echo "::warning::The $name photo atlas is not reachable; in-game SVG face fallback will remain visible."
+            fi
+          done
       - name: Install headless browser
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
