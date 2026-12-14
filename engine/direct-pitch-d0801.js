@@ -699,6 +699,15 @@ function receptionPoint(p,ball){
  }
  return best;
 }
+// R45: preserve a bounded portion of incoming ball roll without relocating it.
+function firstTouchVelocityR45(vx,vy,control){
+ const skill=Math.max(0,Math.min(1,Number.isFinite(control)?control:0));
+ const x=Number.isFinite(vx)?vx:0,y=Number.isFinite(vy)?vy:0;
+ const retention=.10+.08*skill,cap=2.6+1.4*skill;
+ const rawSpeed=Math.hypot(x,y)*retention;
+ const factor=rawSpeed>cap?cap/Math.max(.001,rawSpeed):1;
+ return {vx:x*retention*factor,vy:y*retention*factor};
+}
 function keeperBackPass(p,ball){
  return p.position==='GK'&&ball.ownerId==null&&ball.targetId===p.id&&ball.kickKind==='pass'&&ball.pendingPass?.team===p.teamIndex&&ball.pendingPass.playerId!==p.id&&(ball.z||0)<.6&&Math.abs(ball.vz||0)<.2;
 }
@@ -721,7 +730,7 @@ function stepBall(ball,pawns,dt,keys,live=false){
    const blend=1-Math.exp(-dt*22);ball.x+=(tx-ball.x)*blend;ball.y+=(ty-ball.y)*blend;ball.vx=(ball.x-oldX)/dt;ball.vy=(ball.y-oldY)/dt;
   }else{
    if(ball.dribbleOwner!==owner.id){ball.dribbleOwner=owner.id;ball.dribbleTimer=0;}
-   const heading=pace>.6?Math.atan2(owner.motionY,owner.motionX):owner.facing||0;
+   const heading=receiving&&pace<1.4&&Number.isFinite(owner.receiveAngle)?owner.receiveAngle:pace>.6?Math.atan2(owner.motionY,owner.motionX):owner.facing||0;
    const lead=(pace<.35?.75:sprint?1.45+pace*.045:1.0+pace*.025)*(1.12-.18*control);
    const interval=pace<.35?.12:sprint?.24-control*.055:.19-control*.06;
    ball.dribbleTimer=Math.max(0,(ball.dribbleTimer||0)-dt);
@@ -731,7 +740,7 @@ function stepBall(ball,pawns,dt,keys,live=false){
     const ahead=receiving?.035:interval*.70,tx=clamp(owner.x+(owner.motionX||0)*ahead+Math.cos(heading)*lead,.45,W-.45),ty=clamp(owner.y+(owner.motionY||0)*ahead+Math.sin(heading)*lead,.45,H-.45);
     const horizon=receiving?.12:Math.max(.085,interval*.85),vx=(tx-ball.x)/horizon,vy=(ty-ball.y)/horizon;
     const maxSpeed=Math.max(5,pace+5+control*3),factor=Math.min(1,maxSpeed/Math.max(.001,Math.hypot(vx,vy)));
-    const blend=receiving?1-Math.exp(-dt*(12+control*8)):.78;
+    const blend=receiving?1-Math.exp(-dt*(7+control*6)):.78;
     ball.vx=(ball.vx||0)+(vx*factor-(ball.vx||0))*blend;ball.vy=(ball.vy||0)+(vy*factor-(ball.vy||0))*blend;
     ball.dribbleTimer=interval;
    }
@@ -753,7 +762,7 @@ function stepBall(ball,pawns,dt,keys,live=false){
    let nearest=null,distance=Infinity;
    const sx=ball.x-oldX,sy=ball.y-oldY,len=sx*sx+sy*sy,speed=Math.hypot(ball.vx,ball.vy);
    for(const p of pawns){if(p.sentOff||(p.position==='GK'&&!keeperBackPass(p,ball))||(ball.pendingPass&&p.id===ball.pendingPass.playerId&&ball.targetId!=null&&Math.hypot(p.x-ball.x,p.y-ball.y)<3))continue;const t=len?clamp(((p.x-oldX)*sx+(p.y-oldY)*sy)/len,0,1):0,d=Math.hypot(p.x-oldX-sx*t,p.y-oldY-sy*t);const receiving=p.id===ball.targetId;if(d>=distance||d>1.75)continue;const profile={control:attributeSkill(p,['firstTouch','dribble']),tackle:attributeSkill(p,['tackle','interception'])},limit=receiving?25+profile.control*13:ball.kickKind==='shot'?6+profile.tackle*6:12+profile.control*6+profile.tackle*6;if(d<distance&&d<(receiving?1.10:.85)+profile.control*.45&&speed<limit){nearest=p;distance=d}}
-   if(nearest){if((ball.offsideIds||[]).includes(nearest.id)){ball.ruleEvent={kind:'offside',team:1-nearest.teamIndex,x:nearest.x,y:nearest.y};ball.offsideIds=[];return true}ball.offsideIds=[];ball.restartKind=null;ball.landingX=null;ball.landingY=null;if(ball.pendingPass&&ball.pendingPass.team===nearest.teamIndex&&ball.pendingPass.playerId!==nearest.id){recordAction(ball,'passComplete',{id:ball.pendingPass.playerId,teamIndex:nearest.teamIndex},{receiverId:nearest.id});ball.assistCandidate={...ball.pendingPass,receiverId:nearest.id}}else if(ball.pendingPass||ball.lastTouchTeam!==nearest.teamIndex)ball.assistCandidate=null;ball.pendingPass=null;ball.lastTouchTeam=nearest.teamIndex;ball.lastTouchPlayer=nearest.id;ball.ownerId=nearest.id;nearest.hasBall=true;ball.vx=0;ball.vy=0;ball.z=0;ball.vz=0;ball.kickKind=null;ball.targetId=null;nearest.receiveRemaining=.18;nearest.receiveAngle=Math.atan2(oldY-nearest.y,oldX-nearest.x);if(nearest.position!=='GK')triggerMotion(nearest,'receive',nearest.receiveAngle,.4,true);}
+   if(nearest){if((ball.offsideIds||[]).includes(nearest.id)){ball.ruleEvent={kind:'offside',team:1-nearest.teamIndex,x:nearest.x,y:nearest.y};ball.offsideIds=[];return true}ball.offsideIds=[];ball.restartKind=null;ball.landingX=null;ball.landingY=null;if(ball.pendingPass&&ball.pendingPass.team===nearest.teamIndex&&ball.pendingPass.playerId!==nearest.id){recordAction(ball,'passComplete',{id:ball.pendingPass.playerId,teamIndex:nearest.teamIndex},{receiverId:nearest.id});ball.assistCandidate={...ball.pendingPass,receiverId:nearest.id}}else if(ball.pendingPass||ball.lastTouchTeam!==nearest.teamIndex)ball.assistCandidate=null;ball.pendingPass=null;ball.lastTouchTeam=nearest.teamIndex;ball.lastTouchPlayer=nearest.id;ball.ownerId=nearest.id;nearest.hasBall=true;const touchRoll=nearest.position==='GK'?{vx:0,vy:0}:firstTouchVelocityR45(ball.vx,ball.vy,attributeSkill(nearest,['firstTouch','dribble']));ball.vx=touchRoll.vx;ball.vy=touchRoll.vy;ball.z=0;ball.vz=0;ball.kickKind=null;ball.targetId=null;nearest.receiveRemaining=.18;nearest.receiveAngle=Math.atan2(oldY-nearest.y,oldX-nearest.x);if(nearest.position!=='GK')triggerMotion(nearest,'receive',nearest.receiveAngle,.4,true);}
   }
  }
  // Keep legacy preview bounds unless match rules handle the boundary.
