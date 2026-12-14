@@ -1,0 +1,292 @@
+/* R47 / ELEVOS classic player-and-pack visual system.
+   UI only: gameplay, price, drawing, save and enhancement rules are unchanged. */
+
+/* Reference-inspired player dossier: white-grey surfaces, crimson cursors, teal radar. */
+html body .r45-player-info {
+  --r45-paper:#ededed;--r45-ink:#262626;--r45-line:#b7b7b7;
+  --r45-muted:#606060;--r45-bio-alt:#dedede;
+  border-color:#a7a7a7!important;
+  background:var(--r45-paper)!important;
+  color:var(--r45-ink)!important;
+  box-shadow:inset 1px 1px #fff,inset -1px -1px #c3c3c3!important;
+}
+html body .r45-player-info .r45-identity {grid-template-columns:63px 73px minmax(0,1fr);gap:4px;min-height:77px;padding:7px;background:linear-gradient(#fff,#ebebeb)!important}
+html body .r45-player-info .r45-player-face {width:61px;height:63px;background:#fff!important;border:1px solid #e2e2e2}
+html body .r45-player-info .r45-player-face>span:first-child {width:60px!important;min-width:60px!important;height:60px!important;min-height:60px!important}
+html body .r45-player-info .r45-total-kit {width:63px;height:60px;overflow:visible;justify-self:center}
+html body .r45-player-info .r45-total-kit>b {
+  inset:22px 1px auto;color:#f7f7f5!important;font:800 15px/1 Tahoma,Arial,sans-serif!important;
+  letter-spacing:-.7px!important;text-shadow:0 1px 2px #292929,0 0 1px #292929!important;
+}
+html body .r45-player-info .r45-total-kit[data-stat-tier="mid"]>b {color:#ffe27a!important;text-shadow:0 1px 2px #3c2b08!important}
+html body .r45-player-info .r45-total-kit[data-stat-tier="high"]>b {color:#ed5145!important;text-shadow:0 1px 1px #50180c,0 0 2px #fff!important}
+html body .r45-player-info .r47-kit-bonus {
+  position:absolute;right:-6px;bottom:0;z-index:4;min-width:23px;
+  display:inline-flex;justify-content:center;align-items:center;height:17px;padding:0 3px;
+  border:1px solid #8d783a;border-radius:2px;background:linear-gradient(#ffe9a0,#d6ad42);
+  box-shadow:inset 0 1px #fff8,0 1px 1px #0004;
+  color:#3d310c;font:800 11px/1 Arial,Tahoma,sans-serif;font-style:normal;
+}
+html body .r45-player-info .r45-total-kit[data-team-effect]:not([data-team-effect="0"]) .r47-kit-bonus{
+  border-color:#181818;background:linear-gradient(#515151,#1f1f1f);color:#fff;
+  box-shadow:inset 0 1px #898989,0 1px 2px #0005;
+}
+html body .r45-player-info .r45-identity-copy h3 {font-size:13px!important;color:#222!important}
+html body .r45-player-info .r45-identity-copy p {color:#383838!important}
+html body .r45-player-info .r45-identity-copy small{color:#34749a!important}
+html body .r45-player-info .r45-stat-group{padding:4px 0 5px}
+html body .r45-player-info .r45-group-label{color:#282828;font-size:11px;font-weight:650}
+html body .r45-player-info .r45-group-toggle{background:linear-gradient(#979797,#6c6c6c)!important;border-color:#666!important;color:#fff!important}
+html body .r45-player-info .r45-gauge{height:16px;border-color:#777;background:#888}
+html body .r45-player-info .r45-gauge-track{background:linear-gradient(#999,#8c8c8c)}
+html body .r45-player-info .r45-gauge-fill{background:linear-gradient(#fff,#f0f0f0)}
+html body .r45-player-info .r45-gauge-cursor{width:9px;background:linear-gradient(90deg,#ba121d,#f73845 52%,#bb101b)}
+html body .r45-player-info .r45-gauge-value{background:linear-gradient(#656565,#4f4f4f)}
+html body .r45-player-info .r45-gauge-value>span{color:#f8f8f8!important}
+html body .r45-player-info .r45-gauge-value>small{color:#c8d4e0!important}
+html body .r45-player-info .r45-stat-row{border-color:#d1d1d1}
+html body .r45-player-info .r45-bio>div:nth-child(even){background:#ddd}
+html body .r45-player-info .r45-radar{background:#51575a;border-color:#a9adb0}
+html body .r45-player-info .r45-radar .r45-radar-value{stroke:#56c0ab;fill:#56c0ab;fill-opacity:.09;stroke-width:1.5}
+html body .r45-player-info .r45-info-foot{background:linear-gradient(#f0f0f0,#d7d7d7)}
+html body .r45-player-info .r45-level-strip>progress{accent-color:#767676}
+html body .r45-player-info .r45-level-strip>progress::-webkit-progress-value{background:#767676}
+html body .r45-player-info .r45-level-strip>progress::-moz-progress-bar{background:#767676}
+
+/* Preserve the series-specific official cards in the right roster column. */
+html body.elevos-d01 #main#main .r31-squad .r41-original-card>.official-player-card{
+  filter:none!important;overflow:hidden!important;
+}
+html body.elevos-d01 #main#main .r31-squad .r41-original-card .opc-face {overflow:hidden}
+html body.elevos-d01 #main#main .r31-squad .r41-original-card .opc-face .face-fallback,
+html body.elevos-d01 #main#main .r31-squad .r41-original-card .opc-face .face-fallback svg {
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+}
+@media (min-width:1280px) {
+  html body.elevos-d01 #main#main .r31-squad {
+    grid-template-columns:minmax(294px,33fr) minmax(330px,36fr) minmax(257px,31fr)!important;
+  }
+}
+html body.elevos-d01 #main#main .r31-squad .r31-roster-row[data-stat-tier="base"]:not(.selected) td{background:#fafafa!important}
+html body.elevos-d01 #main#main .r31-squad .r31-roster-row[data-stat-tier="mid"]:not(.selected) td{
+  background:linear-gradient(#fff1b8,#eed58a)!important;border-bottom-color:#c8ad68!important;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-roster-row[data-stat-tier="high"]:not(.selected) td{
+  background:linear-gradient(#ffcdc3,#f3a298)!important;border-bottom-color:#d68d83!important;
+}
+html body.elevos-d01 #main#main .r31-squad .r31-roster-table td.r31-total{color:#202020!important;font-size:15px!important;font-weight:800!important}
+html body.elevos-d01 #main#main .r31-squad .r31-roster-row.selected td.r31-total{color:#fff!important}
+html body.elevos-d01 #main#main .r31-squad .r31-roster-row:focus-visible{outline:2px solid #2375a3;outline-offset:-2px}
+html body.elevos-d01 #main#main .r31-squad .r31-roster-row:hover:not(.selected) td{filter:brightness(.98)}
+
+/* One narrow player-info window, with optional supporting information. */
+html body dialog#r45-player-detail{
+  width:min(422px,calc(100vw - 18px))!important;
+  max-height:min(92dvh,730px)!important;
+  overflow:auto!important;border:1px solid #808080!important;
+  background:#e7e7e7!important;border-radius:2px!important;
+  color:#2b2b2b!important;box-shadow:inset 0 1px #fff,0 12px 30px #0006!important;
+}
+html body #r45-player-detail .r45-detail-heading{
+  position:sticky;top:0;z-index:2;height:27px;
+  background:linear-gradient(#fafafa,#cfcfcf)!important;border-color:#a8a8a8!important;
+}
+html body #r45-player-detail .r45-detail-heading h2{font-size:12px}
+html body #r45-player-detail .r45-detail-body{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  padding:7px!important;gap:7px!important;align-items:start!important;
+}
+html body #r45-player-detail .r45-player-info{width:100%;min-width:0}
+html body #r45-player-detail .r45-detail-notes{
+  min-width:0;display:block;background:#f0f0f0!important;
+  border:1px solid #b5b5b5!important;color:#303030!important;
+}
+html body #r45-player-detail .r47-notes-toggle{
+  display:block;position:relative;padding:8px 28px 8px 10px;
+  list-style:none;cursor:pointer;font:700 11px/1.5 Arial,"Malgun Gothic",sans-serif;
+  background:linear-gradient(#fff,#ddd);color:#353535;
+}
+html body #r45-player-detail .r47-notes-toggle::-webkit-details-marker{display:none}
+html body #r45-player-detail .r47-notes-toggle::after{content:"+";position:absolute;right:10px;top:6px;font:bold 16px/1 Arial}
+html body #r45-player-detail .r45-detail-notes[open]>.r47-notes-toggle::after{content:"−"}
+html body #r45-player-detail .r47-notes-content{border-top:1px solid #bcbcbc}
+html body #r45-player-detail .r45-detail-notes dl{padding:3px 10px}
+html body #r45-player-detail .r45-detail-notes dl>div{padding:5px 0}
+html body #r45-player-detail .r45-detail-notes :is(dt,dd,strong,summary,p){color:#353535}
+html body #r45-player-detail .r45-detail-actions{
+  position:sticky;bottom:0;z-index:2;background:linear-gradient(#e8e8e8,#d1d1d1)!important;border-color:#a4a4a4!important;
+}
+html body #r45-player-detail .r45-detail-actions button{
+  background:linear-gradient(#fff,#dadada)!important;border-color:#9b9b9b!important;color:#303030!important;
+}
+html body #r45-player-detail .r45-detail-actions .r45-detail-primary{
+  background:linear-gradient(#616161,#3c3c3c)!important;border-color:#454545!important;color:#fff!important;
+}
+
+/* Comparable numbers in squad, owned cards and eight auction levels. */
+html body #main#main .r44-market .r47-stat-total{font-weight:800!important;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+html body #main#main .r44-market .r47-stat-mid{color:#b17700!important}
+html body #main#main .r44-market .r47-stat-high{color:#cd4135!important}
+html body #main#main .r44-market .r47-stat-base{color:#333!important}
+
+/* Card pack shelves: classic silver foil, readable pricing and charcoal actions. */
+html body #main#main .r45-pack-shop{
+  --r45-pack-bg:#ebebeb;--r45-pack-surface:#fff;
+  --r45-pack-text:#282828;--r45-pack-muted:#626262;--r45-pack-line:#b7b7b7;
+  background:#ececec!important;border-color:#b7b7b7!important;color:#282828!important;
+}
+html body #main#main .r45-shop-pack{
+  min-height:180px;background:linear-gradient(125deg,#fff,#e5e5e5)!important;
+  border:1px solid #aaa;border-radius:2px;box-shadow:inset 0 1px #fff,0 1px 2px #0001!important;
+}
+html body #main#main .r45-shop-pack:focus-within,
+html body #main#main .r45-shop-pack:hover{border-color:#777;box-shadow:inset 0 1px #fff,0 3px 8px #0002!important}
+html body #main#main .r45-pack-shop .r45-pack-tabs button.active{
+  background:linear-gradient(#6d6d6d,#414141)!important;border-color:#555!important;color:#fff!important;
+}
+html body #main#main .r45-pack-shop .r45-pack-tabs button:not(.active){background:linear-gradient(#fff,#d9d9d9)!important;color:#343434!important}
+html body #main#main .r45-pack-shop .r45-shop-pack-buy>.btn{
+  background:linear-gradient(#656565,#3e3e3e)!important;border-color:#3e3e3e!important;
+  color:#fff!important;box-shadow:inset 0 1px #8d8d8d!important;
+}
+html body #main#main .r37-pack-page,
+html body #main#main .r37-pack-inventory{
+  --r37-pack-bg:#eaeaea;--r37-pack-alt:#dedede;
+  --r37-pack-text:#303030;--r37-pack-muted:#656565;--r37-pack-line:#b6b6b6;
+}
+html body #main#main .r37-pack-card{background:linear-gradient(120deg,#fff,#e7e7e7);border-color:#b6b6b6}
+html body #main#main .r37-pack-card.empty{background:#e1e1e1}
+html body #main#main .r37-pack-card .r45-foil-pack,
+html body #main#main .r45-shop-pack .r45-foil-pack{
+  filter:drop-shadow(2px 4px 2px #0004)!important;
+}
+
+/* Revealed player cards: white portrait, metal strip, enhancement number, and collection data. */
+html body #elevos-game-dialog.r45-pack-opening{
+  --r45-window-bg:#e4e4e4;--r45-window-surface:#f8f8f8;--r45-window-line:#929292;
+  --r45-window-text:#292929;--r45-window-muted:#5c5c5c;
+  background:#0d0d0dcc!important;
+}
+html body #elevos-game-dialog.r45-pack-opening .batch-opening{
+  background:linear-gradient(#eeeeee,#dedede)!important;border-color:#939393!important;
+}
+html body #elevos-game-dialog.r45-pack-opening .batch-opening-head{border-bottom-color:#b0b0b0}
+html body #elevos-game-dialog.r45-pack-opening .batch-opening-head small{color:#626262!important}
+html body #elevos-game-dialog.r45-pack-opening .flip-card .flip-side.flip-back{
+  background:linear-gradient(135deg,#f8f8f8,#d4d4d4 58%,#f1f1f1)!important;
+  border-color:#9b9b9b!important;
+}
+html body #elevos-game-dialog.r45-pack-opening .flip-card.special{--card-color:#ba9b54!important}
+html body #elevos-game-dialog.r45-pack-opening .r45-pack-back-label{
+  color:#484848!important;font-size:10px;letter-spacing:.1px
+}
+html body #elevos-game-dialog.r45-pack-opening .r45-result-card{
+  background:linear-gradient(115deg,#fff,#f2f2f2 60%,#e4e4e4)!important;color:#2c2c2c!important;
+}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-top{
+  background:linear-gradient(#f9f9f9,#d5d5d5)!important;border-bottom-color:#bcbcbc!important;color:#333!important
+}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-top>small{color:#454545!important}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-grade{
+  background:linear-gradient(#575757,#292929)!important;border-color:#252525!important;color:#fff!important;
+  box-shadow:inset 0 1px #929292!important;border-radius:2px!important
+}
+html body #elevos-game-dialog.r45-pack-opening .r45-result-card.gold .r45-card-grade{
+  background:linear-gradient(#d4b357,#88672b)!important;border-color:#6d5325!important;color:#fff!important
+}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-portrait{background:#fff;border:1px solid #dedede}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-portrait .face-tile{background:#fff!important}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-shirt>.r45-uniform-art{max-height:81px}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-shirt>small{color:#555!important}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-name{color:#242424!important}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-position{color:#5b5b5b!important}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-position>b{color:#343434!important}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-collection{
+  background:#e2e2e2!important;border-top-color:#c1c1c1!important;color:#383838!important;
+}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-collection>small{color:#626262!important}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-collection .has-materials{color:#86571c!important}
+html body #elevos-game-dialog.r45-pack-opening .r45-card-inspect{
+  color:#4d4d4d!important;background:linear-gradient(#f7f7f7,#dedede)!important;border-top-color:#fff!important
+}
+html body #elevos-game-dialog.r45-pack-opening .r47-stats-mid .r45-uniform-art text{
+  fill:#ffdc65;stroke:#534112;stroke-width:1.1;paint-order:stroke
+}
+html body #elevos-game-dialog.r45-pack-opening .r47-stats-high .r45-uniform-art text{
+  fill:#f05447;stroke:#5d251e;stroke-width:1.1;paint-order:stroke
+}
+html body #elevos-game-dialog.r45-pack-opening .batch-actions>.btn{
+  border-color:#9b9b9b!important;background:linear-gradient(#fff,#d6d6d6)!important;color:#303030!important
+}
+html body #elevos-game-dialog.r45-pack-opening .batch-actions>.batch-done{
+  border-color:#434343!important;background:linear-gradient(#676767,#383838)!important;color:#fff!important
+}
+
+/* Zero spoilers: this receipt only becomes visible after every card opens. */
+html body #elevos-game-dialog.r45-pack-opening .r47-pack-summary{
+  flex:none;display:grid;gap:5px;padding:8px 10px;margin:0;
+  border:1px solid #b1b1b1;border-radius:2px;background:linear-gradient(#fcfcfc,#ebebeb);
+  color:#333;font:11px/1.4 Arial,"Malgun Gothic",sans-serif;
+}
+html body #elevos-game-dialog.r45-pack-opening .r47-pack-summary[hidden]{display:none!important}
+html body #elevos-game-dialog.r45-pack-opening .r47-summary-lead{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;color:#4b4b4b
+}
+html body #elevos-game-dialog.r45-pack-opening .r47-summary-lead>b{color:#262626;font-size:12px}
+html body #elevos-game-dialog.r45-pack-opening .r47-summary-metrics{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px
+}
+html body #elevos-game-dialog.r45-pack-opening .r47-summary-metrics>span{
+  display:flex;align-items:baseline;gap:4px;min-width:0;padding:4px 5px;
+  border:1px solid #d0d0d0;background:#f7f7f7;color:#616161;font-size:10px;white-space:nowrap
+}
+html body #elevos-game-dialog.r45-pack-opening .r47-summary-metrics strong{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;color:#303030;font-size:11px;
+}
+html body #elevos-game-dialog.r45-pack-opening .flip-card.flipped:not(:disabled):hover{
+  outline:1px solid #7d7d7d;outline-offset:1px
+}
+html body #elevos-game-dialog.r45-pack-opening .flip-card.awaiting{
+  filter:drop-shadow(0 0 4px #ac873f55)!important
+}
+html body #elevos-game-dialog .pack-confirm-v2{
+  background:linear-gradient(#f9f9f9,#e3e3e3)!important;border-color:#a9a9a9!important;color:#333!important
+}
+html body #elevos-game-dialog .pack-confirm-v2 :is(h2,p){color:#343434!important}
+
+/* Dark-mode typography remains legible without olive/green panels. */
+html[data-elevos-theme="dark"] body #main#main .r45-pack-shop{
+  --r45-pack-bg:#333;--r45-pack-surface:#414141;--r45-pack-text:#f6f6f6;
+  --r45-pack-muted:#c1c1c1;--r45-pack-line:#686868;background:#353535!important
+}
+html[data-elevos-theme="dark"] body #main#main .r45-shop-pack{
+  background:linear-gradient(120deg,#414141,#2e2e2e)!important
+}
+html[data-elevos-theme="dark"] body #main#main .r37-pack-page,
+html[data-elevos-theme="dark"] body #main#main .r37-pack-inventory{
+  --r37-pack-bg:#373737;--r37-pack-alt:#2d2d2d;
+  --r37-pack-text:#eee;--r37-pack-muted:#c4c4c4;--r37-pack-line:#666
+}
+html[data-elevos-theme="dark"] body #main#main .r37-pack-card{
+  background:linear-gradient(120deg,#454545,#333)!important
+}
+html[data-elevos-theme="dark"] body #main#main .r44-market .r47-stat-base{color:#e9e9e9!important}
+html[data-elevos-theme="dark"] body #main#main .r44-market .r47-stat-mid{color:#ffe17d!important}
+html[data-elevos-theme="dark"] body #main#main .r44-market .r47-stat-high{color:#ff9588!important}
+
+@media(max-width:880px){
+  html body #elevos-game-dialog.r45-pack-opening .r47-summary-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:580px){
+  html body dialog#r45-player-detail{width:calc(100vw - 12px)!important;max-height:calc(100dvh - 16px)!important}
+  html body #r45-player-detail .r45-detail-body{padding:5px!important}
+  html body .r45-player-info .r45-identity{grid-template-columns:60px 70px minmax(0,1fr);gap:4px;padding:5px}
+  html body .r45-player-info .r45-total-kit{width:61px;height:57px}
+  html body #elevos-game-dialog.r45-pack-opening .r47-summary-metrics>span{display:block;overflow:hidden;text-overflow:ellipsis}
+  html body #elevos-game-dialog.r45-pack-opening .r47-summary-metrics strong{display:inline;margin-left:4px}
+  html body #elevos-game-dialog.r45-pack-opening .r47-summary-lead{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #elevos-game-dialog.r45-pack-opening .flip-card.awaiting{filter:none!important}
+  html body #main#main .r45-shop-pack{transition:none!important}
+}
