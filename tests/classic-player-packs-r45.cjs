@@ -204,23 +204,7 @@ function passed(label) { cases++; console.log('PASS ' + label); }
     }),sourceR54.target);
     assert.equal(armedR54.armed,true,'rearmed lineup: '+JSON.stringify(armedR54));
     assert.equal(armedR54.player,sourceR54.candidate,'placement source: '+JSON.stringify(armedR54));
-    const targetInfoR54=await page.evaluate(target=>{
-      const el=document.querySelector('.r54-lineup .tm-pitch-dot[data-r54-slot="'+target+'"]');
-      const r=el.getBoundingClientRect();
-      const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
-      return {outer:el.outerHTML.slice(0,550),onclick:el.getAttribute('onclick'),
-        pointerEvents:getComputedStyle(el).pointerEvents,hit:hit?.outerHTML?.slice(0,400),
-        fn:typeof ElevosClassicSquadR31.selectLineupSlot,rect:{x:r.x,y:r.y,w:r.width,h:r.height},
-        errors:(typeof __r54DebugErrors)};
-    },sourceR54.target);
-    await page.evaluate(target=>{
-      const el=document.querySelector('.r54-lineup .tm-pitch-dot[data-r54-slot="'+target+'"]');
-      window.__r54Events={};
-      for(const type of ['click','pointerdown','pointerup','mousedown','mouseup','dragstart'])
-        el.addEventListener(type,()=>{window.__r54Events[type]=(window.__r54Events[type]||0)+1},{capture:true});
-    },sourceR54.target);
     await page.locator('.r54-lineup .tm-pitch-dot[data-r54-slot="'+sourceR54.target+'"]').click();
-    const observedR54=await page.evaluate(()=>window.__r54Events);
     const promotedR54=await page.evaluate(target=>{
       const ids=currentLineup(),saved=JSON.parse(readGameCache(saveKey));
       const key=manager+':'+formation;
@@ -228,10 +212,12 @@ function passed(label) { cases++; console.log('PASS ' + label); }
         selected:selectedPlayer,bench:squadGroups().bench.map(p=>p.id),
         armed:document.querySelector('.r54-lineup')?.dataset.armed,active:tmSwapArmed,source:tmSwapPlayerId,benchIds:squadBenchIds.slice()};
     },sourceR54.target);
-    assert.equal(promotedR54.id,sourceR54.candidate,'promotion: '+JSON.stringify({armedR54,promotedR54,sourceR54,targetInfoR54,observedR54,pageErrors:errors}));
+    assert.equal(promotedR54.id,sourceR54.candidate,'R54 promotion mismatch: '+JSON.stringify({promotedR54,sourceR54}));
     assert.equal(promotedR54.saved,sourceR54.candidate);
     assert.equal(promotedR54.selected,sourceR54.candidate);
     assert.equal(promotedR54.armed,'false');
+    assert.equal(promotedR54.active,false);
+    assert.equal(promotedR54.source,null);
     assert.ok(promotedR54.bench.includes(sourceR54.previous),
       'the substituted starter must remain on the bench');
     passed('R54 bench-to-starter promotion saves once, updates selected card and retains outgoing bench player');
