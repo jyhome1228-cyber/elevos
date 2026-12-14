@@ -10,6 +10,8 @@ on:
       - 'ui/classic-market-r44.js'
       - 'styles/r45-player-info.css'
       - 'styles/r47-classic-complete.css'
+      - 'styles/r48-squad-faces.css'
+      - 'tests/classic-squad-faces-r48.cjs'
       - 'game/index.html'
       - 'tests/classic-player-packs-r45.cjs'
       - 'tests/classic-market-r44.cjs'
@@ -22,6 +24,8 @@ on:
       - 'ui/classic-market-r44.js'
       - 'styles/r45-player-info.css'
       - 'styles/r47-classic-complete.css'
+      - 'styles/r48-squad-faces.css'
+      - 'tests/classic-squad-faces-r48.cjs'
       - 'game/index.html'
       - 'tests/classic-player-packs-r45.cjs'
       - 'tests/classic-market-r44.cjs'
@@ -43,10 +47,13 @@ jobs:
       - name: Validate classic UI JavaScript
         run: |
           node --check ui/classic-squad-r31.js
+          node --check tests/classic-squad-faces-r48.cjs
           node --check ui/classic-market-r44.js
           node --check ui/classic-player-detail-r45.js
           node --check ui/classic-packs-r45.js
           node --check tests/classic-player-packs-r45.cjs
+      - name: Test separated player portrait and club logo
+        run: node tests/classic-squad-faces-r48.cjs
       - name: Test auction search and pricing logic
         run: node tests/classic-market-r44.cjs
       - name: Install headless browser

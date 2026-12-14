@@ -14,6 +14,20 @@
     const n = Math.round(Math.max(0, Math.min(100, playerFitness(p))));
     return '<span class="r31-fitness ' + (n < 30 ? 'low' : n < 60 ? 'tired' : '') + '" role="meter" aria-label="체력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + n + '" title="체력 ' + n + '"><i style="width:' + n + '%"></i></span>';
   }
+
+  /* R48: face art is independent of the club badge and season card.
+     A verified direct portrait overlays the existing face atlas; if it fails,
+     the deterministic atlas/SVG fallback remains visible. */
+  function portraitR48(p, size = 94) {
+    const label = escapeAttr((p?.name || '선수') + ' 얼굴');
+    const candidate = [p?.faceImage, p?.faceUrl, p?.portraitImage, p?.portraitUrl, p?.photoUrl]
+      .find(value => typeof value === 'string' && /^(https:\/\/|\.\.?\/|\/?assets\/)[^\s<>"']+$/i.test(value.trim()));
+    const direct = candidate ? '<img class="r48-face-direct" alt="" src="' + escapeAttr(candidate.trim()) +
+      '" loading="eager" decoding="async" onerror="this.style.display=\'none\'">' : '';
+    return '<div class="r48-portrait" role="img" aria-label="' + label + '" data-photo="' + (candidate ? 'direct' : 'atlas') + '">' +
+      '<span class="r48-face-atlas">' + (avatar(p, size) || svgAvatarFallback(p, size)) + '</span>' + direct + '</div>';
+  }
+  function clubMarkR48(c) { return c ? '<span class="r48-club-mark" aria-label="' + escapeAttr(c.name + ' 구단 로고') + '">' + shield(c) + '</span>' : ''; }
   function row(p, focusable = false) {
     const selected = p.id === selectedPlayer;
     const available = !simState && !playerUnavailable(p) && !isBTeam213(p);
@@ -72,10 +86,9 @@
     const numberText = (value, unit = '') => Number.isFinite(Number(value)) && Number(value) > 0 ? txt(value) + unit : '–';
     const effectText = '개인 강화 +' + level + ' · 팀 효과 +' + team + ' · 능력치 효과 +' + bonus;
     const header = '<div class="r45-info-title"><h2>player info</h2><span>선수 정보</span></div>' +
-      '<div class="r45-identity"><div class="r45-player-face" role="img" aria-label="' + escapeAttr(p.name + ' 선수 얼굴') + '">' +
-      (avatar(p, 60) || svgAvatarFallback(p, 60)).replace(/loading="lazy"/g, 'loading="eager"') + (club ? '<span class="r45-player-crest" aria-hidden="true">' + shield(club) + '</span>' : '') + '</div>' +
+      '<div class="r45-identity r48-profile-identity"><div class="r45-player-face r48-profile-face">' + portraitR48(p, 94) + '</div>' +
       '<div class="r45-total-kit ' + enhancementTier(p) + '" data-stat-tier="' + (total >= 1500 ? 'high' : total >= 1400 ? 'mid' : 'base') + '" data-team-effect="' + team + '" role="img" aria-label="' + escapeAttr('총 스탯 ' + total + ' · ' + effectText) + '" title="' + escapeAttr('18개 세부 능력치 합계 ' + total + ' · ' + effectText) + '"><b>' + total + '</b><em class="r47-kit-bonus">+' + bonus + '</em></div>' +
-      '<div class="r45-identity-copy"><h3>' + txt(p.name) + '</h3><p>' + txt(club?.name || p.marketOriginR44 || '미소속') + '</p><small>' + txt(league ? league[0] + ' · ' + league[1] : specialLabel(p)) + '</small></div></div>';
+      '<div class="r45-identity-copy"><h3>' + txt(p.name) + '</h3><p class="r48-identity-club">' + clubMarkR48(club) + '<span>' + txt(club?.name || p.marketOriginR44 || '미소속') + '</span></p><small>' + txt(league ? league[0] + ' · ' + league[1] : specialLabel(p)) + '</small></div></div>';
     const progress = '<div class="r45-level-strip"><b>LV. ' + (p.level || 1) + '</b><progress aria-label="선수 경험치 ' + xp + ' / ' + xpNeed + '" value="' + xp + '" max="' + xpNeed + '" title="경험치 ' + xp + ' / ' + xpNeed + '"></progress><span>포인트 <b>' + (Math.max(0, Number(p.pts) || 0)) + '</b></span></div>';
     const rows = groups.map(({ name, attrs, base, value, max }, index) => {
       const open = editable && openGrowthGroups.has(index), pct = Math.max(0, Math.min(100, 100 * value / max));
@@ -120,7 +133,11 @@
     const xpNeed = playerLevelXpNeedP21();
     const xp = Math.max(0, Math.min(xpNeed, Number(p.xp) || 0));
     const role = isStarter ? '선발' : isBench ? '후보' : '2군';
-    const summary = '<div class="r31-player-summary r41-selected-summary"><div class="r41-original-card">' + officialPlayerCard(p) + '</div><div class="r41-selected-meta"><h3>' + txt(p.name) + '</h3><p>' + txt(p.pos) + ' · LV. ' + p.level + ' · ' + role + '</p><p>' + txt(p.nationality) + ' · ' + p.age + '세 · ' + txt(p.foot) + '</p></div></div>' +
+    const club = playerClubPS04(p) || clubs.find(c => String(c.id) === String(p.marketOriginClubR44)) || null;
+    const summary = '<div class="r48-selected-heading"><div class="r48-selected-face">' + portraitR48(p, 108) + '</div><div class="r48-selected-copy"><h3>' + txt(p.name) + '</h3>' +
+      '<p>' + txt(p.pos) + ' · LV. ' + p.level + ' · ' + role + '</p><p>' + txt(p.nationality || '–') + ' · ' + txt(p.age || '–') + '세 · ' + txt(p.foot || '–') + '</p>' +
+      '<div class="r48-selected-club">' + clubMarkR48(club) + '<span>' + txt(club?.name || p.marketOriginR44 || '미소속') + '</span></div></div></div>' +
+      '<div class="r48-secondary-card"><div class="r41-original-card">' + officialPlayerCard(p) + '</div><div class="r48-card-note"><strong>선수 카드</strong><span>' + txt(specialLabel(p)) + '</span><small>강화 +' + enhancementLevel(p) + ' · 총 스탯 ' + totalStatR26(p) + '</small></div></div>' +
       '<div class="r31-player-health"><span>컨디션 ' + condition(p) + '</span><span>체력 ' + fitness(p) + '</span></div><div class="r31-player-xp"><span>경험치</span><progress aria-label="레벨 경험치" value="' + xp + '" max="' + xpNeed + '"></progress><small>' + xp + ' / ' + xpNeed + '</small></div>' +
       (playerUnavailable(p) ? '<div class="r31-player-warning">' + txt(playerUnavailableLabel278(p)) + (Number(p.injuryMatches || 0) > 0 ? medicalButtonM27(p) : '') + '</div>' : '') +
       '<div class="r31-selected-actions"><button class="btn sub mini" onclick="openPitchPlayer(' + p.id + ')">선수 카드</button><button class="btn sub mini" onclick="openTacticsEnhance108(' + p.id + ')" ' + (simState ? 'disabled' : '') + '>강화</button><button class="btn sub mini" onclick="openPotionUse(' + p.id + ')" ' + (simState ? 'disabled' : '') + '>경험치 포션</button></div>' +
@@ -170,6 +187,7 @@
     return renderSquad();
   };
   root.ElevosClassicSquadR31 = Object.freeze({
+    portraitHTML: portraitR48,
     remember(key, open) { if (Object.hasOwn(state, key)) state[key] = !!open; },
     growGroup(index) {
       const p=myPlayers().find(q=>q.id===selectedPlayer);
