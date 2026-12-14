@@ -20,7 +20,7 @@ assert.match(basic,/r48-face-atlas/);assert.match(basic,/face-tile/);
 assert.doesNotMatch(basic,/r48-club-mark|crest/);
 const good=render({id:2,name:'선수',faceImage:'https:\/\/example.com\/person.jpg'},108);
 assert.match(good,/r48-face-direct/);assert.match(good,/person.jpg/);
-assert.match(good,/onerror="this.style.display='none'"/);
+assert.match(good,/data-state="loading"/);assert.match(good,/onerror="[^"]*this\.style\.display='none'"/);
 const bad=render({id:3,name:'선수',faceImage:'javascript:alert(1)'},108);
 assert.doesNotMatch(bad,/r48-face-direct|javascript:/);
 assert.match(source,/class="r48-identity-club"/);
