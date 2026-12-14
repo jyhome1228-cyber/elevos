@@ -21,13 +21,13 @@
     const stat = totalStatR26(p);
     const blocked = playerUnavailable(p) ? playerUnavailableLabel278(p) : isBTeam213(p) ? '2군 운영 중' : '';
     return '<tr class="r31-roster-row' + (selected ? ' selected' : '') + (blocked ? ' unavailable' : '') + '" data-player-id="' + p.id + '" data-family="' + family + '" data-stat-tier="' + (stat >= 1500 ? 'high' : stat >= 1400 ? 'mid' : 'base') + '" aria-selected="' + selected + '" tabindex="' + (selected || focusable ? '0' : '-1') + '" draggable="' + available + '" onclick="ElevosClassicSquadR31.pick(' + p.id + ')" onkeydown="ElevosClassicSquadR31.key(event,' + p.id + ')" ondragstart="squadDragStart(event,' + p.id + ')" ondragend="squadDragId=null">' +
-      '<td class="r31-pos">' + txt(p.pos) + '</td><td class="r31-player-name"><div><b title="' + escapeAttr(p.name) + '">' + txt(p.name) + '</b>' + retroUniformBadgeR16(p) + (blocked ? '<span class="r31-unavailable" title="' + escapeAttr(blocked) + '" aria-label="' + escapeAttr(blocked) + '">!</span>' : '') + '</div></td>' +
+      '<td class="r31-pos">' + txt(p.pos) + '</td><td class="r31-player-name"><div><b title="' + escapeAttr(p.name) + '">' + txt(p.name) + '</b>' + (blocked ? '<span class="r31-unavailable" title="' + escapeAttr(blocked) + '" aria-label="' + escapeAttr(blocked) + '">!</span>' : '') + '</div></td><td class="r31-player-kit">' + retroUniformBadgeR16(p) + '</td>' +
       '<td>' + condition(p) + '</td><td class="r31-total" title="세부 능력치 합계">' + stat + '</td><td>' + fitness(p) + '</td></tr>';
   }
   function roster(title, list, kind) {
-    const table = '<div class="r31-table-scroll"><table class="r31-roster-table" aria-label="' + title + '"><colgroup><col class="r31-col-pos"><col><col class="r31-col-condition"><col class="r31-col-stat"><col class="r31-col-fitness"></colgroup><thead><tr>' +
-      ps05Header('포지션', 'position', ps05SortState.squad, 'ps05SquadSort') + ps05Header('선수', 'name', ps05SortState.squad, 'ps05SquadSort') + '<th>컨디션</th>' + ps05Header('스탯', 'stat', ps05SortState.squad, 'ps05SquadSort') + ps05Header('체력', 'fitness', ps05SortState.squad, 'ps05SquadSort') + '</tr></thead><tbody>' +
-      (list.length ? list.map((player, index) => row(player, index === 0 && !list.some(q => q.id === selectedPlayer))).join('') : '<tr><td colspan="5" class="r31-empty">해당하는 선수가 없습니다.</td></tr>') + '</tbody></table></div>';
+    const table = '<div class="r31-table-scroll"><table class="r31-roster-table" aria-label="' + title + '"><colgroup><col class="r31-col-pos"><col><col class="r31-col-kit"><col class="r31-col-condition"><col class="r31-col-stat"><col class="r31-col-fitness"></colgroup><thead><tr>' +
+      ps05Header('포지션', 'position', ps05SortState.squad, 'ps05SquadSort') + ps05Header('선수', 'name', ps05SortState.squad, 'ps05SquadSort') + '<th scope="col">강화</th><th>컨디션</th>' + ps05Header('스탯', 'stat', ps05SortState.squad, 'ps05SquadSort') + ps05Header('체력', 'fitness', ps05SortState.squad, 'ps05SquadSort') + '</tr></thead><tbody>' +
+      (list.length ? list.map((player, index) => row(player, index === 0 && !list.some(q => q.id === selectedPlayer))).join('') : '<tr><td colspan="6" class="r31-empty">해당하는 선수가 없습니다.</td></tr>') + '</tbody></table></div>';
     return panel(title, table, '<span>' + list.length + '명</span>', 'r31-roster-' + kind);
   }
   function growth(p) {
