@@ -28,9 +28,9 @@ html body.elevos-d01 #main .r31-squad .r31-club-heading>span:last-child { margin
 html body.elevos-d01 #main .r31-squad :is(.btn,button,select,input) { font-family:inherit; letter-spacing:inherit; }
 html body.elevos-d01 #main .r31-squad .btn { min-height:26px!important; padding:3px 7px!important; border-radius:2px!important; font-size:11px!important; line-height:1.3!important; box-shadow:none!important; }
 html body.elevos-d01 #main .r31-squad .btn.sub { background:linear-gradient(var(--r31-title-top),var(--r31-title-bottom))!important; color:var(--r31-title-ink)!important; border:1px solid var(--r31-line)!important; }
-html body.elevos-d01 #main .r31-squad .btn:not(.sub) { background:#2c73a5!important; color:white!important; border:1px solid #245f88!important; }
+html body.elevos-d01 #main .r31-squad .btn:not(.sub) { background:#343a40!important; color:white!important; border:1px solid #272c31!important; }
 html body.elevos-d01 #main .r31-squad button:disabled { opacity:.45!important; cursor:not-allowed; }
-html body.elevos-d01 #main .r31-squad :is(button,a,summary,input,select,tr):focus-visible { outline:2px solid #168ac6; outline-offset:2px; }
+html body.elevos-d01 #main .r31-squad :is(button,a,summary,input,select,tr):focus-visible { outline:2px solid var(--r31-ink); outline-offset:2px; }
 html body.elevos-d01 #main .r31-squad .r31-search { min-width:0; border:1px solid var(--r31-line); background:var(--r31-panel); }
 html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-squad .ps02-search-bar { display:flex; align-items:center; flex-wrap:wrap; gap:5px; padding:6px 7px; border:0; background:transparent; }
 html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-active) #main#main .r31-squad .ps02-search-bar>label { display:none; }
@@ -39,7 +39,7 @@ html[data-elevos-theme] body.elevos-d01:not(.entry-locked):not(.onboarding-activ
 html body.elevos-d01 #main .r31-squad .r31-filter-actions { display:flex; align-items:start; flex-wrap:wrap; gap:5px; padding:0 7px 5px; }
 html body.elevos-d01 #main .r31-squad .r31-roster-tabs { display:flex; gap:2px; }
 html body.elevos-d01 #main .r31-squad .r31-roster-tabs button { min-height:25px; padding:3px 11px; border:1px solid var(--r31-line); border-radius:2px 2px 0 0; background:var(--r31-paper); color:var(--r31-ink); font-size:11px; }
-html body.elevos-d01 #main .r31-squad .r31-roster-tabs button.active { background:var(--r31-select); color:#fff; border-color:var(--r31-select); }
+html body.elevos-d01 #main .r31-squad .r31-roster-tabs button.active { background:#343a40; color:#fff; border-color:#272c31; }
 html body.elevos-d01 #main .r31-squad .r31-filter-actions>details { flex:1; text-align:right; font-size:11px; }
 html body.elevos-d01 #main .r31-squad summary { cursor:pointer; padding:5px 7px; font-size:11px; font-weight:600; color:var(--r31-ink); }
 html body.elevos-d01 #main .r31-squad .r31-filter-actions>details[open] { flex:1 0 100%; text-align:left; }
@@ -64,15 +64,18 @@ html body.elevos-d01 #main .r31-squad .r31-roster-table th button { display:inli
 html body.elevos-d01 #main .r31-squad .r31-roster-table td { height:28px!important; padding:2px 5px!important; background:var(--r31-row)!important; color:var(--r31-ink)!important; border:0; border-bottom:1px solid var(--r31-line); text-align:center; vertical-align:middle; font-variant-numeric:tabular-nums; }
 html body.elevos-d01 #main .r31-squad .r31-roster-table td.r31-player-kit { padding-block:1px!important; }
 html body.elevos-d01 #main .r31-squad .r31-roster-table tr:nth-child(even) td { background:var(--r31-row-alt)!important; }
-html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body.elevos-d01 #main .r31-squad .r31-roster-row[data-stat-tier="mid"]:not(.selected) td { background:#fffdf8!important; }
-html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body.elevos-d01 #main .r31-squad .r31-roster-row[data-stat-tier="high"]:not(.selected) td { background:#fff9f5!important; }
+/* Existing total-stat bands: 1400–1499 yellow, 1500+ red; shared by every roster group. */
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body.elevos-d01 #main .r31-squad .r31-roster-row[data-stat-tier="mid"]:not(.selected) td { background:#fff0ad!important; border-bottom-color:#d6c77e!important; }
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body.elevos-d01 #main .r31-squad .r31-roster-row[data-stat-tier="high"]:not(.selected) td { background:#f6c7bc!important; border-bottom-color:#dca49a!important; }
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body.elevos-d01 #main .r31-squad .r31-roster-row[data-stat-tier="mid"]:not(.selected) td.r31-total { color:#9a5000!important; }
+html:is([data-elevos-theme="light"],[data-elevos-theme="soft"],:not([data-elevos-theme])) body.elevos-d01 #main .r31-squad .r31-roster-row[data-stat-tier="high"]:not(.selected) td.r31-total { color:#a32119!important; }
 html body.elevos-d01 #main .r31-squad .r31-roster-row { cursor:pointer; }
 html body.elevos-d01 #main .r31-squad .r31-roster-row:hover td { filter:brightness(.97); }
 html body.elevos-d01 #main .r31-squad .r31-roster-table tr.r31-roster-row.selected td { background:var(--r31-select)!important; color:#fff!important; border-bottom-color:#1d6a93; }
-html body.elevos-d01 #main .r31-squad .r31-roster-table .r31-pos { border-left:4px solid #4d91c2; font-size:11px; font-weight:650; }
-html body.elevos-d01 #main .r31-squad .r31-roster-row[data-family="GK"] .r31-pos { border-left-color:#e0b737; }
-html body.elevos-d01 #main .r31-squad .r31-roster-row[data-family="DF"] .r31-pos { border-left-color:#82ab56; }
-html body.elevos-d01 #main .r31-squad .r31-roster-row[data-family="FW"] .r31-pos { border-left-color:#d86048; }
+html body.elevos-d01 #main .r31-squad .r31-roster-table .r31-pos { border-left:4px solid #4d91c2!important; font-size:11px; font-weight:650; }
+html body.elevos-d01 #main .r31-squad .r31-roster-row[data-family="GK"] .r31-pos { border-left-color:#e0b737!important; }
+html body.elevos-d01 #main .r31-squad .r31-roster-row[data-family="DF"] .r31-pos { border-left-color:#82ab56!important; }
+html body.elevos-d01 #main .r31-squad .r31-roster-row[data-family="FW"] .r31-pos { border-left-color:#d86048!important; }
 html body.elevos-d01 #main .r31-squad .r31-player-name>div { display:flex; align-items:center; gap:5px; min-width:0; }
 html body.elevos-d01 #main .r31-squad .r31-player-name b { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; font-weight:600; text-align:left; }
 html body.elevos-d01 #main .r31-squad .r31-total { font-size:12px; font-weight:700; text-align:right; }
@@ -97,8 +100,8 @@ html body.elevos-d01 #main .r31-squad .r31-stat-row>span { font-size:11px; }
 html body.elevos-d01 #main .r31-squad .r31-stat-row>b { text-align:right; font-size:13px; font-variant-numeric:tabular-nums; }
 html body.elevos-d01 #main .r31-squad .r31-stat-row .growth-buttons-m30 { display:block; margin:0; }
 html body.elevos-d01 #main .r31-squad .r31-stat-row .growth-plus-m30 { width:28px!important; min-width:28px!important; min-height:21px!important; height:21px!important; padding:0!important; font-size:10px!important; }
-html body.elevos-d01 #main .r31-squad .r31-stat-orange { color:#b76700!important; }
-html body.elevos-d01 #main .r31-squad .r31-stat-red { color:#c22c22!important; }
+html body.elevos-d01 #main .r31-squad .r31-stat-orange { color:#a95c00!important; }
+html body.elevos-d01 #main .r31-squad .r31-stat-red { color:#c32222!important; }
 html[data-elevos-theme="dark"] body.elevos-d01 #main .r31-squad .r31-stat-orange { color:#ffb753!important; }
 html[data-elevos-theme="dark"] body.elevos-d01 #main .r31-squad .r31-stat-red { color:#ff8275!important; }
 html body.elevos-d01 #main .r31-squad .r31-player-summary { display:flex; align-items:center; gap:8px; padding:10px 8px 7px; min-width:0; }
