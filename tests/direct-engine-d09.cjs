@@ -71,8 +71,22 @@ assert.equal(api.stepDefense([attacker,defender],duel,defender,1/60,true),false)
 defender.x=70;defender.tackleCooldown=0;const distant=api.createBall(attacker);
 assert.equal(api.stepDefense([attacker,defender],distant,defender,1/60,true),false);
 defender.x=attacker.x;defender.y=attacker.y;
-for(let i=0;i<8;i++)api.resolveContacts([attacker,defender],1/60);
-assert.ok(Math.hypot(attacker.x-defender.x,attacker.y-defender.y)>2.1);
+attacker.motionX=attacker.motionY=defender.motionX=defender.motionY=0;
+// PL04 separates overlapping opponents gradually to their 1.72 m contact radius.
+// Verify smooth separation and no invented rebound, rather than an instant jump.
+let contactDistance=0;
+for(let i=0;i<60;i++){
+ const before=[attacker,defender].map(p=>({x:p.x,y:p.y}));
+ api.resolveContacts([attacker,defender],1/60);
+ const nextDistance=Math.hypot(attacker.x-defender.x,attacker.y-defender.y);
+ assert.ok(nextDistance>=contactDistance-1e-9&&nextDistance<=1.72+1e-9);
+ for(const [j,p] of [attacker,defender].entries()){
+  assert.ok(Math.hypot(p.x-before[j].x,p.y-before[j].y)<=.075+1e-9);
+  assert.equal(p.motionX,0);assert.equal(p.motionY,0);
+ }
+ contactDistance=nextDistance;
+}
+assert.ok(contactDistance>1.70);
 console.log('D09 collision and defense checks passed');
 
 assert.equal(api.tacticalRole({position:'CB'}),'defense');
@@ -337,8 +351,11 @@ console.log('D11 deterministic stadium texture checks passed');
 const cameraBallD11={x:92,y:34,vx:8,vy:0,ownerId:1},cameraPawnD11={id:1,x:89,y:35,side:0};
 assert.equal(api.cameraTarget('full',cameraBallD11,cameraPawnD11,{},[]).zoom,1);
 const broadcastZoomS0413=api.cameraTarget('broadcast',cameraBallD11,cameraPawnD11,{},[cameraPawnD11]).zoom;
-assert.ok(broadcastZoomS0413>=1.16&&broadcastZoomS0413<=1.26);
-assert.equal(api.cameraTarget('broadcast',cameraBallD11,cameraPawnD11,{restart:{kind:'goal'}},[cameraPawnD11]).zoom,1.45);
+const midfieldZoomD11=api.cameraTarget('broadcast',{...cameraBallD11,x:52.5},cameraPawnD11,{},[cameraPawnD11]).zoom;
+const playerZoomD11=api.cameraTarget('player',cameraBallD11,cameraPawnD11,{},[cameraPawnD11]).zoom;
+const celebrationZoomD11=api.cameraTarget('broadcast',cameraBallD11,cameraPawnD11,{restart:{kind:'goal'}},[cameraPawnD11]).zoom;
+assert.ok(midfieldZoomD11>1&&broadcastZoomS0413>midfieldZoomD11&&broadcastZoomS0413<playerZoomD11);
+assert.ok(celebrationZoomD11>=broadcastZoomS0413&&celebrationZoomD11<playerZoomD11);
 assert.ok(api.cameraTarget('player',cameraBallD11,cameraPawnD11,{},[]).x<cameraBallD11.x);
 const cameraViewD11={x:52.5,y:34,zoom:1};
 api.updateCameraMode(cameraViewD11,'broadcast',cameraBallD11,cameraPawnD11,{},[cameraPawnD11],1/60);
@@ -382,6 +399,9 @@ console.log('H05 give-and-go targeting and ownership checks passed');
 const carrierS25={...passer,id:25001,teamId:1,teamIndex:1,side:1,own:false,x:50,y:34,facing:Math.PI,hasBall:true};
 const defenderS25={...receiver,id:25002,teamId:0,teamIndex:0,side:0,own:true,x:46,y:34,tackleCooldown:0};
 const duelS25=api.createBall(carrierS25);
+assert.equal(api.stepDefense([carrierS25,defenderS25],duelS25,defenderS25,1/60,'stand',()=>0),false);
+assert.equal(duelS25.ownerId,carrierS25.id,'Starting a tackle outside reach must not steal the ball');
+defenderS25.x=47;defenderS25.tackleCooldown=0;
 assert.equal(api.stepDefense([carrierS25,defenderS25],duelS25,defenderS25,1/60,'stand',()=>0),true);
 assert.equal(duelS25.ownerId,defenderS25.id);
 assert.equal(duelS25.ruleEvent,undefined);

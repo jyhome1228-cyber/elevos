@@ -1,0 +1,382 @@
+/* R31: the client chrome and lobby share one compact, muted game-window treatment. */
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) {
+  --r31-shell-text: #26332a;
+  --r31-shell-line: #a6b0a5;
+  --r31-shell-surface: #f1f5ed;
+  --r31-shell-head: linear-gradient(#fafcf8, #d5ddd1);
+  --r31-shell-accent: #2876ad;
+}
+html[data-elevos-theme="light"] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) {
+  background: linear-gradient(135deg, #dce8d4, #edf2e9 65%, #e2eadd) fixed !important;
+  color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme="dark"] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active),
+html[data-elevos-theme="soft"] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) {
+  --r31-shell-text: #e5eae3;
+  --r31-shell-line: #515e53;
+  --r31-shell-surface: #29342c;
+  --r31-shell-head: linear-gradient(#465449, #303d33);
+  --r31-shell-accent: #448bc0;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header {
+  min-height: 44px !important;
+  padding-block: 4px !important;
+  gap: 12px !important;
+}
+html[data-elevos-theme="light"] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header {
+  background: var(--r31-shell-head) !important;
+  border-bottom: 1px solid var(--r31-shell-line) !important;
+  box-shadow: inset 0 1px #fff !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell>header .elevos-home-logo {
+  width: 120px !important;
+  max-width: 120px !important;
+  flex-basis: 120px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell>header .client-coach {font-size: 11px !important;}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell>header .client-coach :is(img,svg) {max-height: 28px !important;max-width: 28px !important;}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header #client-coach>button {
+  min-height: 32px !important;
+  height: 32px !important;
+  padding: 2px 5px !important;
+  gap: 5px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header #client-coach .coach-portrait52 {width: 28px !important;height: 28px !important;}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header .hud-manager-copy-v22 :is(b,small) {line-height: 1.2 !important;font-size: 11px !important;}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header .wallet-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  min-height: 28px !important;
+  height: 28px !important;
+  padding: 2px 8px !important;
+  box-sizing: border-box;
+  background: transparent !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header .wallet-header .wallet-caption {font-size: 10px !important;line-height: 1.2 !important;}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header .wallet-header strong {font-size: 13px !important;line-height: 1.2 !important;}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header :is(#header-playtime155,#header-logout) {
+  min-height: 28px !important;
+  height: 28px !important;
+  padding: 3px 7px !important;
+  font-size: 11px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header #header-playtime155 b {font-size: 12px !important;line-height: 1.2 !important;}
+/* Keep route and season context in a quiet single line instead of another panel title. */
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) .client-page-heading {
+  min-height: 22px !important;
+  padding: 1px 0 !important;
+  margin: 0 0 4px !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+  box-sizing: border-box;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) .client-page-heading>div:first-child {min-width: 0;}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) .client-page-heading #heading {
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) .client-page-heading #season {
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  flex-shrink: 0;
+  color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 {
+  row-gap: 3px !important;
+  padding-top: 3px !important;
+  border-top: 1px solid var(--r31-shell-line) !important;
+  box-shadow: 0 -1px 4px #17241b18 !important;
+  background: var(--r31-shell-head) !important;
+  color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme="light"] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 {background: var(--r31-shell-head) !important;}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav {
+  min-height: 34px !important;
+  height: 34px !important;
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+  border: 1px solid var(--r31-shell-line) !important;
+  border-radius: 1px !important;
+  flex-direction: row !important;
+  background: var(--r31-shell-head) !important;
+  color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme="light"] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav {
+  background: linear-gradient(#fbfcf9, #dbe2d7) !important;
+  color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav:is(.active,[aria-current="page"]) {
+  background: linear-gradient(#4186b7, #286a9e) !important;
+  border-color: #225f8f !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px #ffffff40 !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 :is(#primary-subnav button.subnav-tile-v31,.subnav-page-tools265 .btn,#d01-utilities .btn) {
+  min-height: 26px !important;
+  height: 26px !important;
+  padding: 3px 7px !important;
+  font-size: 11px !important;
+  border-radius: 1px !important;
+  color: var(--r31-shell-text) !important;
+  background: var(--r31-shell-head) !important;
+  border-color: var(--r31-shell-line) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #primary-subnav button.subnav-tile-v31.on {color: #fff !important;background: #2876ad !important;border-color: #225f8f !important;}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52 #d01-full-menu-toggle {color: var(--r31-shell-text) !important;}
+
+/* Compact lobby: one club panel, one match panel and the league table. */
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby {
+  --r12-text: var(--r31-shell-text); --r12-line: var(--r31-shell-line); --r12-surface: var(--r31-shell-surface); width: 100% !important; max-width: 1240px !important; margin-inline: auto !important; box-sizing: border-box; gap: 8px !important; align-items: start !important; grid-template-columns: minmax(225px,27fr) minmax(300px,43fr) minmax(255px,30fr) !important; font-size: 12px !important; letter-spacing: -.02em;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby>:is(.d02-left,.d02-center,.d02-right) {
+  gap: 8px !important; grid-column: auto !important; display: flex !important; flex-direction: column !important; min-width: 0;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby :is(.r12-panel,.home-standings) {
+  background: var(--r31-shell-surface) !important; color: var(--r31-shell-text) !important; border: 1px solid var(--r31-shell-line) !important; border-radius: 2px !important; box-shadow: inset 0 1px #ffffff60 !important; margin: 0 !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-heading {
+  min-height: 30px !important; padding: 3px 7px !important; gap: 6px !important; background: var(--r31-shell-head) !important; border-bottom: 1px solid var(--r31-shell-line) !important; color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-heading h2 {
+  font-size: 12px !important; font-weight: 650 !important; color: inherit !important; white-space: nowrap;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-panel-body {
+  padding: 9px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-datum {
+  min-height: 23px !important; padding: 3px 0 !important; gap: 6px !important; font-size: 11px !important; border-color: var(--r31-shell-line) !important; background: transparent !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-datum :is(span,strong) {
+  font-size: 11px !important; color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-club-identity {
+  gap: 9px !important; margin: 0 0 9px !important; min-height: 48px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-club-identity>.crest {
+  width: 38px !important; height: 43px !important; flex: 0 0 38px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-club-identity strong {
+  font-size: 13px !important; line-height: 1.35 !important; color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-club-identity small {
+  font-size: 11px !important; margin-top: 3px !important; color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-club-summary {
+  display: grid; grid-template-columns: .8fr .6fr 1.5fr; gap: 8px; padding: 5px 0 7px; border-top: 1px solid var(--r31-shell-line);
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-club-summary>.home-datum {
+  display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important; gap: 3px !important; border: 0 !important; padding: 0 !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-club-summary>.home-datum strong {
+  font-size: 13px !important; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-club-summary>.home-datum.r31-club-record strong {
+  font-size: 12px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-club-summary>.home-datum.r31-club-value {
+  display: none !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .recent-five {
+  display: flex !important; align-items: center !important; flex-wrap: wrap; gap: 6px 8px !important; margin: 0 !important; padding: 7px 0 !important; border-top: 1px solid var(--r31-shell-line) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .recent-five>strong {
+  font-size: 11px !important; margin: 0 !important; color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .recent-five>div {
+  display: flex !important; align-items: center; gap: 4px !important; margin: 0 !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .recent-five .recent-result-pill {
+  display: inline-flex !important; align-items: center; justify-content: center; width: 21px !important; height: 21px !important; min-width: 21px !important; padding: 0 !important; font-size: 11px !important; border-radius: 1px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .recent-five small {
+  font-size: 10px !important; color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-lobby-formation {
+  margin-top: 3px; border-top: 1px solid var(--r31-shell-line); padding-top: 3px;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-formation-heading {
+  border: 0 !important; padding-block: 3px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-formation-heading strong {
+  font-weight: 700 !important; letter-spacing: .04em;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-pitch {
+  height: 156px !important; min-height: 156px !important; margin: 3px 0 5px !important; border-radius: 3px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .d12-pitch-player {
+  width: 24px !important; min-width: 24px !important; height: 30px !important; padding: 1px !important; border-radius: 2px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .d12-pitch-player :is(b,span) {
+  font-size: 10px !important; line-height: 12px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-lineup-summary {
+  display: flex; gap: 12px; justify-content: space-between; padding-bottom: 4px;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-lineup-summary>.home-datum {
+  flex: 1; border: 0 !important; white-space: nowrap;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-lineup-actions {
+  gap: 5px !important; margin-top: 2px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-fixture-competition {
+  margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px !important; color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-match-stage {
+  background: linear-gradient(180deg,#ffffff30,transparent) !important; border: 0 !important; min-height: 146px !important; padding: 8px 3px 12px !important; grid-template-columns: minmax(0,1fr) 30px minmax(0,1fr) !important; gap: 6px !important; align-items: center !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-team {
+  gap: 6px !important; min-width: 0;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-team-venue {
+  display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 18px; font-size: 10px !important; font-weight: 600; color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-own-team {
+  font-size: 10px !important; font-weight: 650; padding: 1px 4px; border: 1px solid #62809c; border-radius: 2px; color: #245b85 !important; background: #e1edf6 !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-team-name {
+  display: flex !important; flex-direction: column !important; align-items: center; justify-content: center; gap: 7px; min-width: 0; width: 100%; margin: 0 !important; padding: 3px !important; min-height: 0 !important; border: 1px solid transparent !important; border-radius: 2px !important; background: transparent !important; box-shadow: none !important; color: var(--r31-shell-text) !important; cursor: pointer;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-club-link:hover {
+  border-color: var(--r31-shell-line) !important; background: #7b918412 !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-club-link:focus-visible {
+  outline: 2px solid var(--r31-shell-accent) !important; outline-offset: 1px;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-team-name>.crest {
+  width: 50px !important; height: 56px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-team-name strong {
+  font-size: 13px !important; line-height: 1.35 !important; color: var(--r31-shell-text) !important; word-break: keep-all;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-team>span {
+  font-size: 11px !important; color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-versus {
+  font-size: 17px !important; color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-match-status {
+  background: transparent !important; padding: 5px 0 !important; border: 0 !important; border-top: 1px solid var(--r31-shell-line) !important; gap: 5px !important; font-size: 11px !important; justify-content: center !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-match-actions {
+  margin-top: 2px !important; gap: 5px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-match-actions>button {
+  min-height: 38px !important; font-size: 13px !important; border-radius: 2px !important; background: linear-gradient(#4186b7,#286a9e) !important; color: #fff !important; border: 1px solid #225f8f !important; box-shadow: inset 0 1px #ffffff40 !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r12-match-actions>button:disabled {
+  opacity: .55;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-match-secondary {
+  display: flex !important; gap: 5px;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-match-secondary>button {
+  flex: 1 !important; width: 100% !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby :is(.r31-season,.k26-rival-details) {
+  padding: 0 !important; margin: 4px 0 0 !important; border: 0 !important; border-top: 1px solid var(--r31-shell-line) !important; font-size: 11px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby :is(.r31-season,.k26-rival-details)>summary {
+  min-height: 28px; padding: 6px 0 !important; box-sizing: border-box; cursor: pointer; color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-season-overview {
+  padding-top: 8px; border-top: 1px solid var(--r31-shell-line); margin-top: 2px;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-season-line {
+  display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--r31-shell-text);
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-season-line strong {
+  font-size: 11px !important; color: var(--r31-shell-text) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-season-overview .home-progress-meter {
+  height: 4px !important; margin: 7px 0 0 !important; border-radius: 0 !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-season>.r12-lineup-actions {
+  padding-bottom: 5px; display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .btn.sub {
+  min-height: 27px !important; padding: 3px 6px !important; font-size: 11px !important; border: 1px solid var(--r31-shell-line) !important; border-radius: 1px !important; background: var(--r31-shell-head) !important; color: var(--r31-shell-text) !important; box-shadow: none !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .btn.sub:disabled {
+  opacity: .5 !important; cursor: not-allowed !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-heading .btn.sub {
+  min-height: 23px !important; padding: 2px 5px !important; font-size: 10px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-standing-table {
+  table-layout: fixed;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-standing-table :is(th,td) {
+  padding: 4px 3px !important; font-size: 11px !important; line-height: 1.25 !important; height: 25px; box-sizing: border-box; font-variant-numeric: tabular-nums;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-standing-table :is(th,td):not(:nth-child(2)) {
+  width: 28px;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-standing-table th {
+  background: #7a8879 !important; color: #fff !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-standing-table tr.mine td {
+  background: #2876ad !important; color: #fff !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-standing-table tr.mine .league-team-l13>span {
+  color: #fff !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .league-team-l13 {
+  display: flex; gap: 4px; align-items: center; min-width: 0;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .league-team-l13>span {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .league-team-l13>.crest {
+  flex: 0 0 15px;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-lobby-shortcuts {
+  padding: 6px; border-top: 1px solid var(--r31-shell-line);
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-lobby-shortcuts .r12-asset-links {
+  grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px !important;
+}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-first-match-note {
+  font-size: 11px; line-height: 1.45; margin: 7px 0 0; color: var(--r31-shell-text);
+}
+html[data-elevos-theme="light"] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-standing-table tr:not(.mine) td {background: #f0f4eb !important; color: #26332a !important;}
+html[data-elevos-theme="light"] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .home-standing-table tr:nth-child(even):not(.mine) td {background: #e4ebdd !important;}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)[data-page="dashboard"] :is(.client-page-heading,.r12-extra) {width:100%!important;max-width:1240px!important;margin-inline:auto!important;box-sizing:border-box;}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)[data-page="dashboard"]>header {padding-inline:max(14px,calc((100vw - 1240px)/2))!important;box-sizing:border-box;}
+html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)[data-page="dashboard"] #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 {padding-inline:max(14px,calc((100vw - 1240px)/2))!important;box-sizing:border-box;}
+
+@media (max-width: 1000px) {
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby .r31-club-summary>.home-datum.r31-club-value {display:flex!important;grid-column:1/-1;flex-direction:row!important;justify-content:space-between!important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header {flex-wrap: wrap !important;justify-content: flex-start !important;gap: 4px !important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header .header-right {display: contents !important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header .header-right>* {order: 0 !important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header .elevos-home-logo {width: 88px !important;min-width: 88px !important;max-width: 88px !important;flex: 0 0 88px !important;order: -1 !important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header #client-coach {padding: 0 3px !important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header .wallet-header {padding-inline: 5px !important;}
+  /* Club value is repeated in the lobby summary; keep the narrower header for controls. */
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header .wallet-header.club-value-m30 {display: none !important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header #header-playtime155 {width: auto !important;min-width: 0 !important;gap: 4px !important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby {grid-template-columns: minmax(205px, 36fr) minmax(0, 64fr) !important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby>.d02-left {grid-column: 1 !important;grid-row: 1 / span 2 !important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby>.d02-center {grid-column: 2 !important;grid-row: 1 !important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby>.d02-right {grid-column: 2 !important;grid-row: 2 !important;}
+}
+@media (max-width: 680px) {
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header .wallet-caption {display: none !important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active)>header :is(#client-gifts,#header-coupon-v1,#header-logout,.hud-settings-v1>summary) {padding-inline: 6px !important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby {grid-template-columns: minmax(0,1fr) !important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby>:is(.d02-left,.d02-center,.d02-right) {grid-column: 1 !important;grid-row: auto !important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active):not([data-page="match"]) #main#main .r12-lobby.r31-lobby>.d02-center {grid-row: 1 !important;}
+}
+@media (any-pointer: coarse) {
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 #nav.sidebar .nav {min-height: 40px !important;height: 40px !important;}
+  html[data-elevos-theme] body.elevos-d01.r31-classic-shell:not(.entry-locked):not(.onboarding-active) #sticky-game-nav52#sticky-game-nav52#sticky-game-nav52 :is(#primary-subnav button.subnav-tile-v31,.subnav-page-tools265 .btn,#d01-utilities .btn) {min-height: 32px !important;height: 32px !important;}
+}

@@ -2675,7 +2675,7 @@ function markPrimaryActions(root){
  const primary=/^(경기 시뮬레이션 시작|진행 중인 경기 관전|경기 시뮬레이션 시작|경기 준비 완료|경기 보상 받기|보상 선택하기|이 보상 선택|보상 수령|경기 결과 확인|경기 재개|홈으로 돌아가기|다음 경기 준비|선수단 등록|강화 시도|강화하기|재활용|개봉하기)$/;
  for(const b of root.querySelectorAll('button.btn'))if(primary.test(b.textContent.trim()))b.classList.add('cta-primary');
 }
-function renderClientHeader(){updateBetaSupply146();updatePlaytimeHeader155();const coupon=document.getElementById("header-coupon-v1");if(coupon){coupon.hidden=manager===null;coupon.disabled=!!simState;}const tutorial=document.getElementById('master-tutorial45');if(tutorial){tutorial.hidden=manager===null;tutorial.disabled=!!simState;}const logout=document.getElementById('header-logout');if(logout)logout.hidden=manager===null;const anchor191=document.getElementById('logout-anchor191'),tip191=document.getElementById('rookie-save-tip191');if(anchor191)anchor191.hidden=manager===null;if(tip191){const show191=manager!==null&&Number(coachProgress.level)===1&&!simState;tip191.hidden=!show191;if(logout){if(show191)logout.setAttribute('aria-describedby','rookie-save-tip191');else logout.removeAttribute('aria-describedby')}}for(const id of ['header-save136','header-refresh136']){const b=document.getElementById(id);if(b){b.hidden=manager===null;b.disabled=!!simState}}const c=document.getElementById('client-coach'),g=document.getElementById('client-gifts');if(!c||!g)return;if(manager===null){replaceStaticMarkupQ07(c,'');g.hidden=true;return}replaceStaticMarkupQ07(c,'<button onclick="go(\'coach\')">'+coachPortrait52()+'<span class="hud-manager-copy-v22"><small>LV. '+coachProgress.level+' · '+managerRankV18(coachProgress.level).name+'</small><b>'+txt(coachName||'감독')+'</b></span></button>');g.hidden=false;const giftCount=coachPendingGifts().length;const giftLabel=document.getElementById('client-gift-count');if(giftLabel&&giftLabel.textContent!==String(giftCount))giftLabel.textContent=giftCount;g.classList.toggle('has-gifts',giftCount>0)}
+function renderClientHeader(){updateBetaSupply146();if(typeof updatePlaytimeHeader155==='function')updatePlaytimeHeader155();const coupon=document.getElementById("header-coupon-v1");if(coupon){coupon.hidden=manager===null;coupon.disabled=!!simState;}const tutorial=document.getElementById('master-tutorial45');if(tutorial){tutorial.hidden=manager===null;tutorial.disabled=!!simState;}const logout=document.getElementById('header-logout');if(logout)logout.hidden=manager===null;const anchor191=document.getElementById('logout-anchor191'),tip191=document.getElementById('rookie-save-tip191');if(anchor191)anchor191.hidden=manager===null;if(tip191){const show191=manager!==null&&Number(coachProgress.level)===1&&!simState;tip191.hidden=!show191;if(logout){if(show191)logout.setAttribute('aria-describedby','rookie-save-tip191');else logout.removeAttribute('aria-describedby')}}for(const id of ['header-save136','header-refresh136']){const b=document.getElementById(id);if(b){b.hidden=manager===null;b.disabled=!!simState}}const c=document.getElementById('client-coach'),g=document.getElementById('client-gifts');if(!c||!g)return;if(manager===null){replaceStaticMarkupQ07(c,'');g.hidden=true;return}replaceStaticMarkupQ07(c,'<button onclick="go(\'coach\')">'+coachPortrait52()+'<span class="hud-manager-copy-v22"><small>LV. '+coachProgress.level+' · '+managerRankV18(coachProgress.level).name+'</small><b>'+txt(coachName||'감독')+'</b></span></button>');g.hidden=false;const giftCount=coachPendingGifts().length;const giftLabel=document.getElementById('client-gift-count');if(giftLabel&&giftLabel.textContent!==String(giftCount))giftLabel.textContent=giftCount;g.classList.toggle('has-gifts',giftCount>0)}
 function masterTutorialChapters45(){return [
 ['게임의 목적','dashboard','나만의 구단을 정상으로','ELEVOS는 가상의 축구 구단을 운영하는 감독 게임입니다. 실제 축구를 직접 조작하는 대신 선수를 배치하고 전술을 정해 경기를 지휘합니다.','경기 → 보상 → 선수 영입과 육성 → 더 강한 팀 → 시즌 목표 달성','리그 우승, 컵대회 우승, 선수 수집과 장기 육성이 주요 목표입니다.'],
 ['홈과 선물함','gifts','첫 지원품 받기','홈에서는 다음 경기, 시즌 일정, 내 구단과 순위를 확인합니다. 선물함에는 감독 레벨업 및 이벤트 보상이 도착합니다.','선물함 열기 → 보상 확인 → 수령','파운드는 가상 게임머니입니다. 무료 지원품을 활용하면 처음부터 구매할 필요가 없습니다.'],
@@ -4635,7 +4635,7 @@ function elevosGoHome(){
 window.elevosGoHome=elevosGoHome;
 function dismissGameDialog(){const el=document.getElementById('elevos-game-dialog');if(el?.dataset.busyV35==='1')return;if(window.elevosCloseAnimated)window.elevosCloseAnimated(el);else el?.remove()}
 function enhancePlayer(id){const p=players.find(x=>x.id===id&&x.club===manager);if(p)openMaterialEnhancement(p,'squad')}
-function closeEnhancementResult(){document.getElementById('enhancement-animation')?.remove();enhancementBusy=false;render()}
+function closeEnhancementResult(){if(window.ElevosEnhancementUI?.close())return;document.getElementById('enhancement-animation')?.remove();enhancementBusy=false;render()}
 window.dismissGameDialog=dismissGameDialog;window.closeEnhancementResult=closeEnhancementResult;
 let materialEnhancement=null;
 function materialBonus(){return 0}
@@ -4668,19 +4668,20 @@ function refreshMaterial172(){drawMaterialEnhancement()}
 function materialProtection(v){if(materialEnhancement)materialEnhancement.protect=false}
 function showAdvancedEnhancement(p,r){showUnifiedEnhancement(p,{...r,card:coachCards.includes(p)})}
 function showUnifiedEnhancement(p,r){
- dismissGameDialog();document.getElementById('enhancement-animation')?.remove();enhancementBusy=true;
- const el=document.createElement('div');el.id='enhancement-animation';el.className='enhancement-overlay upgrade-cinema upgrade-focus';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','선수 강화');
- const reduce=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,duration=reduce?0:r.target===8?3100:r.target===5?2700:r.target>=9?2700:2100;
- const accent=r.target===11?'#e8decb':r.target>=8?'#edc36b':r.target>=5?'#dce8f4':'#b47d50';
- const metal=n=>n===11?'immortal226':n>=8?'gold':n>=5?'silver':'bronze';const step=(a,b)=>'<div class="focus-step metal-step110"><b class="enhancement-tier '+metal(a)+'">+'+a+'</b><span>→</span><b class="enhancement-tier '+metal(b)+'">+'+b+'</b></div>';
- const card=(level,ovr)=>officialPlayerCard(p,level,ovr,'focus-official enhance-metal '+(level===11?'metal-immortal227':level>=8?'metal-gold':level>=5?'metal-silver':'metal-bronze'));
- const milestone=r.target===5?'silver':r.target===8?'gold':'',count=milestone==='gold'?64:milestone==='silver'?48:32;const particles=Array.from({length:count},(_,i)=>'<i style="--a:'+i*360/count+'deg;--d:'+(i%5)*.035+'s"></i>').join('');
- const stage=(level,ovr,lightOnly=false)=>'<div class="focus-stage"><div class="focus-aura"></div>'+(lightOnly?'':'<div class="focus-ring"></div><div class="focus-ring milestone-ring"></div><div class="milestone-rays"></div><div class="focus-particles">'+particles+'</div>')+card(level,ovr)+'</div>';
- el.innerHTML='<section class="focus-shell charging '+milestone+' result-metal110 '+metal(r.target)+'" style="--card-accent:'+accent+';--motion-duration:'+duration+'ms">'+stage(r.level,r.before,true)+'<div class="focus-status">'+step(r.level,r.target)+'<div class="focus-progress"><i></i></div><p role="status">강화 진행 중</p></div></section>';document.body.appendChild(el);
- if(duration>0)window.ElevosPackAudio?.upgradeCharge(duration,false);const finish=()=>{if(!el.isConnected){enhancementBusy=false;return}const n=enhancementLevel(p);window.ElevosPackAudio?.upgradeResult(r.success,n,false);const state=r.success?'success':r.use?'protected':'failure';el.innerHTML='<section class="focus-shell '+state+' '+(r.success?milestone:'')+' result-metal110 '+metal(n)+'" style="--card-accent:'+accent+'">'+stage(n,overall(p),r.success)+'<div class="focus-status"><h2 role="status">'+(r.success?'+'+n+' 강화 성공':r.reset?'강화 초기화':'강화 실패')+'</h2>'+step(r.level,n)+'<p>'+ (r.success?'OVR '+r.before+' → '+overall(p):r.reset?'+1강 초기화 · 선수 및 육성 기록 유지':r.use?'보호권 적용 · 기존 등급 유지':n===r.level?'기존 등급 유지':'강화 등급 1단계 하락')+'</p><small>강화 비용 '+formatGBP(r.cost)+(r.materials?.length?' · 재료 '+r.materials.length+'장 소모':'')+'</small><button class="btn focus-confirm">확인</button></div></section>';el.querySelector('.focus-confirm').onclick=()=>{el.remove();enhancementBusy=false;render()};el.querySelector('.focus-confirm').focus();if(r.success&&n>=5&&!reduce)metalBeam137(el.querySelector('.focus-official'),n>=8)};
- setTimeout(finish,duration);
+ dismissGameDialog();enhancementBusy=true;
+ const after=enhancementLevel(p),afterOVR=overall(p);
+ const onClose=()=>{enhancementBusy=false;render();const row=document.querySelector('.enhance-center [data-enhance-id="'+Number(p.id)+'"]');row?.focus({preventScroll:true})};
+ if(window.ElevosEnhancementUI){
+  try{
+   if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)window.ElevosPackAudio?.click();
+   window.ElevosEnhancementUI.open({name:p.name,position:p.pos,season:specialLabel(p),sourceLabel:r.card?'보유 카드':'선수단',portraitHTML:avatar(p,48),beforeLevel:r.level,targetLevel:r.target,afterLevel:after,beforeOVR:r.before,afterOVR,costLabel:formatGBP(r.cost),materialCount:r.materials?.length||0,success:r.success,onClose,onReveal:()=>window.ElevosPackAudio?.upgradeResult(r.success,after,false)});
+   return;
+  }catch(error){console.error('enhancement presentation',error)}
+ }
+ document.getElementById('enhancement-animation')?.remove();enhancementBusy=false;render();
+ showGameDialog(r.success?'강화 성공':'강화 실패',[['선수',p.name],['강화','+'+r.level+' → +'+after],['OVR',r.before+' → '+afterOVR],['강화 비용',formatGBP(r.cost)],['소모 재료',(r.materials?.length||0)+'장']]);
 }
-function closeAdvancedEnhancement(){document.getElementById('enhancement-animation')?.remove();enhancementBusy=false;render()}
+function closeAdvancedEnhancement(){closeEnhancementResult()}
 window.closeAdvancedEnhancement=closeAdvancedEnhancement;
 function confirmMaterialEnhancement(){
  const m=materialEnhancement,p=materialTarget();if(!m||!p||p.locked||simState||enhancementBusy||enhancementLevel(p)!==m.level||m.level>=10)return;
