@@ -142,12 +142,46 @@
       '<div class="r48-secondary-card"><div class="r41-original-card">' + officialPlayerCard(p) + '</div><div class="r48-card-note"><strong>선수 카드</strong><span>' + txt(specialLabel(p)) + '</span><small>강화 +' + enhancementLevel(p) + ' · 총 스탯 ' + totalStatR26(p) + '</small></div></div>' +
       '<div class="r31-player-health"><span>컨디션 ' + condition(p) + '</span><span>체력 ' + fitness(p) + '</span></div><div class="r31-player-xp"><span>경험치</span><progress aria-label="레벨 경험치" value="' + xp + '" max="' + xpNeed + '"></progress><small>' + xp + ' / ' + xpNeed + '</small></div>' +
       (playerUnavailable(p) ? '<div class="r31-player-warning">' + txt(playerUnavailableLabel278(p)) + (Number(p.injuryMatches || 0) > 0 ? medicalButtonM27(p) : '') + '</div>' : '') +
-      '<div class="r31-selected-actions"><button class="btn sub mini" onclick="openPitchPlayer(' + p.id + ')">선수 카드</button><button class="btn sub mini" onclick="openTacticsEnhance108(' + p.id + ')" ' + (simState ? 'disabled' : '') + '>강화</button><button class="btn sub mini" onclick="openPotionUse(' + p.id + ')" ' + (simState ? 'disabled' : '') + '>경험치 포션</button></div>' +
+      '<div class="r31-selected-actions"><button type="button" class="btn sub mini r54-place-player" onclick="ElevosClassicSquadR31.toggleLineup(true)" aria-pressed="' + (!!tmSwapArmed && tmSwapPlayerId === p.id) + '" ' + (simState || playerUnavailable(p) || isBTeam213(p) ? 'disabled' : '') + '>' + (tmSwapArmed && tmSwapPlayerId === p.id ? '배치 취소' : '선수 배치') + '</button><button class="btn sub mini" onclick="openPitchPlayer(' + p.id + ')">선수 카드</button><button class="btn sub mini" onclick="openTacticsEnhance108(' + p.id + ')" ' + (simState ? 'disabled' : '') + '>강화</button><button class="btn sub mini" onclick="openPotionUse(' + p.id + ')" ' + (simState ? 'disabled' : '') + '>경험치 포션</button></div>' +
       (!isStarter ? '<div class="r31-placement"><button class="btn mini" onclick="chooseSquadStarter(' + p.id + ')" ' + (!available ? 'disabled' : '') + '>선발 등록</button>' + (!isBench ? '<button class="btn sub mini" onclick="chooseSquadBench(' + p.id + ')" ' + (!available ? 'disabled' : '') + '>후보 등록</button>' : '') + '</div>' : '') +
       '<details class="r31-player-details" ' + (state.details ? 'open' : '') + ' ontoggle="ElevosClassicSquadR31.remember(\'details\',this.open)"><summary>상세 정보 · 선수 관리</summary><div class="r31-details-body"><dl><div><dt>선수 가치</dt><dd>' + formatGBP(playerValueM30(p)) + '</dd></div><div><dt>계약 만료</dt><dd>' + txt(String(p.contractUntil || '–')) + '년</dd></div></dl>' +
       positionInfo171(p) + jerseyPickerControl(p) + '<div class="r31-detail-actions"><button class="btn sub mini" onclick="go(\'operations\')">계약 관리</button>' + (story ? '<button class="btn sub mini" onclick="openTacticsStory108(' + p.id + ')">선수 스토리</button>' : '') +
       '<button class="btn sub mini" onclick="confirmReturnCard(' + p.id + ')" ' + (!canRemoveSquadPlayer(p) ? 'disabled' : '') + '>카드로 이동</button><button class="btn sub mini r31-danger" onclick="confirmReleasePlayer(' + p.id + ')" ' + (!canRemoveSquadPlayer(p) ? 'disabled' : '') + '>방출</button></div></div></details>';
     return panel('선택 선수', summary, '<span>' + txt(p.pos) + '</span>', 'r31-player');
+  }
+  /* R54: a clear, reversible two-step selection/placement surface.
+     Career lineup swaps and persistence remain in game-legacy.js. */
+  function lineupPanel() {
+    const markup = squadLineupStrip();
+    if (!root.ElevosNavigationD01?.enabled()) return markup;
+    const armed = !!tmSwapArmed && !simState;
+    const sourceId = armed ? tmSwapPlayerId : selectedPlayer;
+    const player = myPlayers().find(p => p.id === sourceId);
+    const slots = formationSlots103(), starters = currentLineup();
+    const from = player && starters.includes(player.id) ? '선발' : '후보·2군';
+    const safeName = player ? txt(player.name) : '선수를 선택하세요';
+    const title = armed ? '교체할 포지션 선택' : '선수 선택 후 배치';
+    const instructions = armed
+      ? '경기장의 위치를 선택하면 기존 선수와 교체됩니다. Esc 또는 배치 취소로 돌아갈 수 있습니다.'
+      : '선발·후보·2군에서 선수를 선택하고, 선수 배치를 눌러 교체할 위치를 지정하세요.';
+    const replaced = markup
+      .replace('onclick="tmToggleSwap()"', 'onclick="ElevosClassicSquadR31.toggleLineup(false)"')
+      .replace(/onclick="tmSelectSlot\((\d+)\)"/g, (whole, indexString) => {
+        const i = Number(indexString), slot = slots[i];
+        if (!slot) return whole;
+        const exact = player?.pos === slot.r;
+        const related = !!player && ROLE_FAMILY[player.pos] === ROLE_FAMILY[slot.r];
+        const fit = exact ? 'natural' : related ? 'related' : 'other';
+        return 'data-r54-slot="' + i + '" data-r54-fit="' + fit + '" data-r54-role="' +
+          escapeAttr(slot.r) + '" onclick="ElevosClassicSquadR31.selectLineupSlot(' + i + ')"';
+      });
+    const guide = '<div class="r54-lineup-guide" role="status" aria-live="polite">' +
+      '<div class="r54-guide-main"><strong>' + title + '</strong><span>' + safeName +
+      (player ? ' · ' + txt(player.pos) + ' · ' + from : '') + '</span></div>' +
+      '<p>' + instructions + '</p></div>';
+    const foot = '<div class="r54-lineup-foot">' +
+      '<span>선발 배치 후 자동 저장</span><small>드래그 또는 위치 클릭으로 교체</small></div>';
+    return '<div class="r54-lineup" data-armed="' + armed + '">' + guide + replaced + foot + '</div>';
   }
   function renderSquad() {
     const squad = myPlayers().slice();
@@ -180,7 +214,7 @@
     const bills = payrollClubV1().bills.filter(b => !b.paid), blocked = squad.filter(q => financeReason278(q));
     const warning = bills.length || blocked.length ? '<div class="r31-finance-warning" role="status"><span>' + [bills.length ? '미납 급여 ' + bills.length + '건' : '', blocked.length ? '출전 제한 ' + blocked.length + '명' : ''].filter(Boolean).join(' · ') + '</span><button class="btn sub mini" onclick="go(\'operations\')">청구서 확인</button></div>' : '';
     const squadMore = '<details class="r31-squad-more" ' + (state.management ? 'open' : '') + ' ontoggle="ElevosClassicSquadR31.remember(\'management\',this.open)"><summary>선수단 관리</summary><div class="r31-detail-actions"><button class="btn sub mini" onclick="go(\'shop\');setShopTab(\'items\')">정원 확장</button><button class="btn sub mini" onclick="go(\'cards\')">보유 선수 카드</button><button class="btn sub mini" onclick="go(\'reserveTeam212\')">2군 운영</button></div><details ' + (state.youth ? 'open' : '') + ' ontoggle="ElevosClassicSquadR31.remember(\'youth\',this.open)"><summary>유소년 선수 보관함</summary>' + youthVaultHTML() + '</details></details>';
-    return warning + '<div class="r31-squad"><aside class="r31-squad-growth">' + growth(p) + '</aside><div class="r31-squad-roster">' + clubHeader + '<section class="r31-search">' + filters + teamStrip + '</section>' + rosterBody + squadMore + '</div><aside class="r31-squad-side">' + selected(p, groups) + panel('포메이션', squadLineupStrip(), '<button class="btn sub mini" onclick="go(\'tactics\')">전술</button>', 'r31-formation') + '</aside></div>';
+    return warning + '<div class="r31-squad"><aside class="r31-squad-growth">' + growth(p) + '</aside><div class="r31-squad-roster">' + clubHeader + '<section class="r31-search">' + filters + teamStrip + '</section>' + rosterBody + squadMore + '</div><aside class="r31-squad-side">' + selected(p, groups) + panel('포메이션', lineupPanel(), '<button class="btn sub mini" onclick="go(\'tactics\')">전술</button>', 'r31-formation') + '</aside></div>';
   }
   const previous = root.viewSquad;
   if (typeof previous !== 'function') return;
@@ -211,6 +245,22 @@
   root.ElevosClassicSquadR31 = Object.freeze({
     portraitHTML: portraitR48,
     remember(key, open) { if (Object.hasOwn(state, key)) state[key] = !!open; },
+    toggleLineup(fromSelected = false) {
+      if (simState) return;
+      const selector = fromSelected
+        ? '.r31-selected-actions .r54-place-player'
+        : '.r54-lineup .tm-swap-toggle';
+      rememberViewport(() => tmToggleSwap(), selector);
+    },
+    selectLineupSlot(index) {
+      if (!Number.isSafeInteger(index) || index < 0 || index > 10) return;
+      rememberViewport(() => tmSelectSlot(index),
+        '.r54-lineup .tm-pitch-dot[data-r54-slot="' + index + '"]');
+    },
+    cancelLineup() {
+      if (!tmSwapArmed || simState) return;
+      rememberViewport(() => tmToggleSwap(), '.r54-lineup .tm-swap-toggle');
+    },
     filterGroup(key) {
       if (!groupKeys.includes(key)) return;
       rememberViewport(() => squadFilterSet('group',key),
@@ -270,5 +320,11 @@
       selected?.focus({ preventScroll: true });
       visibleRowScroll(selected);
     }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !document.querySelector('.r54-lineup[data-armed="true"]')) return;
+    if (document.querySelector('dialog[open], #elevos-game-dialog')) return;
+    event.preventDefault();
+    root.ElevosClassicSquadR31.cancelLineup();
   });
 })(window);
