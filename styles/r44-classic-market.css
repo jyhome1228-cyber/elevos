@@ -72,3 +72,73 @@
 #main#main .r44-rare-row b{flex:1}
 html[data-elevos-theme="dark"] #main#main .r44-market{color-scheme:light}
 @media(max-width:820px){#main#main .r44-table-scroll{min-height:392px}#main#main .r44-profile{gap:8px;padding-inline:8px}#main#main .r44-toolbar input{flex:1;min-width:80px;width:auto}#main#main .r44-title{justify-content:flex-start;padding-left:8px}#main#main .r44-pager{grid-template-columns:1fr auto}#main#main .r44-pager>span:last-child{display:none}}
+
+/* R50 — neutral white market, consistent column widths and resilient portrait stacking. */
+html body #main#main .r44-market{--m-line:#c7c9cb;--m-ink:#202124;--m-soft:#f4f4f4;--m-select:#e4eaf0;color-scheme:light!important;font-size:13px!important;border-color:#b9bdc1!important}
+html body #main#main .r44-market .r44-title{height:28px;background:linear-gradient(#d3d5d6,#f8f8f8);font-size:12px;color:#222}
+html body #main#main .r44-market .r44-title b{font-size:12px;color:#222}
+html body #main#main .r44-market .r44-profile{height:auto;min-height:104px;gap:16px;padding:10px 14px;background:#fff}
+html body #main#main .r44-market .r44-face{position:relative;isolation:isolate;display:block;flex:0 0 82px;width:82px;height:82px;background:#fff;overflow:hidden;border:1px solid #d2d5d7;border-radius:2px}
+html body #main#main .r44-market .r44-face>.r44-face-placeholder,
+html body #main#main .r44-market .r44-face>.r44-face-layer{position:absolute!important;inset:0;display:block!important;width:100%;height:100%;overflow:hidden}
+html body #main#main .r44-market .r44-face>.r44-face-placeholder{z-index:0}
+html body #main#main .r44-market .r44-face>.r44-face-layer{z-index:1}
+html body #main#main .r44-market .r44-face-placeholder svg{display:block;width:100%;height:100%}
+html body #main#main .r44-market .r44-face-layer>.face-tile,
+html body #main#main .r44-market .r44-face-layer>:is(.ln-avatar186,.pioneers-face,.moment-face56,.ballon-face54,.legend-avatar,.red-elite-face){position:relative!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;max-width:none!important;max-height:none!important;overflow:hidden!important;border:0!important;margin:0!important;border-radius:0!important;transform:none!important;background-color:transparent!important}
+html body #main#main .r44-market .r44-face-layer .face-fallback{position:absolute!important;inset:0!important;display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;z-index:0!important}
+html body #main#main .r44-market .r44-face-layer .face-fallback svg{display:block!important;width:100%!important;height:100%!important;border-radius:0!important}
+html body #main#main .r44-market .r44-face-layer .face-fallback svg>rect:first-child{fill:#fff!important}
+html body #main#main .r44-market .r44-face-layer .face-tile>img{position:absolute!important;max-width:none!important;max-height:none!important;z-index:1!important;visibility:visible!important}
+html body #main#main .r44-market .r44-face>.r44-face-direct{position:absolute!important;inset:0;z-index:3;display:block;width:100%;height:100%;object-fit:contain;background:#fff}
+html body #main#main .r44-market .r44-face>.r44-face-direct[hidden]{display:none!important}
+html body #main#main .r44-market .r44-profile-copy strong{font-size:16px!important;line-height:1.3;overflow-wrap:anywhere}
+html body #main#main .r44-market .r44-profile-club{display:flex;align-items:center;gap:5px;min-width:0;line-height:1.3}
+html body #main#main .r44-market .r44-club-mark{flex:0 0 18px;width:18px;height:20px;display:grid;place-items:center}
+html body #main#main .r44-market .r44-club-mark :is(svg,.crest,.crest-identity){width:100%!important;height:100%!important;min-width:0!important;max-width:100%!important;margin:0!important}
+html body #main#main .r44-market .r44-profile-stat{min-width:90px;padding:5px 12px;border-color:#ddd}
+html body #main#main .r44-market .r44-profile-stat b{font-size:30px!important;line-height:1.1}
+html body #main#main .r44-market .r44-tabs{background:#eceeef}
+html body #main#main .r44-market .r44-toolbar{background:#fff;padding:8px 10px;gap:7px;flex-wrap:wrap}
+html body #main#main .r44-market .r44-toolbar input{height:30px!important;font-size:13px!important;min-width:110px}
+html body #main#main .r44-market .r44-toolbar input:focus{outline:2px solid #507ba9;outline-offset:1px}
+html body #main#main .r44-market .r44-table-scroll,
+html body #main#main .r44-market .r44-result-scroll{min-height:0;max-height:none;background:#fff;overflow-x:auto}
+html body #main#main .r44-market .r44-table{table-layout:fixed;font-size:13px!important}
+html body #main#main .r44-market .r44-results{min-width:460px}
+html body #main#main .r44-market .r44-results th:nth-child(1){width:13%}
+html body #main#main .r44-market .r44-results th:nth-child(2){width:32%}
+html body #main#main .r44-market .r44-results th:nth-child(3){width:39%}
+html body #main#main .r44-market .r44-results th:nth-child(4){width:16%}
+html body #main#main .r44-market .r44-grade-scroll th:nth-child(1){width:12%}
+html body #main#main .r44-market .r44-grade-scroll th:nth-child(2){width:32%}
+html body #main#main .r44-market .r44-grade-scroll th:nth-child(3){width:11%}
+html body #main#main .r44-market .r44-grade-scroll th:nth-child(4){width:11%}
+html body #main#main .r44-market .r44-grade-scroll th:nth-child(5){width:23%}
+html body #main#main .r44-market .r44-grade-scroll th:nth-child(6){width:11%}
+html body #main#main .r44-market #r44-owned-list table{min-width:800px}
+html body #main#main .r44-market #r44-owned-list th:nth-child(1){width:7%}
+html body #main#main .r44-market #r44-owned-list th:nth-child(2){width:10%}
+html body #main#main .r44-market #r44-owned-list th:nth-child(3){width:9%}
+html body #main#main .r44-market #r44-owned-list th:nth-child(4){width:21%}
+html body #main#main .r44-market #r44-owned-list th:nth-child(5){width:8%}
+html body #main#main .r44-market #r44-owned-list th:nth-child(6){width:13%}
+html body #main#main .r44-market #r44-owned-list th:nth-child(7){width:15%}
+html body #main#main .r44-market #r44-owned-list th:nth-child(8){width:17%}
+html body #main#main .r44-market .r44-table th{position:static;background:linear-gradient(#85898b,#62676a)!important;padding:5px 8px!important;font-size:12px!important}
+html body #main#main .r44-market .r44-table td{height:30px;padding:3px 8px!important;font-size:13px!important;overflow:hidden;text-overflow:ellipsis;border-right-color:#dedfe1;border-bottom-color:#e4e5e6!important;color:#202124!important}
+html body #main#main .r44-market .r44-table tbody tr:nth-child(even) td{background:#f3f3f3!important}
+html body #main#main .r44-market .r44-table tbody tr.on td{background:#e2e9ef!important}
+html body #main#main .r44-market .r44-table tbody tr:hover:not(.on) td{background:#f0f4f8!important}
+html body #main#main .r44-market .r44-table .r47-stat-total{font-size:14px!important;text-align:center}
+html body #main#main .r44-market .r44-table .r44-price{font-size:14px!important;color:#171717!important}
+html body #main#main .r44-market :is(.r44-table,.r44-profile-stat) .r47-stat-base,
+html[data-elevos-theme] body #main#main .r44-market :is(.r44-table,.r44-profile-stat) .r47-stat-base{color:#171717!important}
+html body #main#main .r44-market :is(.r44-table,.r44-profile-stat) .r47-stat-mid,
+html[data-elevos-theme] body #main#main .r44-market :is(.r44-table,.r44-profile-stat) .r47-stat-mid{color:#ae6300!important}
+html body #main#main .r44-market :is(.r44-table,.r44-profile-stat) .r47-stat-high,
+html[data-elevos-theme] body #main#main .r44-market :is(.r44-table,.r44-profile-stat) .r47-stat-high{color:#c32c2c!important}
+html body #main#main .r44-market .r44-btn{height:24px!important;min-height:24px!important;padding:2px 7px!important;background:linear-gradient(#85898b,#5f6466)!important}
+html body #main#main .r44-market :is(.r44-pager,.r44-note,.r44-empty,.r44-legacy){background:#f6f6f6;border-color:#d2d4d6;color:#444}
+html body #main#main .r44-market :is(.r44-grade-title,.r44-bottom){background:#e9ebec;border-color:#c6c9cb}
+@media(max-width:650px){html body #main#main .r44-market .r44-profile{gap:9px;padding:8px;min-height:90px}html body #main#main .r44-market .r44-face{flex-basis:66px;width:66px;height:66px}html body #main#main .r44-market .r44-profile-kit{min-width:45px}html body #main#main .r44-market .r44-profile-kit .retro-uniform-r16{transform:scale(1.08)}html body #main#main .r44-market .r44-profile-stat{min-width:60px;padding:4px}html body #main#main .r44-market .r44-profile-stat b{font-size:24px!important}html body #main#main .r44-market .r44-title b{position:static;margin-left:auto;padding-right:8px}html body #main#main .r44-market .r44-toolbar input{flex:1;min-width:100px}}
