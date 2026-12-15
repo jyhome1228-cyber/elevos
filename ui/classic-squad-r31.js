@@ -47,6 +47,7 @@
     return panel(title, table, '<span>' + list.length + '명</span>', 'r31-roster-' + kind);
   }
   const openGrowthGroups = new Set();
+  let lastGrowthPlayerR60 = null;
   function groupKey(p, attrs) {
     const allowed = new Set(growthKeysM30(p));
     return attrs.map(([key]) => key).filter(key => allowed.has(key) && growthRoomM38(p,key)>0)
@@ -79,6 +80,13 @@
   function renderPlayerInfo(p, options = {}) {
     if (!p) return '';
     const editable = options.readOnly === false && manager !== null && p.club === manager && p.id === selectedPlayer && players.includes(p);
+    // R60: reveal the first trainable group when changing to a player with unspent PT.
+    // This changes presentation only; no player data, level or XP is rewritten.
+    if (editable && lastGrowthPlayerR60 !== p.id) {
+      lastGrowthPlayerR60 = p.id;
+      openGrowthGroups.clear();
+      if (Number(p.pts) > 0) openGrowthGroups.add(0);
+    }
     const groups = playerInfoGroups(p), allowed = editable ? new Set(growthKeysM30(p)) : new Set();
     const bonus = classicEnhancementBonus(p), level = enhancementLevel(p), team = classicTeamEffect(p), total = totalStatR26(p);
     const club = playerClubPS04(p) || clubs.find(c => String(c.id) === String(p.marketOriginClubR44)) || null;
@@ -91,7 +99,9 @@
       '<div class="r45-identity r48-profile-identity"><div class="r45-player-face r48-profile-face">' + portraitR48(p, 94) + '</div>' +
       '<div class="r45-total-kit ' + enhancementTier(p) + '" data-stat-tier="' + (total >= 1500 ? 'high' : total >= 1400 ? 'mid' : 'base') + '" data-team-effect="' + team + '" role="img" aria-label="' + escapeAttr('총 스탯 ' + total + ' · ' + effectText) + '" title="' + escapeAttr('18개 세부 능력치 합계 ' + total + ' · ' + effectText) + '"><b>' + total + '</b><em class="r47-kit-bonus">+' + bonus + '</em></div>' +
       '<div class="r45-identity-copy"><h3>' + txt(p.name) + '</h3><p class="r48-identity-club">' + clubMarkR48(club) + '<span>' + txt(club?.name || p.marketOriginR44 || '미소속') + '</span></p><small>' + txt(league ? league[0] + ' · ' + league[1] : specialLabel(p)) + '</small></div></div>';
-    const progress = '<div class="r45-level-strip"><b>LV. ' + (p.level || 1) + '</b><progress aria-label="선수 경험치 ' + xp + ' / ' + xpNeed + '" value="' + xp + '" max="' + xpNeed + '" title="경험치 ' + xp + ' / ' + xpNeed + '"></progress><span>포인트 <b>' + (Math.max(0, Number(p.pts) || 0)) + '</b></span></div>';
+    const pt = Math.max(0, Math.floor(Number(p.pts) || 0));
+    const progress = '<div class="r45-level-strip r60-level-strip" data-points="' + pt + '"><b>LV. ' + (p.level || 1) + '</b><progress aria-label="선수 경험치 ' + xp + ' / ' + xpNeed + '" value="' + xp + '" max="' + xpNeed + '" title="경험치 ' + xp + ' / ' + xpNeed + '"></progress><span>잔여 PT <b>' + pt + '</b></span></div>' +
+      (editable ? '<div class="r60-growth-guide" role="note"><strong>' + (pt ? '능력치 직접 투자 가능' : '경험치로 선수 성장') + '</strong><span>레벨업 시 1 PT · 세부 능력치를 펼쳐 +1 또는 전체 투자 · 육성 최대 99</span></div>' : '');
     const rows = groups.map(({ name, attrs, base, value, max }, index) => {
       const open = editable && openGrowthGroups.has(index), pct = Math.max(0, Math.min(100, 100 * value / max));
       const details = attrs.map(([key, label]) => {
@@ -214,7 +224,7 @@
     const bills = payrollClubV1().bills.filter(b => !b.paid), blocked = squad.filter(q => financeReason278(q));
     const warning = bills.length || blocked.length ? '<div class="r31-finance-warning" role="status"><span>' + [bills.length ? '미납 급여 ' + bills.length + '건' : '', blocked.length ? '출전 제한 ' + blocked.length + '명' : ''].filter(Boolean).join(' · ') + '</span><button class="btn sub mini" onclick="go(\'operations\')">청구서 확인</button></div>' : '';
     const squadMore = '<details class="r31-squad-more" ' + (state.management ? 'open' : '') + ' ontoggle="ElevosClassicSquadR31.remember(\'management\',this.open)"><summary>선수단 관리</summary><div class="r31-detail-actions"><button class="btn sub mini" onclick="go(\'shop\');setShopTab(\'items\')">정원 확장</button><button class="btn sub mini" onclick="go(\'cards\')">보유 선수 카드</button><button class="btn sub mini" onclick="go(\'reserveTeam212\')">2군 운영</button></div><details ' + (state.youth ? 'open' : '') + ' ontoggle="ElevosClassicSquadR31.remember(\'youth\',this.open)"><summary>유소년 선수 보관함</summary>' + youthVaultHTML() + '</details></details>';
-    return warning + '<div class="r31-squad"><aside class="r31-squad-growth">' + growth(p) + '</aside><div class="r31-squad-roster">' + clubHeader + '<section class="r31-search">' + filters + teamStrip + '</section>' + rosterBody + squadMore + '</div><aside class="r31-squad-side">' + selected(p, groups) + panel('포메이션', lineupPanel(), '<button class="btn sub mini" onclick="go(\'tactics\')">전술</button>', 'r31-formation') + '</aside></div>';
+    return warning + '<div class="r31-squad r60-squad"><aside class="r31-squad-growth">' + growth(p) + '</aside><div class="r31-squad-roster">' + clubHeader + '<section class="r31-search">' + filters + teamStrip + '</section>' + rosterBody + squadMore + '</div><aside class="r31-squad-side">' + selected(p, groups) + panel('포메이션', lineupPanel(), '<button class="btn sub mini" onclick="go(\'tactics\')">전술</button>', 'r31-formation') + '</aside></div>';
   }
   const previous = root.viewSquad;
   if (typeof previous !== 'function') return;
