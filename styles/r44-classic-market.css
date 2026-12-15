@@ -190,3 +190,12 @@ html body #main#main .r44-market .r54-owned-selection span{font-size:11px;color:
 html body #main#main .r44-market .r54-owned-actions{display:flex;flex-wrap:wrap;gap:5px}
 html body #main#main .r44-market :is(.r54-owned-filters select,.r54-owned-actions button,.r54-lock,[data-owned-sort]):focus-visible{outline:2px solid #657e97!important;outline-offset:1px}
 @media(max-width:650px){html body #main#main .r44-market .r54-owned-filters label{flex:1 1 100px}html body #main#main .r44-market .r54-owned-actions{width:100%}}
+
+/* R55: distinguish purchase price and immediate system resale without another table column. */
+html body #main#main .r44-market .r44-grade-scroll .r44-price{line-height:1.35;white-space:nowrap}
+html body #main#main .r44-market .r44-grade-scroll .r44-price>span{display:block;font-size:14px;font-weight:750;color:#222}
+html body #main#main .r44-market .r55-resale-price{display:block;font-size:10px;font-weight:500;color:#65686c}
+html body #main#main .r44-market .r44-grade-scroll th:nth-child(5){width:23%}
+html body #main#main .r44-market .r44-grade-scroll th:nth-child(6){width:13%}
+html body #main#main .r44-market .r44-grade-scroll th:nth-child(2){width:30%}
+html body #main#main .r44-market .r44-grade-scroll .r44-btn:disabled{opacity:.65!important}

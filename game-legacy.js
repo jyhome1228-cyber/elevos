@@ -2133,7 +2133,20 @@ table.addEventListener('pointerdown',e=>{const cell=e.target.closest('[data-card
 function toggleBatchSale(id,on){batchSellIds=batchSellIds.filter(x=>x!==id);if(on&&batchSellIds.length<100&&coachCards.some(p=>p.id===id&&!p.locked))batchSellIds.push(id);syncInventorySelection()}
 function sellBatchCards(){if(simState)return;const selected=coachCards.filter(p=>batchSellIds.includes(p.id)&&!p.locked).slice(0,100);if(!selected.length)return;const money=selected.reduce((a,p)=>a+storedCardPrice(p),0);economyConfirm('선수 카드를 일괄 판매하시겠습니까?',[['판매 수량',selected.length+'장'],['획득 금액',formatGBP(money)]],()=>{if(simState||selected.some(p=>!coachCards.includes(p)||p.locked)||selected.reduce((n,p)=>n+storedCardPrice(p),0)!==money){showGameDialog('판매 대상 변경',[['안내','다시 선택해 주세요.']]);return}const before=coachCards.slice(),balance=walletGBP,logs=economyLog.slice(),selection=batchSellIds.slice(),oldRecycle=recycleIds.slice(),ids=new Set(selected.map(p=>p.id));coachCards=coachCards.filter(p=>!ids.has(p.id));walletGBP+=money;batchSellIds=[];recycleIds=recycleIds.filter(id=>!ids.has(id));logEconomy('일괄 판매',money,selected.length+'장');if(!save(true)){coachCards=before;walletGBP=balance;economyLog=logs;batchSellIds=selection;recycleIds=oldRecycle;save();showGameDialog('판매 실패',[['안내','기존 카드와 잔액을 복구했습니다.']]);return}render();showGameDialog('판매 완료',[['획득 금액',formatGBP(money)]])},'판매','선택한 카드는 복구할 수 없습니다.')}
 Object.assign(window,{toggleBatchSale,sellBatchCards});
-function storedCardPrice(p,level=enhancementLevel(p)){const premium=p.lnSpecial?100000:p.ballonSpecial?108000:p.momentSpecial?96000:p.pioneersSpecial?90000:p.legendSpecial?75000:p.redSpecial?60000:0;const base=premium||Math.floor((p.growthSpecial?30000:PACK_INFO[p.packTier]?.price||100)*.12);let added=0;for(let i=2;i<=level;i++)added+=Math.round(enhancementCost(p,i)*.25);const bonusBase=premium?Math.min(base,30000):base;const sale=base+Math.round((added+Math.round(bonusBase*.12*(level-1)))*(premium ? .6 : 1));return sale*(premium||p.growthSpecial||p.theList202?1:10)}
+/* R55 market: price is in internal wallet units; formatGBP converts once to LP.
+   Resale recovers at most 60% of the minimum LP spent on each upgrade. */
+function cardUpgradeInvestmentR55(p,level,expected=false){
+ if(!Number.isInteger(level)||level<1||level>10||(expected&&level>8))return NaN;
+ let total=0;for(let i=2;i<=level;i++){const cost=enhancementCost(p,i),chance=expected?ENHANCE_CHANCE[i]:1;if(!Number.isFinite(cost)||cost<=0||!Number.isFinite(chance)||chance<=0)return NaN;total+=cost/chance}return total;
+}
+function storedCardPrice(p,level=enhancementLevel(p)){
+ if(!p||p.rewardKind||!Number.isInteger(level)||level<1||level>10)return 0;
+ const premium=p.lnSpecial?100000:p.ballonSpecial?108000:p.momentSpecial?96000:p.pioneersSpecial?90000:p.legendSpecial?75000:p.redSpecial?60000:0;
+ const packPrice=Number(PACK_INFO[p.packTier]?.price)||100;
+ const base=premium||(p.growthSpecial?3600:p.theList202?Math.floor(packPrice*.12):Math.floor(packPrice*.80));
+ const investment=cardUpgradeInvestmentR55(p,level);
+ return Number.isFinite(investment)?Math.max(1,base+Math.floor(investment*.60)):0;
+}
 function elevosDialogMark(kind){const palette={success:['#d8fff0','#69cbb0','#234c47'],legend:['#fff3c1','#d3a95d','#493b29'],red:['#ffe0e5','#e4778e','#502936'],warning:['#fff0c2','#e5ae67','#4e3827'],confirm:['#eff7ff','#8eafce','#263a50']};const [hi,mid,lo]=palette[kind]||palette.confirm;const id='edm'+(elevosDialogMark.serial=(elevosDialogMark.serial||0)+1);const path=kind==='success'?'M24 37L34 47L54 25':kind==='warning'?'M39 23V42M39 51V52':'M39 23V24M39 33V51';return '<span class="elevos-dialog-mark" aria-hidden="true"><svg viewBox="0 0 78 78"><defs><linearGradient id="'+id+'a" x2=".85" y2="1"><stop stop-color="'+hi+'"/><stop offset=".48" stop-color="'+mid+'"/><stop offset="1" stop-color="'+lo+'"/></linearGradient><linearGradient id="'+id+'b" x2="1" y2="1"><stop stop-color="'+lo+'"/><stop offset="1" stop-color="#101721"/></linearGradient></defs><path d="M39 2L69 14 76 39 64 65 39 76 14 65 2 39 9 14Z" fill="url(#'+id+'b)" stroke="url(#'+id+'a)" stroke-width="1.6"/><path d="M39 9L63 19 69 39 59 59 39 69 19 59 9 39 15 19Z" fill="none" stroke="'+mid+'" opacity=".42"/><path d="M10 15L39 3 69 14M15 65L39 75 64 65" fill="none" stroke="'+hi+'" opacity=".6"/><path d="'+path+'" fill="none" stroke="#080d15" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".45" transform="translate(0 1)"/><path d="'+path+'" fill="none" stroke="url(#'+id+'a)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'}
 function economyBusyV35(el,action,label='처리 중'){if(!el.isConnected||el.dataset.busyV35==='1')return;const uidK10=cloudLocalUid,managerK10=manager;el.dataset.busyV35='1';el.setAttribute('aria-busy','true');el.querySelectorAll('button,input,select').forEach(b=>b.disabled=true);const panel=document.createElement('div');panel.className='economy-busy-v35';panel.setAttribute('role','status');panel.innerHTML='<i aria-hidden="true"></i><strong>'+txt(label)+'</strong><small>데이터를 처리하고 있습니다.</small>';el.querySelector('.game-dialog-content').appendChild(panel);requestAnimationFrame(()=>setTimeout(()=>{try{if(!el.isConnected||el.classList.contains('elevos-dialog-closing')||cloudLocalUid!==uidK10||manager!==managerK10)return;el.remove();action()}catch(e){console.error('economy action',e);showGameDialog('처리 오류',[['안내','현재 보유 기록을 확인한 뒤 다시 시도하세요.']])}finally{el.remove()}},40))}
 function economyConfirm(title,rows,action,label='확인',note='',cancelLabel='취소'){
@@ -2146,8 +2159,17 @@ function storedCardActions(p){
 }
 function lockGoodCardsV2(){if(simState)return;const list=coachCards.filter(p=>!p.locked&&(rarePackPlayer64(p)||p.growthSpecial||overall(p)>=100||enhancementLevel(p)>=5));if(!list.length)return showGameDialog('잠금 대상 없음',[['안내','이미 우수 선수가 잠겨 있거나 대상이 없습니다.']]);economyConfirm('우수 선수 일괄 잠금',[['대상',list.length+'장'],['기준','희귀 시즌 또는 OVR 100 이상 또는 +5강 이상']],()=>{if(simState)return;const target=list.filter(p=>coachCards.includes(p)&&!p.locked),ids=new Set(target.map(p=>p.id)),oldSales=batchSellIds.slice(),oldRecycle=recycleIds.slice();target.forEach(p=>p.locked=true);batchSellIds=batchSellIds.filter(id=>!ids.has(id));recycleIds=recycleIds.filter(id=>!ids.has(id));if(!save(true)){target.forEach(p=>p.locked=false);batchSellIds=oldSales;recycleIds=oldRecycle;return showGameDialog('잠금 저장 실패',[['안내','다시 시도하세요.']])}render();showGameDialog('우수 선수 잠금 완료',[['보호 카드',target.length+'장']])},'잠금','잠금 카드는 판매·소각·트레이드 재료에서 제외됩니다. 개별 해제 후 사용 가능합니다.')}
 function toggleStoredLock(id){const p=coachCards.find(x=>x.id===id);if(!p)return;p.locked=!p.locked;recycleIds=recycleIds.filter(x=>x!==id);batchSellIds=batchSellIds.filter(x=>x!==id);save();render()}
-function confirmStoredSale(id){const p=coachCards.find(x=>x.id===id&&!x.locked);if(!p)return;economyConfirm('선수 카드를 판매하시겠습니까?',[['선수',p.name],['강화 등급','+'+enhancementLevel(p)],['판매 금액',formatGBP(storedCardPrice(p))]],()=>sellStoredCard(id),'판매','판매한 카드는 복구할 수 없습니다.')}
-function sellStoredCard(id){if(simState)return;const i=coachCards.findIndex(x=>x.id===id&&!x.locked);if(i<0)return;const p=coachCards[i],money=storedCardPrice(p),oldWallet=walletGBP,oldLog=economyLog.slice(),oldRecycle=recycleIds.slice(),oldSelection=batchSellIds.slice();coachCards.splice(i,1);recycleIds=recycleIds.filter(x=>x!==id);batchSellIds=batchSellIds.filter(x=>x!==id);walletGBP+=money;logEconomy('판매',money,p.name);if(!save(true)){coachCards.splice(i,0,p);walletGBP=oldWallet;economyLog=oldLog;recycleIds=oldRecycle;batchSellIds=oldSelection;save();showGameDialog('판매 저장 실패',[['안내','카드와 잔액을 복구했습니다. 다시 시도해 주세요.']]);return}render();showGameDialog('판매 완료',[['획득 금액',formatGBP(money)]])}
+function confirmStoredSale(id){return tm04Confirm(id)}
+function sellStoredCard(id,expected,quoted){
+ if(manager===null||simState||!Number.isSafeInteger(id)||id<0)return;
+ const matches=coachCards.filter(x=>x?.id===id);if(matches.length!==1)return;
+ const p=matches[0],i=coachCards.indexOf(p),money=storedCardPrice(p);
+ if(p.locked||p.rewardKind||!p.stats||expected&&expected!==p||quoted!==undefined&&quoted!==money||!Number.isSafeInteger(money)||money<=0||!Number.isFinite(walletGBP)||walletGBP<0)return;
+ const oldWallet=walletGBP,oldLog=economyLog.slice(),oldRecycle=recycleIds.slice(),oldSelection=batchSellIds.slice();
+ try{coachCards.splice(i,1);recycleIds=recycleIds.filter(x=>x!==id);batchSellIds=batchSellIds.filter(x=>x!==id);walletGBP+=money;logEconomy('판매',money,p.name);if(!save(true))throw Error('save')}
+ catch(error){if(!coachCards.includes(p))coachCards.splice(i,0,p);walletGBP=oldWallet;economyLog=oldLog;recycleIds=oldRecycle;batchSellIds=oldSelection;try{save()}catch(_){}showGameDialog('판매 저장 실패',[['안내','카드와 잔액을 복구했습니다. 다시 시도해 주세요.']]);return}
+ render();showGameDialog('판매 완료',[['획득 금액',formatGBP(money)]]);
+}
 function enhanceStoredCard(id){const p=coachCards.find(x=>x.id===id&&!x.locked);if(p)openMaterialEnhancement(p,'card')}
 function setRecycleCard(id,on){if(simState)return;const p=coachCards.find(x=>x.id===id&&!x.locked);if(!p)return;if(on&&!recycleIds.includes(id)&&recycleIds.length>=5)return;recycleIds=recycleIds.filter(x=>x!==id);if(on&&recycleIds.length<5)recycleIds.push(id);renderTradeSelection166()}
 function renderTradeSelection166(){const root=document.querySelector('.trade-v3'),grid=root?.querySelector('.trade-card-grid'),work=root?.querySelector('.trade-fixed-v4');if(!grid||!work){render();return}
@@ -2648,12 +2670,14 @@ function tm04Tab(selling){tm04Selling=!!selling;tm04SalePage=0;render()}
 function tm04SaleMove(delta){tm04SalePage=Math.max(0,tm04SalePage+delta);render()}
 function tm04Select(id){tm04SalePick=id;render()}
 function tm04Confirm(id){
- if(manager===null||simState)return;
- const p=coachCards.find(x=>x.id===id&&!x.locked);if(!p)return;
- const quoted=storedCardPrice(p);
- economyConfirm('유니폼 카드를 즉시 판매하시겠습니까?',[['선수',p.name],['강화 등급','+'+enhancementLevel(p)],['판매 금액',formatGBP(quoted)],['판매 후 잔액',formatGBP(walletGBP+quoted)]],()=>{
- if(manager===null||simState||!coachCards.includes(p)||p.locked||storedCardPrice(p)!==quoted){showGameDialog('판매 조건 변경',[['안내','카드 상태 또는 가격이 변경되었습니다. 다시 확인하세요.']]);return}
- sellStoredCard(id)
+ if(manager===null||simState||!Number.isSafeInteger(id)||id<0)return;
+ const matches=coachCards.filter(x=>x?.id===id);if(matches.length!==1)return;
+ const p=matches[0];if(p.locked||p.rewardKind||!p.stats||!Number.isFinite(walletGBP)||walletGBP<0)return;
+ const quoted=storedCardPrice(p),buyer=manager,grade=enhancementLevel(p);if(!Number.isSafeInteger(quoted)||quoted<=0)return;let done=false;
+ economyConfirm('유니폼 카드를 즉시 판매하시겠습니까?',[['선수',p.name],['강화 등급','+'+grade],['판매 금액',formatGBP(quoted)],['판매 후 잔액',formatGBP(walletGBP+quoted)]],()=>{
+ if(done)return;done=true;
+ if(manager!==buyer||simState||!coachCards.includes(p)||p.locked||enhancementLevel(p)!==grade||storedCardPrice(p)!==quoted||coachCards.filter(x=>x?.id===id).length!==1){showGameDialog('판매 조건 변경',[['안내','카드 상태 또는 가격이 변경되었습니다. 다시 확인하세요.']]);return}
+ sellStoredCard(id,p,quoted)
  },'즉시 판매','게임 시스템에 판매하며 판매한 카드는 복구할 수 없습니다.')
 }
 Object.assign(window,{tm04Tab,tm04SaleMove,tm04Select,tm04Confirm});

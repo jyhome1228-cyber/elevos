@@ -26,3 +26,9 @@
 - Row management is reduced to lock and player info; selected-card actions and sale quote appear in the footer. Locked or maximum-grade cards cannot invoke restricted actions. LP-only enhancement uses the existing entry point.
 - Duplicate/invalid IDs and non-player rewards are excluded. Lock changes require a successful verified save and restore state on failure.
 - Mock regressions cover 24 cards, cross-page sorting, combined filters, maximum grade, lock rollback and duplicate IDs. Live account verification remains separate.
+
+## R55 LP-only enhancement economy
+- NPC +1 price uses the existing transfer valuation and a 25% minimum resale spread. +2–+8 prices add 125% of expected LP-only enhancement expenditure (cost divided by success chance, summed over safe grades). +9/+10 remain enhancement-only.
+- System sale value: ordinary +1 cards use 80% of their season pack price; existing special-season base sale amounts are preserved. All grades add only 60% of the minimum cumulative enhancement cost, rounded down. Existing cards and wallet balances are not rewritten; displayed sale values change for existing inventory too.
+- Regression checks all six ordinary tiers, special seasons, monotonic +1–+8 quotes, all buy/upgrade/resale grade pairs through +10, stale prices, invalid balances, duplicate confirmations and rollback. This protects the direct card buy/upgrade/sell loop, not every possible source of LP (e.g. rare pack draws).
+- Single-card sale validates exact card ID, current owner, current grade, quoted price and save success. The market displays immediate resale beneath each purchase price, and insufficient funds disable purchase.
