@@ -1,0 +1,56 @@
+name: ELEVOS 2.0 rebuild preservation baseline
+
+on:
+  push:
+    branches:
+      - refactor/elevos-2-simplified-core
+    paths:
+      - 'tests/rebuild-baseline-a01.cjs'
+      - 'tests/career-state-a01.test.cjs'
+      - 'tests/career-commands-a02.test.cjs'
+      - 'core/career-commands-a02.mjs'
+      - 'core/career-state-a01.mjs'
+      - 'data/club-world-l17.json'
+      - 'game/index.html'
+      - 'game-legacy.js'
+      - 'cloud-save.js'
+      - 'ui/**'
+      - 'styles/**'
+      - '.github/workflows/elevos-rebuild-baseline.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preservation-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check baseline test syntax
+        run: node --check tests/rebuild-baseline-a01.cjs
+      - name: Assert UI and career preservation markers
+        run: node tests/rebuild-baseline-a01.cjs
+      - name: Check career gateway and classic squad syntax
+        run: |
+          node --check core/career-state-a01.mjs
+          node --check ui/classic-squad-r31.js
+      - name: Test immutable career gateway and UI bridge
+        run: node --test tests/career-state-a01.test.cjs
+      - name: Check command gateway syntax and purchase rollback tests
+        run: |
+          node --check core/career-commands-a02.mjs
+          node --check ui/classic-market-r44.js
+          node --test tests/career-commands-a02.test.cjs
+      - name: Regression-test existing squad and market presentation
+        run: |
+          node tests/classic-squad-faces-r48.cjs
+          node tests/classic-market-r44.cjs

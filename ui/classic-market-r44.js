@@ -6,6 +6,19 @@ const freshFilters=()=>({position:'',nation:'',league:'',club:'',ovr:''});
 const freshOwnedFilters=()=>({position:'',grade:'',lock:''});
 const S={cardFilters:freshOwnedFilters(),filters:freshFilters(),tab:'cards',owner:null,cardPage:0,cardId:null,cardSort:'stat',desc:true,cardQuery:'',query:'',resultPage:0,selected:null,legacy:false};
 const SIZE=10;
+// A02 read/write separation: existing UI keeps its presentation and fallback.
+// This gateway can prevent duplicate actions within this browser game session;
+// it does not provide cross-tab or server-side exactly-once guarantees.
+let commandGatewayA02=null, validateMarketPurchaseA02=null, purchaseSequenceA02=0;
+const commandScriptA02=root.document?.currentScript?.src;
+if(commandScriptA02){
+ void import(new URL('../core/career-commands-a02.mjs',commandScriptA02).href)
+  .then(({createCareerCommandGateway,validateMarketPurchase})=>{
+   commandGatewayA02=createCareerCommandGateway();
+   validateMarketPurchaseA02=validateMarketPurchase;
+  })
+  .catch(error=>root.ElevosDiagnosticsQ10?.record('market-command-a02-module',error));
+}
 const norm=v=>String(v??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/[\u1100-\u1112]/g,c=>initialLetters[c.charCodeAt(0)-0x1100]).toLowerCase().replace(/[\s.·_\-'’]+/g,'');
 const initialLetters='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const initials=v=>Array.from(String(v??'').normalize('NFC'),c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?initialLetters[Math.floor(n/588)]:c}).join('');
@@ -130,8 +143,38 @@ function buy(id,g,quoted){if(manager===null||S.owner!==manager||S.tab!=='auction
  economyConfirm('유니폼 카드 구매',[['선수',p.name],['구단',clubLabel(p)],['국적 · 포지션',(nationOf(p)||'–')+' · '+p.pos],['선수 ID','#'+idOf(p)],['강화 등급','+'+g],['구매 금액',formatGBP(fee)],['구매 후 잔액',formatGBP(walletGBP-fee)],['지급','내 유니폼카드']],()=>{
  if(done)return;done=true;if(simState||manager!==buyer||S.owner!==buyer||S.tab!=='auction'||S.selected!==idOf(p)||source(id)!==p||quote(p,g)!==fee||!Number.isFinite(walletGBP)||walletGBP<fee)return showGameDialog('구매 조건 변경',[['안내','다시 검색해 주세요.']]);
  const oldWallet=walletGBP,oldCards=coachCards.slice(),oldLog=economyLog.slice();let card;
- try{card=cloneCard(p,g,nextId());normalizePlayerBody45(card);ensurePlayerSkills(card);if(grade(card)!==g||storedCardPrice(card,g)>=fee)throw Error('purchase price/grade');walletGBP-=fee;coachCards.push(card);logEconomy('이적시장 영입',-fee,p.name+' +'+g);if(!save(true))throw Error('save');}
- catch(e){walletGBP=oldWallet;coachCards=oldCards;economyLog=oldLog;try{save()}catch(_){}showGameDialog('구매 저장 실패',[['안내','기존 카드와 잔액을 복구했습니다.']]);return}
+ const mutatePurchaseA02=()=>{
+  card=cloneCard(p,g,nextId());normalizePlayerBody45(card);ensurePlayerSkills(card);
+  if(grade(card)!==g||storedCardPrice(card,g)>=fee)throw Error('purchase price/grade');
+  walletGBP-=fee;coachCards.push(card);logEconomy('이적시장 영입',-fee,p.name+' +'+g);
+  return card.id;
+ };
+ const rollbackPurchaseA02=()=>{walletGBP=oldWallet;coachCards=oldCards;economyLog=oldLog};
+ if(commandGatewayA02&&validateMarketPurchaseA02){
+  const result=commandGatewayA02.execute({
+   key:'market.purchase:'+buyer+':'+(++purchaseSequenceA02),kind:'market.purchase',
+   check:()=>manager===buyer&&S.owner===buyer&&S.tab==='auction'&&S.selected===idOf(p)&&
+    !simState&&source(id)===p&&quote(p,g)===fee&&validateMarketPurchaseA02({managerId:buyer,playerId:idOf(p),grade:g,fee,wallet:walletGBP}),
+   apply:mutatePurchaseA02,
+   verify:()=>walletGBP===oldWallet-fee&&coachCards.length===oldCards.length+1&&
+    coachCards.includes(card)&&idOf(card)!==idOf(p)&&grade(card)===g&&economyLog.length===oldLog.length+1,
+   persist:()=>save(true)===true,
+   rollback:rollbackPurchaseA02,
+   verifyRollback:()=>walletGBP===oldWallet&&coachCards.length===oldCards.length&&economyLog.length===oldLog.length,
+   recover:()=>save(true)===true
+  });
+  if(!result.ok){
+   const message=result.reason==='recovery-required'?
+    '저장 상태를 확인할 수 없습니다. 추가 구매를 중단하고 저장 기록을 확인해 주세요.':
+    result.reason==='stale'?'구매 조건이 변경되었습니다. 다시 검색해 주세요.':'기존 카드와 잔액을 복구했습니다.';
+   showGameDialog(result.reason==='recovery-required'?'저장 상태 확인 필요':'구매 저장 실패',[['안내',message]]);
+   return;
+  }
+ }else{
+  // Pre-gateway browser compatibility: preserve the tested legacy action path.
+  try{mutatePurchaseA02();if(!save(true))throw Error('save');}
+  catch(e){rollbackPurchaseA02();try{save()}catch(_){}showGameDialog('구매 저장 실패',[['안내','기존 카드와 잔액을 복구했습니다.']]);return}
+ }
  S.tab='cards';S.cardQuery='';S.cardFilters=freshOwnedFilters();S.cardSort='stat';S.desc=true;S.cardId=idOf(card);S.cardPage=Math.max(0,Math.floor(sortCards().indexOf(card)/SIZE));render();showGameDialog('카드 구매 완료',[['선수',p.name+' +'+g],['구매 금액',formatGBP(fee)],['지급','내 유니폼카드']])
  },'구매','게임 시스템에서 일반 선수 카드를 구매합니다. 원본 구단의 선수는 이동하지 않습니다.')
 }
