@@ -2,6 +2,39 @@
 (function (root) {
   'use strict';
   const state = { extraFilters: false, reserves: false, management: false, details: false, youth: false };
+  // A01: read-only legacy-to-core boundary. Player command paths keep the
+  // original live objects until the dedicated command adapter is validated.
+  let careerReaderA01 = null;
+  let careerReadErrorA01 = false;
+  const a01ScriptUrl = root.document?.currentScript?.src;
+  if (a01ScriptUrl) {
+    const a01ModuleUrl = new URL('../core/career-state-a01.mjs', a01ScriptUrl).href;
+    void import(a01ModuleUrl).then(({ createCareerReader }) => {
+      careerReaderA01 = createCareerReader(() => ({
+        managerId: manager,
+        club: manager === null ? null : own(),
+        season, round, formation, page, walletGBP,
+        players: myPlayers(),
+        cards: coachCards,
+        record: manager === null ? null : points[manager],
+        matchRunning: !!simState,
+        rewardPending: !!pendingReward
+      }));
+    }).catch(error => {
+      if (!careerReadErrorA01) root.ElevosDiagnosticsQ10?.record('career-read-a01-module', error);
+      careerReadErrorA01 = true;
+    });
+  }
+  function safeCareerReadA01() {
+    if (!careerReaderA01) return null;
+    try { return careerReaderA01.read(); }
+    catch (error) {
+      if (!careerReadErrorA01) root.ElevosDiagnosticsQ10?.record('career-read-a01', error);
+      careerReadErrorA01 = true;
+      return null; // keep the exact existing UI path on a projection failure
+    }
+  }
+
   const panel = (title, body, extra = '', className = '') =>
     '<section class="r31-panel ' + className + '"><div class="r31-panel-title"><h2>' + title + '</h2>' + extra + '</div>' + body + '</section>';
   const statClass = value => value >= 100 ? 'r31-stat-red' : value >= 90 ? 'r31-stat-orange' : '';
@@ -195,6 +228,7 @@
   }
   function renderSquad() {
     const squad = myPlayers().slice();
+    const careerA01 = safeCareerReadA01();
     if (!squad.length) return '<div class="r31-empty">소속 선수가 없습니다.</div>';
     const groups = squadGroups(), order = currentLineup();
     if (!squad.some(p => p.id === selectedPlayer)) selectedPlayer = groups.start[0]?.id ?? squad[0].id;
@@ -214,7 +248,7 @@
     const filters = playerSearchBarPS02('squad-search', squadFilterQuery, 'ElevosClassicSquadR31.search', 'ElevosClassicSquadR31.resetSearch', count, squad.length) + '<div class="r31-filter-actions">' + tabs + '<details ' + (state.extraFilters ? 'open' : '') + ' ontoggle="ElevosClassicSquadR31.remember(\'extraFilters\',this.open)"><summary>상세 검색</summary><div class="r31-filter-body">' + playerFilterBarPS03('squad', squad) + '<select aria-label="포지션" onchange="squadFilterSet(\'pos\',this.value)"><option value="ALL">전체 포지션</option>' + [...new Set(squad.map(q => q.pos))].sort().map(pos => '<option value="' + pos + '" ' + (pos === squadFilterPos ? 'selected' : '') + '>' + pos + '</option>').join('') + '</select><select aria-label="정렬" onchange="squadFilterSet(\'sort\',this.value)">' + options([['lineup', '배치 순'], ['ovr', '스탯 순'], ['fitness', '체력 순'], ['pts', '포인트 순'], ['level', '레벨 순'], ['enhance', '강화 순'], ['name', '이름 순']]) + '</select></div></details></div>';
     const club = own(), record = points[manager] || { w: 0, d: 0, l: 0 };
     const rank = standing(club.league).findIndex(q => q.id === manager) + 1;
-    const clubHeader = '<div class="r31-club-heading">' + shield(club) + '<div><h1>' + txt(club.name) + '</h1><p>' + (rank > 0 ? rank + '위 · ' : '') + record.w + '승 ' + record.d + '무 ' + record.l + '패</p></div><span>' + squad.length + ' / ' + squadCapacity() + '명</span></div>';
+    const clubHeader = '<div class="r31-club-heading">' + shield(club) + '<div><h1>' + txt(careerA01?.club?.name ?? club.name) + '</h1><p>' + (rank > 0 ? rank + '위 · ' : '') + record.w + '승 ' + record.d + '무 ' + record.l + '패</p></div><span>' + (careerA01?.rosterCount === squad.length ? careerA01.rosterCount : squad.length) + ' / ' + squadCapacity() + '명</span></div>';
     const team = classicTeamStatusEN04(groups.start[0] || p);
     const teamStrip = '<div class="r31-team-effect" title="선발 11명 충족 시 +1, 같은 기준의 후보 5명 추가 충족 시 +2"><span>팀 강화 <b>+' + team.effect + '</b></span><small>선발 ' + team.start + '/11 · 후보 ' + Math.min(5, team.bench) + '/5</small></div>';
     const rosterBody = selectedLists.map(([label, key, list]) => {
