@@ -1,6 +1,5 @@
 // ELEVOS 2.0 A01 — immutable, read-only career projection.
-// Accepts already-existing in-memory values; never reads storage, invokes render(),
-// buildCareerSave(), currentLineup(), squadGroups() or writes to legacy state.
+// Accepts already-existing in-memory values; never reads storage, invokes rendering, career serialization, lineup normalization or writes legacy state.
 const validId = v => Number.isSafeInteger(v) && v >= 0;
 const finite = v => typeof v === 'number' && Number.isFinite(v);
 const text = v => typeof v === 'string' ? v : '';
