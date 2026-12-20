@@ -35,3 +35,9 @@ jobs:
         run: node --check tests/rebuild-baseline-a01.cjs
       - name: Assert UI and career preservation markers
         run: node tests/rebuild-baseline-a01.cjs
+      - name: Check career gateway and classic squad syntax
+        run: |
+          node --check core/career-state-a01.mjs
+          node --check ui/classic-squad-r31.js
+      - name: Test immutable career gateway and UI bridge
+        run: node --test tests/career-state-a01.test.cjs
