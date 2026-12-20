@@ -23,6 +23,7 @@ export function createCareerCommandGateway() {
     return Object.freeze({ok:false,reason:'duplicate'});
   running.add(command.key);
   let started=false;
+  let persistAttempted=false;
   let outcome;
   try {
    if (command.check()!==true) return Object.freeze({ok:false,reason:'stale'});
@@ -31,6 +32,7 @@ export function createCareerCommandGateway() {
    outcome=command.apply();
    if (fn(command.verify)&&command.verify(outcome)!==true)
      throw Error('Career command postcondition failed');
+   persistAttempted=true;
    if (command.persist()!==true) throw Error('Career command persistence failed');
    completed.add(command.key);
    return Object.freeze({ok:true,value:outcome});
@@ -39,9 +41,11 @@ export function createCareerCommandGateway() {
    if (started) {
     try {
      command.rollback();
-     // Compensate for ambiguous failed writes where local storage may have
-     // changed before the persistence function returned false.
-     restored=!fn(command.recover)||command.recover()===true;
+     if (fn(command.verifyRollback)&&command.verifyRollback()!==true)
+      throw Error('Career command rollback verification failed');
+     // Only compensate when persistence may have been attempted.
+     // If no recovery is available after an uncertain write, fail closed.
+     restored=!persistAttempted||(fn(command.recover)&&command.recover()===true);
     } catch(recoveryError) {
      restored=false;
     }
