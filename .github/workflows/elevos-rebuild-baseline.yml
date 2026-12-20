@@ -6,6 +6,8 @@ on:
       - refactor/elevos-2-simplified-core
     paths:
       - 'tests/rebuild-baseline-a01.cjs'
+      - 'tests/career-state-a01.test.cjs'
+      - 'core/career-state-a01.mjs'
       - 'data/club-world-l17.json'
       - 'game/index.html'
       - 'game-legacy.js'
@@ -41,3 +43,7 @@ jobs:
           node --check ui/classic-squad-r31.js
       - name: Test immutable career gateway and UI bridge
         run: node --test tests/career-state-a01.test.cjs
+      - name: Regression-test existing squad and market presentation
+        run: |
+          node tests/classic-squad-faces-r48.cjs
+          node tests/classic-market-r44.cjs
