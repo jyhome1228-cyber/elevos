@@ -1,0 +1,23 @@
+/* R61 — Shared enhancement plate. A separate final number preserves lineup bonuses. */
+html body .enhancement-emblem-r61 {display:block;width:40px;height:auto;aspect-ratio:16/9;flex:none;object-fit:contain;max-width:100%;font:bold 11px/1 Arial,sans-serif;color:inherit;vertical-align:middle}
+html body.elevos-d01 #main#main .emblem-kit-r61,html body .emblem-kit-r61 {display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:1px!important;box-sizing:border-box;vertical-align:middle}
+html body .emblem-kit-r61>.enhancement-emblem-r61 {width:42px;height:auto}
+html body .emblem-kit-r61.r26-kit-enhanced>.enhancement-emblem-r61 {width:32px}
+html body .emblem-final-r61 {display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;flex:none;min-width:15px;padding:0 1px;font:700 10px/1 Arial,sans-serif;color:inherit;font-variant-numeric:tabular-nums}
+html body .emblem-kit-r61::before,html body .emblem-kit-r61::after {display:none!important;content:none!important}
+/* Keep existing classes as layout hooks, not as painted badges. */
+html body.elevos-d01 #main#main .enhancement-tier.emblem-standalone-r61,
+html body.elevos-d01 #main#main .tactics-grade145 .enhancement-tier.emblem-standalone-r61,
+html body.elevos-d01 #main#main .drag-pitch .drag-plate .enhancement-tier.emblem-standalone-r61,
+html body.elevos-d01 #main#main .r14-workspace .tm-name .enhancement-tier.emblem-standalone-r61,
+html body.elevos-d01 #main#main .r15-tactics .drag-pitch .drag-spot .enhancement-tier.emblem-standalone-r61,
+html body.elevos-d01 #main#main .r15-tactics .r15-roster-grade .enhancement-tier.emblem-standalone-r61,
+html body .official-player-card .opc-bottom .pack-level73.emblem-standalone-r61,
+html body .official-player-card.premium-card188 .opc-bottom>.pack-level73.emblem-standalone-r61,
+html body .r45-result-card .r45-card-grade.emblem-standalone-r61,
+html body .emblem-standalone-r61 {display:inline-flex!important;align-items:center;justify-content:center;background:transparent!important;border:0!important;box-shadow:none!important;text-shadow:none!important;border-radius:0!important;padding:0!important;min-width:0!important;height:auto!important;flex:none}
+html body .emblem-standalone-r61 .enhancement-emblem-r61 {width:36px;height:auto}
+html body .official-player-card .emblem-standalone-r61 .enhancement-emblem-r61,html body .r45-result-card .emblem-standalone-r61 .enhancement-emblem-r61 {width:44px}
+html body .drag-plate .emblem-standalone-r61 .enhancement-emblem-r61,html body .r15-roster-grade .emblem-standalone-r61 .enhancement-emblem-r61 {width:30px}
+@media(max-width:1000px){html body .drag-plate .emblem-standalone-r61 .enhancement-emblem-r61{width:26px}}
+@media(max-width:600px){html body .emblem-kit-r61>.enhancement-emblem-r61{width:38px}html body .emblem-kit-r61.r26-kit-enhanced>.enhancement-emblem-r61{width:30px}html body .emblem-final-r61{font-size:9px}}

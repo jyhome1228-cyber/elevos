@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 72" width="128" height="72" role="img" aria-label="+2 bronze enhancement emblem">
+  <defs>
+    <linearGradient id="bronze-edge" x1="0" y1="0" x2=".78" y2="1">
+      <stop offset="0" stop-color="#F4C995"/>
+      <stop offset=".24" stop-color="#B97A43"/>
+      <stop offset=".48" stop-color="#78421F"/>
+      <stop offset=".72" stop-color="#9F602F"/>
+      <stop offset="1" stop-color="#E4B27F"/>
+    </linearGradient>
+    <linearGradient id="bronze-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#87512C"/>
+      <stop offset=".55" stop-color="#633919"/>
+      <stop offset="1" stop-color="#452610"/>
+    </linearGradient>
+    <linearGradient id="bronze-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3D9"/>
+      <stop offset=".54" stop-color="#F1C994"/>
+      <stop offset="1" stop-color="#C78A56"/>
+    </linearGradient>
+  </defs>
+  <!-- Single compact shield-like metal plate; transparent outside. -->
+  <path d="M13 2H115L126 13V59L115 70H13L2 59V13Z" fill="#3C200F" stroke="#3C200F" stroke-width="1.5"/>
+  <path d="M14 4H114L124 14V58L114 68H14L4 58V14Z" fill="url(#bronze-edge)"/>
+  <path d="M17 10H111L118 17V55L111 62H17L10 55V17Z" fill="#452811"/>
+  <path d="M18 11H110L117 18V54L110 61H18L11 54V18Z" fill="url(#bronze-face)" stroke="#D29C68" stroke-width=".75"/>
+  <path d="M14 4H114L124 14M4 14L14 4" fill="none" stroke="#FFE3BA" stroke-width="1" stroke-linecap="square" opacity=".68"/>
+  <path d="M4 58L14 68H114L124 58" fill="none" stroke="#4B270F" stroke-width="1" opacity=".72"/>
+  <!-- Conventional +2 lettering converted from font glyphs to vector outlines. -->
+  <path d="M46.65 50.46V28.42H52.11V50.46ZM38.38 42.02V36.86H60.4V42.02Z M66.98 52.22V47.49L78.32 36.86Q79.78 35.44 80.78 34.29Q81.78 33.14 82.3 32.04Q82.83 30.93 82.83 29.64Q82.83 28.2 82.19 27.17Q81.54 26.14 80.42 25.58Q79.31 25.02 77.87 25.02Q76.39 25.02 75.27 25.62Q74.15 26.22 73.55 27.34Q72.95 28.46 72.95 30.03H66.67Q66.67 26.91 68.1 24.6Q69.53 22.29 72.07 21.04Q74.6 19.78 77.91 19.78Q81.31 19.78 83.84 20.99Q86.38 22.21 87.78 24.33Q89.19 26.46 89.19 29.23Q89.19 31.02 88.49 32.76Q87.79 34.5 86 36.66Q84.21 38.81 80.92 41.82L76.08 46.59V46.83H89.62V52.22Z" fill="#301807" opacity=".8" transform="translate(0 1.5)"/>
+  <path d="M46.65 50.46V28.42H52.11V50.46ZM38.38 42.02V36.86H60.4V42.02Z M66.98 52.22V47.49L78.32 36.86Q79.78 35.44 80.78 34.29Q81.78 33.14 82.3 32.04Q82.83 30.93 82.83 29.64Q82.83 28.2 82.19 27.17Q81.54 26.14 80.42 25.58Q79.31 25.02 77.87 25.02Q76.39 25.02 75.27 25.62Q74.15 26.22 73.55 27.34Q72.95 28.46 72.95 30.03H66.67Q66.67 26.91 68.1 24.6Q69.53 22.29 72.07 21.04Q74.6 19.78 77.91 19.78Q81.31 19.78 83.84 20.99Q86.38 22.21 87.78 24.33Q89.19 26.46 89.19 29.23Q89.19 31.02 88.49 32.76Q87.79 34.5 86 36.66Q84.21 38.81 80.92 41.82L76.08 46.59V46.83H89.62V52.22Z" fill="url(#bronze-ink)" />
+</svg>

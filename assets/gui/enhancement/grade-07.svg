@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 72" width="128" height="72" role="img" aria-label="+7 silver enhancement emblem">
+  <defs>
+    <linearGradient id="silver-edge" x1="0" y1="0" x2=".78" y2="1">
+      <stop offset="0" stop-color="#F3F8FF"/>
+      <stop offset=".24" stop-color="#A9B8C7"/>
+      <stop offset=".48" stop-color="#586674"/>
+      <stop offset=".72" stop-color="#788696"/>
+      <stop offset="1" stop-color="#D8E0E8"/>
+    </linearGradient>
+    <linearGradient id="silver-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#697784"/>
+      <stop offset=".55" stop-color="#46515D"/>
+      <stop offset="1" stop-color="#2D3741"/>
+    </linearGradient>
+    <linearGradient id="silver-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".54" stop-color="#E0E8F0"/>
+      <stop offset="1" stop-color="#AFC0D1"/>
+    </linearGradient>
+  </defs>
+  <!-- Single compact shield-like metal plate; transparent outside. -->
+  <path d="M13 2H115L126 13V59L115 70H13L2 59V13Z" fill="#202A32" stroke="#202A32" stroke-width="1.5"/>
+  <path d="M14 4H114L124 14V58L114 68H14L4 58V14Z" fill="url(#silver-edge)"/>
+  <path d="M17 10H111L118 17V55L111 62H17L10 55V17Z" fill="#2A333D"/>
+  <path d="M18 11H110L117 18V54L110 61H18L11 54V18Z" fill="url(#silver-face)" stroke="#B6C1CB" stroke-width=".75"/>
+  <path d="M14 4H114L124 14M4 14L14 4" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-linecap="square" opacity=".68"/>
+  <path d="M4 58L14 68H114L124 58" fill="none" stroke="#303A43" stroke-width="1" opacity=".72"/>
+  <!-- Conventional +7 lettering converted from font glyphs to vector outlines. -->
+  <path d="M47.32 50.24V28.2H52.77V50.24ZM39.05 41.8V36.64H61.07V41.8Z M68.78 52.01 82.1 25.62V25.41H66.59V19.99H88.95V25.49L75.59 52.01Z" fill="#111920" opacity=".8" transform="translate(0 1.5)"/>
+  <path d="M47.32 50.24V28.2H52.77V50.24ZM39.05 41.8V36.64H61.07V41.8Z M68.78 52.01 82.1 25.62V25.41H66.59V19.99H88.95V25.49L75.59 52.01Z" fill="url(#silver-ink)" />
+</svg>

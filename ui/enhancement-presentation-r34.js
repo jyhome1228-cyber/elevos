@@ -50,7 +50,15 @@
     uniform.setAttribute('aria-hidden', 'true');
     const gradient = 'r34-shirt-' + (++sequence);
     uniform.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="' + gradient + '" x1="0" y1="0" x2="1" y2="1"><stop class="r34-kit-light" offset="0"/><stop class="r34-kit-base" offset=".48"/><stop class="r34-kit-dark" offset="1"/></linearGradient></defs><path class="r34-kit-outline" fill="url(#' + gradient + ')" d="M35 11 18 20 4 40 21 54 32 43V105H88V43L99 54 116 40 102 20 85 11Q60 37 35 11Z"/><path class="r34-kit-seam" d="M35 11Q60 37 85 11M35 99H85M18 20 25 42M102 20 95 42"/></svg>';
-    const badge = element('b', 'r34-enhance-badge', '+' + before);
+    const badge = element('b', 'r34-enhance-badge');
+    const emblem = element('img', 'enhancement-emblem-r61');
+    emblem.width = 128; emblem.height = 72;
+    const paintEmblem = value => {
+      emblem.src = './assets/gui/enhancement/grade-' + String(grade(value)).padStart(2,'0') + '.svg?v=r61';
+      emblem.alt = '+' + grade(value);
+    };
+    paintEmblem(before);
+    badge.append(emblem);
     uniform.append(badge);
     const transition = element('p', 'r34-enhance-transition', '+' + before + ' → +' + target);
     stage.append(element('div', 'r34-enhance-light'), uniform, transition);
@@ -86,7 +94,7 @@
         phase = data.success ? 'success' : 'failure';
         dialog.dataset.phase = phase;
         uniform.dataset.tier = tier(after);
-        badge.textContent = '+' + after;
+        paintEmblem(after);
         transition.textContent = '+' + before + ' → +' + after;
         title.textContent = data.success ? '강화 성공' : '강화 실패';
         description.textContent = data.success

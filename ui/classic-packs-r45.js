@@ -98,7 +98,7 @@
     const collection = summary.owned ? '동일 시즌 ' + summary.owned + '장 보유' : '미보유 선수';
     const material = p.locked ? '잠금 해제 후 강화 가능' : summary.materials ? '강화 재료 ' + summary.materials + '장' : '선수 정보를 확인하세요';
     return '<span class="r45-result-card ' + metal + ' r47-stats-' + (total >= 1500 ? 'high' : total >= 1400 ? 'mid' : 'base') + '" data-season-r56="' + season + '" data-player-card-r45="' + Number(p.id) + '">' +
-      '<span class="r45-card-top"><small>' + esc(label) + '</small><b class="r45-card-grade" aria-label="개인 강화 ' + level + '강">+' + level + '</b></span>' +
+      '<span class="r45-card-top"><small>' + esc(label) + '</small><b class="r45-card-grade emblem-standalone-r61" aria-label="개인 강화 ' + level + '강">' + (typeof enhancementEmblemR61 === 'function' ? enhancementEmblemR61(level,true) : '+' + level) + '</b></span>' +
       '<span class="r45-card-identity"><span class="r45-card-portrait">' + portrait + '</span><span class="r45-card-shirt" aria-label="총 스탯 ' + total + '">' + shirtArt(total, metal) + '<small>총 스탯</small></span></span>' +
       '<strong class="r45-card-name" title="' + esc(p.name) + '">' + esc(p.name) + '</strong>' +
       '<span class="r45-card-position"><b>' + esc(p.pos) + '</b><span>' + esc(p.nationality || '') + '</span></span>' +

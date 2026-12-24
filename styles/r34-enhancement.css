@@ -103,3 +103,13 @@ html[data-elevos-theme="dark"] body dialog.r34-enhance-dialog {--r34-surface: #2
   html body .r34-enhance-dialog *,html body .r34-enhance-dialog *::before,html body .r34-enhance-dialog *::after {animation: none !important; transition: none !important;}
   html body .r34-enhance-dialog .r34-enhance-light {display: none;}
 }
+
+/* R61: saved results use the same SVG as the player cards. */
+html body dialog.r34-enhance-dialog .r34-enhance-badge {
+  z-index:3; width:68px; height:38px; min-width:0; padding:0;
+  border:0; border-radius:0; background:none; box-shadow:none;
+}
+html body dialog.r34-enhance-dialog .r34-enhance-badge>.enhancement-emblem-r61 {
+  display:block; width:100%; height:100%; object-fit:contain; flex:none;
+}
+@media(max-height:560px){html body dialog.r34-enhance-dialog .r34-enhance-badge{width:60px;height:34px}}

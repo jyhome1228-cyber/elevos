@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 72" width="128" height="72" role="img" aria-label="+4 bronze enhancement emblem">
+  <defs>
+    <linearGradient id="bronze-edge" x1="0" y1="0" x2=".78" y2="1">
+      <stop offset="0" stop-color="#F4C995"/>
+      <stop offset=".24" stop-color="#B97A43"/>
+      <stop offset=".48" stop-color="#78421F"/>
+      <stop offset=".72" stop-color="#9F602F"/>
+      <stop offset="1" stop-color="#E4B27F"/>
+    </linearGradient>
+    <linearGradient id="bronze-face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#87512C"/>
+      <stop offset=".55" stop-color="#633919"/>
+      <stop offset="1" stop-color="#452610"/>
+    </linearGradient>
+    <linearGradient id="bronze-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3D9"/>
+      <stop offset=".54" stop-color="#F1C994"/>
+      <stop offset="1" stop-color="#C78A56"/>
+    </linearGradient>
+  </defs>
+  <!-- Single compact shield-like metal plate; transparent outside. -->
+  <path d="M13 2H115L126 13V59L115 70H13L2 59V13Z" fill="#3C200F" stroke="#3C200F" stroke-width="1.5"/>
+  <path d="M14 4H114L124 14V58L114 68H14L4 58V14Z" fill="url(#bronze-edge)"/>
+  <path d="M17 10H111L118 17V55L111 62H17L10 55V17Z" fill="#452811"/>
+  <path d="M18 11H110L117 18V54L110 61H18L11 54V18Z" fill="url(#bronze-face)" stroke="#D29C68" stroke-width=".75"/>
+  <path d="M14 4H114L124 14M4 14L14 4" fill="none" stroke="#FFE3BA" stroke-width="1" stroke-linecap="square" opacity=".68"/>
+  <path d="M4 58L14 68H114L124 58" fill="none" stroke="#4B270F" stroke-width="1" opacity=".72"/>
+  <!-- Conventional +4 lettering converted from font glyphs to vector outlines. -->
+  <path d="M45.42 50.24V28.2H50.87V50.24ZM37.14 41.8V36.64H59.17V41.8Z M65.25 46.31V41.13L78.63 19.99H83.08V27.21H80.44L71.86 40.77V41.03H90.86V46.31ZM80.56 52.01V44.74L80.69 42.42V19.99H86.86V52.01Z" fill="#301807" opacity=".8" transform="translate(0 1.5)"/>
+  <path d="M45.42 50.24V28.2H50.87V50.24ZM37.14 41.8V36.64H59.17V41.8Z M65.25 46.31V41.13L78.63 19.99H83.08V27.21H80.44L71.86 40.77V41.03H90.86V46.31ZM80.56 52.01V44.74L80.69 42.42V19.99H86.86V52.01Z" fill="url(#bronze-ink)" />
+</svg>
